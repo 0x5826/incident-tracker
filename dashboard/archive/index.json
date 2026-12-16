@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-16T13:45:06+08:00",
+  "cutoff_date": "2026-11-16",
+  "window_days": 30,
+  "total_archived": 1,
+  "months": [
+    {
+      "month": "2026-11",
+      "file": "2026-11.json",
+      "count": 1,
+      "critical_count": 0,
+      "ai_count": 1,
+      "major_loss_count": 0
+    }
+  ]
+}

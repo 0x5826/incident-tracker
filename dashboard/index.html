@@ -1,0 +1,3931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球安全事件追踪看板 · Incident Tracker</title>
+<script>
+(function(){try{var p=localStorage.getItem("it_theme_mode")||"auto";var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");var t=p==="auto"?(m&&!m.matches?"light":"dark"):p;document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182032;
+    --surface-hover: #1d273d;
+    --border: #243047;
+    --border-strong: #32415f;
+    --text: #e6edf7;
+    --text-muted: #93a4bd;
+    --text-dim: #6c7e99;
+    --accent: #4f8cff;
+    --accent-soft: rgba(79, 140, 255, 0.14);
+    --crit: #ff4d5a;
+    --crit-bg: rgba(255, 77, 90, 0.14);
+    --high: #ff9442;
+    --high-bg: rgba(255, 148, 66, 0.14);
+    --med: #f2c94c;
+    --med-bg: rgba(242, 201, 76, 0.14);
+    --low: #3ec985;
+    --low-bg: rgba(62, 201, 133, 0.14);
+    --ai: #b678ff;
+    --ai-bg: rgba(182, 120, 255, 0.16);
+    --loss-cat: #ff3b5c;
+    --loss-cat-bg: rgba(255, 59, 92, 0.16);
+    --loss-maj: #ff7a3d;
+    --loss-maj-bg: rgba(255, 122, 61, 0.16);
+    --loss-mod: #e5b83b;
+    --loss-mod-bg: rgba(229, 184, 59, 0.15);
+    --loss-min: #4ea8de;
+    --loss-min-bg: rgba(78, 168, 222, 0.15);
+    --cyan: #38bdf8;
+    --cyan-bg: rgba(56, 189, 248, 0.14);
+    --map-ocean: #0d1422;
+    --map-land: #1b263b;
+    --map-stroke: #0b0f17;
+    --map-hover: #334a73;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #f1f5fb;
+    --border: #dfe5f0;
+    --border-strong: #c7d2e3;
+    --text: #141c2c;
+    --text-muted: #526178;
+    --text-dim: #7b8aa2;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --crit: #dc2626;
+    --crit-bg: rgba(220, 38, 38, 0.10);
+    --high: #d97706;
+    --high-bg: rgba(217, 119, 6, 0.10);
+    --med: #b45309;
+    --med-bg: rgba(217, 119, 6, 0.10);
+    --low: #15803d;
+    --low-bg: rgba(21, 128, 61, 0.10);
+    --ai: #7c3aed;
+    --ai-bg: rgba(124, 58, 237, 0.11);
+    --loss-cat: #be123c;
+    --loss-cat-bg: rgba(190, 18, 60, 0.11);
+    --loss-maj: #c2410c;
+    --loss-maj-bg: rgba(194, 65, 12, 0.11);
+    --loss-mod: #a16207;
+    --loss-mod-bg: rgba(161, 98, 7, 0.11);
+    --loss-min: #0369a1;
+    --loss-min-bg: rgba(3, 105, 161, 0.11);
+    --cyan: #0284c7;
+    --cyan-bg: rgba(2, 132, 199, 0.10);
+    --map-ocean: #eef3fb;
+    --map-land: #d8e1ee;
+    --map-stroke: #ffffff;
+    --map-hover: #b6c8e4;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 20px 22px 48px;
+  }
+
+  /* Header */
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .page-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .page-link {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    padding: 5px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .page-link:hover { color: var(--text); text-decoration: none; }
+  .page-link.active { background: var(--accent); color: #fff; }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--accent-soft); color: var(--accent); }
+  .hidden { display: none !important; }
+  .meta-pill {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s, background 0.15s;
+    position: relative;
+  }
+  .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .kpi-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
+  .kpi-card.kpi-crit .kpi-value { color: var(--crit); }
+  .kpi-card.kpi-ai .kpi-value { color: var(--ai); }
+  .kpi-card.kpi-cve .kpi-value { color: var(--cyan); }
+  .kpi-card.kpi-loss .kpi-value { color: var(--loss-maj); }
+
+  /* Tabs */
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-group {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+
+  /* Filters */
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 240px;
+    min-width: 200px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .select-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .filter-select-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0 10px 0 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .filter-select-btn:hover { border-color: var(--accent); }
+  .filter-select-btn:focus-visible,
+  .filter-dropdown.open .filter-select-btn {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .filter-select-btn.is-filtered {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .filter-select-label {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .filter-chevron {
+    width: 12px;
+    height: 12px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  .filter-select-btn.is-filtered .filter-chevron { color: var(--accent); }
+  .filter-dropdown.open .filter-chevron { transform: rotate(180deg); }
+  .filter-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: 280px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, color 0.12s;
+  }
+  .filter-option span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .filter-option:hover {
+    background: var(--surface-2);
+  }
+  .filter-option.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .opt-check {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    flex-shrink: 0;
+  }
+  .filter-option.active .opt-check { opacity: 1; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.14s;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .chip.chip-ai.active { background: var(--ai-bg); border-color: var(--ai); color: var(--ai); }
+  .chip.chip-crit.active { background: var(--crit-bg); border-color: var(--crit); color: var(--crit); }
+  .chip.chip-ioc.active { background: var(--loss-cat-bg); border-color: var(--loss-cat); color: var(--loss-cat); }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-hover); }
+  tbody td {
+    padding: 11px 12px;
+    vertical-align: top;
+    font-size: 13px;
+  }
+
+  .inc-id {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .inc-title {
+    font-weight: 600;
+    color: var(--text);
+    margin: 2px 0 4px;
+    line-height: 1.4;
+  }
+  .inc-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .sev-CRITICAL { background: var(--crit-bg); color: var(--crit); }
+  .sev-HIGH { background: var(--high-bg); color: var(--high); }
+  .sev-MEDIUM { background: var(--med-bg); color: var(--med); }
+  .sev-LOW { background: var(--low-bg); color: var(--low); }
+
+  .st-ONGOING { background: var(--crit-bg); color: var(--crit); }
+  .st-INVESTIGATING { background: var(--high-bg); color: var(--high); }
+  .st-CONTAINED { background: var(--cyan-bg); color: var(--cyan); }
+  .st-RESOLVED { background: var(--low-bg); color: var(--low); }
+  .st-DISPUTED { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .b-ai-CONFIRMED { background: var(--ai-bg); color: var(--ai); }
+  .b-ai-SUSPECTED { background: var(--ai-bg); color: var(--ai); border: 1px dashed var(--ai); }
+  .b-loss-CATASTROPHIC { background: var(--loss-cat-bg); color: var(--loss-cat); }
+  .b-loss-MAJOR { background: var(--loss-maj-bg); color: var(--loss-maj); }
+  .b-loss-MODERATE { background: var(--loss-mod-bg); color: var(--loss-mod); }
+  .b-loss-MINOR { background: var(--loss-min-bg); color: var(--loss-min); }
+  .b-loss-NONE_OR_UNKNOWN { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border); }
+
+  .b-cve {
+    font-family: var(--mono);
+    background: var(--cyan-bg);
+    color: var(--cyan);
+    font-size: 10.5px;
+    padding: 1px 6px;
+  }
+  .cve-grid {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 4px 5px;
+    margin-top: 5px;
+    justify-content: start;
+  }
+  .b-ind {
+    background: var(--low-bg);
+    color: var(--low);
+  }
+  .b-tag {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .b-hot { background: var(--crit-bg); color: var(--crit); }
+  .b-new { background: var(--accent-soft); color: var(--accent); }
+  .b-ioc { background: var(--loss-cat-bg); color: var(--loss-cat); }
+  .ttp-badge {
+    font-family: var(--mono);
+    cursor: help;
+    transition: border-color 0.14s, color 0.14s, background 0.14s;
+  }
+  .ttp-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* IOC Prevention View */
+  .ioc-panel-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .ioc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ioc-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 780px) {
+    .ioc-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ioc-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .ioc-stat-k { font-size: 12px; color: var(--text-muted); }
+  .ioc-stat-v { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .ioc-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 14px;
+  }
+  .ioc-group-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ioc-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ioc-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ioc-item-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ioc-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ioc-val {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    word-break: break-all;
+    color: var(--text);
+  }
+  .ioc-item-src {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .ioc-item-src:hover .ioc-src-link {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .ioc-feed-foot {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .loss-est-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    max-width: 170px;
+    word-break: break-word;
+  }
+
+  /* Actor cards */
+  .actor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+  .actor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .actor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .actor-name { font-size: 15.5px; font-weight: 700; }
+  .actor-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .actor-inc-list {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .actor-inc-item {
+    font-size: 12.5px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .actor-inc-item:hover { background: var(--surface-hover); }
+
+  /* Timeline Feed */
+  .feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feed-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    cursor: pointer;
+  }
+  .feed-item:hover { border-color: var(--border-strong); }
+  .feed-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state h3 { margin: 0 0 8px; color: var(--text); font-size: 16px; }
+  .empty-state p { margin: 0; font-size: 13px; max-width: 520px; margin-inline: auto; }
+
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.62);
+    z-index: 90;
+    display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(760px, 100vw);
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 14px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .drawer-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .drawer-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .drawer-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .drawer-body {
+    padding: 18px 20px 36px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .profile-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .profile-card h3 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 16px;
+  }
+  @media (max-width: 600px) { .kv-grid { grid-template-columns: 1fr; } }
+  .kv-label { font-size: 11.5px; color: var(--text-dim); margin-bottom: 3px; }
+  .kv-val {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .kv-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .detail-section {
+    min-width: 0;
+  }
+  .detail-section h4 {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .detail-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.68;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .detail-box.mono { font-family: var(--mono); font-size: 12px; line-height: 1.65; }
+  .detail-box.tl-box { white-space: normal; padding: 14px 16px; }
+  .detail-box.ref-box {
+    white-space: normal;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .ref-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ref-list li {
+    min-width: 0;
+  }
+  .ref-link {
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .tl-list {
+    position: relative;
+    padding-left: 24px;
+  }
+  .tl-list::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 16px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -21px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+  }
+  .tl-dot.ACTIVE_EXPLOIT, .tl-dot.DATA_LEAKED, .tl-dot.RANSOM_DEMANDED, .tl-dot.ZERO_DAY, .tl-dot.EXPLOITED { background: var(--crit); }
+  .tl-dot.AI_CONFIRMED { background: var(--ai); }
+  .tl-dot.LOSS_UPDATED, .tl-dot.ATTRIBUTION, .tl-dot.ACTOR_ATTRIBUTED { background: var(--high); }
+  .tl-dot.MITIGATION, .tl-dot.CONTAINED, .tl-dot.RESOLVED, .tl-dot.TAKEDOWN, .tl-dot.PATCHED { background: var(--low); }
+  .tl-dot.DISCLOSED, .tl-dot.INITIAL_REPORT { background: var(--text-dim); }
+  .tl-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tl-date {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .tl-date.ACTIVE_EXPLOIT, .tl-date.DATA_LEAKED, .tl-date.RANSOM_DEMANDED, .tl-date.ZERO_DAY, .tl-date.EXPLOITED {
+    background: var(--crit-bg);
+    border-color: rgba(255, 77, 90, 0.30);
+    color: var(--crit);
+  }
+  .tl-date.AI_CONFIRMED {
+    background: var(--ai-bg);
+    border-color: rgba(182, 120, 255, 0.30);
+    color: var(--ai);
+  }
+  .tl-date.LOSS_UPDATED, .tl-date.ATTRIBUTION, .tl-date.ACTOR_ATTRIBUTED {
+    background: var(--high-bg);
+    border-color: rgba(255, 148, 66, 0.30);
+    color: var(--high);
+  }
+  .tl-date.MITIGATION, .tl-date.CONTAINED, .tl-date.RESOLVED, .tl-date.TAKEDOWN, .tl-date.PATCHED {
+    background: var(--low-bg);
+    border-color: rgba(62, 201, 133, 0.30);
+    color: var(--low);
+  }
+  .tl-date.UPDATE, .tl-date.STATUS_CHANGE, .tl-date.CVE_LINKED, .tl-date.INVESTIGATION {
+    background: var(--accent-soft);
+    border-color: rgba(79, 140, 255, 0.28);
+    color: var(--accent);
+  }
+  .tl-title { font-weight: 600; font-size: 13.5px; line-height: 1.45; margin-bottom: 3px; word-break: break-word; overflow-wrap: anywhere; }
+  .tl-detail { font-size: 12.5px; line-height: 1.6; color: var(--text-muted); word-break: break-word; overflow-wrap: anywhere; }
+
+  .archive-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Overview Tab: KPIs, World Map & Analytics */
+  .ov-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1180px) { .ov-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .ov-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ov-kpi-val { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .c-crit { color: var(--crit); }
+  .c-ai { color: var(--ai); }
+  .c-cyan { color: var(--cyan); }
+  .c-loss { color: var(--loss-maj); }
+  .c-low { color: var(--low); }
+  .b-ai { background: var(--ai-bg); color: var(--ai); }
+  .b-loss { background: var(--loss-maj-bg); color: var(--loss-maj); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .card-link { font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .card-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .page-switch-sm .seg-btn { padding: 3px 9px; font-size: 11.5px; }
+
+  .map-card { margin-bottom: 18px; }
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 1040px) { .map-layout { grid-template-columns: 1fr; } }
+  .map-stage {
+    position: relative;
+    background: var(--map-ocean);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .map-canvas {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+  }
+  .map-svg { width: 100%; height: auto; max-height: 100%; display: block; }
+  .country-path {
+    fill: var(--map-land);
+    stroke: var(--map-stroke);
+    stroke-width: 0.65;
+    transition: fill 0.16s, opacity 0.16s;
+  }
+  .country-path.has-data { cursor: pointer; }
+  .country-path:hover { fill: var(--map-hover); }
+  .country-path.has-data:hover { filter: brightness(1.18); }
+  .map-bubble { cursor: pointer; transition: transform 0.15s; }
+  .map-bubble-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .legend-scale { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+  .map-side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+  }
+  .global-banner {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: filter 0.15s;
+    flex-shrink: 0;
+  }
+  .global-banner:hover { filter: brightness(1.08); }
+  .side-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .side-box h4 { margin: 0 0 7px; font-size: 12.5px; color: var(--text-muted); }
+  .side-box .bar-list { gap: 6px; }
+
+  .bar-list { display: flex; flex-direction: column; gap: 9px; }
+  .bar-row { cursor: pointer; padding: 4px 6px; border-radius: 7px; transition: background 0.12s; }
+  .bar-row:hover { background: var(--surface-hover); }
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .bar-name { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .bar-num { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .side-box .bar-track { background: var(--surface); }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card-full { grid-column: 1 / -1; }
+  @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+  .trend-wrap { width: 100%; overflow-x: auto; }
+  .trend-svg { width: 100%; min-width: 360px; height: 195px; display: block; }
+
+  .spot-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 960px) { .spot-list { grid-template-columns: 1fr; } }
+  .spot-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .spot-item:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .spot-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .spot-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11.5px; color: var(--text-muted); }
+
+  .map-tooltip {
+    position: fixed;
+    z-index: 150;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-width: 195px;
+    max-width: 270px;
+    font-size: 12px;
+    display: none;
+  }
+  .map-tooltip h5 { margin: 0 0 5px; font-size: 13.5px; }
+  .tt-row { display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted); margin: 2px 0; }
+  .tt-hint { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); font-size: 11px; color: var(--accent); }
+
+  /* Dedicated Print / PDF Report Layout (aligned with vuln-tracker) */
+  #print-report { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+    .container, .drawer-backdrop, .drawer, .toast, .map-tooltip { display: none !important; }
+    #print-report {
+      display: block !important;
+      padding: 0 !important;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .pr-sheet {
+      width: 100%;
+      min-width: 0 !important;
+      border-collapse: collapse;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+    .pr-sheet thead { display: table-header-group; }
+    .pr-sheet tfoot { display: table-footer-group; }
+    .pr-sheet td {
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+    }
+    .pr-sheet tbody tr { border: none !important; }
+    .pr-sheet tbody tr:hover { background: transparent !important; }
+    .pr-page-margin-top { height: 14mm; }
+    .pr-page-margin-bottom { height: 14mm; }
+    .pr-sheet td.pr-sheet-body { padding: 0 15mm !important; }
+    .pr-banner {
+      border-top: 4px solid #2563eb;
+      background: #f8fafc;
+      border-radius: 0 0 10px 10px;
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .pr-banner.sev-CRITICAL { border-top-color: #dc2626; }
+    .pr-banner.sev-HIGH { border-top-color: #ea580c; }
+    .pr-banner.sev-MEDIUM { border-top-color: #ca8a04; }
+    .pr-banner.sev-LOW { border-top-color: #16a34a; }
+    .pr-eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .pr-cve {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+      word-break: break-all;
+    }
+    .pr-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .pr-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pr-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pr-pill-crit { background: #dc2626; color: #ffffff; }
+    .pr-pill-ai { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+    .pr-pill-loss { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .pr-pill-ind { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .pr-pill-status { background: #e2e8f0; color: #334155; }
+    .pr-cve-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 4px;
+      margin-top: 3px;
+    }
+    .pr-cve-chip {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .pr-cve-chip-more {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    .pr-score-card {
+      min-width: 104px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .pr-score-card.sev-CRITICAL { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .pr-score-card.sev-HIGH { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .pr-score-card.sev-MEDIUM { background: #fefce8; border-color: #fef08a; color: #a16207; }
+    .pr-score-card.sev-LOW { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+    .pr-score-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .pr-score-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+    .pr-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pr-meta-cell {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .pr-meta-k { font-size: 9.5px; color: #64748b; font-weight: 600; margin-bottom: 2px; }
+    .pr-meta-v { font-size: 11px; color: #0f172a; font-weight: 600; word-break: break-word; }
+    .pr-section { margin-bottom: 14px; break-inside: avoid; }
+    .pr-sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pr-sec-bar {
+      width: 3px;
+      height: 13px;
+      border-radius: 2px;
+      background: #2563eb;
+      display: inline-block;
+    }
+    .pr-prose { color: #1e293b; padding: 2px 0 0 9px; white-space: pre-line; }
+    .pr-callout-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3.5px solid #d97706;
+      border-radius: 7px;
+      padding: 10px 13px;
+      color: #451a03;
+      white-space: pre-line;
+    }
+    .pr-callout-fix {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 3.5px solid #16a34a;
+      border-radius: 7px;
+      padding: 10px 13px;
+      color: #14532d;
+      white-space: pre-line;
+    }
+    .pr-callout-mit {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 3.5px solid #0891b2;
+      border-radius: 7px;
+      padding: 10px 13px;
+      color: #164e63;
+      white-space: pre-line;
+    }
+    .pr-callout-hunt {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 3.5px solid #4f46e5;
+      border-radius: 7px;
+      padding: 10px 13px;
+      color: #1e1b4b;
+      white-space: pre-line;
+    }
+    .pr-callout-neutral {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 9px 13px;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+    .pr-tl { position: relative; padding-left: 20px; margin-top: 6px; }
+    .pr-tl::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 1.5px;
+      background: #cbd5e1;
+    }
+    .pr-tl-item { position: relative; padding-bottom: 10px; break-inside: avoid; }
+    .pr-tl-item:last-child { padding-bottom: 0; }
+    .pr-tl-dot {
+      position: absolute;
+      left: -19px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+    }
+    .pr-tl-dot.ACTIVE_EXPLOIT, .pr-tl-dot.DATA_LEAKED, .pr-tl-dot.RANSOM_DEMANDED { background: #dc2626; }
+    .pr-tl-dot.AI_CONFIRMED { background: #9333ea; }
+    .pr-tl-dot.MITIGATION, .pr-tl-dot.CONTAINED, .pr-tl-dot.RESOLVED, .pr-tl-dot.TAKEDOWN { background: #16a34a; }
+    .pr-tl-head { font-size: 11.5px; color: #0f172a; }
+    .pr-tl-date {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: #334155;
+      font-weight: 700;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .pr-tl-detail { font-size: 11px; color: #475569; margin-top: 2px; }
+    .pr-refs {
+      margin: 0;
+      padding-left: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: #334155;
+      word-break: break-all;
+    }
+    .pr-refs li { margin-bottom: 4px; }
+    .pr-footer {
+      margin-top: 20px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 9.5px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pr-footer span { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SI</div>
+      <div>
+        <h1>全球安全事件追踪看板</h1>
+        <div class="brand-sub">Global Security Incident Tracker · 全球安全态势大盘、受害者地理分布与多维事件研判</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <nav class="page-switch" id="mainTabSwitch" aria-label="主视图切换">
+        <button class="page-link active" id="navOverview" data-main-tab="overview" type="button">态势大盘与地图</button>
+        <button class="page-link" id="navTracker" data-main-tab="tracker" type="button">事件检索看板</button>
+      </nav>
+      <div class="page-switch" id="scopeSwitch">
+        <button class="seg-btn active" data-scope="all" type="button">全量统计</button>
+        <button class="seg-btn" data-scope="active" type="button">近 30 天活跃</button>
+      </div>
+      <span class="meta-pill" id="metaUpdated">数据更新：--</span>
+      <button class="btn" id="themeToggle" type="button" title="切换外观：自动 / 浅色 / 深色">外观：自动</button>
+    </div>
+  </header>
+
+  <div id="paneOverview">
+    <section class="ov-kpi-grid" id="ovKpiGrid"></section>
+
+    <section class="card map-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">全球受害者地理分布地图</h2>
+          <div class="card-sub">按受影响主体归属国家/地区统计，支持多维指标热力切换</div>
+        </div>
+        <div class="page-switch" id="mapMetricSwitch">
+          <button class="seg-btn active" data-metric="total" type="button">按事件总数</button>
+          <button class="seg-btn" data-metric="critical" type="button">按严重事件</button>
+          <button class="seg-btn" data-metric="ai" type="button">按 AI 攻击</button>
+          <button class="seg-btn" data-metric="loss" type="button">按重大资损</button>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="map-stage">
+          <div class="map-canvas">
+            <svg class="map-svg" id="worldMapSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="全球受害者地理分布地图"></svg>
+          </div>
+          <div class="map-legend">
+            <div class="legend-scale">
+              <span>事件密度：</span>
+              <span class="legend-swatch" style="background:var(--map-land);border:1px solid var(--border);"></span><span>0</span>
+              <span class="legend-swatch" id="leg1"></span><span>1</span>
+              <span class="legend-swatch" id="leg2"></span><span>2–3</span>
+              <span class="legend-swatch" id="leg3"></span><span>4+</span>
+            </div>
+            <span id="mapFootnote">悬停查看详情 · 点击区域定向检索</span>
+          </div>
+        </div>
+        <aside class="map-side">
+          <div class="global-banner" id="globalBanner">
+            <div style="font-size:12px;color:var(--accent);font-weight:700;">全球跨区域 / 多国波及事件</div>
+            <div style="font-size:24px;font-weight:800;margin:4px 0;" id="globalCount">0</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">跨国供应链与全球范围波及事件 →</div>
+          </div>
+          <div class="side-box">
+            <h4>受攻击国家 / 地区排行</h4>
+            <div class="bar-list" id="topCountriesList"></div>
+          </div>
+          <div class="side-box">
+            <h4>大洲区域分布</h4>
+            <div class="bar-list" id="regionList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">事件披露时间趋势</h3>
+            <div class="card-sub" id="trendSub">按披露日期统计趋势（深紫叠层为涉及 AI 事件）</div>
+          </div>
+          <div class="card-head-actions">
+            <div class="page-switch page-switch-sm" id="trendGranSwitch">
+              <button type="button" class="seg-btn active" data-gran="day">按日</button>
+              <button type="button" class="seg-btn" data-gran="month">按月</button>
+            </div>
+            <a class="card-link" id="lnkTimeline" href="#">查看近期动态 →</a>
+          </div>
+        </div>
+        <div class="trend-wrap" id="trendChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">被攻击行业分布</h3>
+            <div class="card-sub">按受影响行业分类统计</div>
+          </div>
+          <a class="card-link" id="lnkIndustries" href="#">进入按行业视图 →</a>
+        </div>
+        <div class="bar-list" id="industryChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">攻击方式分布</h3>
+            <div class="card-sub">按初始入侵向量与主要攻击手法归类</div>
+          </div>
+          <a class="card-link" id="lnkCve" href="#">仅看漏洞利用 →</a>
+        </div>
+        <div class="bar-list" id="methodChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">事件类型分布</h3>
+            <div class="card-sub">按安全事件定性分类统计</div>
+          </div>
+          <a class="card-link" id="lnkTypes" href="#">进入事件检索 →</a>
+        </div>
+        <div class="bar-list" id="typeChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">资损级别分布</h3>
+            <div class="card-sub">按已披露直接经济损失分级统计</div>
+          </div>
+          <a class="card-link" id="lnkLoss" href="#">仅看重大/特大资损 →</a>
+        </div>
+        <div class="bar-list" id="lossChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">活跃黑客组织排行</h3>
+            <div class="card-sub">已归因威胁行为体及其关联事件数</div>
+          </div>
+          <a class="card-link" id="lnkActors" href="#">进入按黑客组织视图 →</a>
+        </div>
+        <div class="bar-list" id="actorChart"></div>
+      </article>
+
+      <article class="card card-full">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">高危与 AI 重点事件速览</h3>
+            <div class="card-sub">优先展示持续活跃、高危及涉及 AI 的重点事件</div>
+          </div>
+          <a class="card-link" id="lnkAllEvents" href="#">查看全部事件 →</a>
+        </div>
+        <div class="spot-list" id="spotlightList"></div>
+      </article>
+    </section>
+  </div>
+
+  <div id="paneTracker" class="hidden">
+  <section class="kpi-grid" id="kpiGrid">
+    <div class="kpi-card" data-kpi="all">
+      <div class="kpi-label">全球活跃事件</div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+      <div class="kpi-sub" id="kpiTotalSub">近 30 天及持续活跃</div>
+    </div>
+    <div class="kpi-card kpi-crit" data-kpi="active">
+      <div class="kpi-label">持续发酵 / 活跃威胁</div>
+      <div class="kpi-value" id="kpiActive">0</div>
+      <div class="kpi-sub">持续活跃或仍在扩散</div>
+    </div>
+    <div class="kpi-card kpi-ai" data-kpi="ai">
+      <div class="kpi-label">使用 AI 攻击事件</div>
+      <div class="kpi-value" id="kpiAi">0</div>
+      <div class="kpi-sub">确认或疑似使用 AI 技术</div>
+    </div>
+    <div class="kpi-card kpi-cve" data-kpi="cve">
+      <div class="kpi-label">利用漏洞 (CVE / 0-Day)</div>
+      <div class="kpi-value" id="kpiCve">0</div>
+      <div class="kpi-sub">已关联 CVE 或在野 0-Day</div>
+    </div>
+    <div class="kpi-card kpi-loss" data-kpi="loss">
+      <div class="kpi-label">重大 / 特大资损</div>
+      <div class="kpi-value" id="kpiLoss">0</div>
+      <div class="kpi-sub">预估直接损失 ≥ $1M</div>
+    </div>
+  </section>
+
+  <div class="nav-tabs">
+    <div class="tab-group" role="tablist">
+      <button class="tab-btn active" data-view="incidents" type="button">按事件</button>
+      <button class="tab-btn" data-view="actors" type="button">按黑客组织</button>
+      <button class="tab-btn" data-view="industries" type="button">按行业</button>
+      <button class="tab-btn" data-view="iocs" type="button">IOC 防护清单</button>
+      <button class="tab-btn" data-view="timeline" type="button">近期动态</button>
+      <button class="tab-btn" data-view="archive" type="button">历史归档</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="meta-pill" id="resultCount">共 0 条结果</div>
+      <button class="btn" id="btnResetFilters" type="button">重置筛选</button>
+    </div>
+  </div>
+
+  <section class="filter-panel" id="filterPanel">
+    <div class="filter-row">
+      <input class="search-input" id="qSearch" type="search" placeholder="搜索事件编号、标题、受害目标、行业、黑客组织、CVE 或 TTP...">
+      <div class="select-group" id="filterSelectGroup"></div>
+    </div>
+    <div class="chip-row" id="chipRow">
+      <span class="chip chip-crit" data-chip="activeOnly">持续威胁</span>
+      <span class="chip chip-ai" data-chip="aiOnly">使用 AI</span>
+      <span class="chip chip-ioc" data-chip="iocOnly">披露 IOC</span>
+      <span class="chip" data-chip="cveOnly">利用漏洞</span>
+      <span class="chip" data-chip="attributedOnly">已归因组织</span>
+      <span class="chip" data-chip="supplyOnly">供应链波及</span>
+      <span class="chip" data-chip="leakOnly">数据泄露</span>
+      <span class="chip" data-chip="ransomOnly">涉及勒索</span>
+      <span class="chip" data-chip="new24h">近 24h 新增</span>
+      <span class="chip" data-chip="upd24h">近 24h 进展</span>
+    </div>
+  </section>
+
+  <main id="mainView"></main>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="detailDrawer" aria-hidden="true">
+  <div class="drawer-header">
+    <div class="drawer-top-bar">
+      <div class="inc-id" id="dId" style="flex-wrap:wrap;"></div>
+      <div class="drawer-actions">
+        <a class="btn" id="btnOfficialLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">核心来源 ↗</a>
+        <button class="btn" id="btnExportMd" type="button">导出 Markdown</button>
+        <button class="btn" id="btnPrintPdf" type="button">打印 / PDF</button>
+        <button class="btn" id="btnCloseDrawer" type="button">关闭</button>
+      </div>
+    </div>
+    <h2 id="dTitle" class="drawer-title"></h2>
+    <div class="badge-row" id="dBadges" style="margin-top:0;"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="map-tooltip" id="mapTooltip"></div>
+<div class="toast" id="toast"></div>
+<div id="print-report"></div>
+
+<script src="./world_map.js"></script>
+<script src="./data.js"></script>
+<script>
+(function () {
+  const DATA = window.INCIDENT_TRACKER_DATA || {
+    generated_at: "",
+    watchlist: { subscriptions: [] },
+    incidents: [],
+    archived_summary: [],
+    archive_meta: { total_archived: 0, months: [] },
+    recent_events: [],
+    runs: []
+  };
+  const WORLD = window.WORLD_MAP_DATA || { viewBox: "0 0 1000 470", countries: [] };
+
+  const TYPE_LABELS = {
+    RANSOMWARE: "勒索攻击",
+    DATA_BREACH: "数据泄露",
+    SUPPLY_CHAIN: "供应链攻击",
+    APT_ESPIONAGE: "APT 间谍活动",
+    ZERO_DAY_CAMPAIGN: "0-Day 在野利用",
+    CLOUD_IDENTITY: "云与身份入侵",
+    DDOS_OUTAGE: "DDoS / 服务中断",
+    CRYPTO_HEIST: "加密资产窃取",
+    OTHER: "其他事件"
+  };
+
+  const METHOD_LABELS = {
+    VULN_EXPLOIT: "漏洞利用",
+    PHISHING_SOCIAL: "钓鱼 / 社工",
+    CREDENTIAL_ABUSE: "凭证滥用 / 撞库",
+    SUPPLY_CHAIN: "供应链投毒",
+    MISCONFIG: "配置错误暴露",
+    MALWARE_LOADER: "恶意软件 / 窃密木马",
+    DDOS_FLOOD: "DDoS 泛洪",
+    INSIDER_ABUSE: "内部人员滥用",
+    AI_DRIVEN: "AI 驱动攻击",
+    UNKNOWN: "待查明"
+  };
+
+  const LOSS_LABELS = {
+    MAJOR_PLUS: "重大及特大资损 (≥$1M)",
+    CATASTROPHIC: "特大资损 (≥$10M)",
+    MAJOR: "重大资损 ($1M–$10M)",
+    MODERATE: "中等资损 ($100K–$1M)",
+    MINOR: "轻微资损 (<$100K)",
+    NONE_OR_UNKNOWN: "未知 / 暂无披露"
+  };
+
+  const LOSS_SHORT = {
+    CATASTROPHIC: "特大资损",
+    MAJOR: "重大资损",
+    MODERATE: "中等资损",
+    MINOR: "轻微资损",
+    NONE_OR_UNKNOWN: "资损未知"
+  };
+
+  const STATUS_LABELS = {
+    ONGOING: "持续发酵",
+    INVESTIGATING: "调查中",
+    CONTAINED: "已遏制",
+    RESOLVED: "已解决",
+    DISPUTED: "存在争议"
+  };
+
+  const AI_LABELS = {
+    CONFIRMED: "确认使用 AI",
+    SUSPECTED: "疑似使用 AI",
+    NONE: "未涉及 AI"
+  };
+
+  const EVENT_TYPE_LABELS = {
+    DISCLOSED: "首次披露",
+    INITIAL_REPORT: "首次披露",
+    ACTIVE_EXPLOIT: "在野利用",
+    EXPLOITED: "漏洞利用",
+    ZERO_DAY: "0-Day 披露",
+    DATA_LEAKED: "数据泄露",
+    RANSOM_DEMANDED: "勒索声明",
+    AI_CONFIRMED: "确认使用 AI",
+    ATTRIBUTION: "组织归因",
+    ACTOR_ATTRIBUTED: "组织归因",
+    LOSS_UPDATED: "资损更新",
+    CVE_LINKED: "关联漏洞",
+    MITIGATION: "缓解措施",
+    PATCHED: "补丁修复",
+    CONTAINED: "威胁遏制",
+    RESOLVED: "事件解决",
+    TAKEDOWN: "执法打击",
+    INVESTIGATION: "调查进展",
+    STATUS_CHANGE: "状态变更",
+    UPDATE: "进展更新"
+  };
+
+  const INDUSTRY_LABELS = {
+    GOVERNMENT: "政府与公共部门",
+    FINANCE_CRYPTO: "金融与加密资产",
+    TECH_CLOUD: "科技、云与软件",
+    MANUFACTURING: "制造业与工业",
+    HEALTHCARE: "医疗健康",
+    ENERGY_UTILITIES: "能源与公用事业",
+    TELECOM_ISP: "电信与通信",
+    RETAIL_COMMERCE: "零售与电商",
+    TRANSPORT_AVIATION: "交通与航空物流",
+    EDUCATION: "教育与科研",
+    CRITICAL_INFRA: "关键基础设施 / ICS",
+    CROSS_INDUSTRY: "跨行业 / 多领域",
+    OTHER: "其他行业"
+  };
+
+  const REGION_LABELS = {
+    NORTH_AMERICA: "北美",
+    EUROPE: "欧洲",
+    APAC: "亚太",
+    LATAM: "拉丁美洲",
+    MEA: "中东与非洲",
+    GLOBAL: "全球跨区域"
+  };
+
+  const MITRE_TTP_ZH = {
+    T1003: { tactic: "凭证访问", name: "操作系统凭据转储" },
+    "T1003.001": { tactic: "凭证访问", name: "LSASS 进程内存凭据转储" },
+    T1005: { tactic: "数据收集", name: "本地系统数据收集" },
+    T1021: { tactic: "横向移动", name: "远程服务利用" },
+    "T1021.001": { tactic: "横向移动", name: "远程桌面协议横向移动" },
+    "T1021.004": { tactic: "横向移动", name: "SSH 远程服务横向移动" },
+    T1027: { tactic: "防御规避", name: "文件或信息混淆" },
+    T1036: { tactic: "防御规避", name: "伪装系统文件或进程" },
+    T1041: { tactic: "数据外传", name: "通过 C2 通道外传数据" },
+    T1046: { tactic: "内网发现", name: "网络服务探测扫描" },
+    T1047: { tactic: "执行", name: "Windows 管理规范执行" },
+    T1048: { tactic: "数据外传", name: "通过替代协议外传数据" },
+    T1053: { tactic: "执行 / 持久化", name: "计划任务或定时作业" },
+    T1055: { tactic: "防御规避 / 提权", name: "进程注入" },
+    T1059: { tactic: "执行", name: "命令行与脚本解释器" },
+    "T1059.001": { tactic: "执行", name: "PowerShell 脚本执行" },
+    "T1059.003": { tactic: "执行", name: "Windows 命令行执行" },
+    "T1059.004": { tactic: "执行", name: "Unix Shell 脚本执行" },
+    "T1059.005": { tactic: "执行", name: "Visual Basic 脚本执行" },
+    "T1059.006": { tactic: "执行", name: "Python 脚本执行" },
+    "T1059.007": { tactic: "执行", name: "JavaScript 脚本执行" },
+    T1068: { tactic: "权限提升", name: "利用漏洞提升权限" },
+    T1070: { tactic: "防御规避", name: "痕迹与日志清除" },
+    T1071: { tactic: "命令与控制", name: "应用层协议通信" },
+    "T1071.001": { tactic: "命令与控制", name: "Web 协议应用层通信" },
+    T1078: { tactic: "初始访问 / 持久化", name: "有效账号滥用" },
+    "T1078.004": { tactic: "初始访问 / 持久化", name: "云账号凭据滥用" },
+    T1082: { tactic: "内网发现", name: "系统信息探测" },
+    T1083: { tactic: "内网发现", name: "文件与目录发现" },
+    T1087: { tactic: "内网发现", name: "账号枚举发现" },
+    T1090: { tactic: "命令与控制", name: "代理中继通信" },
+    T1098: { tactic: "持久化 / 提权", name: "账号权限或凭据篡改" },
+    T1105: { tactic: "命令与控制", name: "远程载荷投递传输" },
+    T1110: { tactic: "凭证访问", name: "暴力破解" },
+    "T1110.001": { tactic: "凭证访问", name: "密码猜测暴力破解" },
+    "T1110.003": { tactic: "凭证访问", name: "密码喷洒攻击" },
+    "T1110.004": { tactic: "凭证访问", name: "凭据填充撞库" },
+    T1112: { tactic: "防御规避", name: "修改系统注册表" },
+    T1133: { tactic: "初始访问 / 持久化", name: "外部远程服务接入" },
+    T1136: { tactic: "持久化", name: "创建恶意账号" },
+    T1140: { tactic: "防御规避", name: "文件或信息解码解密" },
+    T1189: { tactic: "初始访问", name: "水坑攻击与驱动下载" },
+    T1190: { tactic: "初始访问", name: "利用面向公网的应用漏洞" },
+    T1195: { tactic: "初始访问", name: "供应链入侵" },
+    "T1195.001": { tactic: "初始访问", name: "软件依赖与开发工具投毒" },
+    "T1195.002": { tactic: "初始访问", name: "软件供应链分发投毒" },
+    T1199: { tactic: "初始访问", name: "受信任第三方关系入侵" },
+    T1203: { tactic: "执行", name: "客户端软件漏洞利用" },
+    T1204: { tactic: "执行", name: "诱导用户触发执行" },
+    T1210: { tactic: "横向移动", name: "利用远程服务漏洞横向移动" },
+    T1213: { tactic: "数据收集", name: "信息库敏感数据收集" },
+    "T1213.003": { tactic: "数据收集", name: "代码仓库敏感信息收集" },
+    T1218: { tactic: "防御规避", name: "受信任系统二进制代理执行" },
+    T1485: { tactic: "影响破坏", name: "数据销毁" },
+    T1486: { tactic: "影响破坏", name: "数据加密勒索" },
+    T1489: { tactic: "影响破坏", name: "停止关键业务服务" },
+    T1490: { tactic: "影响破坏", name: "禁用系统恢复与删除卷影" },
+    T1498: { tactic: "影响破坏", name: "网络拒绝服务攻击" },
+    T1499: { tactic: "影响破坏", name: "端点应用层拒绝服务" },
+    T1505: { tactic: "持久化", name: "服务端软件组件持久化" },
+    "T1505.003": { tactic: "持久化", name: "植入 Web Shell 后门" },
+    T1528: { tactic: "凭证访问", name: "窃取应用访问令牌" },
+    T1530: { tactic: "数据收集", name: "云存储对象数据收集" },
+    T1539: { tactic: "凭证访问", name: "窃取 Web 会话 Cookie" },
+    T1543: { tactic: "持久化 / 提权", name: "创建或修改系统服务进程" },
+    T1547: { tactic: "持久化 / 提权", name: "启动项与自启动持久化" },
+    T1548: { tactic: "权限提升 / 规避", name: "滥用权限提升控制机制" },
+    T1550: { tactic: "横向移动 / 规避", name: "使用替代认证凭据" },
+    T1552: { tactic: "凭证访问", name: "搜寻不安全存储的凭据" },
+    "T1552.001": { tactic: "凭证访问", name: "文件中明文凭据窃取" },
+    T1555: { tactic: "凭证访问", name: "密码库与浏览器凭据窃取" },
+    T1556: { tactic: "凭证访问 / 持久化", name: "篡改身份认证流程" },
+    T1558: { tactic: "凭证访问", name: "窃取或伪造 Kerberos 票据" },
+    T1560: { tactic: "数据收集", name: "归档压缩待外传数据" },
+    T1562: { tactic: "防御规避", name: "破坏安全防御与审计机制" },
+    T1566: { tactic: "初始访问", name: "网络钓鱼攻击" },
+    "T1566.001": { tactic: "初始访问", name: "鱼叉式钓鱼附件" },
+    "T1566.002": { tactic: "初始访问", name: "鱼叉式钓鱼链接" },
+    "T1566.003": { tactic: "初始访问", name: "通过第三方服务钓鱼" },
+    "T1566.004": { tactic: "初始访问", name: "语音社工钓鱼" },
+    T1567: { tactic: "数据外传", name: "通过 Web 服务外传数据" },
+    "T1567.002": { tactic: "数据外传", name: "外传数据至云存储" },
+    T1570: { tactic: "横向移动", name: "内网横向工具传输" },
+    T1572: { tactic: "命令与控制", name: "协议隧道通信" },
+    T1574: { tactic: "持久化 / 提权", name: "劫持执行流" },
+    T1588: { tactic: "资源准备", name: "获取漏洞利用或恶意工具" },
+    T1595: { tactic: "侦察探测", name: "主动网络扫描探测" },
+    T1608: { tactic: "资源准备", name: "部署恶意载荷与基础设施" },
+    T1657: { tactic: "影响破坏", name: "金融或加密资产窃取" },
+    T0800: { tactic: "工控影响", name: "激活固件更新模式" },
+    T0814: { tactic: "工控影响", name: "工控拒绝服务" },
+    T0831: { tactic: "工控影响", name: "控制逻辑或参数篡改" },
+    T0855: { tactic: "工控执行 / 影响", name: "未授权发送工控指令报文" },
+    T0886: { tactic: "工控横向", name: "工控远程服务接入" }
+  };
+
+  function lookupMitreTtp(code) {
+    const clean = String(code || "").trim().toUpperCase();
+    if (!clean) return null;
+    if (MITRE_TTP_ZH[clean]) return { code: clean, ...MITRE_TTP_ZH[clean], isParent: false };
+    const base = clean.split(".")[0];
+    if (MITRE_TTP_ZH[base]) return { code: clean, ...MITRE_TTP_ZH[base], isParent: true };
+    return null;
+  }
+
+  const METRIC_PALETTES = {
+    total: ["#f87171", "#dc2626", "#991b1b", "#dc2626"],
+    critical: ["#f87171", "#dc2626", "#7f1d1d", "#b91c1c"],
+    ai: ["#c084fc", "#9333ea", "#581c87", "#9333ea"],
+    loss: ["#fb923c", "#ea580c", "#9a3412", "#ea580c"]
+  };
+
+  const state = {
+    tab: "overview",
+    ovScope: "all",
+    mapMetric: "total",
+    trendGran: "day",
+    view: "incidents",
+    q: "",
+    ind: "",
+    country: "",
+    itype: "",
+    method: "",
+    loss: "",
+    sev: "",
+    status: "",
+    actor: "",
+    sub: "",
+    activeOnly: false,
+    aiOnly: false,
+    iocOnly: false,
+    cveOnly: false,
+    attributedOnly: false,
+    supplyOnly: false,
+    leakOnly: false,
+    ransomOnly: false,
+    new24h: false,
+    upd24h: false,
+    archiveMonth: "",
+    selectedId: ""
+  };
+
+  const archiveCache = {};
+  let currentIncidents = DATA.incidents || [];
+  let currentIocExportState = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function downloadTextFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function safeUrl(url) {
+    const s = String(url || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function copyText(text, okMsg) {
+    const val = String(text || "");
+    if (!val) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(() => showToast(okMsg)).catch(() => {
+        showToast("复制失败，请手动选中复制");
+      });
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = val;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(okMsg);
+    } catch (err) {
+      showToast("复制失败，请手动选中复制");
+    } finally {
+      ta.remove();
+    }
+  }
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function hoursAgo(isoStr) {
+    if (!isoStr) return Infinity;
+    const ms = Date.now() - Date.parse(isoStr);
+    return isNaN(ms) ? Infinity : ms / 3600000;
+  }
+
+  function isAttributed(inc) {
+    return inc.actor_key && inc.actor_key !== "unattributed";
+  }
+
+  function hasCve(inc) {
+    return (inc.related_cves && inc.related_cves.length > 0) || inc.attack_method === "VULN_EXPLOIT";
+  }
+
+  function hasIoc(inc) {
+    return Boolean(inc && (inc.has_ioc || (inc.extracted_iocs && inc.extracted_iocs.total > 0)));
+  }
+
+  function iocCountOf(inc) {
+    return (inc && inc.extracted_iocs && inc.extracted_iocs.total) || 0;
+  }
+
+  function isAiIncident(inc) {
+    return inc.ai_used && inc.ai_used !== "NONE";
+  }
+
+  function isMajorLoss(inc) {
+    return inc.loss_level === "CATASTROPHIC" || inc.loss_level === "MAJOR";
+  }
+
+  const FILTER_DROPDOWN_SPECS = [
+    { id: "ddIndustry", key: "ind", prefix: "行业", defaultLabel: "全部被攻击行业", aria: "被攻击行业" },
+    { id: "ddType", key: "itype", prefix: "类型", defaultLabel: "全部事件类型", aria: "事件类型" },
+    { id: "ddMethod", key: "method", prefix: "方式", defaultLabel: "全部攻击方式", aria: "攻击方式" },
+    { id: "ddLoss", key: "loss", prefix: "资损", defaultLabel: "全部资损级别", aria: "资损级别" },
+    { id: "ddSev", key: "sev", prefix: "严重度", defaultLabel: "全部严重度", aria: "严重度" },
+    { id: "ddStatus", key: "status", prefix: "状态", defaultLabel: "全部状态", aria: "状态" },
+    { id: "ddActor", key: "actor", prefix: "组织", defaultLabel: "全部黑客组织", aria: "黑客组织" },
+    { id: "ddCountry", key: "country", prefix: "地区", defaultLabel: "全部国家/地区", aria: "国家/地区" },
+    { id: "ddSub", key: "sub", prefix: "关注", defaultLabel: "全部关注领域", aria: "重点关注标签" }
+  ];
+
+  const DROPDOWN_CHEVRON_SVG = '<svg class="filter-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DROPDOWN_CHECK_SVG = '<svg class="opt-check" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function initFilterDropdownShells() {
+    const host = $("filterSelectGroup");
+    if (!host) return;
+    host.innerHTML = FILTER_DROPDOWN_SPECS.map((sp) => `
+      <div class="filter-dropdown" id="${esc(sp.id)}" data-state-key="${esc(sp.key)}" data-prefix="${esc(sp.prefix)}" data-default-label="${esc(sp.defaultLabel)}">
+        <button type="button" class="filter-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(sp.aria)}">
+          <span class="filter-select-label">${esc(sp.defaultLabel)}</span>
+          ${DROPDOWN_CHEVRON_SVG}
+        </button>
+        <div class="filter-menu hidden" role="listbox"></div>
+      </div>
+    `).join("");
+  }
+
+  function setDropdownOptions(ddId, options) {
+    const dd = $(ddId);
+    if (!dd) return;
+    const menu = dd.querySelector(".filter-menu");
+    const defaultLabel = dd.dataset.defaultLabel || "全部";
+    const key = dd.dataset.stateKey;
+    const currentVal = state[key] || "";
+    const allOpts = [{ value: "", label: defaultLabel, shortLabel: defaultLabel }, ...options];
+    menu.innerHTML = allOpts.map((o) => {
+      const val = String(o.value == null ? "" : o.value);
+      const label = String(o.label || "");
+      const shortLabel = String(o.shortLabel || label);
+      const activeCls = val === currentVal ? " active" : "";
+      return `<button type="button" class="filter-option${activeCls}" data-value="${esc(val)}" data-label="${esc(shortLabel)}"><span>${esc(label)}</span>${DROPDOWN_CHECK_SVG}</button>`;
+    }).join("");
+  }
+
+  function closeAllDropdowns() {
+    document.querySelectorAll(".filter-dropdown").forEach((dd) => {
+      dd.classList.remove("open");
+      const btn = dd.querySelector(".filter-select-btn");
+      const menu = dd.querySelector(".filter-menu");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (menu) menu.classList.add("hidden");
+    });
+  }
+
+  function syncDropdownsFromState() {
+    document.querySelectorAll(".filter-dropdown").forEach((dd) => {
+      const key = dd.dataset.stateKey;
+      const prefix = dd.dataset.prefix || "";
+      const defaultLabel = dd.dataset.defaultLabel || "";
+      const val = state[key] || "";
+      const btn = dd.querySelector(".filter-select-btn");
+      const labelEl = dd.querySelector(".filter-select-label");
+      let activeLabel = defaultLabel;
+      dd.querySelectorAll(".filter-option").forEach((opt) => {
+        const isActive = opt.dataset.value === val;
+        opt.classList.toggle("active", isActive);
+        if (isActive) activeLabel = opt.dataset.label || opt.textContent.trim();
+      });
+      if (labelEl) {
+        labelEl.textContent = val ? `${prefix}：${activeLabel}` : activeLabel;
+      }
+      if (btn) btn.classList.toggle("is-filtered", Boolean(val));
+    });
+  }
+
+  function populateSelects() {
+    initFilterDropdownShells();
+    const mapToOpts = (map) => Object.entries(map).map(([k, v]) => ({ value: k, label: v }));
+    setDropdownOptions("ddType", mapToOpts(TYPE_LABELS));
+    setDropdownOptions("ddMethod", mapToOpts(METHOD_LABELS));
+    setDropdownOptions("ddLoss", [
+      { value: "MAJOR_PLUS", label: "重大及以上资损 · ≥$1M", shortLabel: "重大及以上" },
+      { value: "CATASTROPHIC", label: "特大资损 · ≥$10M", shortLabel: "特大资损" },
+      { value: "MAJOR", label: "重大资损 · $1M–$10M", shortLabel: "重大资损" },
+      { value: "MODERATE", label: "中等资损 · $100K–$1M", shortLabel: "中等资损" },
+      { value: "MINOR", label: "轻微资损 · <$100K", shortLabel: "轻微资损" },
+      { value: "NONE_OR_UNKNOWN", label: "未知 / 暂无披露", shortLabel: "未知" }
+    ]);
+    setDropdownOptions("ddSev", [
+      { value: "CRITICAL", label: "严重", shortLabel: "严重" },
+      { value: "HIGH", label: "高危", shortLabel: "高危" },
+      { value: "MEDIUM", label: "中危", shortLabel: "中危" },
+      { value: "LOW", label: "低危", shortLabel: "低危" }
+    ]);
+    setDropdownOptions("ddStatus", mapToOpts(STATUS_LABELS));
+
+    const subs = (DATA.watchlist && DATA.watchlist.subscriptions) || [];
+    const subDd = $("ddSub");
+    if (subDd) subDd.classList.toggle("hidden", subs.length === 0);
+    setDropdownOptions("ddSub", subs.map((s) => ({ value: s.id, label: s.name || s.id })));
+
+    refreshIndustrySelect(DATA.incidents || []);
+    refreshActorSelect(DATA.incidents || []);
+    refreshCountrySelect(DATA.incidents || []);
+  }
+
+  const COUNTRY_LABELS = {
+    GLOBAL: "全球跨区域", US: "美国", CN: "中国", TW: "中国台湾", JP: "日本", KR: "韩国",
+    GB: "英国", DE: "德国", FR: "法国", IE: "爱尔兰", CZ: "捷克", CH: "瑞士", NL: "荷兰",
+    CA: "加拿大", AU: "澳大利亚", IN: "印度", SG: "新加坡", IL: "以色列", RU: "俄罗斯",
+    UA: "乌克兰", BR: "巴西", ES: "西班牙", IT: "意大利", PL: "波兰", RO: "罗马尼亚"
+  };
+
+  function refreshCountrySelect(list) {
+    const counts = {};
+    list.forEach((inc) => {
+      (inc.country_codes && inc.country_codes.length ? inc.country_codes : ["GLOBAL"]).forEach((c) => {
+        counts[c] = (counts[c] || 0) + 1;
+      });
+    });
+    const opts = Object.keys(counts)
+      .sort((a, b) => (a === "GLOBAL" ? 1 : b === "GLOBAL" ? -1 : counts[b] - counts[a]))
+      .map((c) => {
+        const name = COUNTRY_LABELS[c] || c;
+        return { value: c, label: `${name} (${counts[c]})`, shortLabel: name };
+      });
+    setDropdownOptions("ddCountry", opts);
+  }
+
+  function refreshIndustrySelect(list) {
+    const counts = {};
+    list.forEach((inc) => {
+      const k = inc.industry_category || "OTHER";
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    const opts = Object.keys(INDUSTRY_LABELS)
+      .sort((a, b) => (counts[b] || 0) - (counts[a] || 0))
+      .map((k) => ({
+        value: k,
+        label: counts[k] ? `${INDUSTRY_LABELS[k]} (${counts[k]})` : INDUSTRY_LABELS[k],
+        shortLabel: INDUSTRY_LABELS[k]
+      }));
+    setDropdownOptions("ddIndustry", opts);
+  }
+
+  function refreshActorSelect(list) {
+    const counts = {};
+    const labels = {};
+    list.forEach((inc) => {
+      const k = inc.actor_key || "unattributed";
+      counts[k] = (counts[k] || 0) + 1;
+      labels[k] = inc.actor_label || "待归因 / 未知组织";
+    });
+    const opts = Object.keys(counts)
+      .sort((a, b) => {
+        if (a === "unattributed") return 1;
+        if (b === "unattributed") return -1;
+        return counts[b] - counts[a];
+      })
+      .map((k) => ({
+        value: k,
+        label: `${labels[k]} (${counts[k]})`,
+        shortLabel: labels[k]
+      }));
+    setDropdownOptions("ddActor", opts);
+  }
+
+  function loadHashState() {
+    const hash = location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    const trackerKeys = ["view", "q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"];
+    const hasTrackerFilter = trackerKeys.some((k) => params.has(k));
+    if (params.has("tab")) {
+      const t = params.get("tab");
+      state.tab = (t === "tracker" || t === "overview") ? t : "overview";
+    } else if (hasTrackerFilter) {
+      state.tab = "tracker";
+    }
+    ["view", "q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"].forEach((k) => {
+      if (params.has(k)) state[k] = params.get(k) || "";
+    });
+    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+      if (params.has(k)) state[k] = params.get(k) === "1";
+    });
+  }
+
+  function syncHashState() {
+    const params = new URLSearchParams();
+    if (state.tab === "tracker") params.set("tab", "tracker");
+    if (state.view && state.view !== "incidents") params.set("view", state.view);
+    ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"].forEach((k) => {
+      if (state[k]) params.set(k, state[k]);
+    });
+    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+      if (state[k]) params.set(k, "1");
+    });
+    const str = params.toString();
+    history.replaceState(null, "", str ? "#" + str : location.pathname + location.search);
+  }
+
+  function syncControlsFromState() {
+    const isOverview = state.tab === "overview";
+    $("paneOverview").classList.toggle("hidden", !isOverview);
+    $("paneTracker").classList.toggle("hidden", isOverview);
+    $("navOverview").classList.toggle("active", isOverview);
+    $("navTracker").classList.toggle("active", !isOverview);
+    $("scopeSwitch").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.scope === state.ovScope));
+    if (!isOverview) $("mapTooltip").style.display = "none";
+
+    $("qSearch").value = state.q;
+    syncDropdownsFromState();
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+    document.querySelectorAll("#chipRow .chip").forEach((c) => {
+      c.classList.toggle("active", !!state[c.dataset.chip]);
+    });
+    $("filterPanel").style.display = ["incidents", "actors", "industries", "iocs", "archive"].includes(state.view) ? "flex" : "none";
+  }
+
+  function filterList(list) {
+    const q = state.q.trim().toLowerCase();
+    return list.filter((inc) => {
+      if (state.ind && (inc.industry_category || "OTHER") !== state.ind) return false;
+      if (state.country && !(inc.country_codes || ["GLOBAL"]).includes(state.country)) return false;
+      if (state.itype && inc.incident_type !== state.itype) return false;
+      if (state.method && inc.attack_method !== state.method) return false;
+      if (state.loss === "MAJOR_PLUS") {
+        if (!isMajorLoss(inc)) return false;
+      } else if (state.loss && inc.loss_level !== state.loss) {
+        return false;
+      }
+      if (state.sev && inc.severity !== state.sev) return false;
+      if (state.status && inc.status !== state.status) return false;
+      if (state.actor && (inc.actor_key || "unattributed") !== state.actor) return false;
+      if (state.sub && !(inc.matched_subs || []).includes(state.sub)) return false;
+
+      if (state.activeOnly && !(inc.is_active_threat || inc.status === "ONGOING")) return false;
+      if (state.aiOnly && !isAiIncident(inc)) return false;
+      if (state.iocOnly && !hasIoc(inc)) return false;
+      if (state.cveOnly && !hasCve(inc)) return false;
+      if (state.attributedOnly && !isAttributed(inc)) return false;
+      if (state.supplyOnly && !inc.supply_chain_impact) return false;
+      if (state.leakOnly && !inc.data_leaked) return false;
+      if (state.ransomOnly && !inc.ransom_demanded) return false;
+      if (state.new24h && hoursAgo(inc.first_seen_at) > 24) return false;
+      if (state.upd24h && !(inc.has_recent_update && hoursAgo(inc.last_updated_at) <= 24)) return false;
+
+      if (q) {
+        const hay = [
+          inc.incident_id, inc.title, inc.victim, inc.industry, inc.industry_category, INDUSTRY_LABELS[inc.industry_category], inc.region,
+          inc.threat_actor, inc.actor_label, inc.attack_method, METHOD_LABELS[inc.attack_method],
+          inc.attack_vector, inc.mitre_ttps, inc.ai_usage_detail, inc.loss_estimate,
+          inc.summary, inc.impact_scope, (inc.related_cves || []).join(" ")
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderKpis() {
+    const all = getOverviewDataset();
+    $("kpiTotal").textContent = all.length;
+    $("kpiActive").textContent = all.filter((x) => x.is_active_threat || x.status === "ONGOING").length;
+    $("kpiAi").textContent = all.filter(isAiIncident).length;
+    $("kpiCve").textContent = all.filter(hasCve).length;
+    $("kpiLoss").textContent = all.filter(isMajorLoss).length;
+
+    const archTotal = (DATA.archive_meta && DATA.archive_meta.total_archived) || 0;
+    $("kpiTotalSub").textContent = state.ovScope === "all"
+      ? (archTotal > 0 ? `全量统计（含归档 ${archTotal} 条）` : "全量已收录事件")
+      : (archTotal > 0 ? `近 30 天活跃（另归档 ${archTotal} 条）` : "近 30 天及持续活跃");
+
+    document.querySelectorAll(".kpi-card").forEach((card) => {
+      const k = card.dataset.kpi;
+      let active = false;
+      if (k === "active") active = state.activeOnly;
+      else if (k === "ai") active = state.aiOnly;
+      else if (k === "cve") active = state.cveOnly;
+      else if (k === "loss") active = state.loss === "MAJOR_PLUS" || state.loss === "CATASTROPHIC" || state.loss === "MAJOR";
+      card.classList.toggle("active", active);
+    });
+  }
+
+  function renderIncidentsTable(list) {
+    if (!list.length) {
+      return `
+        <div class="table-wrap">
+          <div class="empty-state">
+            <h3>暂无匹配的安全事件</h3>
+            <p>当前筛选条件下暂无匹配记录，请尝试放宽筛选条件或重置筛选。</p>
+          </div>
+        </div>
+      `;
+    }
+    const rows = list.map((inc) => {
+      const cves = (inc.related_cves || []).map((c) => `<span class="badge b-cve">${esc(c)}</span>`).join("");
+      const aiBadge = inc.ai_used === "CONFIRMED"
+        ? `<span class="badge b-ai-CONFIRMED">AI 确认</span>`
+        : inc.ai_used === "SUSPECTED"
+          ? `<span class="badge b-ai-SUSPECTED">疑似 AI</span>`
+          : "";
+      const indKey = inc.industry_category || "OTHER";
+      const indBadge = `<span class="badge b-ind">${esc(INDUSTRY_LABELS[indKey] || indKey)}</span>`;
+      const flags = [
+        indBadge,
+        inc.is_active_threat ? `<span class="badge b-hot">持续威胁</span>` : "",
+        hasIoc(inc) ? `<span class="badge b-ioc">含 IOC · ${iocCountOf(inc)}</span>` : "",
+        aiBadge,
+        inc.supply_chain_impact ? `<span class="badge b-tag">供应链</span>` : "",
+        inc.data_leaked ? `<span class="badge b-tag">数据泄露</span>` : "",
+        inc.ransom_demanded ? `<span class="badge b-tag">勒索</span>` : "",
+        hoursAgo(inc.first_seen_at) <= 24 ? `<span class="badge b-new">24h 新增</span>` : ""
+      ].filter(Boolean).join("");
+
+      const lossKey = inc.loss_level || "NONE_OR_UNKNOWN";
+      const lossBadge = `<span class="badge b-loss-${esc(lossKey)}">${esc(LOSS_SHORT[lossKey] || lossKey)}</span>`;
+      const lossEst = inc.loss_estimate ? `<div class="loss-est-sub">${esc(inc.loss_estimate)}</div>` : "";
+      const methodLabel = METHOD_LABELS[inc.attack_method] || inc.attack_method || "待查明";
+      const typeLabel = TYPE_LABELS[inc.incident_type] || inc.incident_type || "其他";
+
+      return `
+        <tr data-open-id="${esc(inc.incident_id)}">
+          <td style="min-width:300px;">
+            <div class="inc-id">
+              <span>${esc(inc.incident_id)}</span>
+              <span>·</span>
+              <span>${esc(typeLabel)}</span>
+            </div>
+            <div class="inc-title">${esc(inc.title)}</div>
+            <div class="inc-meta">
+              ${inc.victim ? `<span>目标：${esc(inc.victim)}</span>` : ""}
+              ${inc.industry ? `<span>· ${esc(inc.industry)}</span>` : ""}
+              ${inc.region ? `<span>· ${esc(inc.region)}</span>` : ""}
+            </div>
+            ${flags ? `<div class="badge-row">${flags}</div>` : ""}
+          </td>
+          <td style="min-width:130px;">
+            <div style="font-weight:600;">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
+            ${inc.mitre_ttps ? `<div style="font-size:11.5px;color:var(--text-dim);margin-top:3px;font-family:var(--mono);">${esc(inc.mitre_ttps)}</div>` : ""}
+          </td>
+          <td style="width:220px;max-width:230px;">
+            <div><span class="badge b-tag">${esc(methodLabel)}</span></div>
+            ${cves ? `<div class="cve-grid">${cves}</div>` : `<div style="font-size:11.5px;color:var(--text-dim);margin-top:4px;">未关联 CVE</div>`}
+          </td>
+          <td style="min-width:135px;">
+            ${lossBadge}
+            ${lossEst}
+          </td>
+          <td style="white-space:nowrap;">
+            <div style="margin-bottom:5px;"><span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span></div>
+            <div><span class="badge st-${esc(inc.status)}">${esc(STATUS_LABELS[inc.status] || inc.status)}</span></div>
+          </td>
+          <td style="white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--text-muted);">
+            <div>${esc((inc.disclosed_date || inc.incident_date || "--").slice(0, 10))}</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">更新 ${esc((inc.last_updated_at || "--").slice(0, 10))}</div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    return `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>安全事件 / 受害目标 / 研判标签</th>
+              <th>黑客组织 / TTPs</th>
+              <th>攻击方式 / 利用漏洞</th>
+              <th>资损级别 / 估损</th>
+              <th>严重度 / 状态</th>
+              <th>披露 / 更新</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderActorsView(list) {
+    if (!list.length) {
+      return `<div class="table-wrap"><div class="empty-state"><h3>暂无黑客组织聚合数据</h3><p>当前筛选条件下没有可聚合的事件。</p></div></div>`;
+    }
+    const groups = {};
+    list.forEach((inc) => {
+      const k = inc.actor_key || "unattributed";
+      if (!groups[k]) {
+        groups[k] = {
+          key: k,
+          label: inc.actor_label || "待归因 / 未知组织",
+          items: [],
+          cves: new Set(),
+          methods: new Set(),
+          ttps: new Set(),
+          aiCount: 0,
+          majorLossCount: 0,
+          critCount: 0
+        };
+      }
+      const g = groups[k];
+      g.items.push(inc);
+      if (isAiIncident(inc)) g.aiCount++;
+      if (isMajorLoss(inc)) g.majorLossCount++;
+      if (inc.severity === "CRITICAL") g.critCount++;
+      if (inc.attack_method && inc.attack_method !== "UNKNOWN") g.methods.add(METHOD_LABELS[inc.attack_method] || inc.attack_method);
+      (inc.related_cves || []).forEach((c) => g.cves.add(c));
+      if (inc.mitre_ttps) inc.mitre_ttps.split(/[,\s;]+/).filter(Boolean).slice(0, 4).forEach((t) => g.ttps.add(t));
+    });
+
+    const sorted = Object.values(groups).sort((a, b) => {
+      if (a.key === "unattributed") return 1;
+      if (b.key === "unattributed") return -1;
+      return b.items.length - a.items.length;
+    });
+
+    const cards = sorted.map((g) => {
+      const methodBadges = [...g.methods].slice(0, 4).map((m) => `<span class="badge b-tag">${esc(m)}</span>`).join("");
+      const cveBadges = [...g.cves].map((c) => `<span class="badge b-cve">${esc(c)}</span>`).join("");
+      const incItems = g.items.slice(0, 5).map((inc) => `
+        <div class="actor-inc-item" data-open-id="${esc(inc.incident_id)}">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(inc.title)}</span>
+          <span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <article class="actor-card">
+          <div class="actor-head">
+            <div>
+              <div class="actor-name">${esc(g.label)}</div>
+              <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">共 ${g.items.length} 起关联事件</div>
+            </div>
+            <button class="btn" data-filter-actor="${esc(g.key)}" type="button">筛选该组织</button>
+          </div>
+          <div class="actor-stats">
+            ${g.critCount ? `<span class="badge sev-CRITICAL">严重 ${g.critCount}</span>` : ""}
+            ${g.aiCount ? `<span class="badge b-ai-CONFIRMED">使用 AI ${g.aiCount}</span>` : ""}
+            ${g.majorLossCount ? `<span class="badge b-loss-MAJOR">重大/特大资损 ${g.majorLossCount}</span>` : ""}
+            ${methodBadges}
+          </div>
+          ${cveBadges ? `<div class="badge-row">${cveBadges}</div>` : ""}
+          <div class="actor-inc-list">${incItems}</div>
+        </article>
+      `;
+    }).join("");
+
+    return `<div class="actor-grid">${cards}</div>`;
+  }
+
+  function renderIndustriesView(list) {
+    if (!list.length) {
+      return `<div class="table-wrap"><div class="empty-state"><h3>暂无行业聚合数据</h3><p>当前筛选条件下没有可聚合的事件。</p></div></div>`;
+    }
+    const groups = {};
+    list.forEach((inc) => {
+      const k = inc.industry_category || "OTHER";
+      if (!groups[k]) {
+        groups[k] = {
+          key: k,
+          label: INDUSTRY_LABELS[k] || k,
+          items: [],
+          actors: new Set(),
+          aiCount: 0,
+          majorLossCount: 0,
+          critCount: 0
+        };
+      }
+      const g = groups[k];
+      g.items.push(inc);
+      if (isAiIncident(inc)) g.aiCount++;
+      if (isMajorLoss(inc)) g.majorLossCount++;
+      if (inc.severity === "CRITICAL") g.critCount++;
+      if (isAttributed(inc)) g.actors.add(inc.actor_label);
+    });
+    const sorted = Object.values(groups).sort((a, b) => b.items.length - a.items.length);
+    const cards = sorted.map((g) => {
+      const actorBadges = [...g.actors].slice(0, 4).map((a) => `<span class="badge b-tag">${esc(a)}</span>`).join("");
+      const incItems = g.items.slice(0, 5).map((inc) => `
+        <div class="actor-inc-item" data-open-id="${esc(inc.incident_id)}">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(inc.title)}</span>
+          <span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>
+        </div>
+      `).join("");
+      return `
+        <article class="actor-card">
+          <div class="actor-head">
+            <div>
+              <div class="actor-name">${esc(g.label)}</div>
+              <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">共 ${g.items.length} 起受攻击事件</div>
+            </div>
+            <button class="btn" data-filter-industry="${esc(g.key)}" type="button">筛选该行业</button>
+          </div>
+          <div class="actor-stats">
+            ${g.critCount ? `<span class="badge sev-CRITICAL">严重 ${g.critCount}</span>` : ""}
+            ${g.aiCount ? `<span class="badge b-ai-CONFIRMED">使用 AI ${g.aiCount}</span>` : ""}
+            ${g.majorLossCount ? `<span class="badge b-loss-MAJOR">重大/特大资损 ${g.majorLossCount}</span>` : ""}
+            ${actorBadges}
+          </div>
+          <div class="actor-inc-list">${incItems}</div>
+        </article>
+      `;
+    }).join("");
+    return `<div class="actor-grid">${cards}</div>`;
+  }
+
+  function renderIocPreventionView(list) {
+    const iocIncidents = list.filter(hasIoc);
+    const typeMeta = [
+      { key: "ip", field: "ips", label: "IP 地址" },
+      { key: "domain", field: "domains", label: "恶意域名" },
+      { key: "url", field: "urls", label: "URL 与恶意路径" },
+      { key: "hash", field: "hashes", label: "文件哈希" }
+    ];
+    const buckets = { ip: new Map(), domain: new Map(), url: new Map(), hash: new Map() };
+    const flatItems = [];
+
+    iocIncidents.forEach((inc) => {
+      const ext = inc.extracted_iocs || {};
+      typeMeta.forEach((tm) => {
+        (ext[tm.field] || []).forEach((val) => {
+          if (!buckets[tm.key].has(val)) {
+            buckets[tm.key].set(val, { value: val, sources: [] });
+          }
+          const entry = buckets[tm.key].get(val);
+          if (!entry.sources.some((s) => s.incident_id === inc.incident_id)) {
+            entry.sources.push({
+              incident_id: inc.incident_id,
+              title: inc.title,
+              severity: inc.severity || "HIGH",
+              actor_label: inc.actor_label || "待归因",
+              disclosed_date: (inc.disclosed_date || inc.incident_date || "").slice(0, 10)
+            });
+          }
+          flatItems.push({
+            type: tm.key,
+            value: val,
+            incident_id: inc.incident_id,
+            incident_title: inc.title,
+            severity: inc.severity || "HIGH",
+            status: inc.status || "ONGOING",
+            threat_actor: inc.actor_label || "待归因",
+            disclosed_date: (inc.disclosed_date || inc.incident_date || "").slice(0, 10)
+          });
+        });
+      });
+    });
+
+    const allUniqueValues = [];
+    const byTypeValues = {};
+    typeMeta.forEach((tm) => {
+      const vals = Array.from(buckets[tm.key].keys());
+      byTypeValues[tm.key] = vals;
+      allUniqueValues.push(...vals);
+    });
+
+    currentIocExportState = {
+      incidentCount: iocIncidents.length,
+      allText: allUniqueValues.join("\n"),
+      byType: Object.fromEntries(typeMeta.map((tm) => [tm.key, byTypeValues[tm.key].join("\n")])),
+      jsonPayload: {
+        generated_at: new Date().toISOString(),
+        incident_count: iocIncidents.length,
+        indicator_count: allUniqueValues.length,
+        summary: Object.fromEntries(typeMeta.map((tm) => [tm.key, byTypeValues[tm.key].length])),
+        ips: byTypeValues.ip,
+        domains: byTypeValues.domain,
+        urls: byTypeValues.url,
+        hashes: byTypeValues.hash,
+        items: flatItems
+      }
+    };
+
+    if (!iocIncidents.length || !allUniqueValues.length) {
+      return `<div class="table-wrap"><div class="empty-state"><h3>暂无已披露可拦截 IOC 的安全事件</h3><p>当前筛选条件下未包含具体 IP、域名、URL 或文件哈希指标，请放宽筛选条件或重置筛选。</p></div></div>`;
+    }
+
+    const statCards = typeMeta.map((tm) => `
+      <div class="ioc-stat-card">
+        <div class="ioc-stat-k">${esc(tm.label)}</div>
+        <div class="ioc-stat-v">${byTypeValues[tm.key].length}</div>
+      </div>
+    `).join("");
+
+    const groupCards = typeMeta
+      .filter((tm) => buckets[tm.key].size > 0)
+      .map((tm) => {
+        const rowsHtml = Array.from(buckets[tm.key].values()).map((entry) => {
+          const srcs = entry.sources.map((s) => `
+            <div class="ioc-item-src" data-open-id="${esc(s.incident_id)}">
+              <span class="badge sev-${esc(s.severity)}">${esc(s.severity)}</span>
+              <span class="ioc-src-link">${esc(s.incident_id)}</span>
+              <span>· ${esc(s.actor_label)}</span>
+              <span>· ${esc(s.disclosed_date)}</span>
+            </div>
+          `).join("");
+          return `
+            <div class="ioc-item-row">
+              <div class="ioc-item-top">
+                <span class="ioc-val">${esc(entry.value)}</span>
+                <button class="btn" data-ioc-copy-val="${esc(entry.value)}" type="button" style="padding:3px 8px;font-size:11.5px;">复制</button>
+              </div>
+              ${srcs}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="ioc-group-card">
+            <div class="ioc-group-head">
+              <div>
+                <div style="font-weight:700;font-size:14.5px;">${esc(tm.label)}</div>
+                <div style="font-size:12px;color:var(--text-dim);">去重后共 ${buckets[tm.key].size} 项</div>
+              </div>
+              <button class="btn" data-ioc-copy-type="${esc(tm.key)}" type="button">复制该类</button>
+            </div>
+            <div class="ioc-item-list">${rowsHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+    return `
+      <div class="ioc-panel-bar">
+        <div>
+          <div style="font-weight:700;font-size:15px;">企业快速预防与 IOC 防护清单</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">已从 ${iocIncidents.length} 起公开披露 IOC 的安全事件中自动提取 ${allUniqueValues.length} 项去重技术指标（已还原安全格式可直接下发拦截）</div>
+        </div>
+        <div class="ioc-actions">
+          <button class="btn btn-primary" data-ioc-copy-all type="button">复制全部指标</button>
+          <button class="btn" data-ioc-export-txt type="button">导出 TXT 黑名单</button>
+          <button class="btn" data-ioc-export-json type="button">导出 JSON 清单</button>
+        </div>
+      </div>
+      <div class="ioc-stat-grid">${statCards}</div>
+      <div class="ioc-group-grid">${groupCards}</div>
+      <div class="ioc-feed-foot">自动化订阅接口：在线站点提供 <code>/iocs.json</code> 静态接口，可直接对接防火墙、DNS RPZ、SIEM 或安全响应智能体定时拉取。</div>
+    `;
+  }
+
+  function renderTimelineView() {
+    const events = DATA.recent_events || [];
+    $("resultCount").textContent = `近 ${DATA.timeline_window_days || 7} 天共 ${events.length} 条进展`;
+    if (!events.length) {
+      return `<div class="table-wrap"><div class="empty-state"><h3>近 ${DATA.timeline_window_days || 7} 天暂无事件动态</h3><p>新增或更新安全事件后，状态变更、归因确认、漏洞关联、AI 确认与资损变化将自动汇集于此。</p></div></div>`;
+    }
+    const items = events.map((ev) => `
+      <div class="feed-item" data-open-id="${esc(ev.incident_id)}">
+        <div class="feed-top">
+          <span class="tl-date ${esc(ev.event_type)}">${esc(ev.event_date)}</span>
+          <span class="badge b-tag">${esc(EVENT_TYPE_LABELS[ev.event_type] || ev.event_type)}</span>
+          <span class="badge sev-${esc(ev.severity || "HIGH")}">${esc(ev.severity || "HIGH")}</span>
+          <span>${esc(ev.incident_id)}</span>
+          ${ev.threat_actor ? `<span>· 组织：${esc(ev.threat_actor)}</span>` : ""}
+        </div>
+        <div style="font-weight:600;margin-bottom:3px;">${esc(ev.title)}</div>
+        ${ev.detail ? `<div style="font-size:12.5px;color:var(--text-muted);">${esc(ev.detail)}</div>` : ""}
+      </div>
+    `).join("");
+    return `<div class="feed-list">${items}</div>`;
+  }
+
+  async function renderArchiveView() {
+    const months = (DATA.archive_meta && DATA.archive_meta.months) || [];
+    if (!months.length) {
+      $("resultCount").textContent = "暂无归档月份";
+      $("mainView").innerHTML = `<div class="table-wrap"><div class="empty-state"><h3>暂无历史归档记录</h3><p>超过 30 天且已趋于稳定的历史事件将按月自动归档至此。</p></div></div>`;
+      return;
+    }
+    if (!state.archiveMonth) state.archiveMonth = months[0].month;
+    const bar = months.map((m) => `
+      <button class="btn ${state.archiveMonth === m.month ? "btn-primary" : ""}" data-archive-month="${esc(m.month)}" type="button">
+        ${esc(m.month)} (${m.count}${m.ai_count ? ` · AI:${m.ai_count}` : ""}${m.major_loss_count ? ` · 重大资损:${m.major_loss_count}` : ""})
+      </button>
+    `).join("");
+
+    let list = archiveCache[state.archiveMonth];
+    if (!list) {
+      $("mainView").innerHTML = `<div class="archive-bar">${bar}</div><div class="table-wrap"><div class="empty-state"><p>正在加载 ${esc(state.archiveMonth)} 归档数据...</p></div></div>`;
+      try {
+        const res = await fetch(`./archive/${encodeURIComponent(state.archiveMonth)}.json`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        list = json.incidents || [];
+        archiveCache[state.archiveMonth] = list;
+      } catch (err) {
+        $("mainView").innerHTML = `<div class="archive-bar">${bar}</div><div class="table-wrap"><div class="empty-state"><h3>离线模式暂不支持加载历史归档</h3><p>本地单文件浏览受浏览器安全策略限制，请通过在线站点访问完整历史归档数据。</p></div></div>`;
+        return;
+      }
+    }
+    currentIncidents = list;
+    const filtered = filterList(list);
+    $("resultCount").textContent = `${state.archiveMonth} 归档共 ${filtered.length} / ${list.length} 条`;
+    $("mainView").innerHTML = `<div class="archive-bar">${bar}</div>` + renderIncidentsTable(filtered);
+  }
+
+  function getOverviewDataset() {
+    const active = DATA.incidents || [];
+    if (state.ovScope === "active") return active;
+    const arch = DATA.archived_summary || [];
+    const seen = new Set(active.map((x) => x.incident_id));
+    return active.concat(arch.filter((x) => !seen.has(x.incident_id)));
+  }
+
+  function goTracker(params) {
+    const p = params || {};
+    if (p.selectedId && Object.keys(p).length === 1) {
+      openDrawer(p.selectedId);
+      return;
+    }
+    state.q = "";
+    state.ind = "";
+    state.country = "";
+    state.itype = "";
+    state.method = "";
+    state.loss = "";
+    state.sev = "";
+    state.status = "";
+    state.actor = "";
+    state.sub = "";
+    state.activeOnly = false;
+    state.aiOnly = false;
+    state.iocOnly = false;
+    state.cveOnly = false;
+    state.attributedOnly = false;
+    state.supplyOnly = false;
+    state.leakOnly = false;
+    state.ransomOnly = false;
+    state.new24h = false;
+    state.upd24h = false;
+    state.view = p.view || "incidents";
+    ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub"].forEach((k) => {
+      if (p[k]) state[k] = p[k];
+    });
+    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+      if (p[k] === "1" || p[k] === true) state[k] = true;
+    });
+    state.tab = "tracker";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (p.selectedId) openDrawer(p.selectedId);
+  }
+
+  function renderOvKpis(list) {
+    const countrySet = new Set();
+    list.forEach((x) => (x.country_codes || []).forEach((c) => { if (c && c !== "GLOBAL") countrySet.add(c); }));
+    const cards = [
+      { label: state.ovScope === "all" ? "全球累计收录事件" : "近 30 天活跃事件", val: list.length, sub: state.ovScope === "all" ? "已入库安全事件总量" : "近 30 天内持续追踪", cls: "", params: {} },
+      { label: "持续发酵 / 活跃威胁", val: list.filter((x) => x.is_active_threat || x.status === "ONGOING").length, sub: "持续活跃或调查中事件", cls: "c-crit", params: { activeOnly: "1" } },
+      { label: "使用 AI 攻击事件", val: list.filter(isAiIncident).length, sub: "确认或疑似使用 AI", cls: "c-ai", params: { aiOnly: "1" } },
+      { label: "利用漏洞 (CVE / 0-Day)", val: list.filter(hasCve).length, sub: "已关联 CVE 或在野 0-Day", cls: "c-cyan", params: { cveOnly: "1" } },
+      { label: "重大 / 特大资损", val: list.filter(isMajorLoss).length, sub: "预估直接损失 ≥ $1M", cls: "c-loss", params: { loss: "MAJOR_PLUS" } },
+      { label: "明确波及国家/地区", val: countrySet.size, sub: "不含全球跨区域事件", cls: "c-low", params: {} }
+    ];
+    $("ovKpiGrid").innerHTML = cards.map((c, idx) => `
+      <div class="kpi-card" data-ov-kpi="${idx}">
+        <div class="kpi-label">${esc(c.label)}</div>
+        <div class="ov-kpi-val ${c.cls}">${c.val}</div>
+        <div class="kpi-sub">${esc(c.sub)}</div>
+      </div>
+    `).join("");
+    $("ovKpiGrid").querySelectorAll(".kpi-card").forEach((el) => {
+      el.onclick = () => goTracker(cards[Number(el.dataset.ovKpi)].params);
+    });
+  }
+
+  function renderMap(list) {
+    const byCode = {};
+    let globalCnt = 0;
+    const regionCounts = {};
+
+    list.forEach((inc) => {
+      const rg = inc.region_group || "GLOBAL";
+      regionCounts[rg] = (regionCounts[rg] || 0) + 1;
+      const codes = (inc.country_codes && inc.country_codes.length) ? inc.country_codes : ["GLOBAL"];
+      codes.forEach((code) => {
+        if (code === "GLOBAL") {
+          globalCnt++;
+          return;
+        }
+        if (!byCode[code]) {
+          byCode[code] = { total: 0, critical: 0, ai: 0, loss: 0, industries: {}, items: [] };
+        }
+        const b = byCode[code];
+        b.total++;
+        if (inc.severity === "CRITICAL") b.critical++;
+        if (isAiIncident(inc)) b.ai++;
+        if (isMajorLoss(inc)) b.loss++;
+        const ind = INDUSTRY_LABELS[inc.industry_category] || "其他行业";
+        b.industries[ind] = (b.industries[ind] || 0) + 1;
+        b.items.push(inc);
+      });
+    });
+
+    const pal = METRIC_PALETTES[state.mapMetric] || METRIC_PALETTES.total;
+    $("leg1").style.background = pal[0];
+    $("leg2").style.background = pal[1];
+    $("leg3").style.background = pal[2];
+
+    const metricVal = (b) => b ? (b[state.mapMetric] || 0) : 0;
+    const fillFor = (v) => v <= 0 ? "" : v === 1 ? pal[0] : v <= 3 ? pal[1] : pal[2];
+
+    const nameMap = {};
+    const pathsHtml = (WORLD.countries || []).map((c) => {
+      nameMap[c.code] = c.name;
+      const stats = byCode[c.code];
+      const v = metricVal(stats);
+      const fill = fillFor(v);
+      return `<path class="country-path ${v > 0 ? "has-data" : ""}" data-code="${esc(c.code)}" data-name="${esc(c.name)}" d="${c.d}" ${fill ? `style="fill:${fill};"` : ""}></path>`;
+    }).join("");
+
+    const bubblesHtml = (WORLD.countries || []).map((c) => {
+      const stats = byCode[c.code];
+      const v = metricVal(stats);
+      if (v <= 0) return "";
+      const r = Math.min(18, 7 + Math.sqrt(v) * 3.2);
+      const bColor = fillFor(v) || pal[3];
+      return `
+        <g class="map-bubble" data-code="${esc(c.code)}" data-name="${esc(c.name)}">
+          <circle cx="${c.cx}" cy="${c.cy}" r="${(r + 4).toFixed(1)}" fill="${bColor}" opacity="0.28"></circle>
+          <circle cx="${c.cx}" cy="${c.cy}" r="${r.toFixed(1)}" fill="${bColor}" stroke="#ffffff" stroke-width="1.2"></circle>
+          <text class="map-bubble-label" x="${c.cx}" y="${c.cy}">${v}</text>
+        </g>
+      `;
+    }).join("");
+
+    const svg = $("worldMapSvg");
+    svg.innerHTML = `<g>${pathsHtml}</g><g>${bubblesHtml}</g>`;
+
+    const tooltip = $("mapTooltip");
+    const showTip = (e, code, name) => {
+      const s = byCode[code];
+      if (!s) {
+        tooltip.innerHTML = `<h5>${esc(name)} (${esc(code)})</h5><div style="color:var(--text-dim);">当前统计范围暂无记录</div>`;
+      } else {
+        const topInds = Object.entries(s.industries).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, n]) => `${k}(${n})`).join("、");
+        tooltip.innerHTML = `
+          <h5>${esc(name)} (${esc(code)})</h5>
+          <div class="tt-row"><span>受攻击事件</span><strong>${s.total}</strong></div>
+          <div class="tt-row"><span>严重 (CRITICAL)</span><strong>${s.critical}</strong></div>
+          <div class="tt-row"><span>使用 AI 攻击</span><strong>${s.ai}</strong></div>
+          <div class="tt-row"><span>重大 / 特大资损</span><strong>${s.loss}</strong></div>
+          ${topInds ? `<div class="tt-row"><span>主要行业</span><span>${esc(topInds)}</span></div>` : ""}
+          <div class="tt-hint">点击筛选该地区事件 →</div>
+        `;
+      }
+      tooltip.style.display = "block";
+      const x = Math.min(window.innerWidth - 280, e.clientX + 14);
+      const y = Math.min(window.innerHeight - 170, e.clientY + 14);
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    };
+
+    svg.onmousemove = (e) => {
+      const target = e.target.closest("[data-code]");
+      if (!target) { tooltip.style.display = "none"; return; }
+      showTip(e, target.dataset.code, target.dataset.name);
+    };
+    svg.onmouseleave = () => { tooltip.style.display = "none"; };
+    svg.onclick = (e) => {
+      const target = e.target.closest("[data-code]");
+      if (!target) return;
+      const code = target.dataset.code;
+      if (byCode[code] && byCode[code].total > 0) {
+        tooltip.style.display = "none";
+        goTracker({ country: code });
+      }
+    };
+
+    $("globalCount").textContent = globalCnt;
+    $("globalBanner").onclick = () => goTracker({ country: "GLOBAL" });
+
+    const topCountries = Object.entries(byCode)
+      .map(([code, s]) => ({ code, name: nameMap[code] || code, val: metricVal(s), total: s.total }))
+      .filter((x) => x.val > 0)
+      .sort((a, b) => b.val - a.val)
+      .slice(0, 6);
+    const maxC = topCountries.length ? topCountries[0].val : 1;
+    $("topCountriesList").innerHTML = topCountries.length
+      ? topCountries.map((c) => `
+          <div class="bar-row" data-go-country="${esc(c.code)}">
+            <div class="bar-top"><span class="bar-name">${esc(c.name)} <span style="font-size:11px;color:var(--text-dim);">${esc(c.code)}</span></span><span class="bar-num">${c.val}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(c.val / maxC * 100).toFixed(1)}%;background:${fillFor(c.val) || pal[3]};"></div></div>
+          </div>
+        `).join("")
+      : `<div style="font-size:12px;color:var(--text-dim);">当前指标下暂无单一国家记录</div>`;
+    $("topCountriesList").querySelectorAll("[data-go-country]").forEach((el) => {
+      el.onclick = () => goTracker({ country: el.dataset.goCountry });
+    });
+
+    const regEntries = Object.entries(regionCounts).sort((a, b) => b[1] - a[1]);
+    const maxR = regEntries.length ? regEntries[0][1] : 1;
+    $("regionList").innerHTML = regEntries.map(([k, v]) => `
+      <div class="bar-row" data-go-region="${esc(k)}">
+        <div class="bar-top"><span class="bar-name">${esc(REGION_LABELS[k] || k)}</span><span class="bar-num">${v}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(v / maxR * 100).toFixed(1)}%;"></div></div>
+      </div>
+    `).join("");
+    $("regionList").querySelectorAll("[data-go-region]").forEach((el) => {
+      el.onclick = () => {
+        if (el.dataset.goRegion === "GLOBAL") goTracker({ country: "GLOBAL" });
+        else goTracker({ q: REGION_LABELS[el.dataset.goRegion] || "" });
+      };
+    });
+  }
+
+  function renderTrend(list) {
+    const isMonth = state.trendGran === "month";
+    const subEl = $("trendSub");
+    if (subEl) {
+      subEl.textContent = isMonth
+        ? "按披露月份统计趋势（深紫叠层为涉及 AI 事件）"
+        : "按披露日期统计趋势（深紫叠层为涉及 AI 事件）";
+    }
+    const buckets = {};
+    list.forEach((inc) => {
+      const raw = (inc.disclosed_date || inc.incident_date || "").slice(0, isMonth ? 7 : 10);
+      if (!raw) return;
+      if (!buckets[raw]) buckets[raw] = { total: 0, ai: 0 };
+      buckets[raw].total++;
+      if (isAiIncident(inc)) buckets[raw].ai++;
+    });
+    const keys = Object.keys(buckets).sort().slice(isMonth ? -12 : -14);
+    if (!keys.length) {
+      $("trendChart").innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-dim);">暂无披露时间数据</div>`;
+      return;
+    }
+    const maxV = Math.max(1, ...keys.map((k) => buckets[k].total));
+    const W = 560, H = 190, padL = 28, padR = 12, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const step = plotW / keys.length;
+    const bw = Math.min(isMonth ? 38 : 28, step * 0.56);
+
+    const bars = keys.map((k, i) => {
+      const total = buckets[k].total;
+      const ai = buckets[k].ai;
+      const x = padL + i * step + (step - bw) / 2;
+      const hT = (total / maxV) * plotH;
+      const hA = (ai / maxV) * plotH;
+      const yT = padT + plotH - hT;
+      const yA = padT + plotH - hA;
+      const xLabel = isMonth ? k : k.slice(5);
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${yT.toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" rx="4" fill="var(--accent)" opacity="0.82"></rect>
+          ${ai > 0 ? `<rect x="${x.toFixed(1)}" y="${yA.toFixed(1)}" width="${bw.toFixed(1)}" height="${hA.toFixed(1)}" rx="4" fill="var(--ai)"></rect>` : ""}
+          <text x="${(x + bw / 2).toFixed(1)}" y="${(yT - 5).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--mono)">${total}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="var(--text-dim)" font-family="var(--mono)">${xLabel}</text>
+        </g>
+      `;
+    }).join("");
+
+    $("trendChart").innerHTML = `
+      <svg class="trend-svg" viewBox="0 0 ${W} ${H}">
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1"></line>
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function renderBarList(elId, rows, color, onClick) {
+    const el = $(elId);
+    if (!rows.length) {
+      el.innerHTML = `<div style="font-size:12px;color:var(--text-dim);">暂无统计数据</div>`;
+      return;
+    }
+    const maxV = Math.max(1, rows[0].count);
+    el.innerHTML = rows.map((r, i) => `
+      <div class="bar-row" data-idx="${i}">
+        <div class="bar-top">
+          <span class="bar-name">${esc(r.label)} ${r.extra || ""}</span>
+          <span class="bar-num">${r.count}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(r.count / maxV * 100).toFixed(1)}%;background:${r.color || color};"></div></div>
+      </div>
+    `).join("");
+    el.querySelectorAll(".bar-row").forEach((node) => {
+      node.onclick = () => onClick(rows[Number(node.dataset.idx)]);
+    });
+  }
+
+  function renderOvCharts(list) {
+    const indMap = {};
+    list.forEach((x) => {
+      const k = x.industry_category || "OTHER";
+      if (!indMap[k]) indMap[k] = { key: k, label: INDUSTRY_LABELS[k] || k, count: 0, ai: 0, crit: 0 };
+      indMap[k].count++;
+      if (isAiIncident(x)) indMap[k].ai++;
+      if (x.severity === "CRITICAL") indMap[k].crit++;
+    });
+    const indRows = Object.values(indMap).sort((a, b) => b.count - a.count).slice(0, 8).map((r) => ({
+      ...r,
+      extra: (r.crit ? `<span class="badge sev-CRITICAL">严重 ${r.crit}</span>` : "") + (r.ai ? `<span class="badge b-ai">AI ${r.ai}</span>` : "")
+    }));
+    renderBarList("industryChart", indRows, "var(--low)", (r) => goTracker({ ind: r.key }));
+
+    const mMap = {};
+    list.forEach((x) => {
+      const k = x.attack_method || "UNKNOWN";
+      mMap[k] = (mMap[k] || 0) + 1;
+    });
+    const mRows = Object.entries(mMap).map(([k, count]) => ({ key: k, label: METHOD_LABELS[k] || k, count })).sort((a, b) => b.count - a.count);
+    renderBarList("methodChart", mRows, "var(--cyan)", (r) => goTracker({ method: r.key }));
+
+    const tMap = {};
+    list.forEach((x) => {
+      const k = x.incident_type || "OTHER";
+      tMap[k] = (tMap[k] || 0) + 1;
+    });
+    const tRows = Object.entries(tMap).map(([k, count]) => ({ key: k, label: TYPE_LABELS[k] || k, count })).sort((a, b) => b.count - a.count).slice(0, 8);
+    renderBarList("typeChart", tRows, "var(--accent)", (r) => goTracker({ itype: r.key }));
+
+    const lOrder = ["CATASTROPHIC", "MAJOR", "MODERATE", "MINOR", "NONE_OR_UNKNOWN"];
+    const lColors = { CATASTROPHIC: "var(--crit)", MAJOR: "var(--loss-maj)", MODERATE: "#eab308", MINOR: "var(--cyan)", NONE_OR_UNKNOWN: "var(--text-dim)" };
+    const lMap = {};
+    list.forEach((x) => {
+      const k = x.loss_level || "NONE_OR_UNKNOWN";
+      lMap[k] = (lMap[k] || 0) + 1;
+    });
+    const lRows = lOrder.filter((k) => lMap[k]).map((k) => ({ key: k, label: LOSS_LABELS[k], count: lMap[k], color: lColors[k] }));
+    renderBarList("lossChart", lRows, "var(--loss-maj)", (r) => goTracker({ loss: r.key }));
+
+    const aMap = {};
+    list.forEach((x) => {
+      if (!x.actor_key || x.actor_key === "unattributed") return;
+      if (!aMap[x.actor_key]) aMap[x.actor_key] = { key: x.actor_key, label: x.actor_label, count: 0, ai: 0, loss: 0 };
+      aMap[x.actor_key].count++;
+      if (isAiIncident(x)) aMap[x.actor_key].ai++;
+      if (isMajorLoss(x)) aMap[x.actor_key].loss++;
+    });
+    const aRows = Object.values(aMap).sort((a, b) => b.count - a.count).slice(0, 7).map((r) => ({
+      ...r,
+      extra: (r.ai ? `<span class="badge b-ai">AI</span>` : "") + (r.loss ? `<span class="badge b-loss">重大资损</span>` : "")
+    }));
+    renderBarList("actorChart", aRows, "var(--ai)", (r) => goTracker({ actor: r.key }));
+
+    const spots = [...list]
+      .sort((a, b) => (b.is_active_threat ? 1 : 0) - (a.is_active_threat ? 1 : 0) || (isAiIncident(b) ? 1 : 0) - (isAiIncident(a) ? 1 : 0))
+      .slice(0, 6);
+    $("spotlightList").innerHTML = spots.map((inc) => `
+      <div class="spot-item" data-spot-id="${esc(inc.incident_id)}">
+        <div class="spot-title">${esc(inc.title)}</div>
+        <div class="spot-meta">
+          <span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>
+          <span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>
+          ${isAiIncident(inc) ? `<span class="badge b-ai">使用 AI</span>` : ""}
+          ${isMajorLoss(inc) ? `<span class="badge b-loss">重大/特大资损</span>` : ""}
+          <span>${esc(inc.actor_label || "待归因")}</span>
+          <span>· ${esc((inc.disclosed_date || "").slice(0, 10))}</span>
+        </div>
+      </div>
+    `).join("");
+    $("spotlightList").querySelectorAll("[data-spot-id]").forEach((el) => {
+      el.onclick = () => openDrawer(el.dataset.spotId);
+    });
+  }
+
+  function renderOverview() {
+    const list = getOverviewDataset();
+    renderOvKpis(list);
+    renderMap(list);
+    renderTrend(list);
+    renderOvCharts(list);
+  }
+
+  function render() {
+    syncControlsFromState();
+    syncHashState();
+
+    if (state.tab === "overview") {
+      renderOverview();
+      return;
+    }
+
+    renderKpis();
+
+    if (state.view === "timeline") {
+      $("mainView").innerHTML = renderTimelineView();
+      return;
+    }
+    if (state.view === "archive") {
+      renderArchiveView();
+      return;
+    }
+    currentIncidents = getOverviewDataset();
+    const filtered = filterList(currentIncidents);
+    if (state.view === "iocs") {
+      const iocHtml = renderIocPreventionView(filtered);
+      const iocTotal = currentIocExportState ? currentIocExportState.jsonPayload.indicator_count : 0;
+      const incTotal = currentIocExportState ? currentIocExportState.incidentCount : 0;
+      $("resultCount").textContent = `${incTotal} 起含 IOC 事件 · ${iocTotal} 项指标`;
+      $("mainView").innerHTML = iocHtml;
+      return;
+    }
+    $("resultCount").textContent = `共 ${filtered.length} / ${currentIncidents.length} 条事件`;
+    $("mainView").innerHTML = state.view === "actors"
+      ? renderActorsView(filtered)
+      : state.view === "industries"
+        ? renderIndustriesView(filtered)
+        : renderIncidentsTable(filtered);
+  }
+
+  function findIncidentById(id) {
+    const all = (DATA.incidents || []).concat(DATA.archived_summary || [], ...Object.values(archiveCache));
+    return all.find((x) => x.incident_id === id);
+  }
+
+  function hasConcreteText(val) {
+    const s = String(val || "").trim();
+    if (!s) return false;
+    if (/^(?:暂无|无|待披露|未知|-|n\/a)$/i.test(s)) return false;
+    if (/^(?:1\.\s*)?(?:暂未公开|尚未对外公布|暂未披露|官方尚未公布|官方尚未披露)/.test(s)) return false;
+    return true;
+  }
+
+  function formatExtractedIocsLine(ext) {
+    if (!ext || !ext.total) return "";
+    const parts = [];
+    if (ext.ips && ext.ips.length) parts.push(`IP：${ext.ips.join(", ")}`);
+    if (ext.domains && ext.domains.length) parts.push(`域名：${ext.domains.join(", ")}`);
+    if (ext.urls && ext.urls.length) parts.push(`URL：${ext.urls.join(", ")}`);
+    if (ext.hashes && ext.hashes.length) parts.push(`哈希：${ext.hashes.join(", ")}`);
+    return parts.join(" | ");
+  }
+
+  function buildAgentPrompt(inc) {
+    if (inc.agent_prompt && inc.agent_prompt.trim()) {
+      return inc.agent_prompt.trim();
+    }
+    const methodLabel = METHOD_LABELS[inc.attack_method] || inc.attack_method || "待查明";
+    const cves = (inc.related_cves || []).join(", ");
+    const iocLine = hasIoc(inc) ? formatExtractedIocsLine(inc.extracted_iocs) : "";
+    const huntText = hasConcreteText(inc.detection_and_hunting) ? inc.detection_and_hunting.trim() : "";
+    const hardeningText = hasConcreteText(inc.mitigation)
+      ? inc.mitigation.trim()
+      : (hasConcreteText(inc.response_actions) ? inc.response_actions.trim() : "");
+    const attackVec = hasConcreteText(inc.attack_vector) ? inc.attack_vector.trim() : "";
+    const discDate = String(inc.disclosed_date || inc.incident_date || "").slice(0, 10);
+
+    const lines = [
+      `参考外部安全事件「${inc.title}」${discDate ? `（披露日期：${discDate}）` : ""}，请从我方防御视角完成同类隐患排查与预防加固：`,
+      ``,
+      `【参考攻击点】${attackVec ? `${attackVec}（${methodLabel}）` : methodLabel}`,
+      ...(cves ? [`【关联 CVE】${cves}`] : []),
+      ...(iocLine ? [`【已披露 IOC】${iocLine}`] : []),
+      ...(huntText ? [`【排查线索】`, huntText] : []),
+      ...(hardeningText ? [`【加固参考】`, hardeningText] : []),
+      ``,
+      `请按以下三步排查并输出结论：`,
+      `1. 同类隐患自查：核查我方是否存在上述受影响组件${cves ? `（${cves}）` : ""}、同类第三方服务或相似公网暴露面与配置风险；`,
+      iocLine
+        ? `2. 入侵记录溯源：对照上述【已披露 IOC】${huntText ? "与【排查线索】" : ""}，检索近 30 天边界、DNS、登录及主机日志，确认是否曾遭同类探测或入侵；`
+        : `2. 入侵记录溯源：当前未披露具体技术 IOC，请结合攻击方式（${methodLabel}）${huntText ? "与【排查线索】" : ""}回溯近 30 天异常访问、认证与主机日志；`,
+      `3. 预防与加固：无同类隐患则记录核验基线；存在风险则${iocLine ? "优先封堵上述 IOC，并" : ""}结合【加固参考】输出补丁修复与访问控制加固清单。`
+    ];
+    return lines.join("\n");
+  }
+
+  function buildMarkdown(inc) {
+    const lines = [
+      `# ${inc.incident_id} · ${inc.title}`,
+      "",
+      `- **严重度**：${inc.severity}`,
+      `- **状态**：${STATUS_LABELS[inc.status] || inc.status}`,
+      `- **被攻击行业**：${INDUSTRY_LABELS[inc.industry_category] || inc.industry_category || "其他行业"}${inc.industry ? "（" + inc.industry + "）" : ""}`,
+      `- **事件类型**：${TYPE_LABELS[inc.incident_type] || inc.incident_type}`,
+      `- **黑客组织**：${inc.actor_label || "待归因 / 未知组织"}`,
+      `- **攻击方式**：${METHOD_LABELS[inc.attack_method] || inc.attack_method}`,
+      `- **利用漏洞**：${(inc.related_cves || []).join(", ") || "无 / 未披露"}`,
+      `- **是否使用 AI**：${AI_LABELS[inc.ai_used] || inc.ai_used}${inc.ai_usage_detail ? "（" + inc.ai_usage_detail + "）" : ""}`,
+      `- **资损级别**：${LOSS_LABELS[inc.loss_level] || inc.loss_level}${inc.loss_estimate ? "（" + inc.loss_estimate + "）" : ""}`,
+      `- **受害目标**：${inc.victim || "-"} / ${inc.industry || "-"} / ${inc.region || "-"}`,
+      `- **披露日期**：${inc.disclosed_date || "-"}`,
+      "",
+      "## 事件概述",
+      inc.summary || "暂无",
+      "",
+      "## 事件进展时间线",
+      ...((inc.timeline || []).length
+        ? inc.timeline.map((ev) => `- **${ev.event_date}** [${EVENT_TYPE_LABELS[ev.event_type] || ev.event_type}] ${ev.title}${ev.detail ? "：" + ev.detail : ""}`)
+        : ["暂无时间线记录"]),
+      "",
+      "## 入侵路径与战术技术",
+      `- 攻击路径：${inc.attack_vector || "暂无"}`,
+      `- MITRE ATT&CK：${inc.mitre_ttps || "暂无"}`,
+      "",
+      "## 影响范围",
+      inc.impact_scope || "暂无",
+      "",
+      "## 官方响应进展",
+      inc.response_actions || "暂无",
+      "",
+      "## 失陷指标",
+      inc.iocs || "暂无",
+      "",
+      "## 检测与威胁狩猎",
+      inc.detection_and_hunting || "暂无",
+      "",
+      "## 缓解与加固建议",
+      inc.mitigation || "暂无"
+    ];
+    const promptText = buildAgentPrompt(inc);
+    if (promptText) {
+      lines.push("", "## Agent 自动化排查 Prompt", "```text", promptText, "```");
+    }
+    const mdRefs = Array.from(new Set([(inc.official_url || "").trim(), ...(inc.references || []).map((u) => (u || "").trim())].filter(Boolean)));
+    if (mdRefs.length) {
+      lines.push("", "## 参考来源", ...mdRefs.map((u) => `- ${u}`));
+    }
+    return lines.join("\n");
+  }
+
+  function openDrawer(id) {
+    const inc = findIncidentById(id);
+    if (!inc) return;
+    state.selectedId = id;
+    syncHashState();
+
+    $("dId").textContent = `${inc.incident_id} · 披露于 ${inc.disclosed_date || "--"} · 更新于 ${(inc.last_updated_at || "--").slice(0, 16).replace("T", " ")}`;
+    $("dTitle").textContent = inc.title;
+    $("dBadges").innerHTML = [
+      `<span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>`,
+      `<span class="badge st-${esc(inc.status)}">${esc(STATUS_LABELS[inc.status] || inc.status)}</span>`,
+      `<span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>`,
+      inc.is_active_threat ? `<span class="badge b-hot">持续威胁</span>` : "",
+      inc.ai_used !== "NONE" ? `<span class="badge b-ai-${esc(inc.ai_used)}">${esc(AI_LABELS[inc.ai_used] || inc.ai_used)}</span>` : "",
+      `<span class="badge b-loss-${esc(inc.loss_level || "NONE_OR_UNKNOWN")}">${esc(LOSS_LABELS[inc.loss_level] || inc.loss_level)}</span>`,
+      inc.supply_chain_impact ? `<span class="badge b-tag">供应链波及</span>` : "",
+      inc.data_leaked ? `<span class="badge b-tag">数据泄露</span>` : "",
+      inc.ransom_demanded ? `<span class="badge b-tag">涉及勒索</span>` : ""
+    ].filter(Boolean).join("");
+
+    const cvesHtml = (inc.related_cves || []).length
+      ? `<div class="kv-badges">${inc.related_cves.map((c) => `<span class="badge b-cve">${esc(c)}</span>`).join("")}</div>`
+      : "未披露 / 无关联 CVE";
+
+    const ttpTokens = (inc.mitre_ttps || "").split(/[,;\s]+/).filter(Boolean);
+    const ttpsHtml = ttpTokens.length
+      ? `<div class="kv-badges">${ttpTokens.map((t) => {
+          const info = lookupMitreTtp(t);
+          const tipText = info ? `${info.code} · ${info.tactic}：${info.name}` : `${t} · MITRE ATT&CK 技战术`;
+          return `<span class="badge b-tag ttp-badge" data-ttp="${esc(t)}" title="${esc(tipText)}">${esc(t)}</span>`;
+        }).join("")}</div>`
+      : "未披露";
+
+    const officialUrl = safeUrl(inc.official_url);
+    const officialBtn = $("btnOfficialLink");
+    if (officialUrl) {
+      officialBtn.href = officialUrl;
+      officialBtn.style.display = "inline-flex";
+    } else {
+      officialBtn.removeAttribute("href");
+      officialBtn.style.display = "none";
+    }
+    const allRefs = Array.from(new Set([officialUrl, ...(inc.references || []).map(safeUrl)].filter(Boolean)));
+    const refsBlockHtml = allRefs.length
+      ? `<div class="detail-box ref-box"><ul class="ref-list">${allRefs.map((u) => `<li><a class="ref-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join("")}</ul></div>`
+      : `<div class="detail-box ref-box" style="color:var(--text-dim);">暂无参考链接</div>`;
+
+    const tlHtml = (inc.timeline || []).length
+      ? `<div class="detail-box tl-box"><div class="tl-list">${inc.timeline.map((ev) => {
+          const evUrl = safeUrl(ev.source_url);
+          return `
+          <div class="tl-item">
+            <div class="tl-dot ${esc(ev.event_type)}"></div>
+            <div class="tl-meta">
+              <span class="tl-date ${esc(ev.event_type)}">${esc(ev.event_date)}</span>
+              <span>${esc(EVENT_TYPE_LABELS[ev.event_type] || ev.event_type)}</span>
+            </div>
+            <div class="tl-title">${esc(ev.title)}</div>
+            ${ev.detail ? `<div class="tl-detail">${esc(ev.detail)}</div>` : ""}
+            ${evUrl ? `<div style="font-size:11.5px;margin-top:4px;"><a href="${esc(evUrl)}" target="_blank" rel="noopener noreferrer">来源链接 ↗</a></div>` : ""}
+          </div>
+        `;
+        }).join("")}</div></div>`
+      : `<div class="detail-box tl-box" style="color:var(--text-dim);font-size:12.5px;">暂无时间线记录</div>`;
+
+    const promptText = buildAgentPrompt(inc);
+
+    $("drawerBody").innerHTML = `
+      <section class="profile-card">
+        <h3>核心研判画像</h3>
+        <div class="kv-grid">
+          <div>
+            <div class="kv-label">黑客组织 / 威胁行为体</div>
+            <div class="kv-val" style="font-weight:600;">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
+          </div>
+          <div>
+            <div class="kv-label">事件类型</div>
+            <div class="kv-val">${esc(TYPE_LABELS[inc.incident_type] || inc.incident_type)}</div>
+          </div>
+          <div>
+            <div class="kv-label">攻击方式</div>
+            <div class="kv-val">${esc(METHOD_LABELS[inc.attack_method] || inc.attack_method)}</div>
+          </div>
+          <div>
+            <div class="kv-label">利用漏洞</div>
+            <div class="kv-val">${cvesHtml}</div>
+          </div>
+          <div>
+            <div class="kv-label">是否使用 AI 及细节</div>
+            <div class="kv-val">${esc(AI_LABELS[inc.ai_used] || inc.ai_used)}${inc.ai_usage_detail ? " — " + esc(inc.ai_usage_detail) : ""}</div>
+          </div>
+          <div>
+            <div class="kv-label">资损级别及估损</div>
+            <div class="kv-val">${esc(LOSS_LABELS[inc.loss_level] || inc.loss_level)}${inc.loss_estimate ? " — " + esc(inc.loss_estimate) : ""}</div>
+          </div>
+          <div>
+            <div class="kv-label">被攻击行业</div>
+            <div class="kv-val"><div class="kv-badges"><span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>${inc.industry ? `<span>${esc(inc.industry)}</span>` : ""}</div></div>
+          </div>
+          <div>
+            <div class="kv-label">受害目标 / 地区</div>
+            <div class="kv-val">${esc([inc.victim, inc.region].filter(Boolean).join(" · ") || "未披露")}</div>
+          </div>
+          <div style="grid-column:1 / -1;">
+            <div class="kv-label">MITRE ATT&CK</div>
+            <div class="kv-val">${ttpsHtml}</div>
+          </div>
+          <div style="grid-column:1 / -1;">
+            <div class="kv-label">入侵路径 / 攻击向量</div>
+            <div class="kv-val">${esc(inc.attack_vector || "待披露")}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h4>事件概述</h4>
+        <div class="detail-box">${esc((inc.summary || "暂无概述").trim())}</div>
+      </section>
+
+      <section class="detail-section">
+        <h4>事件进展时间线</h4>
+        ${tlHtml}
+      </section>
+
+      ${inc.impact_scope ? `<section class="detail-section"><h4>影响范围</h4><div class="detail-box">${esc(inc.impact_scope.trim())}</div></section>` : ""}
+      ${inc.response_actions ? `<section class="detail-section"><h4>官方响应进展</h4><div class="detail-box">${esc(inc.response_actions.trim())}</div></section>` : ""}
+      ${inc.iocs ? `<section class="detail-section"><h4>失陷指标</h4><div class="detail-box mono">${esc(inc.iocs.trim())}</div></section>` : ""}
+      ${inc.detection_and_hunting ? `<section class="detail-section"><h4>检测与威胁狩猎</h4><div class="detail-box">${esc(inc.detection_and_hunting.trim())}</div></section>` : ""}
+      ${inc.mitigation ? `<section class="detail-section"><h4>缓解与加固建议</h4><div class="detail-box">${esc(inc.mitigation.trim())}</div></section>` : ""}
+
+      <section class="detail-section">
+        <h4>
+          <span>Agent 自动化排查 Prompt</span>
+          <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
+        </h4>
+        <div class="detail-box mono" id="dAgentPrompt">${esc(promptText.trim())}</div>
+      </section>
+
+      <section class="detail-section">
+        <h4>参考来源</h4>
+        ${refsBlockHtml}
+      </section>
+    `;
+
+    $("btnCopyPrompt").onclick = () => {
+      copyText(promptText, "已复制 Agent 排查 Prompt");
+    };
+    $("btnExportMd").onclick = () => {
+      downloadTextFile(`${inc.incident_id}.md`, buildMarkdown(inc), "text/markdown;charset=utf-8");
+      showToast(`已导出 ${inc.incident_id}.md`);
+    };
+    $("btnPrintPdf").onclick = () => exportPdfReport(inc);
+
+    $("drawerBackdrop").classList.add("open");
+    $("detailDrawer").classList.add("open");
+    $("detailDrawer").setAttribute("aria-hidden", "false");
+  }
+
+  function exportPdfReport(inc) {
+    const pr = $("print-report");
+    const sev = (inc.severity || "HIGH").toUpperCase();
+    const typeLabel = TYPE_LABELS[inc.incident_type] || inc.incident_type || "其他事件";
+    const indLabel = INDUSTRY_LABELS[inc.industry_category] || "其他行业";
+    const methodLabel = METHOD_LABELS[inc.attack_method] || inc.attack_method || "待查明";
+    const lossShort = LOSS_SHORT[inc.loss_level] || "资损未知";
+    const lossFull = LOSS_LABELS[inc.loss_level] || inc.loss_level || "未知";
+    const statusLabel = STATUS_LABELS[inc.status] || inc.status || "未知";
+    const aiLabel = AI_LABELS[inc.ai_used] || inc.ai_used || "未涉及 AI";
+    const cveText = (inc.related_cves || []).length ? inc.related_cves.join(", ") : "无 / 未披露";
+
+    const tlItems = (inc.timeline || []).map((ev) => `
+      <div class="pr-tl-item">
+        <div class="pr-tl-dot ${esc(ev.event_type)}"></div>
+        <div class="pr-tl-head">
+          <span class="pr-tl-date">${esc(ev.event_date)}</span>
+          <span style="font-size:10px;color:#475569;margin-right:6px;">[${esc(EVENT_TYPE_LABELS[ev.event_type] || ev.event_type)}]</span>
+          <strong>${esc(ev.title)}</strong>
+        </div>
+        ${ev.detail ? `<div class="pr-tl-detail">${esc(ev.detail)}</div>` : ""}
+      </div>
+    `).join("") || `<div class="pr-tl-detail">暂无进展记录</div>`;
+
+    const pdfOfficial = (inc.official_url || "").trim();
+    const pdfExtraRefs = (inc.references || []).map((r) => (r || "").trim()).filter((r) => r && r !== pdfOfficial);
+    const refItems = pdfExtraRefs.map((r) => `<li>${esc(r)}</li>`).join("") || (pdfOfficial ? `<li>${esc(pdfOfficial)}</li>` : `<li>暂无参考链接</li>`);
+
+    pr.innerHTML = `
+      <table class="pr-sheet">
+        <thead><tr><td><div class="pr-page-margin-top"></div></td></tr></thead>
+        <tfoot><tr><td><div class="pr-page-margin-bottom"></div></td></tr></tfoot>
+        <tbody><tr><td class="pr-sheet-body">
+          <div class="pr-banner sev-${esc(sev)}">
+            <div style="flex:1;min-width:0">
+              <div class="pr-eyebrow">SECURITY INCIDENT ADVISORY · INCIDENT TRACKER</div>
+              <h1 class="pr-cve">${esc(inc.incident_id)}</h1>
+              <div class="pr-title">${esc(inc.title)}</div>
+              <div class="pr-pills">
+                <span class="pr-pill pr-pill-ind">${esc(indLabel)}</span>
+                <span class="pr-pill pr-pill-status">${esc(typeLabel)}</span>
+                <span class="pr-pill pr-pill-status">状态：${esc(statusLabel)}</span>
+                ${inc.is_active_threat ? `<span class="pr-pill pr-pill-crit">持续活跃威胁</span>` : ""}
+                ${inc.ai_used && inc.ai_used !== "NONE" ? `<span class="pr-pill pr-pill-ai">${esc(aiLabel)}</span>` : ""}
+                ${isMajorLoss(inc) ? `<span class="pr-pill pr-pill-loss">${esc(lossShort)}</span>` : ""}
+              </div>
+            </div>
+            <div class="pr-score-card sev-${esc(sev)}">
+              <div class="pr-score-num">${esc(sev)}</div>
+              <div class="pr-score-label">${esc(lossShort)}</div>
+              <div style="font-size:9.5px;margin-top:3px;opacity:0.85">${esc((inc.disclosed_date || "").slice(0, 10) || "未知")}</div>
+            </div>
+          </div>
+
+          <div class="pr-meta-strip">
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">黑客组织 / 威胁行为体</div>
+              <div class="pr-meta-v">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
+            </div>
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">受害目标 / 地区</div>
+              <div class="pr-meta-v">${esc([inc.victim, inc.region].filter(Boolean).join(" · ") || "未披露")}</div>
+            </div>
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">攻击方式 / 利用漏洞</div>
+              <div class="pr-meta-v">
+                <div>${esc(methodLabel)}</div>
+                ${(inc.related_cves || []).length
+                  ? `<div class="pr-cve-wrap">${inc.related_cves.map((c) => `<span class="pr-cve-chip">${esc(c)}</span>`).join("")}</div>`
+                  : `<div style="font-size:10px;color:#64748b;font-weight:500;margin-top:2px;">未关联 CVE</div>`}
+              </div>
+            </div>
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">资损评估 / AI 使用</div>
+              <div class="pr-meta-v">${esc(lossShort)} · ${esc(aiLabel)}</div>
+            </div>
+          </div>
+
+          ${safeUrl(inc.official_url) ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar"></span>官方通告 / 核心来源</div>
+            <div class="pr-callout-neutral" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;overflow-wrap:anywhere;word-break:break-word">
+              <a href="${esc(safeUrl(inc.official_url))}" style="color:#2563eb;text-decoration:none">${esc(safeUrl(inc.official_url))}</a>
+            </div>
+          </div>` : ""}
+
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar"></span>事件概述</div>
+            <div class="pr-prose">${esc(inc.summary || "暂无概述")}</div>
+          </div>
+
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar"></span>事件进展时间线 (${(inc.timeline || []).length})</div>
+            <div class="pr-tl">${tlItems}</div>
+          </div>
+
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#d97706"></span>核心研判画像（攻击路径 / AI / 资损 / TTPs）</div>
+            <div class="pr-callout-warn" style="white-space:normal;">
+              <div>被攻击行业：${esc(indLabel)}${inc.industry ? `（${esc(inc.industry)}）` : ""}</div>
+              <div style="margin-top:3px;">攻击路径：${esc(inc.attack_vector || "待披露")}</div>
+              <div style="margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span>利用漏洞：</span>${(inc.related_cves || []).length ? inc.related_cves.map((c) => `<span class="pr-cve-chip">${esc(c)}</span>`).join("") : `<span>无 / 未披露</span>`}</div>
+              <div style="margin-top:3px;">MITRE ATT&CK：${esc(inc.mitre_ttps || "未披露")}</div>
+              <div style="margin-top:3px;">是否使用 AI：${esc(aiLabel)}${inc.ai_usage_detail ? ` — ${esc(inc.ai_usage_detail)}` : ""}</div>
+              <div style="margin-top:3px;">资损级别：${esc(lossFull)}${inc.loss_estimate ? ` — ${esc(inc.loss_estimate)}` : ""}</div>
+            </div>
+          </div>
+
+          ${inc.impact_scope ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#475569"></span>影响范围</div>
+            <div class="pr-callout-neutral">${esc(inc.impact_scope)}</div>
+          </div>` : ""}
+
+          ${inc.response_actions ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#16a34a"></span>官方响应进展</div>
+            <div class="pr-callout-fix">${esc(inc.response_actions)}</div>
+          </div>` : ""}
+
+          ${inc.iocs ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#dc2626"></span>失陷指标</div>
+            <div class="pr-callout-neutral" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;word-break:break-all">${esc(inc.iocs)}</div>
+          </div>` : ""}
+
+          ${inc.detection_and_hunting ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#4f46e5"></span>检测与威胁狩猎</div>
+            <div class="pr-callout-hunt">${esc(inc.detection_and_hunting)}</div>
+          </div>` : ""}
+
+          ${inc.mitigation ? `
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#0891b2"></span>缓解与加固建议</div>
+            <div class="pr-callout-mit">${esc(inc.mitigation)}</div>
+          </div>` : ""}
+
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#64748b"></span>参考来源</div>
+            <ul class="pr-refs">${refItems}</ul>
+          </div>
+
+          <div class="pr-footer">
+            <span>Incident Tracker · 全球安全事件情报通报</span>
+            <span>导出时间：${new Date().toLocaleString("zh-CN")}</span>
+          </div>
+        </td></tr></tbody>
+      </table>
+    `;
+
+    const prevTitle = document.title;
+    document.title = `${inc.incident_id}-安全事件报告`;
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 500);
+  }
+
+  function closeDrawer() {
+    state.selectedId = "";
+    syncHashState();
+    $("mapTooltip").style.display = "none";
+    $("drawerBackdrop").classList.remove("open");
+    $("detailDrawer").classList.remove("open");
+    $("detailDrawer").setAttribute("aria-hidden", "true");
+  }
+
+  function resetFilters() {
+    state.q = "";
+    state.ind = "";
+    state.country = "";
+    state.itype = "";
+    state.method = "";
+    state.loss = "";
+    state.sev = "";
+    state.status = "";
+    state.actor = "";
+    state.sub = "";
+    state.activeOnly = false;
+    state.aiOnly = false;
+    state.iocOnly = false;
+    state.cveOnly = false;
+    state.attributedOnly = false;
+    state.supplyOnly = false;
+    state.leakOnly = false;
+    state.ransomOnly = false;
+    state.new24h = false;
+    state.upd24h = false;
+    render();
+  }
+
+  function bindEvents() {
+    $("qSearch").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+    document.querySelectorAll(".filter-dropdown").forEach((dd) => {
+      const btn = dd.querySelector(".filter-select-btn");
+      const menu = dd.querySelector(".filter-menu");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          menu.classList.remove("hidden");
+        }
+      });
+      menu.addEventListener("click", (e) => {
+        const opt = e.target.closest(".filter-option");
+        if (!opt) return;
+        const key = dd.dataset.stateKey;
+        state[key] = opt.dataset.value;
+        closeAllDropdowns();
+        render();
+      });
+    });
+    document.addEventListener("click", closeAllDropdowns);
+    $("btnResetFilters").addEventListener("click", resetFilters);
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        render();
+      });
+    });
+
+    document.querySelectorAll("#chipRow .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        const k = c.dataset.chip;
+        state[k] = !state[k];
+        render();
+      });
+    });
+
+    document.querySelectorAll(".kpi-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const k = card.dataset.kpi;
+        if (k === "all") {
+          resetFilters();
+          return;
+        }
+        if (state.view === "timeline") state.view = "incidents";
+        if (k === "active") state.activeOnly = !state.activeOnly;
+        else if (k === "ai") state.aiOnly = !state.aiOnly;
+        else if (k === "cve") state.cveOnly = !state.cveOnly;
+        else if (k === "loss") state.loss = (state.loss === "MAJOR_PLUS" || state.loss === "CATASTROPHIC" || state.loss === "MAJOR") ? "" : "MAJOR_PLUS";
+        render();
+      });
+    });
+
+    $("mainView").addEventListener("click", (e) => {
+      const copyAllBtn = e.target.closest("[data-ioc-copy-all]");
+      if (copyAllBtn && currentIocExportState) {
+        copyText(currentIocExportState.allText, "已复制全部 IOC 指标");
+        return;
+      }
+      const copyTypeBtn = e.target.closest("[data-ioc-copy-type]");
+      if (copyTypeBtn && currentIocExportState) {
+        const text = currentIocExportState.byType[copyTypeBtn.dataset.iocCopyType] || "";
+        copyText(text, "已复制该类 IOC 指标");
+        return;
+      }
+      const copyValBtn = e.target.closest("[data-ioc-copy-val]");
+      if (copyValBtn) {
+        e.stopPropagation();
+        const val = copyValBtn.dataset.iocCopyVal || "";
+        copyText(val, `已复制 ${val}`);
+        return;
+      }
+      const exportTxtBtn = e.target.closest("[data-ioc-export-txt]");
+      if (exportTxtBtn && currentIocExportState) {
+        const today = new Date().toISOString().slice(0, 10);
+        downloadTextFile(`incident-iocs-${today}.txt`, currentIocExportState.allText + "\n", "text/plain;charset=utf-8");
+        showToast(`已导出 incident-iocs-${today}.txt`);
+        return;
+      }
+      const exportJsonBtn = e.target.closest("[data-ioc-export-json]");
+      if (exportJsonBtn && currentIocExportState) {
+        const today = new Date().toISOString().slice(0, 10);
+        downloadTextFile(`incident-iocs-${today}.json`, JSON.stringify(currentIocExportState.jsonPayload, null, 2) + "\n", "application/json;charset=utf-8");
+        showToast(`已导出 incident-iocs-${today}.json`);
+        return;
+      }
+      const actorBtn = e.target.closest("[data-filter-actor]");
+      if (actorBtn) {
+        e.stopPropagation();
+        state.actor = actorBtn.dataset.filterActor;
+        state.view = "incidents";
+        render();
+        return;
+      }
+      const indBtn = e.target.closest("[data-filter-industry]");
+      if (indBtn) {
+        e.stopPropagation();
+        state.ind = indBtn.dataset.filterIndustry;
+        state.view = "incidents";
+        render();
+        return;
+      }
+      const monthBtn = e.target.closest("[data-archive-month]");
+      if (monthBtn) {
+        state.archiveMonth = monthBtn.dataset.archiveMonth;
+        render();
+        return;
+      }
+      const row = e.target.closest("[data-open-id]");
+      if (row) {
+        openDrawer(row.dataset.openId);
+      }
+    });
+
+    $("btnCloseDrawer").addEventListener("click", closeDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+    const drawerBody = $("drawerBody");
+    const ttpTooltip = $("mapTooltip");
+    drawerBody.addEventListener("mouseover", (e) => {
+      const badge = e.target.closest(".ttp-badge[data-ttp]");
+      if (!badge) return;
+      const code = badge.dataset.ttp;
+      const info = lookupMitreTtp(code);
+      ttpTooltip.innerHTML = info
+        ? `<h5 style="font-family:var(--mono);">${esc(info.code)}</h5><div class="tt-row"><span>战术阶段</span><strong>${esc(info.tactic)}</strong></div><div class="tt-row"><span>技术名称</span><strong>${esc(info.name)}</strong></div>`
+        : `<h5 style="font-family:var(--mono);">${esc(code)}</h5><div class="tt-row"><span>说明</span><span>暂未收录中文译名</span></div>`;
+      const rect = badge.getBoundingClientRect();
+      ttpTooltip.style.display = "block";
+      const tw = ttpTooltip.offsetWidth || 220;
+      const left = Math.min(window.innerWidth - tw - 12, Math.max(12, rect.left));
+      const top = rect.bottom + 8 + 70 > window.innerHeight ? rect.top - (ttpTooltip.offsetHeight || 68) - 8 : rect.bottom + 8;
+      ttpTooltip.style.left = left + "px";
+      ttpTooltip.style.top = Math.max(12, top) + "px";
+    });
+    drawerBody.addEventListener("mouseout", (e) => {
+      const badge = e.target.closest(".ttp-badge[data-ttp]");
+      if (badge && !badge.contains(e.relatedTarget)) {
+        ttpTooltip.style.display = "none";
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeAllDropdowns();
+      }
+    });
+  }
+
+  // Theme: auto (follows system prefers-color-scheme) / light / dark, synced across pages
+  const THEME_STORAGE_KEY = "it_theme_mode";
+  const THEME_LABELS = { auto: "外观：自动", light: "外观：浅色", dark: "外观：深色" };
+  const THEME_ORDER = ["auto", "light", "dark"];
+  const darkMql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function readThemePref() {
+    try {
+      const v = localStorage.getItem(THEME_STORAGE_KEY);
+      return THEME_ORDER.includes(v) ? v : "auto";
+    } catch (e) {
+      return "auto";
+    }
+  }
+
+  function applyTheme(pref) {
+    const mode = THEME_ORDER.includes(pref) ? pref : "auto";
+    const effective = mode === "auto" ? (darkMql && !darkMql.matches ? "light" : "dark") : mode;
+    document.documentElement.dataset.theme = effective;
+    const btn = $("themeToggle");
+    if (btn) {
+      btn.textContent = THEME_LABELS[mode];
+      btn.title = `当前：${THEME_LABELS[mode]}（实际生效：${effective === "light" ? "浅色" : "深色"}），点击切换 自动 / 浅色 / 深色`;
+    }
+  }
+
+  function initTheme() {
+    let pref = readThemePref();
+    applyTheme(pref);
+    const btn = $("themeToggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        pref = THEME_ORDER[(THEME_ORDER.indexOf(pref) + 1) % THEME_ORDER.length];
+        try { localStorage.setItem(THEME_STORAGE_KEY, pref); } catch (e) {}
+        applyTheme(pref);
+      });
+    }
+    const onSchemeChange = () => { if (pref === "auto") applyTheme("auto"); };
+    if (darkMql) {
+      if (darkMql.addEventListener) darkMql.addEventListener("change", onSchemeChange);
+      else if (darkMql.addListener) darkMql.addListener(onSchemeChange);
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_STORAGE_KEY) {
+        pref = readThemePref();
+        applyTheme(pref);
+      }
+    });
+  }
+
+  function bindOverviewEvents() {
+    $("mainTabSwitch").querySelectorAll("[data-main-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.mainTab;
+        render();
+      });
+    });
+    $("scopeSwitch").querySelectorAll(".seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.ovScope = b.dataset.scope;
+        render();
+      });
+    });
+    $("mapMetricSwitch").querySelectorAll(".seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.mapMetric = b.dataset.metric;
+        $("mapMetricSwitch").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderMap(getOverviewDataset());
+      });
+    });
+    $("trendGranSwitch").querySelectorAll(".seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.trendGran = b.dataset.gran;
+        $("trendGranSwitch").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderTrend(getOverviewDataset());
+      });
+    });
+    const linkMap = [
+      ["lnkTimeline", { view: "timeline" }],
+      ["lnkIndustries", { view: "industries" }],
+      ["lnkActors", { view: "actors" }],
+      ["lnkCve", { cveOnly: "1" }],
+      ["lnkTypes", {}],
+      ["lnkLoss", { loss: "MAJOR_PLUS" }],
+      ["lnkAllEvents", {}]
+    ];
+    linkMap.forEach(([id, params]) => {
+      const el = $(id);
+      if (el) el.addEventListener("click", (e) => { e.preventDefault(); goTracker(params); });
+    });
+  }
+
+  // Init
+  initTheme();
+  $("metaUpdated").textContent = "数据更新：" + (DATA.generated_at ? DATA.generated_at.slice(0, 16).replace("T", " ") : "--");
+  populateSelects();
+  loadHashState();
+  bindEvents();
+  bindOverviewEvents();
+  render();
+  if (state.selectedId) openDrawer(state.selectedId);
+})();
+</script>
+</body>
+</html>

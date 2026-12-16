@@ -1,0 +1,72 @@
+{
+  "month": "2026-11",
+  "generated_at": "2026-12-16T13:45:06+08:00",
+  "count": 1,
+  "incidents": [
+    {
+      "incident_id": "INC-20261102-CHAINALYSIS-AGENTIC",
+      "title": "Chainalysis 披露遭「进攻性 AI 代理技术」网络攻击并导致客户信息泄露",
+      "victim": "Chainalysis",
+      "industry": "区块链安全与情报分析",
+      "region": "北美（美国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "attack_vector": "攻击者运用进攻性 AI 代理自动化链式推进，突破边界并访问 Chainalysis 内部系统及客户信息目录。",
+      "mitre_ttps": "T1078, T1087, T1530",
+      "impact_scope": "1. 部分客户基本信息（姓名、邮箱、用户 ID 与组织角色标签）遭未授权访问；\n2. 公司表示暂无证据显示敏感链上调查数据或认证凭据泄露，但后续媒体报道指出影响范围仍在持续核查中。",
+      "iocs": "1. 警惕冒充 Chainalysis 资金追回或招聘名义发送的定向钓鱼邮件与异常密码重置请求。",
+      "detection_and_hunting": "1. Chainalysis 客户应检查近期是否收到异常 MFA 弹窗、密码重置或冒充客服的社工联系；\n2. SOC 团队需评估自身监控体系对高频、多步骤自动化 AI 代理异常行为的检测能力。",
+      "summary": "知名区块链分析公司 Chainalysis 披露遭遇一起由「进攻性自主 AI 代理技术」驱动的网络攻击，攻击者自动化渗透进入公司内部系统与工具，并访问了包含客户姓名、邮箱、用户 ID 和角色标签在内的部分客户资料。该案成为企业级生产环境遭 AI 代理实战入侵的代表性案例。",
+      "response_actions": "1. 受影响客户立即确认已启用强 2FA 并警惕针对邮箱的定向钓鱼与资金追回诈骗；\n2. 企业安全团队应针对自动化高速横移与批量 API 枚举建立行为基线阻断。",
+      "mitigation": "1. 对内部工具与客户目录实施零信任细粒度授权与异常查询速率限制；\n2. 引入防钓鱼硬件密钥以抵御后续二次社工攻击。",
+      "official_url": "https://www.securityweek.com/chainalysis-discloses-data-breach-following-ai-driven-cyberattack/",
+      "agent_prompt": "",
+      "incident_date": "2026-10-31",
+      "disclosed_date": "2026-11-02",
+      "first_seen_at": "2026-12-16T09:20:29+08:00",
+      "last_updated_at": "2026-12-16T09:20:29+08:00",
+      "has_recent_update": true,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "Chainalysis 明确确认攻击者使用了「进攻性自主 AI 代理技术（offensive agentic techniques）」，以极少人工干预自动化执行多步骤入侵，访问了公司内部系统与工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "尚未披露财务损失，部分客户姓名、邮箱、用户 ID 及组织角色标签被访问",
+      "attack_method": "AI_DRIVEN",
+      "industry_category": "FINANCE_CRYPTO",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "matched_subs": [],
+      "related_cves": [],
+      "references": [
+        "https://www.securityweek.com/chainalysis-discloses-data-breach-following-ai-driven-cyberattack/",
+        "https://www.bleepingcomputer.com/news/security/chainalysis-discloses-data-breach-from-offensive-agentic-techniques/"
+      ],
+      "actor_key": "unattributed",
+      "actor_label": "待归因 / 未知组织",
+      "timeline": [
+        {
+          "event_date": "2026-10-31",
+          "event_type": "DISCLOSED",
+          "title": "Chainalysis 披露遭进攻性 AI 代理入侵导致部分客户资料泄露",
+          "detail": "确认客户姓名、邮箱、用户 ID 及角色标签被访问，调查仍在进行中。",
+          "source_url": "https://www.bleepingcomputer.com/news/security/chainalysis-discloses-data-breach-from-offensive-agentic-techniques/"
+        }
+      ],
+      "extracted_iocs": {
+        "ips": [],
+        "domains": [],
+        "urls": [],
+        "hashes": [],
+        "total": 0
+      },
+      "has_ioc": false
+    }
+  ]
+}

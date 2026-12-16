@@ -1,0 +1,16 @@
+🚨 *全球安全事件情报日报 (2026-12-16)*
+新增事件: 12 | 进展更新: 0
+
+*🆕 新增收录*
+• `INC-20261214-NEMESIIS-USGOV` (CRITICAL | 0-Day攻击活动 / 组织:Weaxor / 疑似使用 Artex 的攻击者 / 漏洞:CVE-2026-145705 / 使用AI) Microsoft .NET NemesIIS 漏洞遭 AI 驱动规模化利用，逾 80 台美国政府服务器沦陷
+• `INC-20261214-SHAI-HULUD-AI` (HIGH | 供应链攻击 / 组织:Shai-Hulud / 使用AI / 供应链波及) Shai-Hulud 变种「AI Hulud」供应链蠕虫投毒 AI 编程代理配置，波及逾 400 个 GitHub 仓库
+• `INC-20261214-AKIRA-TAKEDOWN` (CRITICAL | 勒索攻击 / 组织:Akira / 特大资损) 多国联合执法行动「Dystopia」摧毁 Akira 勒索组织 300+ 服务器并查扣 300 万欧元
+• `INC-20261211-RYANAIR-APEXX` (HIGH | 数据泄露 / 供应链波及) Ryanair 第三方支付服务商 APEXX 发生数据泄露，约 50 万名乘客信息受影响
+• `INC-20261211-CZECH-INTERIOR` (HIGH | DDoS/中断) 捷克内政部遭遇高强度网络攻击，被迫紧急断网下线 IT 系统以防数据窃取
+• `INC-20261203-FOXCONN-WHITEARMOR` (HIGH | 勒索攻击 / 组织:WhiteArmor / 特大资损) 富士康确认部分服务器遭入侵，WhiteArmor 勒索组织索要 1,500 万美元赎金
+• `INC-20261202-PCLOUD-PASS` (HIGH | 数据泄露) pCloud 确认密码管理器 pCloud Pass 遭入侵，加密密码库副本与邮箱被访问
+• `INC-20261127-SAP-GITHUB` (HIGH | 云与身份劫持 / 供应链波及) SAP 确认检测到 GitHub 异常入侵活动，攻击者疑用被盗员工令牌复制并篡改源代码
+• `INC-20261126-MICOLLAB-AI-0DAY` (CRITICAL | 0-Day攻击活动 / 漏洞:CVE-2026-133323,CVE-2026-133303 / 疑似AI) Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库
+• `INC-20261126-DANFOSS-IRGC` (CRITICAL | APT/间谍 / 组织:Shahid Kaveh / 漏洞:CVE-2023-25915,CVE-2023-25914) 伊朗 IRGC 关联组织 Shahid Kaveh 疑利用 Danfoss 冷链控制器漏洞攻击欧洲连锁超市
+• `INC-20261112-BINANCE-TRADER` (CRITICAL | 金融/加密窃取 / 组织:TraderTraitor / 使用AI / 特大资损) 朝鲜组织 TraderTraitor 借篡改 AI 编程工具实施 60 亿美元 Binance 加密资产窃取案（FBI 追回 12 亿）
+• `INC-20261102-CHAINALYSIS-AGENTIC` (HIGH | 数据泄露 / 使用AI) Chainalysis 披露遭「进攻性 AI 代理技术」网络攻击并导致客户信息泄露

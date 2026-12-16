@@ -1,0 +1,932 @@
+#!/usr/bin/env python3
+"""SQLite storage and progress-diff engine for incident-tracker."""
+
+import json
+import re
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / "data" / "incidents.db"
+WATCHLIST_PATH = BASE_DIR / "config" / "watchlist.json"
+
+_CIRCLED_NUM_RE = re.compile(r"[\u2460-\u2473]")
+
+SEVERITY_RANK = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
+
+LOSS_LEVEL_RANK = {
+    "CATASTROPHIC": 4,
+    "MAJOR": 3,
+    "MODERATE": 2,
+    "MINOR": 1,
+    "NONE_OR_UNKNOWN": 0,
+}
+
+VALID_INCIDENT_TYPES = {
+    "RANSOMWARE",
+    "DATA_BREACH",
+    "SUPPLY_CHAIN",
+    "APT_ESPIONAGE",
+    "ZERO_DAY_CAMPAIGN",
+    "CLOUD_IDENTITY",
+    "DDOS_OUTAGE",
+    "CRYPTO_HEIST",
+    "OTHER",
+}
+
+VALID_ATTACK_METHODS = {
+    "VULN_EXPLOIT",
+    "PHISHING_SOCIAL",
+    "CREDENTIAL_ABUSE",
+    "SUPPLY_CHAIN",
+    "MISCONFIG",
+    "MALWARE_LOADER",
+    "DDOS_FLOOD",
+    "INSIDER_ABUSE",
+    "AI_DRIVEN",
+    "UNKNOWN",
+}
+
+VALID_AI_STATES = {"CONFIRMED", "SUSPECTED", "NONE"}
+
+VALID_INDUSTRY_CATEGORIES = {
+    "GOVERNMENT",
+    "FINANCE_CRYPTO",
+    "TECH_CLOUD",
+    "MANUFACTURING",
+    "HEALTHCARE",
+    "ENERGY_UTILITIES",
+    "TELECOM_ISP",
+    "RETAIL_COMMERCE",
+    "TRANSPORT_AVIATION",
+    "EDUCATION",
+    "CRITICAL_INFRA",
+    "CROSS_INDUSTRY",
+    "OTHER",
+}
+
+INDUSTRY_CATEGORY_HINTS = [
+    ("CROSS_INDUSTRY", ("跨行业", "多行业", "cross-industry", "multiple sectors", "various industries")),
+    ("GOVERNMENT", ("政府", "政务", "公共部门", "内政部", "联邦", "国防", "军队", "government", "federal", "ministry", "municipality", "public sector")),
+    ("FINANCE_CRYPTO", ("金融", "银行", "保险", "支付", "加密", "区块链", "交易所", "证券", "finance", "bank", "fintech", "payment", "crypto", "blockchain", "exchange", "insurance")),
+    ("HEALTHCARE", ("医疗", "医院", "医药", "健康", "诊所", "healthcare", "hospital", "medical", "pharma", "clinic")),
+    ("ENERGY_UTILITIES", ("能源", "电力", "石油", "天然气", "水务", "公用事业", "energy", "oil", "gas", "power", "utility", "water")),
+    ("TRANSPORT_AVIATION", ("航空", "航司", "交通", "物流", "航运", "铁路", "港口", "aviation", "airline", "transport", "logistics", "shipping", "rail")),
+    ("RETAIL_COMMERCE", ("零售", "超市", "电商", "消费", "商超", "retail", "supermarket", "e-commerce", "ecommerce", "store")),
+    ("MANUFACTURING", ("制造", "工厂", "电子制造", "汽车", "半导体", "工业", "manufacturing", "factory", "automotive", "semiconductor", "industrial")),
+    ("TELECOM_ISP", ("电信", "运营商", "通信", "宽带", "telecom", "isp", "carrier", "telecommunications")),
+    ("EDUCATION", ("教育", "高校", "大学", "学校", "科研", "education", "university", "school", "college", "research")),
+    ("CRITICAL_INFRA", ("关键基础设施", "工控", "ics", "scada", "ot", "critical infrastructure")),
+    ("TECH_CLOUD", ("软件", "开源", "云服务", "密码管理", "科技", "互联网", "saas", "开发者", "供应链", "tech", "software", "cloud", "saas", "developer", "github", "it ")),
+]
+
+COUNTRY_HINTS = [
+    ("US", ("美国", "北美（美国", "united states", "u.s.", "us government", "federal", "american")),
+    ("CA", ("加拿大", "canada", "canadian")),
+    ("GB", ("英国", "united kingdom", "u.k.", "britain", "british")),
+    ("DE", ("德国", "germany", "german")),
+    ("FR", ("法国", "france", "french")),
+    ("IE", ("爱尔兰", "ireland", "irish")),
+    ("CZ", ("捷克", "czech", "czechia")),
+    ("CH", ("瑞士", "switzerland", "swiss")),
+    ("NL", ("荷兰", "netherlands", "dutch")),
+    ("ES", ("西班牙", "spain", "spanish")),
+    ("IT", ("意大利", "italy", "italian")),
+    ("PL", ("波兰", "poland", "polish")),
+    ("RO", ("罗马尼亚", "romania", "romanian")),
+    ("SE", ("瑞典", "sweden", "swedish")),
+    ("NO", ("挪威", "norway", "norwegian")),
+    ("FI", ("芬兰", "finland", "finnish")),
+    ("UA", ("乌克兰", "ukraine", "ukrainian")),
+    ("RU", ("俄罗斯", "russia", "russian")),
+    ("CN", ("中国大陆", "中国（", "china", "chinese")),
+    ("TW", ("台湾", "富士康", "foxconn", "taiwan", "taiwanese")),
+    ("JP", ("日本", "japan", "japanese")),
+    ("KR", ("韩国", "south korea", "korean")),
+    ("IN", ("印度", "india", "indian")),
+    ("SG", ("新加坡", "singapore")),
+    ("AU", ("澳大利亚", "澳洲", "australia", "australian")),
+    ("NZ", ("新西兰", "new zealand")),
+    ("BR", ("巴西", "brazil", "brazilian")),
+    ("MX", ("墨西哥", "mexico", "mexican")),
+    ("IL", ("以色列", "israel", "israeli")),
+    ("AE", ("阿联酋", "uae", "dubai")),
+    ("SA", ("沙特", "saudi")),
+    ("ZA", ("南非", "south africa")),
+]
+
+REGION_GROUP_HINTS = [
+    ("NORTH_AMERICA", ("北美", "美国", "加拿大", "north america", "united states", "canada")),
+    ("EUROPE", ("欧洲", "欧美", "欧盟", "英国", "德国", "法国", "瑞士", "爱尔兰", "捷克", "荷兰", "europe", "eu")),
+    ("APAC", ("亚太", "亚洲", "中国", "台湾", "日本", "韩国", "印度", "新加坡", "澳大利亚", "apac", "asia")),
+    ("LATAM", ("拉美", "南美", "巴西", "墨西哥", "latin america", "south america")),
+    ("MEA", ("中东", "非洲", "以色列", "阿联酋", "沙特", "南非", "middle east", "africa")),
+]
+
+VALID_STATUSES = {
+    "ONGOING",
+    "INVESTIGATING",
+    "CONTAINED",
+    "RESOLVED",
+    "DISPUTED",
+}
+
+
+def normalize_numbered_list(text: str) -> str:
+    """Normalize inline or circled numbered lists into newline-separated `1. ` lines."""
+    s = str(text or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not s:
+        return ""
+
+    def _replace_circled(m):
+        num = ord(m.group(0)) - 0x2460 + 1
+        return f"\n{num}. "
+
+    s = _CIRCLED_NUM_RE.sub(_replace_circled, s)
+
+    has_alt_list = bool(
+        re.search(
+            r"(?:^|[\s：:；;。])(?:[（(]1[）)]|1[)、])[ \t]*[\u4e00-\u9fffA-Za-z<\[]",
+            s,
+        )
+    )
+    s = re.sub(
+        r"(?m)^[ \t]*(?:[（(](\d{1,2})[）)]|(\d{1,2})[)、])[ \t]*(?=[\u4e00-\u9fffA-Za-z<\[]|\S)",
+        lambda m: f"{m.group(1) or m.group(2)}. ",
+        s,
+    )
+    s = re.sub(
+        r"([：:;；。])[ \t]*(?:[（(](\d{1,2})[）)]|(\d{1,2})[)、])[ \t]*(?=[\u4e00-\u9fffA-Za-z<\[])",
+        lambda m: f"{m.group(1)}\n{m.group(2) or m.group(3)}. ",
+        s,
+    )
+
+    s = re.sub(
+        r"([：:])[ \t]*(?=1\.(?!\d)(?:[ \t]+|(?=[\u4e00-\u9fffA-Za-z])))",
+        r"\1\n",
+        s,
+    )
+    s = re.sub(
+        r"([；;。])[ \t]*(?=(?:\d{1,2})\.(?!\d)(?:[ \t]+|(?=[\u4e00-\u9fffA-Za-z])))",
+        r"\1\n",
+        s,
+    )
+    if re.search(r"(?:^|[\s：:；;。])1\.(?!\d)", s):
+        s = re.sub(
+            r"([^\n\d])[ \t]+(?=(?:[2-9]|1\d|20)\.(?!\d)(?:[ \t]+|(?=[\u4e00-\u9fffA-Za-z])))",
+            r"\1\n",
+            s,
+        )
+    if has_alt_list:
+        s = re.sub(
+            r"([^\n\d])[ \t]+(?=(?:[（(](?:[2-9]|1\d|20)[）)]|(?:[2-9]|1\d|20)[)、])[ \t]*[\u4e00-\u9fffA-Za-z<\[])",
+            r"\1\n",
+            s,
+        )
+        s = re.sub(
+            r"(?m)^[ \t]*(?:[（(](\d{1,2})[）)]|(\d{1,2})[)、])[ \t]*",
+            lambda m: f"{m.group(1) or m.group(2)}. ",
+            s,
+        )
+
+    lines = []
+    for raw_line in s.split("\n"):
+        line = raw_line.strip()
+        if not line:
+            continue
+        line = re.sub(r"^(\d{1,2})\.(?!\d)[ \t]*", r"\1. ", line)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS incidents (
+    incident_id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    victim TEXT DEFAULT '',
+    industry TEXT DEFAULT '',
+    industry_category TEXT DEFAULT 'OTHER',
+    region TEXT DEFAULT '',
+    country_codes TEXT DEFAULT '[]',
+    region_group TEXT DEFAULT 'GLOBAL',
+    incident_type TEXT DEFAULT 'OTHER',
+    threat_actor TEXT DEFAULT '',
+    severity TEXT DEFAULT 'HIGH',
+    status TEXT DEFAULT 'ONGOING',
+    is_active_threat INTEGER DEFAULT 0,
+    data_leaked INTEGER DEFAULT 0,
+    ransom_demanded INTEGER DEFAULT 0,
+    supply_chain_impact INTEGER DEFAULT 0,
+    ai_used TEXT DEFAULT 'NONE',
+    ai_usage_detail TEXT DEFAULT '',
+    loss_level TEXT DEFAULT 'NONE_OR_UNKNOWN',
+    loss_estimate TEXT DEFAULT '',
+    matched_subs TEXT DEFAULT '[]',
+    related_cves TEXT DEFAULT '[]',
+    attack_method TEXT DEFAULT 'UNKNOWN',
+    attack_vector TEXT DEFAULT '',
+    mitre_ttps TEXT DEFAULT '',
+    impact_scope TEXT DEFAULT '',
+    iocs TEXT DEFAULT '',
+    detection_and_hunting TEXT DEFAULT '',
+    summary TEXT DEFAULT '',
+    response_actions TEXT DEFAULT '',
+    mitigation TEXT DEFAULT '',
+    official_url TEXT DEFAULT '',
+    agent_prompt TEXT DEFAULT '',
+    references_json TEXT DEFAULT '[]',
+    incident_date TEXT DEFAULT '',
+    disclosed_date TEXT DEFAULT '',
+    first_seen_at TEXT NOT NULL,
+    last_updated_at TEXT NOT NULL,
+    has_recent_update INTEGER DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS timeline (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id TEXT NOT NULL,
+    event_date TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    title TEXT NOT NULL,
+    detail TEXT DEFAULT '',
+    source_url TEXT DEFAULT '',
+    created_at TEXT NOT NULL,
+    UNIQUE(incident_id, event_date, event_type, title)
+);
+
+CREATE TABLE IF NOT EXISTS daily_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_at TEXT NOT NULL,
+    source TEXT NOT NULL,
+    total_processed INTEGER DEFAULT 0,
+    new_count INTEGER DEFAULT 0,
+    updated_count INTEGER DEFAULT 0,
+    notes TEXT DEFAULT ''
+);
+"""
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def get_conn() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA_SQL)
+    cols = {row["name"] for row in conn.execute("PRAGMA table_info(incidents)")}
+    migrations = [
+        ("ai_used", "TEXT DEFAULT 'NONE'"),
+        ("ai_usage_detail", "TEXT DEFAULT ''"),
+        ("loss_level", "TEXT DEFAULT 'NONE_OR_UNKNOWN'"),
+        ("loss_estimate", "TEXT DEFAULT ''"),
+        ("attack_method", "TEXT DEFAULT 'UNKNOWN'"),
+        ("industry_category", "TEXT DEFAULT 'OTHER'"),
+        ("country_codes", "TEXT DEFAULT '[]'"),
+        ("region_group", "TEXT DEFAULT 'GLOBAL'"),
+    ]
+    for col_name, col_def in migrations:
+        if col_name not in cols:
+            conn.execute(f"ALTER TABLE incidents ADD COLUMN {col_name} {col_def}")
+            conn.commit()
+    to_backfill = conn.execute(
+        "SELECT incident_id, industry, victim, title, summary FROM incidents WHERE industry_category IS NULL OR industry_category = '' OR industry_category = 'OTHER'"
+    ).fetchall()
+    updated_backfill = False
+    for r in to_backfill:
+        inferred = infer_industry_category(r["industry"], r["victim"], r["title"], r["summary"])
+        if inferred != "OTHER":
+            conn.execute(
+                "UPDATE incidents SET industry_category = ? WHERE incident_id = ?",
+                (inferred, r["incident_id"]),
+            )
+            updated_backfill = True
+    if updated_backfill:
+        conn.commit()
+    geo_backfill = conn.execute(
+        "SELECT incident_id, region, victim, title, summary FROM incidents WHERE country_codes IS NULL OR country_codes = '' OR country_codes = '[]'"
+    ).fetchall()
+    updated_geo = False
+    for r in geo_backfill:
+        codes, rgroup = infer_geo_tags(r["region"], r["victim"], r["title"], r["summary"])
+        conn.execute(
+            "UPDATE incidents SET country_codes = ?, region_group = ? WHERE incident_id = ?",
+            (json.dumps(codes, ensure_ascii=False), rgroup, r["incident_id"]),
+        )
+        updated_geo = True
+    if updated_geo:
+        conn.commit()
+    return conn
+
+
+def load_watchlist() -> dict:
+    with open(WATCHLIST_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def normalize_severity(sev: str | None, fallback: str = "HIGH") -> str:
+    s = str(sev or "").strip().upper()
+    return s if s in SEVERITY_RANK else fallback
+
+
+def normalize_incident_type(itype: str | None) -> str:
+    s = str(itype or "").strip().upper()
+    return s if s in VALID_INCIDENT_TYPES else "OTHER"
+
+
+def normalize_attack_method(method: str | None) -> str:
+    s = str(method or "").strip().upper()
+    return s if s in VALID_ATTACK_METHODS else "UNKNOWN"
+
+
+def normalize_ai_used(val) -> str:
+    if isinstance(val, bool):
+        return "CONFIRMED" if val else "NONE"
+    s = str(val or "").strip().upper()
+    if s in VALID_AI_STATES:
+        return s
+    if s in ("TRUE", "YES", "1"):
+        return "CONFIRMED"
+    return "NONE"
+
+
+def normalize_loss_level(level: str | None) -> str:
+    s = str(level or "").strip().upper()
+    return s if s in LOSS_LEVEL_RANK else "NONE_OR_UNKNOWN"
+
+
+def infer_industry_category(industry: str = "", victim: str = "", title: str = "", summary: str = "") -> str:
+    primary = str(industry or "").strip().lower()
+    if primary:
+        for cat, kws in INDUSTRY_CATEGORY_HINTS:
+            if any(k in primary for k in kws):
+                return cat
+    fallback_text = " ".join([str(victim or ""), str(title or ""), str(summary or "")]).lower()
+    for cat, kws in INDUSTRY_CATEGORY_HINTS:
+        if cat == "CROSS_INDUSTRY":
+            continue
+        if any(k in fallback_text for k in kws):
+            return cat
+    return "OTHER"
+
+
+def normalize_industry_category(cat: str | None, industry: str = "", victim: str = "", title: str = "", summary: str = "") -> str:
+    s = str(cat or "").strip().upper()
+    if s in VALID_INDUSTRY_CATEGORIES and s != "OTHER":
+        return s
+    inferred = infer_industry_category(industry, victim, title, summary)
+    if inferred != "OTHER":
+        return inferred
+    return s if s in VALID_INDUSTRY_CATEGORIES else "OTHER"
+
+
+def infer_geo_tags(region: str = "", victim: str = "", title: str = "", summary: str = "") -> tuple[list[str], str]:
+    primary = f"{region or ''} {victim or ''}".lower()
+    codes: list[str] = []
+    for iso2, kws in COUNTRY_HINTS:
+        if any(k in primary for k in kws):
+            codes.append(iso2)
+    if any(k in primary for k in ("全球", "global", "worldwide", "多国")):
+        codes.append("GLOBAL")
+    if not codes:
+        fallback = f"{title or ''}".lower()
+        for iso2, kws in COUNTRY_HINTS:
+            if any(k in fallback for k in kws):
+                codes.append(iso2)
+    if not codes:
+        codes = ["GLOBAL"]
+    codes = list(dict.fromkeys(codes))
+
+    rgroup = "GLOBAL"
+    reg_low = str(region or "").lower()
+    if reg_low.startswith("全球") or reg_low == "global":
+        rgroup = "GLOBAL"
+    else:
+        for grp, kws in REGION_GROUP_HINTS:
+            if any(k in reg_low for k in kws):
+                rgroup = grp
+                break
+        if rgroup == "GLOBAL" and codes != ["GLOBAL"]:
+            for grp, kws in REGION_GROUP_HINTS:
+                if any(k in primary for k in kws):
+                    rgroup = grp
+                    break
+    return codes, rgroup
+
+
+def normalize_status(status: str | None) -> str:
+    s = str(status or "").strip().upper()
+    return s if s in VALID_STATUSES else "ONGOING"
+
+
+def match_subscriptions(item: dict, watchlist: dict) -> list[str]:
+    haystack = " ".join([
+        str(item.get("incident_id", "")),
+        str(item.get("title", "")),
+        str(item.get("victim", "")),
+        str(item.get("industry", "")),
+        str(item.get("region", "")),
+        str(item.get("threat_actor", "")),
+        str(item.get("incident_type", "")),
+        str(item.get("attack_method", "")),
+        str(item.get("attack_vector", "")),
+        str(item.get("ai_usage_detail", "")),
+        str(item.get("loss_estimate", "")),
+        str(item.get("summary", "")),
+        str(item.get("impact_scope", "")),
+        " ".join(item.get("related_cves") or []),
+    ]).lower()
+
+    item_sev = normalize_severity(item.get("severity"), "MEDIUM")
+    default_min = normalize_severity(
+        watchlist.get("settings", {}).get("default_min_severity"), "LOW"
+    )
+    matched = []
+    for sub in watchlist.get("subscriptions", []):
+        kws = sub.get("keywords", [])
+        if any(str(kw).lower() in haystack for kw in kws):
+            min_sev = normalize_severity(sub.get("min_severity"), default_min)
+            if SEVERITY_RANK.get(item_sev, 0) >= SEVERITY_RANK.get(min_sev, 0):
+                matched.append(sub["id"])
+    return matched
+
+
+def _keep_zh_or_new(new_val, old_val) -> str:
+    new_s = (new_val or "").strip()
+    old_s = (old_val or "").strip()
+    if not new_s:
+        return old_s
+    if (
+        old_s
+        and any("\u4e00" <= ch <= "\u9fff" for ch in old_s)
+        and not any("\u4e00" <= ch <= "\u9fff" for ch in new_s)
+    ):
+        return old_s
+    return new_s
+
+
+def upsert_incident(
+    conn: sqlite3.Connection, item: dict, watchlist: dict
+) -> tuple[str, list[str]]:
+    """
+    Insert or update a security incident record and automatically detect progress diffs.
+    Returns (action, changes) where action is 'new' | 'updated' | 'unchanged' | 'skipped'.
+    """
+    incident_id = (item.get("incident_id") or item.get("id") or "").strip().upper()
+    if not incident_id:
+        return "skipped", []
+
+    matched = item.get("matched_subs") or match_subscriptions(item, watchlist)
+    settings = watchlist.get("settings", {})
+    severity = normalize_severity(item.get("severity"), "HIGH")
+    incident_type = normalize_incident_type(item.get("incident_type"))
+    attack_method = normalize_attack_method(item.get("attack_method"))
+    ai_used = normalize_ai_used(item.get("ai_used"))
+    loss_level = normalize_loss_level(item.get("loss_level"))
+    industry_category = normalize_industry_category(
+        item.get("industry_category"),
+        item.get("industry", ""),
+        item.get("victim", ""),
+        item.get("title", ""),
+        item.get("summary", ""),
+    )
+    raw_codes = [str(c).strip().upper() for c in (item.get("country_codes") or []) if str(c).strip()]
+    inf_codes, inf_rgroup = infer_geo_tags(
+        item.get("region", ""), item.get("victim", ""), item.get("title", ""), item.get("summary", "")
+    )
+    country_codes = raw_codes or inf_codes
+    region_group = str(item.get("region_group") or "").strip().upper() or inf_rgroup
+    status = normalize_status(item.get("status"))
+
+    is_active_threat = 1 if item.get("is_active_threat") else 0
+    data_leaked = 1 if item.get("data_leaked") else 0
+    ransom_demanded = 1 if item.get("ransom_demanded") else 0
+    supply_chain_impact = 1 if (item.get("supply_chain_impact") or incident_type == "SUPPLY_CHAIN") else 0
+
+    include = bool(
+        settings.get("always_include_all_global", True)
+        or matched
+        or item.get("force_include")
+    )
+    if settings.get("always_include_critical", True) and severity == "CRITICAL":
+        include = True
+    if settings.get("always_include_supply_chain", True) and supply_chain_impact:
+        include = True
+    if settings.get("always_include_zero_day_campaign", True) and incident_type == "ZERO_DAY_CAMPAIGN":
+        include = True
+    if settings.get("always_include_ransomware_major", True) and incident_type == "RANSOMWARE" and severity in ("CRITICAL", "HIGH"):
+        include = True
+    if settings.get("always_include_ai_incidents", True) and ai_used != "NONE":
+        include = True
+
+    if not include:
+        return "skipped", []
+
+    ts = now_iso()
+    today = ts[:10]
+    cur = conn.execute("SELECT * FROM incidents WHERE incident_id = ?", (incident_id,))
+    existing = cur.fetchone()
+
+    refs = list(dict.fromkeys(r for r in (item.get("references") or []) if r))
+    related_cves = list(dict.fromkeys(str(c).strip().upper() for c in (item.get("related_cves") or []) if str(c).strip()))
+    if attack_method == "UNKNOWN" and related_cves:
+        attack_method = "VULN_EXPLOIT"
+    changes: list[str] = []
+
+    if existing is None:
+        conn.execute(
+            """
+            INSERT INTO incidents (
+                incident_id, title, victim, industry, industry_category, region, country_codes, region_group, incident_type, threat_actor,
+                severity, status, is_active_threat, data_leaked, ransom_demanded, supply_chain_impact,
+                ai_used, ai_usage_detail, loss_level, loss_estimate,
+                matched_subs, related_cves, attack_method, attack_vector, mitre_ttps, impact_scope,
+                iocs, detection_and_hunting, summary, response_actions, mitigation,
+                official_url, agent_prompt, references_json, incident_date, disclosed_date,
+                first_seen_at, last_updated_at, has_recent_update
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+            """,
+            (
+                incident_id,
+                item.get("title", incident_id),
+                item.get("victim", ""),
+                item.get("industry", ""),
+                industry_category,
+                item.get("region", ""),
+                json.dumps(country_codes, ensure_ascii=False),
+                region_group,
+                incident_type,
+                item.get("threat_actor", ""),
+                severity,
+                status,
+                is_active_threat,
+                data_leaked,
+                ransom_demanded,
+                supply_chain_impact,
+                ai_used,
+                item.get("ai_usage_detail", ""),
+                loss_level,
+                item.get("loss_estimate", ""),
+                json.dumps(matched, ensure_ascii=False),
+                json.dumps(related_cves, ensure_ascii=False),
+                attack_method,
+                item.get("attack_vector", ""),
+                item.get("mitre_ttps", ""),
+                normalize_numbered_list(item.get("impact_scope", "")),
+                normalize_numbered_list(item.get("iocs", "")),
+                normalize_numbered_list(item.get("detection_and_hunting", "")),
+                item.get("summary", ""),
+                normalize_numbered_list(item.get("response_actions", "")),
+                normalize_numbered_list(item.get("mitigation", "")),
+                item.get("official_url", ""),
+                item.get("agent_prompt", ""),
+                json.dumps(refs, ensure_ascii=False),
+                item.get("incident_date", ""),
+                item.get("disclosed_date", today),
+                ts,
+                ts,
+            ),
+        )
+        provided_events = item.get("timeline", [])
+        if provided_events:
+            for ev in provided_events:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        incident_id,
+                        ev.get("event_date", today),
+                        ev.get("event_type", "UPDATE"),
+                        ev.get("title", "收录事件"),
+                        ev.get("detail", ""),
+                        ev.get("source_url", refs[0] if refs else ""),
+                        ts,
+                    ),
+                )
+        else:
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    incident_id,
+                    item.get("disclosed_date") or today,
+                    "DISCLOSED",
+                    "首次收录安全事件",
+                    (item.get("summary") or "")[:240],
+                    refs[0] if refs else item.get("official_url", ""),
+                    ts,
+                ),
+            )
+        changes.append("首次收录")
+        return "new", changes
+
+    # Diff existing record
+    old_refs = json.loads(existing["references_json"] or "[]")
+    merged_refs = list(dict.fromkeys(old_refs + refs))
+    old_subs = json.loads(existing["matched_subs"] or "[]")
+    merged_subs = list(dict.fromkeys(old_subs + matched))
+    old_cves = json.loads(existing["related_cves"] or "[]")
+    merged_cves = list(dict.fromkeys(old_cves + related_cves))
+    added_cves = [c for c in related_cves if c not in old_cves]
+
+    new_actor = (item.get("threat_actor") or "").strip()
+    old_actor = (existing["threat_actor"] or "").strip()
+    if new_actor and new_actor.lower() not in ("unknown", "未知", "待归因") and old_actor.lower() in ("", "unknown", "未知", "待归因"):
+        changes.append(f"黑客组织归因确认: {new_actor}")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "ATTRIBUTION", f"确认归因黑客组织：{new_actor}", "", refs[0] if refs else "", ts),
+        )
+
+    if added_cves:
+        changes.append(f"新增利用漏洞: {', '.join(added_cves)}")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "VULN_LINKED", f"确认利用漏洞：{', '.join(added_cves)}", "", refs[0] if refs else "", ts),
+        )
+
+    old_ai = normalize_ai_used(existing["ai_used"])
+    ai_rank = {"NONE": 0, "SUSPECTED": 1, "CONFIRMED": 2}
+    final_ai = ai_used if ai_rank[ai_used] > ai_rank[old_ai] else old_ai
+    if ai_rank[ai_used] > ai_rank[old_ai]:
+        ai_label = "确认使用 AI 技术" if ai_used == "CONFIRMED" else "疑似使用 AI 技术"
+        changes.append(ai_label)
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "AI_CONFIRMED", ai_label, item.get("ai_usage_detail", ""), refs[0] if refs else "", ts),
+        )
+
+    old_loss = normalize_loss_level(existing["loss_level"])
+    final_loss = loss_level if LOSS_LEVEL_RANK[loss_level] > LOSS_LEVEL_RANK[old_loss] else old_loss
+    if LOSS_LEVEL_RANK[loss_level] > LOSS_LEVEL_RANK[old_loss]:
+        changes.append(f"资损级别上调: {old_loss} → {loss_level}")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "LOSS_UPDATED", f"资损级别更新为 {loss_level}", item.get("loss_estimate", ""), refs[0] if refs else "", ts),
+        )
+
+    if data_leaked and not existing["data_leaked"]:
+        changes.append("确认存在数据泄露")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "DATA_LEAK", "确认发生数据窃取/泄露", "", refs[0] if refs else "", ts),
+        )
+
+    if ransom_demanded and not existing["ransom_demanded"]:
+        changes.append("确认涉及勒索敲诈")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "RANSOM_CLAIM", "勒索组织认领或提出赎金要求", "", refs[0] if refs else "", ts),
+        )
+
+    if status != existing["status"]:
+        changes.append(f"状态变更: {existing['status']} → {status}")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "STATUS_CHANGE", f"事态状态更新为 {status}", f"由 {existing['status']} 变更为 {status}", refs[0] if refs else "", ts),
+        )
+
+    if SEVERITY_RANK.get(severity, 0) > SEVERITY_RANK.get(existing["severity"], 0):
+        changes.append(f"严重度升级: {existing['severity']} → {severity}")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "UPDATE", f"严重度上调 ({existing['severity']} → {severity})", "", refs[0] if refs else "", ts),
+        )
+    final_severity = (
+        severity
+        if SEVERITY_RANK.get(severity, 0) >= SEVERITY_RANK.get(existing["severity"], 0)
+        else existing["severity"]
+    )
+
+    if (item.get("iocs") or "").strip() and not (existing["iocs"] or "").strip():
+        changes.append("新增公开 IOC 失陷指标")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "IOC_PUBLISHED", "披露关联 IOC 失陷指标", "", refs[0] if refs else "", ts),
+        )
+
+    for ev in item.get("timeline", []):
+        cur_ev = conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                incident_id,
+                ev.get("event_date", today),
+                ev.get("event_type", "UPDATE"),
+                ev.get("title", "进展更新"),
+                ev.get("detail", ""),
+                ev.get("source_url", refs[0] if refs else ""),
+                ts,
+            ),
+        )
+        if cur_ev.rowcount > 0:
+            changes.append(ev.get("title", "进展更新"))
+
+    if changes:
+        conn.execute(
+            """
+            UPDATE incidents SET
+                title = ?,
+                victim = COALESCE(NULLIF(?, ''), victim),
+                industry = COALESCE(NULLIF(?, ''), industry),
+                industry_category = COALESCE(NULLIF(?, 'OTHER'), industry_category),
+                region = COALESCE(NULLIF(?, ''), region),
+                country_codes = ?,
+                region_group = ?,
+                incident_type = COALESCE(NULLIF(?, 'OTHER'), incident_type),
+                threat_actor = COALESCE(NULLIF(?, ''), threat_actor),
+                severity = ?,
+                status = ?,
+                is_active_threat = MAX(is_active_threat, ?),
+                data_leaked = MAX(data_leaked, ?),
+                ransom_demanded = MAX(ransom_demanded, ?),
+                supply_chain_impact = MAX(supply_chain_impact, ?),
+                ai_used = ?,
+                ai_usage_detail = ?,
+                loss_level = ?,
+                loss_estimate = ?,
+                matched_subs = ?,
+                related_cves = ?,
+                attack_method = COALESCE(NULLIF(?, 'UNKNOWN'), attack_method),
+                attack_vector = ?,
+                mitre_ttps = COALESCE(NULLIF(?, ''), mitre_ttps),
+                impact_scope = ?,
+                iocs = ?,
+                detection_and_hunting = ?,
+                summary = ?,
+                response_actions = ?,
+                mitigation = ?,
+                official_url = COALESCE(NULLIF(?, ''), official_url),
+                agent_prompt = ?,
+                references_json = ?,
+                incident_date = COALESCE(NULLIF(?, ''), incident_date),
+                disclosed_date = COALESCE(NULLIF(?, ''), disclosed_date),
+                last_updated_at = ?,
+                has_recent_update = 1
+            WHERE incident_id = ?
+            """,
+            (
+                _keep_zh_or_new(item.get("title", ""), existing["title"]),
+                item.get("victim", ""),
+                item.get("industry", ""),
+                industry_category,
+                item.get("region", ""),
+                json.dumps(country_codes, ensure_ascii=False),
+                region_group,
+                incident_type,
+                new_actor,
+                final_severity,
+                status,
+                is_active_threat,
+                data_leaked,
+                ransom_demanded,
+                supply_chain_impact,
+                final_ai,
+                _keep_zh_or_new(item.get("ai_usage_detail", ""), existing["ai_usage_detail"]),
+                final_loss,
+                _keep_zh_or_new(item.get("loss_estimate", ""), existing["loss_estimate"]),
+                json.dumps(merged_subs, ensure_ascii=False),
+                json.dumps(merged_cves, ensure_ascii=False),
+                attack_method,
+                _keep_zh_or_new(item.get("attack_vector", ""), existing["attack_vector"]),
+                item.get("mitre_ttps", ""),
+                normalize_numbered_list(_keep_zh_or_new(item.get("impact_scope", ""), existing["impact_scope"])),
+                normalize_numbered_list(_keep_zh_or_new(item.get("iocs", ""), existing["iocs"])),
+                normalize_numbered_list(_keep_zh_or_new(item.get("detection_and_hunting", ""), existing["detection_and_hunting"])),
+                _keep_zh_or_new(item.get("summary", ""), existing["summary"]),
+                normalize_numbered_list(_keep_zh_or_new(item.get("response_actions", ""), existing["response_actions"])),
+                normalize_numbered_list(_keep_zh_or_new(item.get("mitigation", ""), existing["mitigation"])),
+                item.get("official_url", ""),
+                _keep_zh_or_new(item.get("agent_prompt", ""), existing["agent_prompt"]),
+                json.dumps(merged_refs, ensure_ascii=False),
+                item.get("incident_date", ""),
+                item.get("disclosed_date", ""),
+                ts,
+                incident_id,
+            ),
+        )
+        return "updated", changes
+
+    return "unchanged", []
+
+
+_IOC_NOISE_HOSTS = {
+    "asp.net",
+    "vb.net",
+    "node.js",
+    "next.js",
+    "vue.js",
+    "react.js",
+    "example.com",
+    "example.org",
+    "example.net",
+    "example.invalid",
+    "example-c2.invalid",
+    "localhost.localdomain",
+}
+
+_IOC_VALID_TLDS = {
+    "com", "net", "org", "io", "info", "biz", "xyz", "top", "cc", "tv", "me", "co",
+    "ai", "dev", "app", "cloud", "site", "online", "shop", "club", "pro", "tech",
+    "icu", "vip", "store", "live", "space", "fun", "work", "click", "link", "pw",
+    "ru", "cn", "us", "uk", "de", "fr", "jp", "kr", "tw", "hk", "sg", "au", "ca",
+    "nl", "eu", "su", "tk", "ml", "ga", "cf", "gq", "to", "ly", "gg", "ws", "in",
+    "br", "it", "es", "pl", "cz", "ch", "se", "no", "fi", "dk", "be", "at", "il",
+    "ir", "ua", "gov", "edu", "mil", "onion", "arpa",
+}
+
+
+def _refang_iocs(text: str) -> str:
+    s = str(text or "")
+    s = re.sub(r"hxxps://", "https://", s, flags=re.I)
+    s = re.sub(r"hxxp://", "http://", s, flags=re.I)
+    s = s.replace("[:]", ":").replace("[.]", ".").replace("(.)", ".")
+    s = re.sub(r"\[dot\]|\(dot\)", ".", s, flags=re.I)
+    return s
+
+
+def extract_iocs(iocs_text: str) -> dict:
+    """Extract normalized, refanged technical IOCs (IP, domain, URL/path, hash) from prose."""
+    raw = str(iocs_text or "").strip()
+    if not raw:
+        return {"ips": [], "domains": [], "urls": [], "hashes": [], "total": 0}
+
+    has_defang = bool(re.search(r"\[\.\]|\(\.\)|hxxps?://|\[dot\]|\(dot\)", raw, re.I))
+    refanged = _refang_iocs(raw)
+
+    urls: list[str] = []
+    seen_urls: set[str] = set()
+    for m in re.finditer(r"(?:https?://[^\s，。；、\"'<>()（）\[\]]+|(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?/[^\s，。；、\"'<>()（）\[\]]+)", refanged, re.I):
+        u = m.group(0).rstrip(".,;:!?)]}，。；、")
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            urls.append(u)
+
+    hashes: list[str] = []
+    seen_hashes: set[str] = set()
+    for pattern in (r"\b[a-f0-9]{64}\b", r"\b[a-f0-9]{40}\b", r"\b[a-f0-9]{32}\b"):
+        for m in re.finditer(pattern, refanged, re.I):
+            h = m.group(0).lower()
+            if re.search(r"[0-9]", h) and re.search(r"[a-f]", h):
+                if not any(h in existing for existing in seen_hashes):
+                    seen_hashes.add(h)
+                    hashes.append(h)
+
+    ips: list[str] = []
+    seen_ips: set[str] = set()
+    for m in re.finditer(r"(?<![A-Za-z0-9.])(\d{1,3}(?:\.\d{1,3}){3})(?:/(\d{1,2}))?(?![0-9.])", refanged):
+        ip_str = m.group(1)
+        cidr = m.group(2)
+        octets = ip_str.split(".")
+        if not all(0 <= int(o) <= 255 for o in octets):
+            continue
+        if ip_str in ("0.0.0.0", "255.255.255.255") or ip_str.startswith("127."):
+            continue
+        if cidr is not None:
+            if not (0 <= int(cidr) <= 32):
+                continue
+            val = f"{ip_str}/{cidr}"
+        else:
+            val = ip_str
+        prefix_ctx = refanged[max(0, m.start() - 8) : m.start()].lower()
+        if not has_defang and re.search(r"(?:v|ver|version)\s*$", prefix_ctx):
+            continue
+        if val not in seen_ips:
+            seen_ips.add(val)
+            ips.append(val)
+
+    domains: list[str] = []
+    seen_domains: set[str] = set()
+    for m in re.finditer(r"\b([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+)\b", refanged, re.I):
+        raw_tok = m.group(1)
+        dom = raw_tok.lower()
+        if re.match(r"^(?:\d{1,3}\.){3}\d{1,3}$", dom):
+            continue
+        if dom in _IOC_NOISE_HOSTS or raw_tok.isupper():
+            continue
+        tld = dom.rsplit(".", 1)[-1]
+        if tld not in _IOC_VALID_TLDS:
+            if not (has_defang and f"{dom.rsplit('.', 1)[0]}[.]{tld}" in raw.lower()):
+                continue
+        if dom not in seen_domains:
+            seen_domains.add(dom)
+            domains.append(dom)
+
+    return {
+        "ips": ips,
+        "domains": domains,
+        "urls": urls,
+        "hashes": hashes,
+        "total": len(ips) + len(domains) + len(urls) + len(hashes),
+    }
+
+
+if __name__ == "__main__":
+    conn = get_conn()
+    conn.close()
+    print(f"Database initialized at {DB_PATH}")

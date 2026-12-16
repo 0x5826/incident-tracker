@@ -1,0 +1,85 @@
+{
+  "settings": {
+    "always_include_all_global": true,
+    "always_include_critical": true,
+    "always_include_supply_chain": true,
+    "always_include_zero_day_campaign": true,
+    "always_include_ransomware_major": true,
+    "always_include_ai_incidents": true,
+    "default_min_severity": "LOW",
+    "timezone": "America/Los_Angeles"
+  },
+  "feeds": [
+    {
+      "id": "bleepingcomputer",
+      "name": "BleepingComputer",
+      "type": "rss",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "thehackernews",
+      "name": "The Hacker News",
+      "type": "rss",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "securityweek",
+      "name": "SecurityWeek",
+      "type": "rss",
+      "url": "https://feeds.feedburner.com/securityweek",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "cisa-advisories",
+      "name": "CISA Advisories",
+      "type": "rss",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
+      "enabled": true,
+      "default_severity": "CRITICAL"
+    },
+    {
+      "id": "ransomware-live",
+      "name": "Ransomware.live",
+      "type": "json",
+      "url": "https://api.ransomware.live/v2/recentvictims",
+      "enabled": true,
+      "default_incident_type": "RANSOMWARE",
+      "default_severity": "HIGH",
+      "default_status": "DISPUTED",
+      "priority_sectors_only": true,
+      "max_items": 15
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "supply-chain-oss",
+      "name": "开源与供应链安全",
+      "category": "供应链",
+      "priority": "P0",
+      "min_severity": "MEDIUM",
+      "keywords": ["supply chain", "npm", "pypi", "github actions", "docker", "ci/cd", "供应链", "投毒"]
+    },
+    {
+      "id": "cloud-identity",
+      "name": "云服务与身份基础设施",
+      "category": "云与身份",
+      "priority": "P0",
+      "min_severity": "HIGH",
+      "keywords": ["aws", "azure", "gcp", "okta", "cloudflare", "entra", "sso", "oauth", "云服务", "凭证泄露"]
+    },
+    {
+      "id": "ai-powered-threats",
+      "name": "AI 驱动攻击与深度伪造",
+      "category": "AI 威胁",
+      "priority": "P0",
+      "min_severity": "LOW",
+      "keywords": ["deepfake", "ai-generated", "ai-powered", "llm", "voice cloning", "深度伪造", "人工智能", "大模型攻击"]
+    }
+  ],
+  "actor_aliases": {}
+}

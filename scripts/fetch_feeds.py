@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""
+Standalone multi-source live feed fetcher for global security incidents (stock Python 3 only).
+
+Reads enabled feed sources from `config/watchlist.json` (`feeds` array), supporting RSS 2.0 / Atom / JSON.
+Extracts candidate global security incidents, infers incident_type, attack_method, AI usage signals,
+financial loss level, and related CVEs, writes `data/raw/feeds_YYYY-MM-DD.json`, and invokes `ingest_intel.py`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import email.utils
+import hashlib
+import json
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+
+from db import BASE_DIR, LOSS_LEVEL_RANK, SEVERITY_RANK, infer_industry_category, load_watchlist, match_subscriptions
+from ingest_intel import ingest_file
+
+PRIORITY_SECTOR_CATEGORIES = {
+    "GOVERNMENT",
+    "FINANCE_CRYPTO",
+    "HEALTHCARE",
+    "ENERGY_UTILITIES",
+    "TELECOM_ISP",
+    "TRANSPORT_AVIATION",
+    "CRITICAL_INFRA",
+}
+
+RAW_DIR = BASE_DIR / "data" / "raw"
+
+CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+USD_RE = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|thousand|b|m|k)?\b", re.I)
+
+INCIDENT_SIGNAL_KEYWORDS = (
+    "ransomware", "breach", "data leak", "extortion", "cyberattack", "cyber attack",
+    "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "trojanized",
+    "apt", "espionage", "zero-day", "0-day", "hijack", "outage", "ddos", "heist",
+    "stolen", "exfiltrat", "intrusion", "campaign", "malware", "deepfake", "勒索",
+    "数据泄露", "入侵", "供应链", "投毒", "攻击活动", "瘫痪", "窃取", "安全事件",
+)
+
+TYPE_HINTS: list[tuple[str, tuple[str, ...]]] = [
+    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "投毒")),
+    ("RANSOMWARE", ("ransomware", "extortion", "lockbit", "cl0p", "clop", "blackcat", "akira", "play ransomware", "qilin", "勒索")),
+    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "exploited in the wild", "mass exploitation", "在野利用", "零日")),
+    ("APT_ESPIONAGE", ("apt", "espionage", "nation-state", "state-sponsored", "lazarus", "volt typhoon", "salt typhoon", "间谍")),
+    ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "云账户")),
+    ("CRYPTO_HEIST", ("crypto", "blockchain", "exchange hack", "wallet drain", "defi", "加密资产", "交易所被盗")),
+    ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "瘫痪", "服务中断")),
+    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "数据泄露", "拖库")),
+]
+
+ATTACK_METHOD_HINTS: list[tuple[str, tuple[str, ...]]] = [
+    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "malicious package", "trojanized", "dependency confusion", "供应链", "投毒")),
+    ("VULN_EXPLOIT", ("cve-", "zero-day", "0-day", "rce", "sql injection", "exploit", "漏洞利用", "远程代码执行")),
+    ("PHISHING_SOCIAL", ("phishing", "vishing", "smishing", "social engineering", "deepfake", "钓鱼", "社工", "深度伪造")),
+    ("CREDENTIAL_ABUSE", ("credential stuffing", "stolen credentials", "session hijack", "oauth token", "brute force", "凭证", "撞库", "会话劫持")),
+    ("MISCONFIG", ("misconfigured", "unprotected database", "open s3", "publicly exposed", "错误配置", "未授权访问")),
+    ("DDOS_FLOOD", ("ddos", "botnet flood", "distributed denial", "拒绝服务")),
+    ("INSIDER_ABUSE", ("insider", "rogue employee", "内部人员", "内鬼")),
+    ("MALWARE_LOADER", ("infostealer", "trojan", "loader", "backdoor", "rat ", "窃密木马", "后门")),
+]
+
+AI_CONFIRMED_HINTS = (
+    "deepfake", "voice cloning", "ai-generated", "ai-powered", "llm-generated",
+    "ai-assisted", "using ai", "used ai", "chatgpt", "claude", "ai agent",
+    "深度伪造", "ai 换脸", "ai 生成", "大模型辅助", "使用 ai",
+)
+
+
+def strip_html(text: str) -> str:
+    clean = HTML_TAG_RE.sub(" ", text or "")
+    return re.sub(r"\s+", " ", clean).strip()
+
+
+def _safe_http_url(url: str) -> str:
+    s = str(url or "").strip()
+    return s if re.match(r"^https?://", s, re.I) else ""
+
+
+def fetch_bytes(url: str, headers: dict | None = None, timeout: int = 30) -> bytes:
+    req_headers = {"User-Agent": "incident-tracker/1.1"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
+def parse_date_to_iso(raw: str) -> str:
+    s = (raw or "").strip()
+    if not s:
+        return datetime.now().strftime("%Y-%m-%d")
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if m:
+        return m.group(1)
+    try:
+        dt = email.utils.parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone().strftime("%Y-%m-%d")
+    except Exception:
+        return datetime.now().strftime("%Y-%m-%d")
+
+
+def infer_incident_type(text: str, fallback: str = "OTHER") -> str:
+    lower = text.lower()
+    for itype, kws in TYPE_HINTS:
+        if any(k in lower for k in kws):
+            return itype
+    return fallback
+
+
+def infer_attack_method(text: str, cves: list[str], ai_used: str) -> str:
+    lower = text.lower()
+    if cves:
+        return "VULN_EXPLOIT"
+    for method, kws in ATTACK_METHOD_HINTS:
+        if any(k in lower for k in kws):
+            return method
+    if ai_used != "NONE":
+        return "AI_DRIVEN"
+    return "UNKNOWN"
+
+
+def infer_ai_usage(text: str) -> tuple[str, str]:
+    lower = text.lower()
+    hits = [k for k in AI_CONFIRMED_HINTS if k in lower]
+    if hits:
+        return "CONFIRMED", f"报道提及 AI 相关攻击手段（关键词：{', '.join(hits[:4])}），待进一步人工复核细节。"
+    return "NONE", ""
+
+
+def infer_loss_level(text: str) -> tuple[str, str]:
+    max_usd = 0.0
+    best_raw = ""
+    for m in USD_RE.finditer(text):
+        num = float(m.group(1))
+        unit = (m.group(2) or "").lower()
+        mult = 1.0
+        if unit in ("billion", "b"):
+            mult = 1e9
+        elif unit in ("million", "m"):
+            mult = 1e6
+        elif unit in ("thousand", "k"):
+            mult = 1e3
+        val = num * mult
+        if val > max_usd:
+            max_usd = val
+            best_raw = m.group(0).strip()
+    if max_usd >= 10_000_000:
+        return "CATASTROPHIC", f"报道涉及金额约 {best_raw}（特大资损）"
+    if max_usd >= 1_000_000:
+        return "MAJOR", f"报道涉及金额约 {best_raw}（重大资损）"
+    if max_usd >= 100_000:
+        return "MODERATE", f"报道涉及金额约 {best_raw}（中等资损）"
+    if max_usd > 0:
+        return "MINOR", f"报道涉及金额约 {best_raw}（轻度资损）"
+    return "NONE_OR_UNKNOWN", ""
+
+
+def make_incident_id(pub_date: str, title: str, link: str) -> str:
+    day = pub_date.replace("-", "")[:8] or datetime.now().strftime("%Y%m%d")
+    digest = hashlib.sha1(f"{title.strip().lower()}|{link.strip()}".encode("utf-8")).hexdigest()[:6].upper()
+    return f"INC-{day}-{digest}"
+
+
+def is_incident_candidate(text: str) -> bool:
+    lower = text.lower()
+    return any(k in lower for k in INCIDENT_SIGNAL_KEYWORDS)
+
+
+def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> list[dict]:
+    items: list[dict] = []
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError as exc:
+        print(f"[WARN] XML parse failed for {feed_cfg.get('id')}: {exc}")
+        return items
+
+    entries = root.findall(".//item")
+    is_atom = False
+    if not entries:
+        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        is_atom = True
+
+    feed_name = feed_cfg.get("name") or feed_cfg.get("id") or "RSS"
+    default_type = feed_cfg.get("default_incident_type") or "OTHER"
+    default_sev = feed_cfg.get("default_severity") or "HIGH"
+
+    for node in entries:
+        if is_atom:
+            title = (node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
+            summary = strip_html(
+                node.findtext("{http://www.w3.org/2005/Atom}summary")
+                or node.findtext("{http://www.w3.org/2005/Atom}content")
+                or ""
+            )
+            pub_raw = (
+                node.findtext("{http://www.w3.org/2005/Atom}published")
+                or node.findtext("{http://www.w3.org/2005/Atom}updated")
+                or ""
+            )
+            link_el = node.find("{http://www.w3.org/2005/Atom}link")
+            link = _safe_http_url(link_el.attrib.get("href", "") if link_el is not None else "")
+        else:
+            title = (node.findtext("title") or "").strip()
+            summary = strip_html(node.findtext("description") or "")
+            pub_raw = node.findtext("pubDate") or node.findtext("dc:date") or ""
+            link = _safe_http_url(node.findtext("link") or "")
+
+        if not title:
+            continue
+        pub_date = parse_date_to_iso(pub_raw)
+        if pub_date < cutoff_date:
+            continue
+
+        blob = f"{title} {summary}"
+        if not is_incident_candidate(blob):
+            continue
+
+        itype = infer_incident_type(blob, fallback=default_type)
+        cves = sorted(set(c.upper() for c in CVE_RE.findall(blob)))
+        ai_used, ai_detail = infer_ai_usage(blob)
+        attack_method = infer_attack_method(blob, cves, ai_used)
+        loss_level, loss_est = infer_loss_level(blob)
+        lower_blob = blob.lower()
+        iid = make_incident_id(pub_date, title, link)
+
+        items.append({
+            "incident_id": iid,
+            "title": title,
+            "victim": "",
+            "industry": "",
+            "industry_category": infer_industry_category("", "", title, summary),
+            "region": "",
+            "incident_type": itype,
+            "threat_actor": "",
+            "severity": "CRITICAL" if loss_level == "CATASTROPHIC" else default_sev,
+            "status": "INVESTIGATING",
+            "is_active_threat": itype in ("SUPPLY_CHAIN", "ZERO_DAY_CAMPAIGN"),
+            "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露")),
+            "ransom_demanded": itype == "RANSOMWARE" or "ransom" in lower_blob or "勒索" in lower_blob,
+            "supply_chain_impact": itype == "SUPPLY_CHAIN",
+            "ai_used": ai_used,
+            "ai_usage_detail": ai_detail,
+            "loss_level": loss_level,
+            "loss_estimate": loss_est,
+            "attack_method": attack_method,
+            "related_cves": cves,
+            "summary": summary[:900],
+            "official_url": link,
+            "references": [link] if link else [],
+            "disclosed_date": pub_date,
+            "timeline": [
+                {
+                    "event_date": pub_date,
+                    "event_type": "DISCLOSED",
+                    "title": f"{feed_name} 公开披露安全事件",
+                    "detail": summary[:220],
+                    "source_url": link,
+                }
+            ],
+        })
+    return items
+
+
+def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlist: dict | None = None) -> list[dict]:
+    items: list[dict] = []
+    try:
+        data = json.loads(raw_bytes.decode("utf-8"))
+    except Exception as exc:
+        print(f"[WARN] JSON parse failed for {feed_cfg.get('id')}: {exc}")
+        return items
+
+    rows = data if isinstance(data, list) else data.get("incidents") or data.get("items") or []
+    feed_name = feed_cfg.get("name") or feed_cfg.get("id") or "JSON"
+    default_type = feed_cfg.get("default_incident_type") or "RANSOMWARE"
+    default_sev = feed_cfg.get("default_severity") or "HIGH"
+    default_status = feed_cfg.get("default_status") or "ONGOING"
+    priority_sectors_only = bool(feed_cfg.get("priority_sectors_only", False))
+    max_items = int(feed_cfg.get("max_items") or 0)
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = str(row.get("title") or row.get("post_title") or row.get("victim") or "").strip()
+        if not title:
+            continue
+        pub_date = parse_date_to_iso(
+            str(
+                row.get("disclosed_date")
+                or row.get("discovered")
+                or row.get("published")
+                or row.get("attackdate")
+                or ""
+            )
+        )
+        if pub_date < cutoff_date:
+            continue
+        link = _safe_http_url(row.get("official_url") or row.get("post_url") or row.get("url") or "")
+        claim_url = _safe_http_url(row.get("claim_url") or "")
+        summary = strip_html(str(row.get("summary") or row.get("description") or ""))
+        actor = str(row.get("threat_actor") or row.get("group_name") or row.get("group") or "").strip()
+        victim = str(row.get("victim") or row.get("post_title") or "").strip()
+        if actor and victim and title == victim:
+            title = f"{victim} 疑遭 {actor} 勒索组织宣称攻击"
+        iid = str(row.get("incident_id") or "").strip().upper() or make_incident_id(pub_date, victim or title, link)
+        blob = f"{title} {summary}"
+        cves = row.get("related_cves") or sorted(set(c.upper() for c in CVE_RE.findall(blob)))
+        ai_used, ai_detail = (row.get("ai_used"), row.get("ai_usage_detail", ""))
+        if not ai_used:
+            ai_used, ai_detail = infer_ai_usage(blob)
+        loss_level, loss_est = (row.get("loss_level"), row.get("loss_estimate", ""))
+        if not loss_level:
+            loss_level, loss_est = infer_loss_level(blob)
+        attack_method = row.get("attack_method") or infer_attack_method(blob, cves, str(ai_used))
+
+        raw_ind = str(row.get("industry") or row.get("activity") or "").strip()
+        ind_cat = str(row.get("industry_category") or "").strip().upper() or infer_industry_category(raw_ind, victim, title, summary)
+        refs = list(dict.fromkeys([u for u in (link, claim_url) if u]))
+
+        rec = {
+            "incident_id": iid,
+            "title": title,
+            "victim": victim,
+            "industry": raw_ind,
+            "industry_category": ind_cat,
+            "region": str(row.get("region") or row.get("country") or "").strip(),
+            "incident_type": str(row.get("incident_type") or default_type).upper(),
+            "threat_actor": actor,
+            "severity": str(row.get("severity") or default_sev).upper(),
+            "status": str(row.get("status") or default_status).upper(),
+            "is_active_threat": bool(row.get("is_active_threat", False)),
+            "data_leaked": bool(row.get("data_leaked", False)),
+            "ransom_demanded": bool(row.get("ransom_demanded", default_type == "RANSOMWARE")),
+            "supply_chain_impact": bool(row.get("supply_chain_impact", False)),
+            "ai_used": ai_used,
+            "ai_usage_detail": ai_detail,
+            "loss_level": loss_level,
+            "loss_estimate": loss_est,
+            "attack_method": attack_method,
+            "related_cves": cves,
+            "summary": summary[:900],
+            "official_url": link,
+            "references": refs,
+            "disclosed_date": pub_date,
+            "timeline": [
+                {
+                    "event_date": pub_date,
+                    "event_type": "DISCLOSED",
+                    "title": f"{feed_name} 收录事件信号",
+                    "detail": summary[:220] or f"{actor or '勒索组织'} 宣称对 {victim} 发起攻击。",
+                    "source_url": link,
+                }
+            ],
+        }
+        if priority_sectors_only and ind_cat not in PRIORITY_SECTOR_CATEGORIES:
+            if not (watchlist and match_subscriptions(rec, watchlist)):
+                continue
+        items.append(rec)
+        if max_items > 0 and len(items) >= max_items:
+            break
+    return items
+
+
+def merge_records(records: list[dict]) -> list[dict]:
+    merged: dict[str, dict] = {}
+    ai_rank = {"NONE": 0, "SUSPECTED": 1, "CONFIRMED": 2}
+    for rec in records:
+        iid = rec["incident_id"]
+        if iid not in merged:
+            merged[iid] = dict(rec)
+            continue
+        cur = merged[iid]
+        if SEVERITY_RANK.get(rec.get("severity", ""), 0) > SEVERITY_RANK.get(cur.get("severity", ""), 0):
+            cur["severity"] = rec["severity"]
+        if LOSS_LEVEL_RANK.get(rec.get("loss_level", "NONE_OR_UNKNOWN"), 0) > LOSS_LEVEL_RANK.get(cur.get("loss_level", "NONE_OR_UNKNOWN"), 0):
+            cur["loss_level"] = rec["loss_level"]
+            cur["loss_estimate"] = rec.get("loss_estimate") or cur.get("loss_estimate", "")
+        if ai_rank.get(str(rec.get("ai_used", "NONE")).upper(), 0) > ai_rank.get(str(cur.get("ai_used", "NONE")).upper(), 0):
+            cur["ai_used"] = rec["ai_used"]
+            cur["ai_usage_detail"] = rec.get("ai_usage_detail") or cur.get("ai_usage_detail", "")
+        for flag in ("is_active_threat", "data_leaked", "ransom_demanded", "supply_chain_impact"):
+            cur[flag] = bool(cur.get(flag) or rec.get(flag))
+        for field in ("title", "victim", "industry", "industry_category", "region", "threat_actor", "attack_method", "summary", "official_url"):
+            if rec.get(field) and (not cur.get(field) or cur.get(field) in ("UNKNOWN", "OTHER") or len(str(rec[field])) > len(str(cur[field]))):
+                cur[field] = rec[field]
+        cur["related_cves"] = list(dict.fromkeys((cur.get("related_cves") or []) + (rec.get("related_cves") or [])))
+        cur["references"] = list(dict.fromkeys((cur.get("references") or []) + (rec.get("references") or [])))
+        cur["timeline"] = (cur.get("timeline") or []) + (rec.get("timeline") or [])
+    return list(merged.values())
+
+
+def main(days_back: int = 2, dry_run: bool = False) -> None:
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    watchlist = load_watchlist()
+    feeds = watchlist.get("feeds") or []
+    cutoff_date = (datetime.now() - timedelta(days=days_back)).strftime("%Y-%m-%d")
+
+    all_records: list[dict] = []
+    enabled_feeds = [f for f in feeds if isinstance(f, dict) and f.get("enabled", True) and f.get("url")]
+    if not enabled_feeds:
+        print("[INFO] No enabled feeds configured in config/watchlist.json; writing empty raw batch.")
+
+    for cfg in enabled_feeds:
+        fid = cfg.get("id", "unknown")
+        url = cfg["url"]
+        ftype = str(cfg.get("type", "rss")).lower()
+        try:
+            raw_bytes = fetch_bytes(url)
+            parsed = (
+                parse_json_feed(raw_bytes, cfg, cutoff_date, watchlist=watchlist)
+                if ftype == "json"
+                else parse_rss_or_atom(raw_bytes, cfg, cutoff_date)
+            )
+            print(f"[INFO] Feed {fid} ({ftype}) fetched {len(parsed)} candidate incidents")
+            all_records.extend(parsed)
+        except Exception as exc:
+            print(f"[WARN] Feed {fid} fetch failed: {exc}")
+
+    merged = merge_records(all_records)
+    settings = watchlist.get("settings", {})
+    if settings.get("always_include_all_global", True):
+        filtered = merged
+    else:
+        filtered = [
+            rec for rec in merged
+            if (
+                match_subscriptions(rec, watchlist)
+                or (settings.get("always_include_critical", True) and rec.get("severity") == "CRITICAL")
+                or (settings.get("always_include_supply_chain", True) and rec.get("supply_chain_impact"))
+                or (settings.get("always_include_zero_day_campaign", True) and rec.get("incident_type") == "ZERO_DAY_CAMPAIGN")
+                or (settings.get("always_include_ransomware_major", True) and rec.get("incident_type") == "RANSOMWARE")
+                or (settings.get("always_include_ai_incidents", True) and str(rec.get("ai_used", "NONE")).upper() != "NONE")
+            )
+        ]
+
+    if dry_run:
+        print(f"[DRY-RUN] Total merged candidate incidents: {len(filtered)} (not written to DB)")
+        return
+
+    out_path = RAW_DIR / f"feeds_{datetime.now().strftime('%Y-%m-%d')}.json"
+    out_path.write_text(json.dumps({"incidents": filtered}, ensure_ascii=False, indent=2), encoding="utf-8")
+    ingest_file(out_path, source_label="rss-json-feeds")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Fetch multi-source security incident feeds.")
+    parser.add_argument("--days-back", type=int, default=2, help="Lookback window in days (default: 2)")
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and parse feeds without writing raw JSON or DB")
+    args = parser.parse_args()
+    main(days_back=args.days_back, dry_run=args.dry_run)

@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-16T13:45:06+08:00",
+  "incident_count": 1,
+  "indicator_count": 5,
+  "summary": {
+    "ip": 2,
+    "domain": 1,
+    "url": 2,
+    "hash": 0
+  },
+  "ips": [
+    "204.76.203.204",
+    "204.76.203.216"
+  ],
+  "domains": [
+    "204.76-203-204.sslip.io"
+  ],
+  "urls": [
+    "204.76.203.204/bkup/",
+    "204.76.203.204/bkdl/"
+  ],
+  "hashes": [],
+  "items": [
+    {
+      "type": "ip",
+      "value": "204.76.203.204",
+      "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+      "incident_title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-11-26",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+    },
+    {
+      "type": "ip",
+      "value": "204.76.203.216",
+      "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+      "incident_title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-11-26",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+    },
+    {
+      "type": "domain",
+      "value": "204.76-203-204.sslip.io",
+      "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+      "incident_title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-11-26",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+    },
+    {
+      "type": "url",
+      "value": "204.76.203.204/bkup/",
+      "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+      "incident_title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-11-26",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+    },
+    {
+      "type": "url",
+      "value": "204.76.203.204/bkdl/",
+      "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+      "incident_title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-11-26",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+    }
+  ]
+}

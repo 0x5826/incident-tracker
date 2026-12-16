@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+outbox/sent/
+tmp_*.json
+.env
+.env.*
+venv/
+.venv/

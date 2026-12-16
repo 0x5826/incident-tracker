@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球安全态势大盘与受害者地图 · Incident Tracker</title>
+<script>
+(function(){try{var p=localStorage.getItem("it_theme_mode")||"auto";var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");var t=p==="auto"?(m&&!m.matches?"light":"dark"):p;document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182032;
+    --surface-hover: #1d273d;
+    --border: #243047;
+    --border-strong: #32415f;
+    --text: #e6edf7;
+    --text-muted: #93a4bd;
+    --text-dim: #6c7e99;
+    --accent: #4f8cff;
+    --accent-soft: rgba(79, 140, 255, 0.14);
+    --crit: #ff4d5a;
+    --crit-bg: rgba(255, 77, 90, 0.15);
+    --high: #ff9442;
+    --high-bg: rgba(255, 148, 66, 0.15);
+    --low: #3ec985;
+    --low-bg: rgba(62, 201, 133, 0.14);
+    --ai: #b678ff;
+    --ai-bg: rgba(182, 120, 255, 0.16);
+    --cyan: #38bdf8;
+    --cyan-bg: rgba(56, 189, 248, 0.14);
+    --loss-maj: #ff7a3d;
+    --loss-maj-bg: rgba(255, 122, 61, 0.16);
+    --map-ocean: #0d1422;
+    --map-land: #1b263b;
+    --map-stroke: #0b0f17;
+    --map-hover: #334a73;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #eef3fb;
+    --border: #dfe5f0;
+    --border-strong: #c5d1e3;
+    --text: #141c2c;
+    --text-muted: #526178;
+    --text-dim: #7b8aa2;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --crit: #dc2626;
+    --crit-bg: rgba(220, 38, 38, 0.10);
+    --high: #d97706;
+    --high-bg: rgba(217, 119, 6, 0.10);
+    --low: #15803d;
+    --low-bg: rgba(21, 128, 61, 0.10);
+    --ai: #7c3aed;
+    --ai-bg: rgba(124, 58, 237, 0.11);
+    --cyan: #0284c7;
+    --cyan-bg: rgba(2, 132, 199, 0.10);
+    --loss-maj: #c2410c;
+    --loss-maj-bg: rgba(194, 65, 12, 0.11);
+    --map-ocean: #eef3fb;
+    --map-land: #d8e1ee;
+    --map-stroke: #ffffff;
+    --map-hover: #b6c8e4;
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px 22px 52px;
+  }
+
+  /* Header */
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 700; }
+  .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .page-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .page-link {
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .page-link:hover { color: var(--text); text-decoration: none; }
+  .page-link.active { background: var(--accent); color: #fff; }
+
+  .meta-pill {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .kpi-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+  .kpi-val { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
+  .c-crit { color: var(--crit); }
+  .c-ai { color: var(--ai); }
+  .c-cyan { color: var(--cyan); }
+  .c-loss { color: var(--loss-maj); }
+  .c-low { color: var(--low); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .card-link { font-size: 12px; font-weight: 600; color: var(--accent); }
+
+  /* Map Hero */
+  .map-card { margin-bottom: 18px; }
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 1040px) { .map-layout { grid-template-columns: 1fr; } }
+
+  .map-stage {
+    position: relative;
+    background: var(--map-ocean);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .map-canvas {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+  }
+  .map-svg {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    display: block;
+  }
+  .country-path {
+    fill: var(--map-land);
+    stroke: var(--map-stroke);
+    stroke-width: 0.65;
+    transition: fill 0.16s, opacity 0.16s;
+  }
+  .country-path.has-data { cursor: pointer; }
+  .country-path:hover { fill: var(--map-hover); }
+  .country-path.has-data:hover { filter: brightness(1.18); }
+
+  .map-bubble {
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .map-bubble-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .legend-scale { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .map-side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+  }
+  .global-banner {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: filter 0.15s;
+    flex-shrink: 0;
+  }
+  .global-banner:hover { filter: brightness(1.08); }
+  .side-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .side-box h4 { margin: 0 0 7px; font-size: 12.5px; color: var(--text-muted); }
+  .side-box .bar-list { gap: 6px; }
+
+  /* Bar lists */
+  .bar-list { display: flex; flex-direction: column; gap: 9px; }
+  .bar-row {
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 7px;
+    transition: background 0.12s;
+  }
+  .bar-row:hover { background: var(--surface-hover); }
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .bar-name { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .bar-num { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  .bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .side-box .bar-track { background: var(--surface); }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  /* Analytics Grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  /* Trend SVG */
+  .trend-wrap { width: 100%; overflow-x: auto; }
+  .trend-svg { width: 100%; min-width: 360px; height: 195px; display: block; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sev-CRITICAL { background: var(--crit-bg); color: var(--crit); }
+  .sev-HIGH { background: var(--high-bg); color: var(--high); }
+  .sev-MEDIUM { background: rgba(242, 201, 76, 0.15); color: #eab308; }
+  .sev-LOW { background: var(--low-bg); color: var(--low); }
+  .b-ai { background: var(--ai-bg); color: var(--ai); }
+  .b-loss { background: var(--loss-maj-bg); color: var(--loss-maj); }
+  .b-ind { background: var(--low-bg); color: var(--low); }
+  .b-tag { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Spotlight list */
+  .spot-list { display: flex; flex-direction: column; gap: 8px; }
+  .spot-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .spot-item:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .spot-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .spot-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11.5px; color: var(--text-muted); }
+
+  /* Tooltip */
+  .map-tooltip {
+    position: fixed;
+    z-index: 150;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-width: 195px;
+    max-width: 270px;
+    font-size: 12px;
+    display: none;
+  }
+  .map-tooltip h5 { margin: 0 0 5px; font-size: 13.5px; }
+  .tt-row { display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted); margin: 2px 0; }
+  .tt-hint { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); font-size: 11px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SI</div>
+      <div>
+        <h1>全球安全态势大盘与受害者地图</h1>
+        <div class="brand-sub">Global Security Incident Analytics & Victim Geo Map · 全球安全事件多维态势统计与地理分布</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <nav class="page-switch" aria-label="页面切换">
+        <a class="page-link" id="navTracker" href="#">事件检索看板</a>
+        <a class="page-link active" id="navOverview" href="#">态势大盘与地图</a>
+      </nav>
+      <div class="page-switch" id="scopeSwitch">
+        <button class="seg-btn active" data-scope="all" type="button">全量统计</button>
+        <button class="seg-btn" data-scope="active" type="button">近 30 天活跃</button>
+      </div>
+      <span class="meta-pill" id="metaUpdated">数据更新：--</span>
+      <button class="btn" id="themeToggle" type="button" title="切换外观：自动 / 浅色 / 深色">外观：自动</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="card map-card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">全球受害者地理分布地图</h2>
+        <div class="card-sub">按受影响主体归属国家/地区统计，支持多维指标热力切换</div>
+      </div>
+      <div class="page-switch" id="mapMetricSwitch">
+        <button class="seg-btn active" data-metric="total" type="button">按事件总数</button>
+        <button class="seg-btn" data-metric="critical" type="button">按严重事件</button>
+        <button class="seg-btn" data-metric="ai" type="button">按 AI 攻击</button>
+        <button class="seg-btn" data-metric="loss" type="button">按重大资损</button>
+      </div>
+    </div>
+    <div class="map-layout">
+      <div class="map-stage">
+        <div class="map-canvas">
+          <svg class="map-svg" id="worldMapSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="全球受害者地理分布地图"></svg>
+        </div>
+        <div class="map-legend">
+          <div class="legend-scale">
+            <span>事件密度：</span>
+            <span class="legend-swatch" style="background:var(--map-land);border:1px solid var(--border);"></span><span>0</span>
+            <span class="legend-swatch" id="leg1"></span><span>1</span>
+            <span class="legend-swatch" id="leg2"></span><span>2–3</span>
+            <span class="legend-swatch" id="leg3"></span><span>4+</span>
+          </div>
+          <span id="mapFootnote">悬停查看详情 · 点击区域定向检索</span>
+        </div>
+      </div>
+      <aside class="map-side">
+        <div class="global-banner" id="globalBanner">
+          <div style="font-size:12px;color:var(--accent);font-weight:700;">全球跨区域 / 多国波及事件</div>
+          <div style="font-size:24px;font-weight:800;margin:4px 0;" id="globalCount">0</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">跨国供应链与全球范围波及事件 →</div>
+        </div>
+        <div class="side-box">
+          <h4>受攻击国家 / 地区排行</h4>
+          <div class="bar-list" id="topCountriesList"></div>
+        </div>
+        <div class="side-box">
+          <h4>大洲区域分布</h4>
+          <div class="bar-list" id="regionList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="charts-grid">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">事件披露时间趋势</h3>
+          <div class="card-sub">按披露日期统计趋势（深紫叠层为涉及 AI 事件）</div>
+        </div>
+        <a class="card-link" id="lnkTimeline" href="#">查看近期动态 →</a>
+      </div>
+      <div class="trend-wrap" id="trendChart"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">被攻击行业分布</h3>
+          <div class="card-sub">按受影响行业分类统计</div>
+        </div>
+        <a class="card-link" id="lnkIndustries" href="#">进入按行业视图 →</a>
+      </div>
+      <div class="bar-list" id="industryChart"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">攻击方式分布</h3>
+          <div class="card-sub">按初始入侵向量与主要攻击手法归类</div>
+        </div>
+        <a class="card-link" id="lnkCve" href="#">仅看漏洞利用 →</a>
+      </div>
+      <div class="bar-list" id="methodChart"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">事件类型与资损级别分布</h3>
+          <div class="card-sub">按事件定性与已披露经济损失分级统计</div>
+        </div>
+        <a class="card-link" id="lnkLoss" href="#">仅看重大/特大资损 →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+        <div class="bar-list" id="typeChart"></div>
+        <div class="bar-list" id="lossChart"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">活跃黑客组织排行</h3>
+          <div class="card-sub">已归因威胁行为体及其关联事件数</div>
+        </div>
+        <a class="card-link" id="lnkActors" href="#">进入按黑客组织视图 →</a>
+      </div>
+      <div class="bar-list" id="actorChart"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">高危与 AI 重点事件速览</h3>
+          <div class="card-sub">优先展示持续活跃、高危及涉及 AI 的重点事件</div>
+        </div>
+        <a class="card-link" id="lnkAllEvents" href="#">查看全部事件 →</a>
+      </div>
+      <div class="spot-list" id="spotlightList"></div>
+    </article>
+  </section>
+</div>
+
+<div class="map-tooltip" id="mapTooltip"></div>
+
+<script src="./world_map.js"></script>
+<script src="./data.js"></script>
+<script>
+(function () {
+  const DATA = window.INCIDENT_TRACKER_DATA || { incidents: [], archived_summary: [], generated_at: "" };
+  const WORLD = window.WORLD_MAP_DATA || { viewBox: "0 0 1000 470", countries: [] };
+
+  const IS_STANDALONE = location.pathname.endsWith("_standalone.html");
+  const TRACKER_BASE = IS_STANDALONE ? "./index_standalone.html" : "./index.html";
+  const OVERVIEW_BASE = IS_STANDALONE ? "./overview_standalone.html" : "./overview.html";
+
+  const INDUSTRY_LABELS = {
+    GOVERNMENT: "政府与公共部门",
+    FINANCE_CRYPTO: "金融与加密资产",
+    TECH_CLOUD: "科技、云与软件",
+    MANUFACTURING: "制造业与工业",
+    HEALTHCARE: "医疗健康",
+    ENERGY_UTILITIES: "能源与公用事业",
+    TELECOM_ISP: "电信与通信",
+    RETAIL_COMMERCE: "零售与电商",
+    TRANSPORT_AVIATION: "交通与航空物流",
+    EDUCATION: "教育与科研",
+    CRITICAL_INFRA: "关键基础设施 / ICS",
+    CROSS_INDUSTRY: "跨行业 / 多领域",
+    OTHER: "其他行业"
+  };
+
+  const TYPE_LABELS = {
+    RANSOMWARE: "勒索攻击",
+    DATA_BREACH: "数据泄露",
+    SUPPLY_CHAIN: "供应链攻击",
+    APT_ESPIONAGE: "APT 间谍活动",
+    ZERO_DAY_CAMPAIGN: "0-Day 在野利用",
+    CLOUD_IDENTITY: "云与身份入侵",
+    DDOS_OUTAGE: "DDoS / 服务中断",
+    CRYPTO_HEIST: "加密资产窃取",
+    OTHER: "其他事件"
+  };
+
+  const METHOD_LABELS = {
+    VULN_EXPLOIT: "漏洞利用",
+    PHISHING_SOCIAL: "钓鱼 / 社工",
+    CREDENTIAL_ABUSE: "凭证滥用 / 撞库",
+    SUPPLY_CHAIN: "供应链投毒",
+    MISCONFIG: "配置错误暴露",
+    MALWARE_LOADER: "恶意软件 / 窃密木马",
+    DDOS_FLOOD: "DDoS 泛洪",
+    INSIDER_ABUSE: "内部人员滥用",
+    AI_DRIVEN: "AI 驱动攻击",
+    UNKNOWN: "待查明"
+  };
+
+  const LOSS_LABELS = {
+    CATASTROPHIC: "特大资损 (≥$10M)",
+    MAJOR: "重大资损 ($1M–$10M)",
+    MODERATE: "中等资损 ($100K–$1M)",
+    MINOR: "轻微资损 (<$100K)",
+    NONE_OR_UNKNOWN: "未知 / 未披露"
+  };
+
+  const REGION_LABELS = {
+    NORTH_AMERICA: "北美",
+    EUROPE: "欧洲",
+    APAC: "亚太",
+    LATAM: "拉丁美洲",
+    MEA: "中东与非洲",
+    GLOBAL: "全球跨区域"
+  };
+
+  const METRIC_PALETTES = {
+    total: ["#f87171", "#dc2626", "#991b1b", "#dc2626"],
+    critical: ["#f87171", "#dc2626", "#7f1d1d", "#b91c1c"],
+    ai: ["#c084fc", "#9333ea", "#581c87", "#9333ea"],
+    loss: ["#fb923c", "#ea580c", "#9a3412", "#ea580c"]
+  };
+
+  let scope = "all";
+  let mapMetric = "total";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function trackerUrl(params) {
+    const qs = new URLSearchParams(params).toString();
+    return qs ? `${TRACKER_BASE}#${qs}` : TRACKER_BASE;
+  }
+
+  function goTracker(params) {
+    location.href = trackerUrl(params);
+  }
+
+  function getDataset() {
+    const active = DATA.incidents || [];
+    if (scope === "active") return active;
+    const arch = DATA.archived_summary || [];
+    const seen = new Set(active.map((x) => x.incident_id));
+    return active.concat(arch.filter((x) => !seen.has(x.incident_id)));
+  }
+
+  const isAi = (x) => x.ai_used && x.ai_used !== "NONE";
+  const hasCve = (x) => (x.related_cves && x.related_cves.length > 0) || x.attack_method === "VULN_EXPLOIT";
+  const isMajorLoss = (x) => x.loss_level === "CATASTROPHIC" || x.loss_level === "MAJOR";
+
+  function renderKpis(list) {
+    const countrySet = new Set();
+    list.forEach((x) => (x.country_codes || []).forEach((c) => { if (c && c !== "GLOBAL") countrySet.add(c); }));
+
+    const cards = [
+      { label: scope === "all" ? "全球累计收录事件" : "近 30 天活跃事件", val: list.length, sub: scope === "all" ? "已入库安全事件总量" : "近 30 天内持续追踪", cls: "", params: {} },
+      { label: "持续发酵 / 活跃威胁", val: list.filter((x) => x.is_active_threat || x.status === "ONGOING").length, sub: "持续活跃或调查中事件", cls: "c-crit", params: { activeOnly: "1" } },
+      { label: "使用 AI 攻击事件", val: list.filter(isAi).length, sub: "确认或疑似使用 AI", cls: "c-ai", params: { aiOnly: "1" } },
+      { label: "利用漏洞 (CVE / 0-Day)", val: list.filter(hasCve).length, sub: "已关联 CVE 或在野 0-Day", cls: "c-cyan", params: { cveOnly: "1" } },
+      { label: "重大 / 特大资损", val: list.filter(isMajorLoss).length, sub: "预估直接损失 ≥ $1M", cls: "c-loss", params: { loss: "MAJOR_PLUS" } },
+      { label: "明确波及国家/地区", val: countrySet.size, sub: "不含全球跨区域事件", cls: "c-low", params: {} }
+    ];
+    $("kpiGrid").innerHTML = cards.map((c, idx) => `
+      <div class="kpi-card" data-kpi-idx="${idx}">
+        <div class="kpi-label">${esc(c.label)}</div>
+        <div class="kpi-val ${c.cls}">${c.val}</div>
+        <div class="kpi-sub">${esc(c.sub)}</div>
+      </div>
+    `).join("");
+    $("kpiGrid").querySelectorAll(".kpi-card").forEach((el) => {
+      el.onclick = () => goTracker(cards[Number(el.dataset.kpiIdx)].params);
+    });
+  }
+
+  function renderMap(list) {
+    const byCode = {};
+    let globalCnt = 0;
+    const regionCounts = {};
+
+    list.forEach((inc) => {
+      const rg = inc.region_group || "GLOBAL";
+      regionCounts[rg] = (regionCounts[rg] || 0) + 1;
+      const codes = (inc.country_codes && inc.country_codes.length) ? inc.country_codes : ["GLOBAL"];
+      codes.forEach((code) => {
+        if (code === "GLOBAL") {
+          globalCnt++;
+          return;
+        }
+        if (!byCode[code]) {
+          byCode[code] = { total: 0, critical: 0, ai: 0, loss: 0, industries: {}, items: [] };
+        }
+        const b = byCode[code];
+        b.total++;
+        if (inc.severity === "CRITICAL") b.critical++;
+        if (isAi(inc)) b.ai++;
+        if (isMajorLoss(inc)) b.loss++;
+        const ind = INDUSTRY_LABELS[inc.industry_category] || "其他行业";
+        b.industries[ind] = (b.industries[ind] || 0) + 1;
+        b.items.push(inc);
+      });
+    });
+
+    const pal = METRIC_PALETTES[mapMetric] || METRIC_PALETTES.total;
+    $("leg1").style.background = pal[0];
+    $("leg2").style.background = pal[1];
+    $("leg3").style.background = pal[2];
+
+    const metricVal = (b) => b ? (b[mapMetric] || 0) : 0;
+    const fillFor = (v) => v <= 0 ? "" : v === 1 ? pal[0] : v <= 3 ? pal[1] : pal[2];
+
+    const nameMap = {};
+    const pathsHtml = (WORLD.countries || []).map((c) => {
+      nameMap[c.code] = c.name;
+      const stats = byCode[c.code];
+      const v = metricVal(stats);
+      const fill = fillFor(v);
+      return `<path class="country-path ${v > 0 ? "has-data" : ""}" data-code="${esc(c.code)}" data-name="${esc(c.name)}" d="${c.d}" ${fill ? `style="fill:${fill};"` : ""}></path>`;
+    }).join("");
+
+    const bubblesHtml = (WORLD.countries || []).map((c) => {
+      const stats = byCode[c.code];
+      const v = metricVal(stats);
+      if (v <= 0) return "";
+      const r = Math.min(18, 7 + Math.sqrt(v) * 3.2);
+      const bColor = fillFor(v) || pal[3];
+      return `
+        <g class="map-bubble" data-code="${esc(c.code)}" data-name="${esc(c.name)}">
+          <circle cx="${c.cx}" cy="${c.cy}" r="${(r + 4).toFixed(1)}" fill="${bColor}" opacity="0.28"></circle>
+          <circle cx="${c.cx}" cy="${c.cy}" r="${r.toFixed(1)}" fill="${bColor}" stroke="#ffffff" stroke-width="1.2"></circle>
+          <text class="map-bubble-label" x="${c.cx}" y="${c.cy}">${v}</text>
+        </g>
+      `;
+    }).join("");
+
+    const svg = $("worldMapSvg");
+    svg.innerHTML = `<g>${pathsHtml}</g><g>${bubblesHtml}</g>`;
+
+    const tooltip = $("mapTooltip");
+    const showTip = (e, code, name) => {
+      const s = byCode[code];
+      if (!s) {
+        tooltip.innerHTML = `<h5>${esc(name)} (${esc(code)})</h5><div style="color:var(--text-dim);">当前统计范围暂无记录</div>`;
+      } else {
+        const topInds = Object.entries(s.industries).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, n]) => `${k}(${n})`).join("、");
+        tooltip.innerHTML = `
+          <h5>${esc(name)} (${esc(code)})</h5>
+          <div class="tt-row"><span>受攻击事件</span><strong>${s.total}</strong></div>
+          <div class="tt-row"><span>严重 (CRITICAL)</span><strong>${s.critical}</strong></div>
+          <div class="tt-row"><span>使用 AI 攻击</span><strong>${s.ai}</strong></div>
+          <div class="tt-row"><span>重大 / 特大资损</span><strong>${s.loss}</strong></div>
+          ${topInds ? `<div class="tt-row"><span>主要行业</span><span>${esc(topInds)}</span></div>` : ""}
+          <div class="tt-hint">点击筛选该地区事件 →</div>
+        `;
+      }
+      tooltip.style.display = "block";
+      const x = Math.min(window.innerWidth - 280, e.clientX + 14);
+      const y = Math.min(window.innerHeight - 170, e.clientY + 14);
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    };
+
+    svg.onmousemove = (e) => {
+      const target = e.target.closest("[data-code]");
+      if (!target) { tooltip.style.display = "none"; return; }
+      showTip(e, target.dataset.code, target.dataset.name);
+    };
+    svg.onmouseleave = () => { tooltip.style.display = "none"; };
+    svg.onclick = (e) => {
+      const target = e.target.closest("[data-code]");
+      if (!target) return;
+      const code = target.dataset.code;
+      if (byCode[code] && byCode[code].total > 0) {
+        goTracker({ country: code });
+      }
+    };
+
+    $("globalCount").textContent = globalCnt;
+    $("globalBanner").onclick = () => goTracker({ country: "GLOBAL" });
+
+    // Top countries list
+    const topCountries = Object.entries(byCode)
+      .map(([code, s]) => ({ code, name: nameMap[code] || code, val: metricVal(s), total: s.total }))
+      .filter((x) => x.val > 0)
+      .sort((a, b) => b.val - a.val)
+      .slice(0, 6);
+    const maxC = topCountries.length ? topCountries[0].val : 1;
+    $("topCountriesList").innerHTML = topCountries.length
+      ? topCountries.map((c) => `
+          <div class="bar-row" data-go-country="${esc(c.code)}">
+            <div class="bar-top"><span class="bar-name">${esc(c.name)} <span style="font-size:11px;color:var(--text-dim);">${esc(c.code)}</span></span><span class="bar-num">${c.val}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(c.val / maxC * 100).toFixed(1)}%;background:${fillFor(c.val) || pal[3]};"></div></div>
+          </div>
+        `).join("")
+      : `<div style="font-size:12px;color:var(--text-dim);">当前指标下暂无单一国家记录</div>`;
+    $("topCountriesList").querySelectorAll("[data-go-country]").forEach((el) => {
+      el.onclick = () => goTracker({ country: el.dataset.goCountry });
+    });
+
+    // Regions list
+    const regEntries = Object.entries(regionCounts).sort((a, b) => b[1] - a[1]);
+    const maxR = regEntries.length ? regEntries[0][1] : 1;
+    $("regionList").innerHTML = regEntries.map(([k, v]) => `
+      <div class="bar-row" data-go-region="${esc(k)}">
+        <div class="bar-top"><span class="bar-name">${esc(REGION_LABELS[k] || k)}</span><span class="bar-num">${v}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(v / maxR * 100).toFixed(1)}%;"></div></div>
+      </div>
+    `).join("");
+    $("regionList").querySelectorAll("[data-go-region]").forEach((el) => {
+      el.onclick = () => {
+        if (el.dataset.goRegion === "GLOBAL") goTracker({ country: "GLOBAL" });
+        else goTracker({ q: REGION_LABELS[el.dataset.goRegion] || "" });
+      };
+    });
+  }
+
+  function renderTrend(list) {
+    const byDay = {};
+    list.forEach((inc) => {
+      const d = (inc.disclosed_date || inc.incident_date || "").slice(0, 10);
+      if (!d) return;
+      if (!byDay[d]) byDay[d] = { total: 0, ai: 0 };
+      byDay[d].total++;
+      if (isAi(inc)) byDay[d].ai++;
+    });
+    const days = Object.keys(byDay).sort().slice(-14);
+    if (!days.length) {
+      $("trendChart").innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-dim);">暂无披露时间数据</div>`;
+      return;
+    }
+    const maxV = Math.max(1, ...days.map((d) => byDay[d].total));
+    const W = 560, H = 190, padL = 28, padR = 12, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const step = plotW / days.length;
+    const bw = Math.min(28, step * 0.56);
+
+    const bars = days.map((d, i) => {
+      const total = byDay[d].total;
+      const ai = byDay[d].ai;
+      const x = padL + i * step + (step - bw) / 2;
+      const hT = (total / maxV) * plotH;
+      const hA = (ai / maxV) * plotH;
+      const yT = padT + plotH - hT;
+      const yA = padT + plotH - hA;
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${yT.toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" rx="4" fill="var(--accent)" opacity="0.82"></rect>
+          ${ai > 0 ? `<rect x="${x.toFixed(1)}" y="${yA.toFixed(1)}" width="${bw.toFixed(1)}" height="${hA.toFixed(1)}" rx="4" fill="var(--ai)"></rect>` : ""}
+          <text x="${(x + bw / 2).toFixed(1)}" y="${(yT - 5).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--mono)">${total}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="var(--text-dim)" font-family="var(--mono)">${d.slice(5)}</text>
+        </g>
+      `;
+    }).join("");
+
+    $("trendChart").innerHTML = `
+      <svg class="trend-svg" viewBox="0 0 ${W} ${H}">
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1"></line>
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function renderBarList(elId, rows, color, onClick) {
+    const el = $(elId);
+    if (!rows.length) {
+      el.innerHTML = `<div style="font-size:12px;color:var(--text-dim);">暂无统计数据</div>`;
+      return;
+    }
+    const maxV = Math.max(1, rows[0].count);
+    el.innerHTML = rows.map((r, i) => `
+      <div class="bar-row" data-idx="${i}">
+        <div class="bar-top">
+          <span class="bar-name">${esc(r.label)} ${r.extra || ""}</span>
+          <span class="bar-num">${r.count}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(r.count / maxV * 100).toFixed(1)}%;background:${r.color || color};"></div></div>
+      </div>
+    `).join("");
+    el.querySelectorAll(".bar-row").forEach((node) => {
+      node.onclick = () => onClick(rows[Number(node.dataset.idx)]);
+    });
+  }
+
+  function renderCharts(list) {
+    // 1. Industries
+    const indMap = {};
+    list.forEach((x) => {
+      const k = x.industry_category || "OTHER";
+      if (!indMap[k]) indMap[k] = { key: k, label: INDUSTRY_LABELS[k] || k, count: 0, ai: 0, crit: 0 };
+      indMap[k].count++;
+      if (isAi(x)) indMap[k].ai++;
+      if (x.severity === "CRITICAL") indMap[k].crit++;
+    });
+    const indRows = Object.values(indMap).sort((a, b) => b.count - a.count).slice(0, 8).map((r) => ({
+      ...r,
+      extra: (r.crit ? `<span class="badge sev-CRITICAL">严重 ${r.crit}</span>` : "") + (r.ai ? `<span class="badge b-ai">AI ${r.ai}</span>` : "")
+    }));
+    renderBarList("industryChart", indRows, "var(--low)", (r) => goTracker({ ind: r.key }));
+
+    // 2. Attack methods
+    const mMap = {};
+    list.forEach((x) => {
+      const k = x.attack_method || "UNKNOWN";
+      mMap[k] = (mMap[k] || 0) + 1;
+    });
+    const mRows = Object.entries(mMap).map(([k, count]) => ({ key: k, label: METHOD_LABELS[k] || k, count })).sort((a, b) => b.count - a.count);
+    renderBarList("methodChart", mRows, "var(--cyan)", (r) => goTracker({ method: r.key }));
+
+    // 3. Incident types
+    const tMap = {};
+    list.forEach((x) => {
+      const k = x.incident_type || "OTHER";
+      tMap[k] = (tMap[k] || 0) + 1;
+    });
+    const tRows = Object.entries(tMap).map(([k, count]) => ({ key: k, label: TYPE_LABELS[k] || k, count })).sort((a, b) => b.count - a.count).slice(0, 6);
+    renderBarList("typeChart", tRows, "var(--accent)", (r) => goTracker({ itype: r.key }));
+
+    // 4. Loss levels
+    const lOrder = ["CATASTROPHIC", "MAJOR", "MODERATE", "MINOR", "NONE_OR_UNKNOWN"];
+    const lColors = { CATASTROPHIC: "var(--crit)", MAJOR: "var(--loss-maj)", MODERATE: "#eab308", MINOR: "var(--cyan)", NONE_OR_UNKNOWN: "var(--text-dim)" };
+    const lMap = {};
+    list.forEach((x) => {
+      const k = x.loss_level || "NONE_OR_UNKNOWN";
+      lMap[k] = (lMap[k] || 0) + 1;
+    });
+    const lRows = lOrder.filter((k) => lMap[k]).map((k) => ({ key: k, label: LOSS_LABELS[k], count: lMap[k], color: lColors[k] }));
+    renderBarList("lossChart", lRows, "var(--loss-maj)", (r) => goTracker({ loss: r.key }));
+
+    // 5. Threat actors
+    const aMap = {};
+    list.forEach((x) => {
+      if (!x.actor_key || x.actor_key === "unattributed") return;
+      if (!aMap[x.actor_key]) aMap[x.actor_key] = { key: x.actor_key, label: x.actor_label, count: 0, ai: 0, loss: 0 };
+      aMap[x.actor_key].count++;
+      if (isAi(x)) aMap[x.actor_key].ai++;
+      if (isMajorLoss(x)) aMap[x.actor_key].loss++;
+    });
+    const aRows = Object.values(aMap).sort((a, b) => b.count - a.count).slice(0, 7).map((r) => ({
+      ...r,
+      extra: (r.ai ? `<span class="badge b-ai">AI</span>` : "") + (r.loss ? `<span class="badge b-loss">重大资损</span>` : "")
+    }));
+    renderBarList("actorChart", aRows, "var(--ai)", (r) => goTracker({ actor: r.key }));
+
+    // 6. Spotlight (top active / AI / critical incidents)
+    const spots = [...list]
+      .sort((a, b) => (b.is_active_threat ? 1 : 0) - (a.is_active_threat ? 1 : 0) || (isAi(b) ? 1 : 0) - (isAi(a) ? 1 : 0))
+      .slice(0, 6);
+    $("spotlightList").innerHTML = spots.map((inc) => `
+      <div class="spot-item" data-spot-id="${esc(inc.incident_id)}">
+        <div class="spot-title">${esc(inc.title)}</div>
+        <div class="spot-meta">
+          <span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>
+          <span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>
+          ${isAi(inc) ? `<span class="badge b-ai">使用 AI</span>` : ""}
+          ${isMajorLoss(inc) ? `<span class="badge b-loss">重大/特大资损</span>` : ""}
+          <span>${esc(inc.actor_label || "待归因")}</span>
+          <span>· ${esc((inc.disclosed_date || "").slice(0, 10))}</span>
+        </div>
+      </div>
+    `).join("");
+    $("spotlightList").querySelectorAll("[data-spot-id]").forEach((el) => {
+      el.onclick = () => goTracker({ selectedId: el.dataset.spotId });
+    });
+  }
+
+  function renderAll() {
+    const list = getDataset();
+    renderKpis(list);
+    renderMap(list);
+    renderTrend(list);
+    renderCharts(list);
+  }
+
+  // Theme: auto (follows system prefers-color-scheme) / light / dark, synced across pages
+  const THEME_STORAGE_KEY = "it_theme_mode";
+  const THEME_LABELS = { auto: "外观：自动", light: "外观：浅色", dark: "外观：深色" };
+  const THEME_ORDER = ["auto", "light", "dark"];
+  const darkMql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function readThemePref() {
+    try {
+      const v = localStorage.getItem(THEME_STORAGE_KEY);
+      return THEME_ORDER.includes(v) ? v : "auto";
+    } catch (e) {
+      return "auto";
+    }
+  }
+
+  function applyTheme(pref) {
+    const mode = THEME_ORDER.includes(pref) ? pref : "auto";
+    const effective = mode === "auto" ? (darkMql && !darkMql.matches ? "light" : "dark") : mode;
+    document.documentElement.dataset.theme = effective;
+    const btn = $("themeToggle");
+    if (btn) {
+      btn.textContent = THEME_LABELS[mode];
+      btn.title = `当前：${THEME_LABELS[mode]}（实际生效：${effective === "light" ? "浅色" : "深色"}），点击切换 自动 / 浅色 / 深色`;
+    }
+  }
+
+  function initTheme() {
+    let pref = readThemePref();
+    applyTheme(pref);
+    const btn = $("themeToggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        pref = THEME_ORDER[(THEME_ORDER.indexOf(pref) + 1) % THEME_ORDER.length];
+        try { localStorage.setItem(THEME_STORAGE_KEY, pref); } catch (e) {}
+        applyTheme(pref);
+      });
+    }
+    const onSchemeChange = () => { if (pref === "auto") applyTheme("auto"); };
+    if (darkMql) {
+      if (darkMql.addEventListener) darkMql.addEventListener("change", onSchemeChange);
+      else if (darkMql.addListener) darkMql.addListener(onSchemeChange);
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_STORAGE_KEY) {
+        pref = readThemePref();
+        applyTheme(pref);
+      }
+    });
+  }
+
+  // Init theme & wire navigation links
+  initTheme();
+  $("navOverview").href = OVERVIEW_BASE;
+  $("navTracker").href = TRACKER_BASE;
+  $("lnkTimeline").href = trackerUrl({ view: "timeline" });
+  $("lnkIndustries").href = trackerUrl({ view: "industries" });
+  $("lnkActors").href = trackerUrl({ view: "actors" });
+  $("lnkCve").href = trackerUrl({ cveOnly: "1" });
+  $("lnkLoss").href = trackerUrl({ loss: "MAJOR_PLUS" });
+  $("lnkAllEvents").href = TRACKER_BASE;
+  $("metaUpdated").textContent = "数据更新：" + (DATA.generated_at ? DATA.generated_at.slice(0, 16).replace("T", " ") : "--");
+
+  $("scopeSwitch").querySelectorAll(".seg-btn").forEach((b) => {
+    b.onclick = () => {
+      scope = b.dataset.scope;
+      $("scopeSwitch").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderAll();
+    };
+  });
+
+  $("mapMetricSwitch").querySelectorAll(".seg-btn").forEach((b) => {
+    b.onclick = () => {
+      mapMetric = b.dataset.metric;
+      $("mapMetricSwitch").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderMap(getDataset());
+    };
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
