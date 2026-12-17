@@ -1,20 +1,21 @@
 {
-  "generated_at": "2026-12-17T16:08:54+08:00",
-  "incident_count": 10,
-  "indicator_count": 97,
+  "generated_at": "2026-12-17T16:59:01+08:00",
+  "incident_count": 11,
+  "indicator_count": 98,
   "summary": {
-    "ip": 26,
+    "ip": 27,
     "domain": 33,
     "url": 14,
     "hash": 24
   },
   "ips": [
+    "84.32.70.155",
+    "66.165.226.43",
     "38.33.137.165",
     "193.143.1.163",
     "180.71.194.241",
     "198.211.104.54",
     "132.243.175.158",
-    "84.32.70.155",
     "45.86.68.64",
     "159.26.103.4",
     "159.26.119.4",
@@ -37,6 +38,7 @@
     "204.76.203.216"
   ],
   "domains": [
+    "deutz-diagnose.de",
     "d26sgldutjtny4.cloudfront.net",
     "d35htktbyt7nxc.cloudfront.net",
     "d19v1tntmz2i98.cloudfront.net",
@@ -66,7 +68,6 @@
     "it7634041725410.html",
     "it7634041725410.zip",
     "pt19lgv6wgkws.js",
-    "deutz-diagnose.de",
     "204.76-203-204.sslip.io",
     "wpopupmakerr.com",
     "apps.ibt-cloud.com"
@@ -116,14 +117,40 @@
   "items": [
     {
       "type": "ip",
+      "value": "84.32.70.155",
+      "incident_id": "INC-20261206-NHN-CLOUD",
+      "incident_title": "韩国 NHN Cloud 光州国家 AI 数据中心遭 NVIDIA GPU 驱动漏洞逃逸攻破 Hypervisor，引发 NHN PAYCO（606 万）、Kia Shop（90 万）及 SKT T Deal 连锁泄露",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "TECH_CLOUD",
+      "disclosed_date": "2026-12-06",
+      "is_active_window": true,
+      "official_url": "https://www.nhncloud.com/kr/support/notice/10363"
+    },
+    {
+      "type": "ip",
+      "value": "66.165.226.43",
+      "incident_id": "INC-20261206-NHN-CLOUD",
+      "incident_title": "韩国 NHN Cloud 光州国家 AI 数据中心遭 NVIDIA GPU 驱动漏洞逃逸攻破 Hypervisor，引发 NHN PAYCO（606 万）、Kia Shop（90 万）及 SKT T Deal 连锁泄露",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因 / 未知组织",
+      "industry_category": "TECH_CLOUD",
+      "disclosed_date": "2026-12-06",
+      "is_active_window": true,
+      "official_url": "https://www.nhncloud.com/kr/support/notice/10363"
+    },
+    {
+      "type": "ip",
       "value": "38.33.137.165",
       "incident_id": "INC-20261214-NEMESIIS-USGOV",
       "incident_title": "Microsoft .NET NemesIIS 漏洞遭 AI 驱动、自传播蠕虫及极速勒索团伙规模化利用，57 秒即可完成加密",
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -135,8 +162,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -148,8 +175,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -161,8 +188,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -174,8 +201,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -187,8 +214,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -200,8 +227,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -213,8 +240,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -226,8 +253,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -239,8 +266,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -252,8 +279,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -265,8 +292,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -278,8 +305,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -291,8 +318,8 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-17",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
     },
@@ -304,7 +331,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -317,7 +344,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -330,7 +357,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -343,7 +370,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -356,7 +383,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -369,7 +396,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -382,7 +409,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -395,7 +422,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -408,7 +435,7 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
@@ -421,10 +448,23 @@
       "severity": "CRITICAL",
       "status": "ONGOING",
       "threat_actor": "待归因 / 未知组织",
-      "industry_category": "CRITICAL_INFRA",
+      "industry_category": "ENERGY_UTILITIES",
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+    },
+    {
+      "type": "domain",
+      "value": "deutz-diagnose.de",
+      "incident_id": "INC-20261216-14B6F5",
+      "incident_title": "德国发动机制造商 DEUTZ 诊断软件 SerDia 更新域名遭 AI 自动化供应链投毒，波及数百家工业组织",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "threat_actor": "待归因（疑似使用 Artex 衍生 Agentic 攻击框架）",
+      "industry_category": "CRITICAL_INFRA",
+      "disclosed_date": "2026-12-16",
+      "is_active_window": true,
+      "official_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
     },
     {
       "type": "hash",
@@ -1270,19 +1310,6 @@
       "disclosed_date": "2026-12-15",
       "is_active_window": true,
       "official_url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/"
-    },
-    {
-      "type": "domain",
-      "value": "deutz-diagnose.de",
-      "incident_id": "INC-20261216-14B6F5",
-      "incident_title": "德国发动机制造商 DEUTZ 诊断软件 SerDia 更新域名遭 AI 自动化供应链投毒，波及数百家工业组织",
-      "severity": "CRITICAL",
-      "status": "ONGOING",
-      "threat_actor": "待归因（疑似使用 Artex 衍生 Agentic 攻击框架）",
-      "industry_category": "MANUFACTURING",
-      "disclosed_date": "2026-12-16",
-      "is_active_window": true,
-      "official_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
     },
     {
       "type": "ip",

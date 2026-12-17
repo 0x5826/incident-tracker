@@ -58,7 +58,7 @@ INCIDENT_SIGNAL_KEYWORDS = (
     "compromesse", "compromissione", "violazione", "attacco", "campagna", "falsi solleciti",
     "資安事件", "駭客", "勒索軟體", "資料外洩", "個資外洩", "網路攻擊", "異常入侵",
     "不正アクセス", "情報漏洩", "漏えい", "ランサムウェア", "サイバー攻撃", "システム障害",
-    "해킹", "랜섬웨어", "개인정보 유출", "침해사고",
+    "해킹", "랜섬웨어", "개인정보 유출", "침해사고", "침해 사고", "보안사고", "보안 사고", "정보유출", "정보 유출", "데이터 유출", "유출", "비인가 접근", "무단 접근", "계정 탈취", "악성코드", "하이퍼바이저", "서비스 장애",
     "cyberangriff", "sicherheitsvorfall", "datenleck", "erpressung",
     "cyberattaque", "rançongiciel", "fuite de données",
     "ciberataque", "brecha de datos", "vazamento de dados",
@@ -67,28 +67,28 @@ INCIDENT_SIGNAL_KEYWORDS = (
 )
 
 TYPE_HINTS: list[tuple[str, tuple[str, ...]]] = [
-    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "供應鏈", "投毒", "サプライチェーン")),
+    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "供應鏈", "投毒", "サプライチェーン", "공급망")),
     ("RANSOMWARE", ("ransomware", "extortion", "lockbit", "cl0p", "clop", "blackcat", "akira", "play ransomware", "qilin", "勒索", "勒索軟體", "ランサムウェア", "랜섬웨어", "rançongiciel", "erpressung")),
     ("NDAY_EXPLOIT_CAMPAIGN", ("n-day", "cisa kev", "patch available", "patched flaw", "released a patch", "fixed in", "已发布补丁", "官方修复", "已披露漏洞")),
-    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "零日", "ゼロデイ")),
+    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "零日", "ゼロデイ", "제로데이")),
     ("NDAY_EXPLOIT_CAMPAIGN", ("exploited in the wild", "mass exploitation", "在野利用")),
     ("APT_ESPIONAGE", ("apt", "espionage", "nation-state", "state-sponsored", "lazarus", "volt typhoon", "salt typhoon", "间谍", "間諜", "uac-")),
-    ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "憑證", "云账户", "caselle pec compromesse")),
+    ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "憑證", "云账户", "caselle pec compromesse", "하이퍼바이저", "클라우드")),
     ("CRYPTO_HEIST", ("crypto", "blockchain", "exchange hack", "wallet drain", "defi", "加密资产", "交易所被盗")),
-    ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "suspicious activity", "precautionary", "瘫痪", "癱瘓", "服务中断", "システム障害")),
-    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "violazione", "数据泄露", "拖库", "資料外洩", "個資外洩", "情報漏洩", "漏えい", "개인정보 유출", "datenleck", "fuite de données", "brecha de datos", "vazamento de dados", "витік даних", "утечка данных")),
+    ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "suspicious activity", "precautionary", "瘫痪", "癱瘓", "服务中断", "システム障害", "디도스", "서비스 장애")),
+    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "violazione", "数据泄露", "拖库", "資料外洩", "個資外洩", "情報漏洩", "漏えい", "개인정보 유출", "정보유출", "정보 유출", "데이터 유출", "유출", "비인가 접근", "해킹", "침해사고", "datenleck", "fuite de données", "brecha de datos", "vazamento de dados", "витік даних", "утечка данных")),
     ("OTHER", ("malspam", "mintsloader")),
 ]
 
 ATTACK_METHOD_HINTS: list[tuple[str, tuple[str, ...]]] = [
-    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "malicious package", "trojanized", "dependency confusion", "供应链", "投毒")),
-    ("VULN_EXPLOIT", ("cve-", "zero-day", "0-day", "rce", "sql injection", "exploit", "漏洞利用", "远程代码执行")),
-    ("PHISHING_SOCIAL", ("phishing", "vishing", "smishing", "social engineering", "deepfake", "钓鱼", "社工", "深度伪造")),
-    ("CREDENTIAL_ABUSE", ("credential stuffing", "stolen credentials", "session hijack", "oauth token", "brute force", "凭证", "撞库", "会话劫持")),
-    ("MISCONFIG", ("misconfigured", "unprotected database", "open s3", "publicly exposed", "错误配置", "未授权访问")),
-    ("DDOS_FLOOD", ("ddos", "botnet flood", "distributed denial", "拒绝服务")),
-    ("INSIDER_ABUSE", ("insider", "rogue employee", "内部人员", "内鬼")),
-    ("MALWARE_LOADER", ("infostealer", "trojan", "loader", "backdoor", "rat ", "窃密木马", "后门")),
+    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "malicious package", "trojanized", "dependency confusion", "供应链", "投毒", "공급망")),
+    ("VULN_EXPLOIT", ("cve-", "zero-day", "0-day", "rce", "sql injection", "exploit", "漏洞利用", "远程代码执行", "제로데이", "취약점", "인젝션")),
+    ("PHISHING_SOCIAL", ("phishing", "vishing", "smishing", "social engineering", "deepfake", "钓鱼", "社工", "深度伪造", "피싱", "스미싱", "보이스피싱")),
+    ("CREDENTIAL_ABUSE", ("credential stuffing", "stolen credentials", "session hijack", "oauth token", "brute force", "凭证", "撞库", "会话劫持", "크리덴셜", "계정 탈취")),
+    ("MISCONFIG", ("misconfigured", "unprotected database", "open s3", "publicly exposed", "错误配置", "未授权访问", "비인가 접근")),
+    ("DDOS_FLOOD", ("ddos", "botnet flood", "distributed denial", "拒绝服务", "디도스")),
+    ("INSIDER_ABUSE", ("insider", "rogue employee", "内部人员", "内鬼", "내부자")),
+    ("MALWARE_LOADER", ("infostealer", "trojan", "loader", "backdoor", "rat ", "窃密木马", "后门", "악성코드", "백도어")),
 ]
 
 AI_CONFIRMED_HINTS = (
@@ -280,8 +280,8 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             "severity": "CRITICAL" if loss_level == "CATASTROPHIC" else default_sev,
             "status": "INVESTIGATING",
             "is_active_threat": itype in ("SUPPLY_CHAIN", "ZERO_DAY_CAMPAIGN", "NDAY_EXPLOIT_CAMPAIGN"),
-            "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露")),
-            "ransom_demanded": itype == "RANSOMWARE" or "ransom" in lower_blob or "勒索" in lower_blob,
+            "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露", "유출", "資料外洩", "個資外洩", "情報漏洩")),
+            "ransom_demanded": itype == "RANSOMWARE" or "ransom" in lower_blob or "勒索" in lower_blob or "랜섬웨어" in lower_blob,
             "supply_chain_impact": itype == "SUPPLY_CHAIN",
             "ai_used": ai_used,
             "ai_usage_detail": ai_detail,

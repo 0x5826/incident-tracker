@@ -363,12 +363,34 @@
       "loss_estimate": "",
       "attack_method": "VULN_EXPLOIT",
       "related_cves": [
-        "CVE-2026-142383"
+        "CVE-2026-142383",
+        "CVE-2022-0342",
+        "CVE-2022-26771",
+        "CVE-2022-32793",
+        "CVE-2023-45648",
+        "CVE-2024-25608",
+        "CVE-2024-3157",
+        "CVE-2024-37152",
+        "CVE-2024-38474",
+        "CVE-2025-29927",
+        "CVE-2025-4123",
+        "CVE-2025-4388",
+        "CVE-2025-4576",
+        "CVE-2025-46337",
+        "CVE-2025-54249",
+        "CVE-2026-120017",
+        "CVE-2026-131524",
+        "CVE-2026-145705",
+        "CVE-2026-41225",
+        "CVE-2026-58072",
+        "CVE-2026-58073",
+        "CVE-2026-86934"
       ],
-      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability",
+      "summary": "□ 개요 o 美 CISA에서 현재 자주 악용되고 있는 취약점 목록 발표 [1] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 영향을 받는 제품 | CVE | 제조사 | 취약점 | 내용 | 조치사항 | | :---: | :---: | :---: | --- | --- | | CVE-2026-145705 | Microsoft | Microsoft Windows Out-of-bounds Read Vulnerability | Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adheren",
       "official_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
       "references": [
-        "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+        "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+        "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2155f0936cade9f3c0c19b"
       ],
       "disclosed_date": "2026-12-17",
       "timeline": [
@@ -378,8 +400,16 @@
           "title": "The Hacker News 公开披露安全事件",
           "detail": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the G",
           "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+        },
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "KISA KrCERT/CC (South Korea) 公开披露安全事件",
+          "detail": "□ 개요 o 美 CISA에서 현재 자주 악용되고 있는 취약점 목록 발표 [1] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 영향을 받는 제품 | CVE | 제조사 | 취약점 | 내용 | 조치사항 | | :---: | :---: | :---: | --- | --- | | CVE-2026-145705 | Microsoft | Microsoft Wi",
+          "source_url": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2155f0936cade9f3c0c19b"
         }
-      ]
+      ],
+      "matched_subs": []
     },
     {
       "incident_id": "INC-20261217-829EDD",
@@ -2377,18 +2407,18 @@
       ]
     },
     {
-      "incident_id": "INC-20261217-25316C",
-      "title": "以色列國防相關企業遭攻擊，駭客企圖在UEFI開機階段以惡意程式RandReaper抹除磁碟資料",
+      "incident_id": "INC-20261217-68CA3A",
+      "title": "日本必勝客支付API漏洞釀逾407萬筆資料外洩，逾1.4萬筆涉及信用卡部分資訊",
       "victim": "",
       "industry": "",
-      "industry_category": "OTHER",
+      "industry_category": "FINANCE_CRYPTO",
       "region": "",
-      "incident_type": "OTHER",
+      "incident_type": "DATA_BREACH",
       "threat_actor": "",
       "severity": "HIGH",
       "status": "INVESTIGATING",
       "is_active_threat": false,
-      "data_leaked": false,
+      "data_leaked": true,
       "ransom_demanded": false,
       "supply_chain_impact": false,
       "ai_used": "NONE",
@@ -2397,10 +2427,10 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "2026年3月下旬，以色列一家與國防產業有往來的營建及設備製造商遭駭客攻擊。資安公司ESET發現，疑為與伊朗有關的駭客組織企圖利用名為RandReaper的資料破壞軟體（Wiper），在UEFI開機階段試圖破壞磁碟資料，使電腦無法運作。不過，這起攻擊駭客是否實際抹除資料，目前仍不清楚。",
-      "official_url": "https://www.ithome.com.tw/news/181445",
+      "summary": "近來多起網路攻擊事件突顯API弱點已成為攻擊者鎖定的重要破口，就連與交易安全息息相關的支付API也不例外。知名連鎖披薩品牌必勝客（Pizza Hut）今年10月在日本發生資安事故，該公司於12月16日進一步公布調查結果，確認當時攻擊者利用了線上訂餐服務支付API的資安漏洞，並揭露資料外洩規模多達407萬4,382筆。",
+      "official_url": "https://www.ithome.com.tw/news/181420",
       "references": [
-        "https://www.ithome.com.tw/news/181445"
+        "https://www.ithome.com.tw/news/181420"
       ],
       "disclosed_date": "2026-12-17",
       "timeline": [
@@ -2408,8 +2438,8 @@
           "event_date": "2026-12-17",
           "event_type": "DISCLOSED",
           "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "2026年3月下旬，以色列一家與國防產業有往來的營建及設備製造商遭駭客攻擊。資安公司ESET發現，疑為與伊朗有關的駭客組織企圖利用名為RandReaper的資料破壞軟體（Wiper），在UEFI開機階段試圖破壞磁碟資料，使電腦無法運作。不過，這起攻擊駭客是否實際抹除資料，目前仍不清楚。",
-          "source_url": "https://www.ithome.com.tw/news/181445"
+          "detail": "近來多起網路攻擊事件突顯API弱點已成為攻擊者鎖定的重要破口，就連與交易安全息息相關的支付API也不例外。知名連鎖披薩品牌必勝客（Pizza Hut）今年10月在日本發生資安事故，該公司於12月16日進一步公布調查結果，確認當時攻擊者利用了線上訂餐服務支付API的資安漏洞，並揭露資料外洩規模多達407萬4,382筆。",
+          "source_url": "https://www.ithome.com.tw/news/181420"
         }
       ]
     },
@@ -2425,7 +2455,7 @@
       "severity": "HIGH",
       "status": "INVESTIGATING",
       "is_active_threat": false,
-      "data_leaked": false,
+      "data_leaked": true,
       "ransom_demanded": false,
       "supply_chain_impact": false,
       "ai_used": "NONE",
@@ -2610,7 +2640,7 @@
       "severity": "HIGH",
       "status": "INVESTIGATING",
       "is_active_threat": false,
-      "data_leaked": false,
+      "data_leaked": true,
       "ransom_demanded": false,
       "supply_chain_impact": false,
       "ai_used": "NONE",
@@ -3265,8 +3295,119 @@
       ]
     },
     {
-      "incident_id": "INC-20261215-2A81AC",
-      "title": "300 Server offline: Schlag gegen Ransomwarebande Akira",
+      "incident_id": "INC-20261217-56E9A1",
+      "title": "티머니모빌리티도 해킹…결제내역 8만6,734건·가맹점·임직원 정보 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "티머니모빌리티가 해킹 공격을 받아 고객 결제내역과 가맹점 및 내부 임직원 정보가 유출되는 사고가 발생했다. 침해 대상은 가맹점 결제내역 조회와 정산 업무에 사용되는 전자지급결제대행(PG) 관리자웹으로 확인됐다.티머니모빌리티는 17일 공식 입장을 통해 지난 14일 내부 업무용 시스템인 PG 관리자웹에 대한 외부 침해사고를 인지하고 공격 접근 경로 차단과 해당 시스템 운영 중지 등 긴급 보안 조치를 실시했다고 밝혔다.◇결제내역 8만6734건 유출…실제 개인정보 유출 인원은 조사 필요티머니모빌리티가 현재까지 확인한 유출 정보는 ▲고객 결",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210315",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210315"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "티머니모빌리티가 해킹 공격을 받아 고객 결제내역과 가맹점 및 내부 임직원 정보가 유출되는 사고가 발생했다. 침해 대상은 가맹점 결제내역 조회와 정산 업무에 사용되는 전자지급결제대행(PG) 관리자웹으로 확인됐다.티머니모빌리티는 17일 공식 입장을 통해 지난 14일 내부 업무용 시스템인 PG 관리자웹에 대한 외부 침해사고를 인지하고 공격 접근 경로 차단과 해당 시스템 운영 중지 등 긴급 보안 조",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210315"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-275A19",
+      "title": "AI 학습 플랫폼 콴다 해킹…9,490명 개인정보 유출, AI 튜터 대화 내용까지 노출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "AI 학습 플랫폼 콴다(QANDA)를 운영하는 매스프레소(대표 이종흔)가 해킹 공격을 받아 회원 9490명의 개인정보가 유출됐다. 학생과 보호자의 연락처뿐 아니라 학교·학년, 시험지 이미지, AI 튜터 대화 내용, 과외 수업 기록, 로그인 토큰 등 광범위한 정보가 공격자에게 노출된 것으로 확인됐다.매스프레소는 17일 ‘콴다 회원 개인정보 유출 안내’를 통해 외부 공격자가 지난 5일부터 14일까지 콴다 시스템의 여러 보안 취약점을 악용해 회원 개인정보를 조회했다고 밝혔다.회사는 현재까지 확인된 피해 회원 외에도 개인정보 유출 정황이",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210314",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210314"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI 학습 플랫폼 콴다(QANDA)를 운영하는 매스프레소(대표 이종흔)가 해킹 공격을 받아 회원 9490명의 개인정보가 유출됐다. 학생과 보호자의 연락처뿐 아니라 학교·학년, 시험지 이미지, AI 튜터 대화 내용, 과외 수업 기록, 로그인 토큰 등 광범위한 정보가 공격자에게 노출된 것으로 확인됐다.매스프레소는 17일 ‘콴다 회원 개인정보 유출 안내’를 통해 외부 공격자가 지난 5일부터 14일",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210314"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-B872C8",
+      "title": "[오픈AI 패널토론] AI 해킹 시대 생존 전략…선제적 취약점 점검부터 사이버 회복탄력성까지",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "AI가 사이버 공격의 속도와 규모를 근본적으로 바꾸고 있는 가운데 국내 기업들도 AI 기반 방어 체계 구축을 서둘러야 한다는 목소리가 높아지고 있다. 기술 도입에 그치지 않고 취약점 발견부터 검증, 패치 적용, 재점검까지 업무 전반을 개선하는 한편 경영진의 적극적인 의사결정과 전문 인력 확보가 병행돼야 한다는 것이다.17일 오픈AI(OpenAI) 기자간담회에서 진행된 패널토론에는 박용규 한국인터넷진흥원(KISA) 디지털위협대응본부장, 노광빈 삼성SDS 상무, 권헌영 고려대학교 정보보호대학원 교수가 참석해 올해 사이버 위협 환경의 변",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210305",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210305"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI가 사이버 공격의 속도와 규모를 근본적으로 바꾸고 있는 가운데 국내 기업들도 AI 기반 방어 체계 구축을 서둘러야 한다는 목소리가 높아지고 있다. 기술 도입에 그치지 않고 취약점 발견부터 검증, 패치 적용, 재점검까지 업무 전반을 개선하는 한편 경영진의 적극적인 의사결정과 전문 인력 확보가 병행돼야 한다는 것이다.17일 오픈AI(OpenAI) 기자간담회에서 진행된 패널토론에는 박용규 한국",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210305"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-9267D3",
+      "title": "그룹아이비, 13개국 아키라 랜섬웨어 합동 수사 지원...서버 300개 차단",
       "victim": "",
       "industry": "",
       "industry_category": "OTHER",
@@ -3285,19 +3426,699 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "3 Jahre Vorbereitung, koordinierte Zugriffe in 13 Ländern: Behörden beschlagnahmen Hunderte Server und Millionen in Kryptowährung der Ransomwarebande Akira.",
-      "official_url": "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html",
+      "summary": "그룹아이비가 13개국이 참여한 아키라(Akira) 랜섬웨어 대응 국제 공조 작전 '오퍼레이션 디스토피아'를 지원했다고 17일 밝혔다.유럽형사경찰기구(유로폴)와 유럽사법협력기구(유로저스트) 조율로 지난 9일 진행된 이번 작전에는 핀란드, 프랑스, 독일, 이탈리아, 일본, 네덜란드, 폴란드, 루마니아, 싱가포르, 스웨덴, 스위스, 영국, 미국 등 13개국 수사기관과 사법 당국이 참여했다. 작전 결과 루마니아에서 아키라 등 사이버 범죄 조직에 불법 호스팅 서비스를 제공한 혐의를 받는 인물이 체포됐다. 범죄에 쓰인 서버와 도메인 300개",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210301",
       "references": [
-        "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html"
+        "https://www.dailysecu.com/news/articleView.html?idxno=210301"
       ],
-      "disclosed_date": "2026-12-15",
+      "disclosed_date": "2026-12-17",
       "timeline": [
         {
-          "event_date": "2026-12-15",
+          "event_date": "2026-12-17",
           "event_type": "DISCLOSED",
-          "title": "Heise Security (Germany) 公开披露安全事件",
-          "detail": "3 Jahre Vorbereitung, koordinierte Zugriffe in 13 Ländern: Behörden beschlagnahmen Hunderte Server und Millionen in Kryptowährung der Ransomwarebande Akira.",
-          "source_url": "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html"
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "그룹아이비가 13개국이 참여한 아키라(Akira) 랜섬웨어 대응 국제 공조 작전 '오퍼레이션 디스토피아'를 지원했다고 17일 밝혔다.유럽형사경찰기구(유로폴)와 유럽사법협력기구(유로저스트) 조율로 지난 9일 진행된 이번 작전에는 핀란드, 프랑스, 독일, 이탈리아, 일본, 네덜란드, 폴란드, 루마니아, 싱가포르, 스웨덴, 스위스, 영국, 미국 등 13개국 수사기관과 사법 당국이 참여했다. 작전 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210301"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-0D21AD",
+      "title": "SK쉴더스, \"올해 국내 침해사고 190건 분석...공급망·웹취약점 등 보안 기본기 흔들\"",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "SK쉴더스가 올해 국내에서 공개된 주요 침해사고와 개인정보 유출 사례를 분석해 기업이 우선 점검해야 할 5대 보안 과제를 내놓았다.SK쉴더스의 침해사고 대응 전문팀 탑서트는 2026년 1월부터 12월 9일까지 국내에 공개된 침해사고 및 개인정보 유출 사례 중 주요 190건을 선별해 사고 유형과 산업별 분포, 피해 확산 양상을 살폈다.조사 대상 190건 중 상당수는 10월에서 12월 사이에 공개됐다. 외부 서비스 제공업체가 뚫리면서 연쇄 피해가 발생했고, 실제 사고 시점과 외부 공개 시점 사이에 시차가 존재했기 때문이다. 앞서 10월",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210299",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210299"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "SK쉴더스가 올해 국내에서 공개된 주요 침해사고와 개인정보 유출 사례를 분석해 기업이 우선 점검해야 할 5대 보안 과제를 내놓았다.SK쉴더스의 침해사고 대응 전문팀 탑서트는 2026년 1월부터 12월 9일까지 국내에 공개된 침해사고 및 개인정보 유출 사례 중 주요 190건을 선별해 사고 유형과 산업별 분포, 피해 확산 양상을 살폈다.조사 대상 190건 중 상당수는 10월에서 12월 사이에 공",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210299"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-132683",
+      "title": "나이스정보통신 해킹 여파로 공주페이 이용자 622명 카드정보 유출 의심",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "나이스정보통신의 지역사랑상품권 운영 시스템 침해사고로 충남 공주시의 지역화폐 ‘공주페이’ 이용자 약 622명의 카드정보가 유출됐을 가능성이 제기됐다. 공주시는 카드 재발급 안내와 금융사기 보상보험 가입 지원 등 이용자 보호 조치에 나섰다.공주시는 17일 공주페이 운영대행사인 나이스정보통신의 시스템에서 비정상적인 접근이 탐지됨에 따라 긴급 대응체계를 운영하고 있다고 밝혔다.나이스정보통신은 지난 12일 인공지능(AI)을 활용한 공격으로 추정되는 비정상 접근을 확인하고 해당 계정과 접근 경로를 차단했다. 13일에는 일부 서비스를 긴급 중",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210298",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210298"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "나이스정보통신의 지역사랑상품권 운영 시스템 침해사고로 충남 공주시의 지역화폐 ‘공주페이’ 이용자 약 622명의 카드정보가 유출됐을 가능성이 제기됐다. 공주시는 카드 재발급 안내와 금융사기 보상보험 가입 지원 등 이용자 보호 조치에 나섰다.공주시는 17일 공주페이 운영대행사인 나이스정보통신의 시스템에서 비정상적인 접근이 탐지됨에 따라 긴급 대응체계를 운영하고 있다고 밝혔다.나이스정보통신은 지난",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210298"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-64C0CD",
+      "title": "나이스정보통신 해킹 여파…온통대전 카드정보 1만2259건 유출 가능성",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "나이스정보통신의 지역사랑상품권 시스템 침해사고로 대전 지역화폐 ‘온통대전’의 카드정보 1만2259건이 유출됐을 가능성이 확인됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 파악됐다.대전시가 17일 공개한 공식 발표자료에 따르면 대전시와 나이스정보통신, 하나은행, 하나카드는 지난 16일 대전시청에서 합동 브리핑을 열고 침해사고 조사 경과와 이용자 보호 대책을 발표했다.◇AI 활용 공격 추정…카드정보 담긴 압축파일 내부 서버서 발견나이스정보통신은 지난 12일 오후 10시경 자사가 운영하는",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210297",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210297"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "나이스정보통신의 지역사랑상품권 시스템 침해사고로 대전 지역화폐 ‘온통대전’의 카드정보 1만2259건이 유출됐을 가능성이 확인됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 파악됐다.대전시가 17일 공개한 공식 발표자료에 따르면 대전시와 나이스정보통신, 하나은행, 하나카드는 지난 16일 대전시청에서 합동 브리핑을 열고 침해사고 조사 경과와 이용자 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210297"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-30484E",
+      "title": "광안이앤씨 해킹 사고 발생…주민등록번호·계좌번호 등 개인정보 유출 가능성",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "전기·정보통신 공사업체 광안이앤씨가 외부 해킹 공격을 받아 주민등록번호와 계좌번호 등 개인정보가 유출됐을 가능성이 있는 것으로 확인됐다. 회사는 침입 경로를 차단하고 관계기관 신고와 함께 구체적인 피해 범위를 조사하고 있다.광안이앤씨의 ‘외부 침해 사고 안내’ 공지에 따르면 회사는 지난 8일 홈페이지와 업무 시스템에 대한 외부 불법 접근 등 침해사고 정황을 확인했다.현재까지 파악된 유출 가능 개인정보 항목은 ▲성명 ▲주민등록번호 ▲계좌번호 ▲연락처 ▲이메일 등이다. 실제 개인정보 유출 여부와 피해 인원, 구체적인 침해 경로는 아직",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210296"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "전기·정보통신 공사업체 광안이앤씨가 외부 해킹 공격을 받아 주민등록번호와 계좌번호 등 개인정보가 유출됐을 가능성이 있는 것으로 확인됐다. 회사는 침입 경로를 차단하고 관계기관 신고와 함께 구체적인 피해 범위를 조사하고 있다.광안이앤씨의 ‘외부 침해 사고 안내’ 공지에 따르면 회사는 지난 8일 홈페이지와 업무 시스템에 대한 외부 불법 접근 등 침해사고 정황을 확인했다.현재까지 파악된 유출 가능",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-59AB89",
+      "title": "VMware Tools 인증 우회 취약점, 랜섬웨어 공격에도 악용…가상머신 보안 주의",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2023-20867"
+      ],
+      "summary": "기존 사이버 첩보 활동에 악용됐던 VMware Tools의 인증 우회 취약점이 랜섬웨어 공격에도 사용된 것으로 확인됐다. 가상화 인프라를 운영하는 기업과 기관의 각별한 주의가 요구된다.미국 사이버보안·인프라보안국(CISA)은 12월 15일(현지시간) 실제 악용 취약점 목록(KEV)에 등재된 VMware Tools의 인증 우회 취약점 CVE-2023-20867(CVSS 3.9)을 랜섬웨어 캠페인에 악용된 취약점으로 분류했다.해당 취약점은 2023년 6월 13일 제조사의 보안 권고를 통해 처음 공개됐다. 공개된 지 3년 이상 지난 취약",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210294",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210294"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "기존 사이버 첩보 활동에 악용됐던 VMware Tools의 인증 우회 취약점이 랜섬웨어 공격에도 사용된 것으로 확인됐다. 가상화 인프라를 운영하는 기업과 기관의 각별한 주의가 요구된다.미국 사이버보안·인프라보안국(CISA)은 12월 15일(현지시간) 실제 악용 취약점 목록(KEV)에 등재된 VMware Tools의 인증 우회 취약점 CVE-2023-20867(CVSS 3.9)을 랜섬웨어 캠페",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210294"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-7C77EB",
+      "title": "기업 교육 플랫폼 겟스마트 해킹…외부 클라우드 접근 키 유출로 회원정보 탈취",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "기업 교육 플랫폼 겟스마트(GetSmart)가 해킹 공격을 받아 회원들의 개인정보와 기업 내부 인사정보, 교육 이력 등이 유출된 사실이 확인됐다. 특히 외부 클라우드 관리 서비스의 보안사고로 유출된 클라우드 접근 키가 실제 공격에 이용된 것으로 드러나 공급망 침해에 따른 추가 피해 여부에도 관심이 쏠린다.겟스마트의 16일자 개인정보 유출 안내 및 사과문에 따르면, 외부 공격자는 지난 13일 오후 11시 17분부터 14일 오전 10시 11분까지 약 11시간에 걸쳐 교육 플랫폼 관리자 사이트의 보안 취약점을 이용해 무단으로 접근하고 회",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "기업 교육 플랫폼 겟스마트(GetSmart)가 해킹 공격을 받아 회원들의 개인정보와 기업 내부 인사정보, 교육 이력 등이 유출된 사실이 확인됐다. 특히 외부 클라우드 관리 서비스의 보안사고로 유출된 클라우드 접근 키가 실제 공격에 이용된 것으로 드러나 공급망 침해에 따른 추가 피해 여부에도 관심이 쏠린다.겟스마트의 16일자 개인정보 유출 안내 및 사과문에 따르면, 외부 공격자는 지난 13일 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-C7D01C",
+      "title": "[긴급] 시스코 VPN 최고 위험도 취약점 CVSS 10.0…국내 기업·기관 긴급 패치 및 조사 필요",
+      "victim": "",
+      "industry": "",
+      "industry_category": "ENERGY_UTILITIES",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2026-131524",
+        "CVE-2026-131525"
+      ],
+      "summary": "□ 개요 o Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \\[1\\]\\~\\[3\\] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 설명 o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Heap-based Buffer Overflow 취약점(CVE-2026-131524) \\[1\\]\\[2\\]\\[4\\] o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Improper Restriction of Security Token Assignment 취약점(CVE-2026-131525) \\[3\\]\\[5\\] □ 영향을 받는 제품 및 해결 방안 | 취약점 | 제품명 | 영향받는 버전 | 해결 버전 | |:---:|:---:|:---:|:---:| | CVE-2026-131524 | Secure Firewall ASA | 9.16 이하 (9.16.4.103 미만) | 9.16.4.103 | | CVE-2026-131524 | Secure Firewall ASA | 9.18 (9.18.4.94 미만, 9.18.4.135) | 9.18.4.94 | | CVE-2026-131524 | Secure Firewall ASA | 9.20 (9.20.4.49 미만, 9.20.4.235) | 9.20.4.49 | | CVE-2026-131524 | Secure Firewall ASA | 9.22 (9.22.3.26 미만, 9.22.3.191) | 9.22.3.26 | | CVE-2026-13",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210289",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210289",
+        "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "시스코의 기업용 방화벽 제품에서 공격자가 별도의 인증 절차 없이 시스템 최고 관리자 권한으로 악성코드를 실행할 수 있는 치명적인 보안 취약점이 발견됐다. 이미 실제 공격에 악용된 사실까지 확인되면서 해당 제품을 사용하는 기업과 기관의 신속한 보안 업데이트 및 침해 여부 점검이 요구된다.시스코는 16일 시큐어 방화벽 ASA(Secure Firewall ASA)와 FTD(Firepower Thr",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210289"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "KISA KrCERT/CC (South Korea) 公开披露安全事件",
+          "detail": "□ 개요 o Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \\[1\\]\\~\\[3\\] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 설명 o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Hea",
+          "source_url": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33"
+        }
+      ],
+      "matched_subs": []
+    },
+    {
+      "incident_id": "INC-20261216-48AF28",
+      "title": "[단독] 다크웹에 '국내 대형 물류 운송 기업 배송정보 1천만건 판매’ 게시물 등장…진위 여부 파악 필요",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "국내 대형 종합물류기업의 택배 배송 관련 데이터 1,000만건을 확보했다는 주장이 해외 해킹 포럼에 올라왔다.게시자는 발송인과 수취인의 개인정보, 운송장번호, 물류 처리 내역 등이 담긴 샘플을 공개하고 판매에 나섰다. 다만 해당 데이터가 실제 해당 기업에서 유출된 자료인지는 확인되지 않아 신속한 사실관계 조사가 필요하다.16일 씨엔시큐리티 사이버 위협 인텔리전스 플랫폼 더스트아이(DustEYE)는 이날 오전 9시 50분(한국시간) 해외 해킹 포럼에 게시된 내용을 오전 11시 50분 탐지했다.‘모더(modder)’라는 닉네임을 사용하",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210287"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "국내 대형 종합물류기업의 택배 배송 관련 데이터 1,000만건을 확보했다는 주장이 해외 해킹 포럼에 올라왔다.게시자는 발송인과 수취인의 개인정보, 운송장번호, 물류 처리 내역 등이 담긴 샘플을 공개하고 판매에 나섰다. 다만 해당 데이터가 실제 해당 기업에서 유출된 자료인지는 확인되지 않아 신속한 사실관계 조사가 필요하다.16일 씨엔시큐리티 사이버 위협 인텔리전스 플랫폼 더스트아이(DustEY",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-50D384",
+      "title": "효성에프엠에스 해킹 여파 확산…테이블오더 업체 메뉴잇 고객정보 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "자동이체 및 전자결제 서비스 기업 효성에프엠에스(효성FMS)의 해킹 사고가 고객사 개인정보 유출로 이어지고 있다. 테이블오더 서비스 기업 메뉴잇(MENUIT)은 결제 업무를 위탁한 효성에프엠에스의 침해사고로 고객 개인정보가 유출됐다고 지난 7일 공식 홈페이지를 통해 밝혔다.이번 사고는 지난 11월 28일 오전 11시 9분경 효성에프엠에스와 연동된 프로그램의 접근정보가 외부에 노출되고, 이를 이용한 비정상적인 시스템 접근이 발생하면서 비롯됐다.유출 대상은 메뉴잇 서비스 이용요금을 자동이체 또는 카드 정기결제로 납부하는 고객이다. 효성",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210284"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "자동이체 및 전자결제 서비스 기업 효성에프엠에스(효성FMS)의 해킹 사고가 고객사 개인정보 유출로 이어지고 있다. 테이블오더 서비스 기업 메뉴잇(MENUIT)은 결제 업무를 위탁한 효성에프엠에스의 침해사고로 고객 개인정보가 유출됐다고 지난 7일 공식 홈페이지를 통해 밝혔다.이번 사고는 지난 11월 28일 오전 11시 9분경 효성에프엠에스와 연동된 프로그램의 접근정보가 외부에 노출되고, 이를 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-1514CC",
+      "title": "스마일게이트 내부 시스템 해킹…이용자 이메일·회원번호 유출 확인",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "MISCONFIG",
+      "related_cves": [],
+      "summary": "국내 게임기업 스마일게이트가 외부 공격자의 내부 시스템 비인가 접근으로 일부 이용자의 개인정보가 유출된 사실을 16일 밝혔다.스마일게이트는 지난 13일 외부인이 내부 시스템에 접근해 일부 이용자의 개인정보를 조회한 사실을 확인했다. 현재까지 유출이 확인된 개인정보는 이용자 이메일 주소와 회원번호다.회사는 개인정보 유출 사실을 인지한 직후 공격에 사용된 IP를 차단하고 해당 시스템에 대한 외부 접근을 차단하는 등 긴급 보안조치를 실시했다.다만 전체 피해 이용자 수와 구체적인 침투 경로, 피해 서비스 범위, 관계기관 신고 여부 등은 공",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210283"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "국내 게임기업 스마일게이트가 외부 공격자의 내부 시스템 비인가 접근으로 일부 이용자의 개인정보가 유출된 사실을 16일 밝혔다.스마일게이트는 지난 13일 외부인이 내부 시스템에 접근해 일부 이용자의 개인정보를 조회한 사실을 확인했다. 현재까지 유출이 확인된 개인정보는 이용자 이메일 주소와 회원번호다.회사는 개인정보 유출 사실을 인지한 직후 공격에 사용된 IP를 차단하고 해당 시스템에 대한 외부",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-AD06B3",
+      "title": "새 안드로이드 기기도 안심 못 한다…사전 설치 악성코드 감염 탐지 2배 이상 증가",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "제조 및 유통 과정에서 악성코드가 사전 설치된 안드로이드 기기가 빠르게 증가하고 있다. 이용자가 악성 애플리케이션을 설치하지 않아도 제품 구매 단계부터 개인정보 탈취와 원격제어 등 사이버 위협에 노출될 수 있어 하드웨어·소프트웨어 공급망 전반에 대한 보안 검증이 요구된다.카스퍼스키(한국지사장 이효은)는 16일 보고서를 통해 2025년 11월부터 2026년 10월까지 사전 설치 악성코드에 감염된 안드로이드 기기의 월간 탐지 수가 2배 이상 증가했다고 밝혔다.사전 설치 악성코드는 기기 펌웨어나 기본 시스템 애플리케이션에 내장되는 형태로",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210279",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210279"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "제조 및 유통 과정에서 악성코드가 사전 설치된 안드로이드 기기가 빠르게 증가하고 있다. 이용자가 악성 애플리케이션을 설치하지 않아도 제품 구매 단계부터 개인정보 탈취와 원격제어 등 사이버 위협에 노출될 수 있어 하드웨어·소프트웨어 공급망 전반에 대한 보안 검증이 요구된다.카스퍼스키(한국지사장 이효은)는 16일 보고서를 통해 2025년 11월부터 2026년 10월까지 사전 설치 악성코드에 감염",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210279"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-5582CA",
+      "title": "잉카인터넷 ‘타키온 CDR 2.0’, GS인증 1등급 획득…문서 기반 위협 차단",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "MALWARE_LOADER",
+      "related_cves": [],
+      "summary": "정보보안 전문기업 잉카인터넷(대표 주영흠)은 첨부파일 악성코드 대응 솔루션 ‘타키온 CDR 2.0(TACHYON CDR 2.0)’이 한국정보통신기술협회(TTA)로부터 소프트웨어 품질 인증인 GS(Good Software)인증 1등급을 획득했다고 16일 밝혔다.GS인증은 소프트웨어진흥법에 근거한 국가 인증제도로, 국제표준을 기반으로 소프트웨어의 기능 적합성, 성능 효율성, 신뢰성, 보안성, 유지보수성 등을 평가한다. 잉카인터넷은 이번 인증을 기반으로 공공·금융 시장 공급 확대에 나설 계획이다.타키온 CDR 2.0은 콘텐츠 무해화(CD",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210276",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210276"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "정보보안 전문기업 잉카인터넷(대표 주영흠)은 첨부파일 악성코드 대응 솔루션 ‘타키온 CDR 2.0(TACHYON CDR 2.0)’이 한국정보통신기술협회(TTA)로부터 소프트웨어 품질 인증인 GS(Good Software)인증 1등급을 획득했다고 16일 밝혔다.GS인증은 소프트웨어진흥법에 근거한 국가 인증제도로, 국제표준을 기반으로 소프트웨어의 기능 적합성, 성능 효율성, 신뢰성, 보안성, 유",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210276"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-391FF5",
+      "title": "금융보안원, 중소금융사 380곳 보안 지원 본격화…이달부터 24시간 관제 착수",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "AI 기반 해킹 공격이 고도화되면서 보안 인력과 예산이 부족한 중소금융사의 침해사고 위험이 커지고 있다. 금융보안원이 자체 보안 역량이 취약한 중소금융사 380곳을 대상으로 보안관제와 AI 기반 취약점 점검 등 종합적인 보안 지원에 나선다.금융보안원(원장 박상원)은 16일 서울 여의도 금융투자협회 불스홀에서 중소금융사 보안 담당 임직원을 대상으로 ‘중소금융사 보안지원 방안 설명회’를 개최하고 세부 지원 내용과 신청 절차를 공개했다. 수요조사를 거쳐 순차적으로 지원에 나서며, 침해사고 발생 시 파급력이 큰 전자금융업자에 대해서는 이달",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210274",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210274"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI 기반 해킹 공격이 고도화되면서 보안 인력과 예산이 부족한 중소금융사의 침해사고 위험이 커지고 있다. 금융보안원이 자체 보안 역량이 취약한 중소금융사 380곳을 대상으로 보안관제와 AI 기반 취약점 점검 등 종합적인 보안 지원에 나선다.금융보안원(원장 박상원)은 16일 서울 여의도 금융투자협회 불스홀에서 중소금융사 보안 담당 임직원을 대상으로 ‘중소금융사 보안지원 방안 설명회’를 개최하고",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210274"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-D625CD",
+      "title": "나이스정보통신, 16일 지역화폐 카드정보 유출 의심 공지…7개 지자체 1만3516건 조사",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "나이스정보통신이 운영하는 지역화폐 시스템에서 비정상적인 접근이 발생해 전국 7개 지방자치단체의 카드정보 1만3516건이 유출됐을 가능성이 제기됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 확인됐다.나이스정보통신은 16일 공식 홈페이지에 ‘개인정보 유출 의심 정황 관련 안내’ 공지를 게시하고 지역사랑상품권 이용자들이 자신의 카드정보 유출 의심 여부를 확인할 수 있는 조회 서비스를 개시했다.대전시와 나이스정보통신, 하나은행, 하나카드 등이 이날 공개한 조사 결과에 따르면 지난 12일 오후",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210272",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210272"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "나이스정보통신이 운영하는 지역화폐 시스템에서 비정상적인 접근이 발생해 전국 7개 지방자치단체의 카드정보 1만3516건이 유출됐을 가능성이 제기됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 확인됐다.나이스정보통신은 16일 공식 홈페이지에 ‘개인정보 유출 의심 정황 관련 안내’ 공지를 게시하고 지역사랑상품권 이용자들이 자신의 카드정보 유출 의심 여",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210272"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-CBA6C1",
+      "title": "일본 트렌드마이크로, IIS 서버 침해로 파트너 포털 비밀번호 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "보안기업 트렌드마이크로는 일본용 웹서버가 마이크로소프트의 ‘네메시스(NemesIIS)’ 취약점을 악용한 공격을 받아 파트너 포털 로그인 정보가 유출됐다고 12월 15일 밝혔다. 유출 항목은 이름, 회사명, 이메일 주소, 사용자명, 포털 로그인 비밀번호다. 정확한 침입 시점과 피해 인원은 공개하지 않았다.트렌드마이크로는 12월 8일 취약점 공개 직후 공격이 확산하자 그룹 전체에서 영향을 받을 가능성이 있는 자산 5만 대 이상을 파악하고 방어 조치에 나섰다. 회사가 파트너 포털 정보 유출을 확인한 곳은 일본용 IIS 웹서버 1대다.회사",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210269",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210269"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "보안기업 트렌드마이크로는 일본용 웹서버가 마이크로소프트의 ‘네메시스(NemesIIS)’ 취약점을 악용한 공격을 받아 파트너 포털 로그인 정보가 유출됐다고 12월 15일 밝혔다. 유출 항목은 이름, 회사명, 이메일 주소, 사용자명, 포털 로그인 비밀번호다. 정확한 침입 시점과 피해 인원은 공개하지 않았다.트렌드마이크로는 12월 8일 취약점 공개 직후 공격이 확산하자 그룹 전체에서 영향을 받을 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210269"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-A87C3F",
+      "title": "CJ대한통운 오네 챗봇 개인정보 유출 확인…당초 제외했던 휴대전화번호도 유출 가능성",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "CJ대한통운이 택배 서비스 오네(O-NE) 챗봇을 통한 개인정보 유출 사실을 확인했다. 지난달 최초 공지에서 유출 대상에 포함되지 않았다고 밝혔던 휴대전화번호가 이번 추가 공지에서 유출 가능 항목에 포함됐다.CJ대한통운은 15일 공식 홈페이지에 ‘개인정보 유출 관련 추가 안내’를 게시하고 오네 챗봇 서비스를 통한 개인정보 유출 사실이 확인됐다고 밝혔다.회사 측에 따르면 지난 11월 16일경 오네 챗봇 서비스의 서버 로그와 데이터베이스(DB)를 분석하는 과정에서 비정상적인 자동화 대량 접근을 발견했다. 이후 세부 분석을 통해 개인정보",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210268",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210268"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "CJ대한통운이 택배 서비스 오네(O-NE) 챗봇을 통한 개인정보 유출 사실을 확인했다. 지난달 최초 공지에서 유출 대상에 포함되지 않았다고 밝혔던 휴대전화번호가 이번 추가 공지에서 유출 가능 항목에 포함됐다.CJ대한통운은 15일 공식 홈페이지에 ‘개인정보 유출 관련 추가 안내’를 게시하고 오네 챗봇 서비스를 통한 개인정보 유출 사실이 확인됐다고 밝혔다.회사 측에 따르면 지난 11월 16일경 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210268"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-319472",
+      "title": "솔트웨어 핏클라우드 해킹…고객사 AWS 계정 무단 접근·개인정보 유출 확인",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "클라우드 관리서비스 전문기업 솔트웨어의 핏클라우드(FitCloud)가 해킹 공격을 받아 일부 고객사의 아마존웹서비스 계정에 비인가 접근이 발생하고 고객사 담당자의 개인정보가 유출된 것으로 확인됐다.솔트웨어는 지난 10일 공식 홈페이지에 ‘보안 사고 및 개인정보 유출 안내’ 공지를 게시하고 자사 연동용 인증정보가 탈취돼 일부 고객 계정에 비인가 접근이 발생했으며, 핏클라우드 빌링 포털을 이용하는 고객사 담당자의 로그인 ID가 유출됐다고 밝혔다.회사는 사고와 관련된 인증정보를 차단하고 접근 국가 제한과 보안 취약점 보완 조치를 진행했다",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "클라우드 관리서비스 전문기업 솔트웨어의 핏클라우드(FitCloud)가 해킹 공격을 받아 일부 고객사의 아마존웹서비스 계정에 비인가 접근이 발생하고 고객사 담당자의 개인정보가 유출된 것으로 확인됐다.솔트웨어는 지난 10일 공식 홈페이지에 ‘보안 사고 및 개인정보 유출 안내’ 공지를 게시하고 자사 연동용 인증정보가 탈취돼 일부 고객 계정에 비인가 접근이 발생했으며, 핏클라우드 빌링 포털을 이용하",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-372E50",
+      "title": "AI 사이버 팬데믹에 맞서는 로그프레소…\"2027년 에이전틱 XDR 완성 목표\"",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "AI를 활용한 사이버 공격은 갈수록 빨라지고 있지만 기업의 보안 운영은 여전히 사람의 판단과 승인에 의존하고 있다. 공격자는 수천 원의 비용으로 취약점을 찾아내고 공격을 반복할 수 있는 반면, 방어자는 쏟아지는 보안 경보를 분석하고 서비스 중단 가능성까지 검토하며 대응해야 한다. 공격과 방어 사이의 이러한 구조적 불균형이 최근 잇따르는 대형 침해사고를 바라보는 중요한 관점으로 떠오르고 있다.통합보안 전문기업 로그프레소(대표 양봉열)는 15일 서울 마포구 본사에서 ‘로그프레소 미디어데이 2026’을 개최하고 AI 해킹 시대에 대응하기",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210266",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210266"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI를 활용한 사이버 공격은 갈수록 빨라지고 있지만 기업의 보안 운영은 여전히 사람의 판단과 승인에 의존하고 있다. 공격자는 수천 원의 비용으로 취약점을 찾아내고 공격을 반복할 수 있는 반면, 방어자는 쏟아지는 보안 경보를 분석하고 서비스 중단 가능성까지 검토하며 대응해야 한다. 공격과 방어 사이의 이러한 구조적 불균형이 최근 잇따르는 대형 침해사고를 바라보는 중요한 관점으로 떠오르고 있다.",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210266"
         }
       ]
     }

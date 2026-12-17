@@ -106,7 +106,7 @@ COUNTRY_HINTS = [
     ("TW", ("台湾", "富士康", "foxconn", "taiwan", "taiwanese", "資安事件", "個資外洩")),
     ("HK", ("香港", "hong kong", "pcpd")),
     ("JP", ("日本", "japan", "japanese", "不正アクセス", "情報漏洩", "ランサムウェア")),
-    ("KR", ("韩国", "south korea", "korean", "해킹", "랜섬웨어", "개인정보")),
+    ("KR", ("韩国", "south korea", "korean", "해킹", "랜섬웨어", "개인정보", "침해사고", "유출", "dailysecu", "krcert", ".kr/")),
     ("IN", ("印度", "india", "indian")),
     ("SG", ("新加坡", "singapore")),
     ("AU", ("澳大利亚", "澳洲", "australia", "australian")),

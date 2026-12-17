@@ -4309,6 +4309,677 @@
           "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
         }
       ]
+    },
+    {
+      "incident_id": "INC-20261206-NHN-CLOUD",
+      "title": "韩国 NHN Cloud 光州国家 AI 数据中心遭 NVIDIA GPU 驱动漏洞逃逸攻破 Hypervisor，引发 NHN PAYCO（606 万）、Kia Shop（90 万）及 SKT T Deal 连锁泄露",
+      "victim": "NHN Cloud（波及 NHN PAYCO、Kia Shop、SKT T Deal 及崇实大学）",
+      "industry": "云计算基础设施与下游金融支付/电商/教育生态",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "连带造成 NHN PAYCO 约 606 万（个人 570 万+商户 36 万）、Kia Shop 约 90 万、崇实大学 3.17 万名用户及 SKT T Deal 客户信息外泄，监管机构已介入调查",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "2026 年 11 月 29 日 05:25 KST，攻击者利用 NVIDIA GPU 驱动安全漏洞入侵 NHN Cloud 光州国家 AI 数据中心容器环境并逃逸攻破宿主机 Hypervisor，窃取运维管理权限并植入恶意软件，横移波及共享或托管于 NHN Cloud 的 NHN PAYCO、NHN Commerce（Kia Shop）、Incross（SKT T Deal）及崇实大学系统。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1611, T1068, T1078, T1567",
+      "impact_scope": "1. 底层云环境：NHN Cloud 光州区域容器与 Hypervisor 失陷，部分客户虚拟机实例出现外连恶意 IP 通信痕迹；\n2. NHN PAYCO：约 570 万名个人会员及 36 万名商户会员资料外泄（含加密姓名/地址/手机号/银行账号/部分身份证及扫描件，以及明文 CI、生日、性别、国籍及部分职业/资金来源）；\n3. Kia Shop（NHN Commerce 建站）：约 90 万名会员基本信息及车架号（VIN）、车牌号、车型代码、合同编号与出厂时间外泄；\n4. SK Telecom T Deal（Incross 运营）：客户识别码及积分累计/使用记录外泄；\n5. 崇实大学：31,718 条师生姓名、学号、生日与手机号外泄。",
+      "iocs": "1. NHN Cloud 官方披露恶意回连 IP：84[.]32[.]70[.]155、66[.]165[.]226[.]43",
+      "detection_and_hunting": "1. 排查云主机、容器宿主机及防火墙/VPC 流日志是否存在向 84[.]32[.]70[.]155、66[.]165[.]226[.]43 的历史出站连接；\n2. 核查 GPU 节点（NVIDIA 驱动/Container Toolkit）固件与驱动补丁级别及容器逃逸异常进程；\n3. 审计托管云管平台（MSP/SaaS 建站/API 网关）的高权运维凭据与跨区 Kubernetes（NKS）集群证书轮换状态。",
+      "summary": "2026 年 11 月底至 12 月中旬，韩国主流云厂商 NHN Cloud 光州国家 AI 数据中心遭外部攻击者利用 NVIDIA GPU 驱动漏洞突破容器隔离并攻破 Hypervisor，随后凭借窃取的管理权限引发韩国互联网「多米诺骨牌」式连锁泄露：下游快捷支付平台 NHN PAYCO（约 606 万）、Kia 官方电商 Kia Shop（约 90 万）、SK Telecom「T Deal」及崇实大学（3.17 万）接连确认核心数据外泄，KISA 与个人信息保护委员会（PIPC）已立案调查。",
+      "response_actions": "1. NHN Cloud 隔离受影响节点、拦截上述外连恶意 IP、撤销被窃运维权限与 API，并跨区轮换托管 Kubernetes（NKS）集群证书；\n2. NHN PAYCO、NHN Commerce（Kia Shop）、Incross 及崇实大学分别向 KISA、金融监督院与 PIPC 申报并启动受影响用户通知与 FDS 异常交易监控。",
+      "mitigation": "1. 对 GPU 算力节点与多租户 Hypervisor 实施严格宿主机隔离、内核最小权限及出站流量白名单控制；\n2. 对共享云底座的下游 SaaS 与支付平台强制启用硬件 MFA、凭证分域隔离及独立加解密密钥管理。",
+      "official_url": "https://www.nhncloud.com/kr/support/notice/10363",
+      "agent_prompt": "",
+      "references": [
+        "https://www.nhncloud.com/kr/support/notice/10363",
+        "https://www.boannews.com/news/articleView.html?idxno=147808",
+        "https://www.boannews.com/news/articleView.html?idxno=147856",
+        "https://www.boannews.com/news/articleView.html?idxno=147960",
+        "https://www.boannews.com/news/articleView.html?idxno=147991",
+        "https://www.techradar.com/pro/security/nhn-cloud-hit-with-malware-through-a-vulnerability-in-nvidia-gpu-software-but-korean-cloud-provider-says-no-data-stolen"
+      ],
+      "incident_date": "2026-11-29",
+      "disclosed_date": "2026-12-06",
+      "timeline": [
+        {
+          "event_date": "2026-11-29",
+          "event_type": "INITIAL_REPORT",
+          "title": "攻击者利用 NVIDIA GPU 驱动漏洞入侵 NHN Cloud 光州数据中心",
+          "detail": "05:25 KST 起外部攻击者从容器逃逸攻破 Hypervisor 并植入恶意软件。",
+          "source_url": "https://www.boannews.com/news/articleView.html?idxno=147808"
+        },
+        {
+          "event_date": "2026-12-07",
+          "event_type": "IOC_PUBLISHED",
+          "title": "NHN Cloud 公开通报事件并发布恶意回连 IP IOC",
+          "detail": "确认部分租户实例曾外连 84[.]32[.]70[.]155 与 66[.]165[.]226[.]43，已完成节点隔离与 KISA 报备。",
+          "source_url": "https://www.nhncloud.com/kr/support/notice/10363"
+        },
+        {
+          "event_date": "2026-12-08",
+          "event_type": "DATA_LEAK",
+          "title": "NHN PAYCO 确认约 606 万名个人与商户会员资料遭连带外泄",
+          "detail": "涵盖 570 万个人及 36 万商户记录，含部分加密身份证件影像及明文 CI/出生日期信息。",
+          "source_url": "https://www.boannews.com/news/articleView.html?idxno=147856"
+        },
+        {
+          "event_date": "2026-12-14",
+          "event_type": "UPDATE",
+          "title": "下游「多米诺」波及 Kia Shop（90 万）、SKT T Deal 及崇实大学",
+          "detail": "依托 NHN Cloud 底座的 NHN Commerce、Incross 与崇实大学陆续确认车主 VIN、客户识别码及 3.17 万师生资料外泄。",
+          "source_url": "https://www.boannews.com/news/articleView.html?idxno=147991"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-56E9A1",
+      "title": "韩国 Tmoney Mobility 支付网关管理后台遭外部入侵，86,734 条交易流水及商户/员工资料外泄",
+      "victim": "Tmoney Mobility（티머니모빌리티）",
+      "industry": "交通支付与第三方支付网关（PG）",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "泄露 86,734 条支付流水（含 62,645 个卡号）、256 条商户信息及 180 条内部员工信息，具体个人损失待排查",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "外部攻击者通过异常系统调用绕过正常流程实现非法登录，攻入用于商户对账结算的电子支付网关（PG）内部管理后台。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1190, T1530",
+      "impact_scope": "1. 客户支付流水 86,734 条（去重后 62,659 条，含 7,468 个加密实体卡号与 55,177 个虚拟卡号，以及下单人姓名、脱敏/加密手机号、金额、商户与授权码）；\n2. 商户信息 256 条（去重 141 家）及内部员工信息 180 条（去重 60 人）；\n3. 官方声明加解密密钥未泄露，常规消费者交通卡及首尔市交通服务未受影响。",
+      "iocs": "1. 官方暂未公布攻击源 IP 或恶意样本哈希。",
+      "detection_and_hunting": "1. 排查内部 PG 管理与结算后台近 30 天异常 API/系统调用及非办公时段批量导出行为；\n2. 审计后台管理员账号 MFA 覆盖率与外网暴露面。",
+      "summary": "韩国交通与支付机构 Tmoney Mobility 于 12 月 17 日披露，其内部电子支付网关（PG）管理后台于 14 日晚遭外部通过异常系统调用非法登录入侵，导致 86,734 条支付流水、141 家商户及 60 名员工去重资料外泄。企业已关停涉事后台并向金融监督院、KISA 及 PIPC 报备。",
+      "response_actions": "1. 12 月 14 日发现入侵后立即阻断攻击访问路径并关停涉事 PG 管理后台；\n2. 向韩国金融监督院、KISA 与 PIPC 报告，协调受影响商户通知用户并开设专项维权窗口。",
+      "mitigation": "1. 严禁支付结算管理后台直接暴露于公网，强制接入零信任内网与硬件 MFA；\n2. 对管理后台大批量交易与卡号查询实施动态频率限制与告警。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210315",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210315"
+      ],
+      "incident_date": "2026-12-14",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "INITIAL_REPORT",
+          "title": "Tmoney Mobility 检测到 PG 管理后台遭非法登录并紧急停服",
+          "detail": "19:00 左右发现外部通过异常系统调用登录结算管理 Web，立即阻断访问并关停系统。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210315"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "官方公布 86,734 条支付流水及商户员工外泄详情",
+          "detail": "确认涉及 62,645 个加密/虚拟卡号及部分加密手机号，声明加密密钥未泄露且已向金融监督院、KISA 与 PIPC 报备。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210315"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-275A19",
+      "title": "韩国 AI 学习平台 QANDA（Mathpresso）遭多漏洞组合入侵，9,490 名师生资料与 AI 导师对话记录外泄",
+      "victim": "Mathpresso（QANDA / 콴다）",
+      "industry": "在线教育与 AI 学习平台",
+      "industry_category": "EDUCATION",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "确认 9,490 名用户个人资料外泄，另有未特定范围早期及测试库用户存在疑似暴露",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "12 月 5 日至 14 日期间，攻击者组合利用 QANDA 多项安全缺陷（含越权查询其他用户备考资料的访问控制漏洞、暴露在公网的内部运维程序、暴露于公网的 AI 导师内部接口、残留后台及无鉴权开发测试库、以及免密登录认证绕过漏洞）批量读取数据库并接管部分账号。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078, T1530, T1552",
+      "impact_scope": "1. 确认 9,490 名会员受波及，涵盖备考资料（6,261 人）、服务日志/家长手机号/登录令牌/录音链接（2,717 人）、AI 导师对话与解题记录（482 人）；\n2. 攻击者利用认证绕过直接登录 37 名会员账号，另有开发测试库、下线课程后台及未特定主体疑似暴露；\n3. 密码、银行卡与身份证号未外泄，暴露的登录令牌已于 12 月 15 日全部强制失效。",
+      "iocs": "1. 官方暂未公布攻击源 IP 与外部样本 IOC。",
+      "detection_and_hunting": "1. 全面排查面向公网的内部运维工具、下线业务旧后台及开发测试服务器是否遗留无鉴权入口；\n2. 对核心 API 逐接口开展 IDOR（越权对象访问）与认证绕过审计。",
+      "summary": "韩国知名 AI 学习平台 QANDA 运营商 Mathpresso 于 12 月 17 日披露，12 月 5 日至 14 日期间系统遭外部利用访问控制缺陷、公网暴露内部管理程序与登录认证绕过等多重漏洞入侵，造成 9,490 名学生与家长联系方式、试卷图片、AI 导师对话及登录令牌外泄，并有 37 个账号遭直接登录。",
+      "response_actions": "1. 封堵全部涉事访问控制与认证绕过漏洞并下线暴露的内部工具与测试库；\n2. 截至 12 月 15 日强制注销所有暴露的登录会话令牌并拦截令牌复用尝试；\n3. 向监管机构申报并逐步核查未特定受影响主体。",
+      "mitigation": "1. 严格实施生产环境与开发/测试环境的网络与数据物理隔离，严禁真实用户数据入驻测试库；\n2. 对已停止运营的业务域名与后台管理页面及时彻底回收下线。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210314",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210314"
+      ],
+      "incident_date": "2026-12-05",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-05",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "攻击者开始利用 QANDA 多重越权与认证绕过漏洞批量提取数据",
+          "detail": "入侵持续至 12 月 14 日，横跨 10 个服务模块并直接登录 37 名会员账号。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210314"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "Mathpresso 公布 QANDA 入侵调查详情（9,490 人受影响）",
+          "detail": "确认学生家长联系信息、AI 导师对话及令牌暴露，已使全部风险令牌失效并持续排查未特定暴露范围。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210314"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-D625CD",
+      "title": "韩国 NICE 信息通信遭疑似 AI 辅助入侵，大田 Ontong Daejeon、公州 Pay 等 7 市郡 13,516 条地方货币卡资料（含 CVC）疑外泄",
+      "victim": "NICE 信息通信（나이스정보통신 / 波及大田市、公州市等 7 个地方政府）",
+      "industry": "地方货币与金融支付基础设施",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "SUSPECTED",
+      "ai_usage_detail": "大田市与公州市在 12 月 16–17 日联合发布会上指出，NICE 信息通信于 12 月 12 日检测到疑似使用人工智能（AI）技术的异常访问。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及全国 7 个地方政府共 13,516 条地方货币卡信息（含大田 Ontong Daejeon 12,259 条、公州 Pay 约 622 人），暂未确认盗刷损失",
+      "attack_method": "AI_DRIVEN",
+      "attack_vector": "12 月 12 日 22:00 左右攻击者通过疑似 AI 驱动的异常访问渗透 NICE 信息通信地方爱商品券运营管理系统；取证人员在内网服务器发现包含卡号、有效期与 CVC 安全码的打包压缩文件（暂未确认外传完成痕迹）。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1005, T1560",
+      "impact_scope": "1. 涉大田、公州、龟尾、清道、金堤、扶安、济州等 7 市郡共 13,516 条卡片信息；\n2. 大田 Ontong Daejeon 占 12,259 条（含 42 条完整卡号+有效期+CVC、286 条卡号+有效期），公州 Pay 约 622 人，金堤市紧急冻结 18 张涉险预付卡；\n3. 高风险 328 名用户已收到换卡通知，大田市启动运营代管商特别安全核查。",
+      "iocs": "1. 官方暂未公布攻击源 IP 与恶意软件指标。",
+      "detection_and_hunting": "1. 核查支付处理内网服务器是否存在异常归档打包文件（zip/tar）及包含明文 CVC/CVV 安全码的违规落盘存储；\n2. 监测卡片 BIN 号段与地方货币渠道的异常小额试刷与盗刷风控告警。",
+      "summary": "韩国支付运营商 NICE 信息通信（나이스정보통신）于 12 月 12 日晚发现其地方货币管理系统遭疑似 AI 辅助异常访问入侵，内网服务器发现包含 7 个地方政府共 13,516 条卡片信息（部分含卡号、有效期与 CVC 安全码）的压缩包。其中大田 Ontong Daejeon 达 12,259 条、公州 Pay 约 622 人，官方已通知 328 名高风险持卡人换卡并提供 1 年期防欺诈保险。",
+      "response_actions": "1. NICE 信息通信阻断异常账号与访问路径，对 60 台相关服务器开展全面加固并在 App 上线受影响自查；\n2. 12 月 15 日起通知 328 名高危持卡人换卡，金堤市暂停 18 张涉险预付卡，大田与公州市提供 1 年期网络金融欺诈保险。",
+      "mitigation": "1. 严格遵循 PCI-DSS 规范，严禁在业务或中转服务器存储卡片 CVC/CVV 安全码；\n2. 对地方政府代运营支付平台强化异常会话与批量文件打包行为审计。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210272",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210272",
+        "https://www.dailysecu.com/news/articleView.html?idxno=210297",
+        "https://www.dailysecu.com/news/articleView.html?idxno=210298"
+      ],
+      "incident_date": "2026-12-12",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-12",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "NICE 信息通信检测到疑似 AI 攻击异常访问并封堵账号路径",
+          "detail": "22:00 KST 发现地方货币运营系统异常访问，随后取证在内网服务器发现含 13,516 条卡信息的压缩文件。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210297"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "NICE 信息通信与大田市联合披露 7 市郡 1.35 万条卡片资料涉险",
+          "detail": "确认 Ontong Daejeon 12,259 条涉险（含 42 条 CVC），向 328 名高风险持卡人发送换卡通知。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210272"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "UPDATE",
+          "title": "公州市通报公州 Pay 约 622 人受波及，大田市启动特别安全审查",
+          "detail": "确认截至 17 日尚无盗刷经济损失，大田与公州市向疑似受影响用户提供 1 年期防欺诈保险。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210298"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-30484E",
+      "title": "韩国电气信息通信企业光安 E&C 遭外部黑客入侵，居民身份证号与银行账号疑外泄",
+      "victim": "光安 E&C（광안이앤씨）",
+      "industry": "电气与信息通信工程",
+      "industry_category": "MANUFACTURING",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "具体受影响人数与直接损失正在联合专业取证机构核查中",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "12 月 8 日公司发现官网与内部业务系统遭遇外部非法访问，攻击者疑似触及存储人员与财务信息的业务库（具体初始入侵入口尚在调查）。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078, T1530",
+      "impact_scope": "1. 疑似外泄敏感字段包括姓名、居民身份证号、银行账号、联系电话与电子邮箱；\n2. 实际外传规模与受损人数仍在查证中，存在冒充金融机构或身份盗用衍生诈骗风险。",
+      "iocs": "1. 官方暂未公布攻击源 IP 或样本指标。",
+      "detection_and_hunting": "1. 审计企业门户与办公内网系统近 30 天账号异地登录、Webshell 植入及敏感员工/客户表查询日志；\n2. 提醒相关人员排查相同密码服务并防范语音/短信冒充诈骗。",
+      "summary": "韩国电气与信息通信工程企业光安 E&C（광안이앤씨）发布外部入侵公告，确认自 12 月 8 日起检测到官网与业务系统遭非法访问，姓名、居民身份证号、银行账号及联系方式等高度敏感数据存在外泄可能。企业已封堵入口并向主管机构报案展开专业取证。",
+      "response_actions": "1. 封堵外部入侵路径并对相关业务账号采取安全加固措施；\n2. 向监管部门申报并委托专业机构开展原因调查与全系统安全检查，同时预警员工与客户防范二次欺诈。",
+      "mitigation": "1. 对业务库中的身份证号与银行账号强制落盘加密并实施最小化访问授权；\n2. 对官网与业务后台管理入口启用 MFA 与访问 IP 限制。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210296"
+      ],
+      "incident_date": "2026-12-08",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-08",
+          "event_type": "INITIAL_REPORT",
+          "title": "光安 E&C 检测到官网及业务系统遭外部非法访问",
+          "detail": "发现入侵迹象后紧急封堵入口并启动账号安全处置。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "媒体披露身份证号与银行账号存在外泄风险",
+          "detail": "企业联合专业取证机构核查实际外泄规模，同时提醒防范金融冒充诈骗。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-7C77EB",
+      "title": "韩国企业培训平台 GetSmart 因外部云管服务访问密钥泄露遭入侵 11 小时，员工人事与考核记录外泄",
+      "victim": "GetSmart（겟스마트）",
+      "industry": "企业在线培训 SaaS",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "受影响会员人数与客户企业清单未公开披露",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "12 月 6 日 GetSmart 所委托的外部云管理服务商发生安全事件致云访问密钥泄露；攻击者于 12 月 13 日 23:17 至 14 日 10:11 利用泄露密钥与平台管理端漏洞入侵并持续下载数据近 11 小时。",
+      "related_cves": [],
+      "mitre_ttps": "T1078.004, T1199, T1530",
+      "impact_scope": "1. 外泄数据含会员基本信息（ID、姓名、手机号、邮箱、生日）、企业人事架构（工号、公司、部门、职级、在职状态）、选课成绩记录、1对1咨询及部分加密密码；\n2. 居民身份证号、银行账号、卡号及住址未受波及，但人事结构信息存在被用于精准鱼叉钓鱼的风险。",
+      "iocs": "1. 官方未公开涉事外部云管服务商名称及攻击 IP。",
+      "detection_and_hunting": "1. 排查第三方云管服务商（MSP）所持云访问密钥（AK/SK）近 30 天使用记录与异常地理/时段调用；\n2. 警惕冒充「培训结业、考试成绩、课程通知」的定向钓鱼邮件与短信。",
+      "summary": "韩国企业培训平台 GetSmart 于 12 月 16 日披露，因外部云管理服务商于 12 月 6 日发生安全事件泄露云访问密钥，攻击者于 13 日深夜至 14 日上午利用该密钥及管理后台漏洞持续下载数据近 11 小时，造成会员与企业员工工号、部门职级及考核记录外泄。平台已完成漏洞修补与密钥轮换并向 PIPC/KISA 报备。",
+      "response_actions": "1. 12 月 14 日 16:00 发现后立即封堵攻击路径、修补管理后台漏洞、重置管理员密码与二次认证；\n2. 强制注销所有存量登录会话、轮换外部联动认证密钥，并于 12 月 15 日向 PIPC 与 KISA 正式申报。",
+      "mitigation": "1. 对委托给外部云管服务商的云访问密钥实施最小权限约束、源 IP 白名单及定期自动轮换；\n2. 对平台管理后台敏感批量导出操作设置告警阈值。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+      ],
+      "incident_date": "2026-12-13",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-06",
+          "event_type": "INITIAL_REPORT",
+          "title": "外部云管理服务商发生安全事件致云访问密钥泄露",
+          "detail": "下游客户 GetSmart 所用云访问凭据在此次上游安全事件中暴露。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+        },
+        {
+          "event_date": "2026-12-13",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "攻击者利用泄露云密钥入侵 GetSmart 管理后台并窃取数据 11 小时",
+          "detail": "于 13 日 23:17 至 14 日 10:11 持续下载会员人事信息、课程成绩与部分加密密码。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "GetSmart 公开致歉并确认已向 PIPC 与 KISA 申报",
+          "detail": "已完成漏洞修复、密钥轮换与全量会话强制注销，并逐一通知已定位受影响会员。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-1514CC",
+      "title": "韩国游戏巨头 Smilegate 内部系统遭未授权访问，用户邮箱与会员编号确认外泄",
+      "victim": "Smilegate（스마일게이트）",
+      "industry": "游戏开发与互动娱乐",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "具体受影响用户数量及波及游戏服务范围尚未公布",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "12 月 13 日外部攻击者对 Smilegate 内部系统实施非授权访问并查询部分用户资料（官方尚未披露具体入侵入口）。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1530",
+      "impact_scope": "1. 确认部分用户的电子邮箱地址与会员编号外泄；\n2. 总体受害用户数、受影响服务及渗透链路官方暂未公开。",
+      "iocs": "1. 官方暂未公布攻击源 IP 或样本 IOC。",
+      "detection_and_hunting": "1. 排查游戏运营内部系统外网暴露接口与异常账号访问记录；\n2. 监测面向注册邮箱的玩家账号盗取与定向钓鱼邮件。",
+      "summary": "韩国游戏厂商 Smilegate 于 12 月 16 日发布公告，确认 12 月 13 日外部人员非法接入其内部系统并查询了部分用户资料，导致玩家邮箱地址与会员编号外泄。公司已封堵攻击 IP 并切断涉事系统外网访问。",
+      "response_actions": "1. 发现入侵后第一时间封禁攻击源 IP 并切断涉事内部系统的外部网络访问；\n2. 发布公告推进事件处置与防复发加固。",
+      "mitigation": "1. 收紧内部游戏运营与客户查询系统的外网暴露面，实施 VPN/零信任与分级审批；\n2. 对高权内部查询接口补充异常频次阻断。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210283"
+      ],
+      "incident_date": "2026-12-13",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-13",
+          "event_type": "INITIAL_REPORT",
+          "title": "外部攻击者非授权访问 Smilegate 内部系统并查询用户资料",
+          "detail": "造成部分用户邮箱地址与会员编号外泄。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Smilegate 公开确认部分用户资料外泄并封断涉事系统外部访问",
+          "detail": "已封禁攻击 IP 与外网接入，具体受影响规模尚未对外公布。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-319472",
+      "title": "韩国云管服务商 Saltware FitCloud 认证凭据被盗，引发部分客户 AWS 账号遭未授权访问及账号信息外泄",
+      "victim": "Saltware FitCloud（솔트웨어 핏클라우드及受影响 AWS 托管客户）",
+      "industry": "云管理服务（MSP）",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "受影响客户家数、外泄人数及云上数据是否外传正在逐家排查中",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "12 月 2 日外部攻击者盗用 FitCloud 账号侵入 Saltware 系统，窃取其运维管理凭据及用于 AWS 账单查询的客户联动 Access Key，进而对部分客户 AWS 账号实施非授权访问，并窃取账单门户客户负责人登录 ID。",
+      "related_cves": [],
+      "mitre_ttps": "T1078.004, T1199, T1552.001",
+      "impact_scope": "1. 部分托管客户的 AWS 账号于 12 月 2 日后遭未授权访问；\n2. 客户用于成本与运维联动的 AWS Access Key（含高权 IAM/Root 风险密钥）疑似外泄；\n3. FitCloud 账单门户客户企业负责人登录 ID 等个人资料确认泄露。",
+      "iocs": "1. 官方建议重点核查 2026 年 12 月 2 日 18:00 KST 之后的 AWS CloudTrail 异常访问记录。",
+      "detection_and_hunting": "1. 核查自 2026-12-02 18:00 KST 起 AWS CloudTrail 中涉及 MSP 跨账号角色或 Access Key 的异常资源创建、费用突增与权限变更；\n2. 立即审计并清退第三方托管账单服务绑定的 Root/IAM 长期密钥。",
+      "summary": "韩国云管理服务（MSP）企业 Saltware 旗下 FitCloud 平台于 12 月 2 日遭外部盗号入侵，导致公司管理认证凭据与客户 AWS 联动 Access Key 疑似被窃，引发部分客户 AWS 账号遭未授权访问及账单门户客户登录 ID 外泄。公司已强制封锁境外 IP 访问账单门户、全面推行 MFA，并要求客户紧急停用/轮换密钥及核查 CloudTrail。",
+      "response_actions": "1. 12 月 2 日晚紧急禁用涉案管理认证信息，3 日通知全部客户立即停用并删除旧 Access Key（IAM 密钥重签、Root 密钥严禁重签直接删除）；\n2. 12 月 8 日 09:47 起默认封锁境外 IP 登录账单门户并强制启用 MFA，已向监管机构申报。",
+      "mitigation": "1. 严禁向第三方云管/账单平台提供 AWS Root User Access Key 或长期高权 AK/SK，改用最小只读权限的临时 IAM Role（STS + ExternalId）；\n2. 对托管云账号启用异常账单飙升与未知区域资源创建实时告警。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+      ],
+      "incident_date": "2026-12-02",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-02",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "攻击者盗用 FitCloud 账号侵入 Saltware 并窃取客户 AWS 联动密钥",
+          "detail": "部分客户 AWS 账号遭未授权访问，Saltware 于当晚阻断涉事管理凭据。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+        },
+        {
+          "event_date": "2026-12-08",
+          "event_type": "CONTAINED",
+          "title": "确认账单门户客户负责人登录 ID 外泄，强制禁用境外 IP 与全面 MFA",
+          "detail": "此前 3 日已紧急呼吁客户删除高危 AWS Access Key 并排查 CloudTrail 记录。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "媒体综合披露该起 MSP 凭据窃取引发的多租户 AWS 入侵链",
+          "detail": "具体受波及客户数量与云上数据是否外传仍在逐户调查中。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210267"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-50D384",
+      "title": "韩国支付代扣企业晓星 FMS 入侵波及下游点餐平台 Menuit，定期扣款客户银行及卡号信息外泄",
+      "victim": "晓星 FMS（효성에프엠에스）及下游点餐服务商 Menuit（메뉴잇）",
+      "industry": "自动扣款与电子支付代收（CMS/PG）",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "下游受影响商户与客户总数仍在核对中，因数据清理导致识别匹配受阻",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "11 月 28 日 11:09 KST，与晓星 FMS 联动程序的访问凭据暴露于外部，攻击者利用该暴露信息对支付代扣系统实施非授权访问，波及委托支付业务的桌边点餐平台 Menuit 等下游客户。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1199, T1530",
+      "impact_scope": "1. Menuit 使用自动转账或信用卡定期扣款的用户姓名、电话、部分注册邮箱与地址、部分脱敏银行账号及信用卡号外泄；\n2. 由于晓星 FMS 在通报前已删除管理界面中的客户记录，仅向 Menuit 转交其内部系统未留存的会员 ID 列表，导致受害者定位与逐一通知受阻。",
+      "iocs": "1. 官方暂未公布攻击源 IP 与恶意代码指标。",
+      "detection_and_hunting": "1. 排查与第三方自动扣款/支付代收（CMS）平台对接程序的密钥与访问凭据是否硬编码或暴露；\n2. 核查客户唯一标识映射留存情况以保障应急取证可溯源。",
+      "summary": "韩国自动扣款与电子支付企业晓星 FMS（효성에프엠에스）因联动程序访问信息暴露于 11 月 28 日遭入侵，波及下游桌边点餐服务商 Menuit 等客户。Menuit 定期扣款用户的姓名、联系方式及脱敏银行/卡号泄露，且因上游在处置中提前清除管理画面资料，目前受害者逐一识别工作面临阻碍。",
+      "response_actions": "1. Menuit 于 12 月 7 日发布官网泄露公告并向晓星 FMS 索要完整受害人名录与联系方式以便开展个别通知；\n2. 监管与媒体持续追踪晓星 FMS 服务的其他企事业单位波及面。",
+      "mitigation": "1. 第三方支付联动访问信息须纳入密钥保险库与源 IP 双向认证（mTLS）；\n2. 应急响应期间保留必要只读取证快照与客户主数据映射，严禁在通知下游前贸然抹除索引。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210284"
+      ],
+      "incident_date": "2026-11-28",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-11-28",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "晓星 FMS 因联动程序访问信息暴露遭外部非授权入侵",
+          "detail": "11:09 KST 起攻击者利用暴露接口访问并窃取托管扣款客户信息。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284"
+        },
+        {
+          "event_date": "2026-12-07",
+          "event_type": "DISCLOSED",
+          "title": "下游桌边点餐商 Menuit 公告确认客户定期扣款资料遭上游连带泄露",
+          "detail": "因晓星 FMS 提前清理管理界面数据且仅提供内部会员 ID，受害人精准通知一度受阻。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-A87C3F",
+      "title": "韩国 CJ 大韩通运 O-NE 聊天机器人遭自动化批量抓取确认泄露，新增手机号码外泄风险",
+      "victim": "CJ 大韩通运（CJ대한통운 / O-NE 快递服务）",
+      "industry": "综合物流与快递配送",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "事发近一个月后因正常与异常查询难以区分，具体受害人数与暴露规模仍在统计中",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "约 11 月 16 日攻击者针对 CJ 大韩通运「O-NE」快递聊天机器人查询接口发起非正常自动化大批量请求，依托运单号批量爬取收件人信息（11 月 18 日初报称不含手机号，12 月 15 日追加公告改口确认部分电话号码外泄）。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1213, T1530",
+      "impact_scope": "1. 外泄项包括基于运单号的收件人姓名、行政区「洞」级地址以及部分手机/其他电话号码；\n2. 身份证号、护照号、驾驶证号与 CI 识别码未受影响；\n3. 因正常物流查询与自动化恶意爬取日志特征相近，精确受害名单尚在进一步拆解。",
+      "iocs": "1. 官方暂未公布攻击自动化请求源 IP 与特征 UA。",
+      "detection_and_hunting": "1. 审计客服聊天机器人与运单查询接口的匿名/低门槛枚举（Enumeration）速率限制与 WAF 防护规则；\n2. 提醒快递收件人防范冒充配送员索取验证码或转账的定向诈骗。",
+      "summary": "韩国物流巨头 CJ 大韩通运于 12 月 15 日发布补充公告，正式确认此前 11 月发现的「O-NE」聊天机器人遭非正常自动化大批量访问事件确属个人信息泄露，且推翻 11 月 18 日「不含手机号」的初步说法，承认部分收件人手机号码亦存在外泄。",
+      "response_actions": "1. 在聊天机器人入口部署并强化基于 WAF 的异常请求与过量查询实时拦截策略；\n2. 深化访问控制并持续溯源拆分正常查询与异常爬取记录，待确认名单后逐一通知。",
+      "mitigation": "1. 运单及客服机器人查询必须剥离明文姓名与手机号返回，或引入手机尾号强校验与人机验证；\n2. 对高频顺序/随机运单号遍历立即触发会话封禁。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210268",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210268"
+      ],
+      "incident_date": "2026-11-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-11-18",
+          "event_type": "INITIAL_REPORT",
+          "title": "CJ 大韩通运初报 O-NE 聊天机器人异常批量访问并称不含手机号",
+          "detail": "11 月 16 日起发现异常自动化查询，初称仅涉姓名与洞级简址。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210268"
+        },
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DATA_LEAK",
+          "title": "发布追加公告正式确认发生个人信息泄露并新增手机号外泄风险",
+          "detail": "称正常与异常查询难区分故暂未锁定最终受害规模，已在 WAF 层强化防爬拦截。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210268"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-48AF28",
+      "title": "暗网论坛出现兜售「韩国大型物流企业 1,000 万条快递配送数据」帖文，真实性尚待核实",
+      "victim": "未具名韩国大型综合物流企业（单方论坛宣称）",
+      "industry": "综合物流与快递配送",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "亚太（韩国）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "modder（论坛发帖账号）",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "发帖者以 $400 美元低价兜售声称含 1,000 万条记录的数据集，真实性与是否属实尚待企业核查",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "威胁情报平台 DustEYE 监测到论坛账号「modder」公开兜售声称包含 2026 年 10 月 15 日至 23 日收寄及派送全流程的 1,000 万条韩国快递数据（是否直接入侵企业或系第三方拼装数据尚未证实）。",
+      "related_cves": [],
+      "mitre_ttps": "T1530, T1657",
+      "impact_scope": "1. 样本含寄件人/收件人姓名、手机号、邮箱、邮编、详细地址、运单号、网点、货物规格重量、运费及退拒签原因；\n2. 该账号近期亦曾发布日本邮政、东京海上、MUJI、JR 东海、友都八喜（后证实部分外泄）与德国邮政等帖文，属活跃暗网数据贩子。",
+      "iocs": "1. 暗网论坛发帖账号标识：modder（CNSecurity DustEYE 监测）。",
+      "detection_and_hunting": "1. 建议韩国大型物流企业核对样本内 2026 年 10 月 15 日至 23 日运单字段与内部库及合作网点、外包系统访问日志；\n2. 检查是否存在老旧接口或协作商系统数据越权导出。",
+      "summary": "12 月 16 日威胁情报平台 DustEYE 捕获海外黑客论坛用户「modder」发帖以 400 美元兜售声称来自韩国大型综合物流企业的 1,000 万条快递配送数据（含寄收双方详址、手机号与 10 月中下旬运单全流程字段）。因企业官方尚未证实且样本规模真伪待核，状态标记为 DISPUTED 待核查。",
+      "response_actions": "1. 威胁情报厂商通报潜在物流企业对 2026 年 10 月中下旬运单流水及第三方合作链路开展真实性比对与溯源排查。",
+      "mitigation": "1. 对快递面单与物流轨迹明细接口实施字段脱敏与合作方下载水印追踪。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210287"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "DustEYE 捕获「modder」以 400 美元兜售韩国物流企业千万条配送样本",
+          "detail": "包含 2026 年 10 月 15–23 日收寄明细与双边地址，尚未获官方证实故标为 DISPUTED。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-68CA3A",
+      "title": "日本必胜客（Pizza Hut Japan）线上订餐支付 API 漏洞致逾 407 万条顾客资料外泄，含 1.45 万条信用卡末四位",
+      "victim": "日本必胜客（Pizza Hut Japan / 日本ピザハット）",
+      "industry": "连锁餐饮与在线外卖电商",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "确认高达 4,074,382 条顾客与交易数据外泄（含 14,570 条信用卡末四位与有效期记录），暂未发现二次金融欺诈",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "2026 年 10 月 19 日，外部攻击者利用日本必胜客线上订餐服务支付 API 的安全漏洞实施未授权访问，进而穿透并读取后台客户数据库（包含已注销用户的留存记录）。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1528",
+      "impact_scope": "1. 共计 4,074,382 条资料受波及，覆盖客户 ID、邮箱、电话、交易记录、会话登录令牌（Session Login Token）及已删账号残留记录；\n2. 12 月 16 日最新调查修正初版声明，确认 14,570 条交易记录包含信用卡号末 4 位与有效期（不含完整卡号与 CVV 安全码），另有 2 条加密密码与 1 条姓名性别外泄。",
+      "iocs": "1. 官方暂未公布攻击源 IP 与恶意接口载荷。",
+      "detection_and_hunting": "1. 全面审计电商与外卖支付 API 的身份校验、越权访问及调试/历史数据保留策略；\n2. 核查“已注销账号”是否严格执行数据物理清理或匿名化脱敏，避免退会用户数据成为高危资产。",
+      "summary": "日本必胜客（Pizza Hut Japan）于 12 月 16 日发布 10 月支付 API 入侵事件深入调查报告，正式确认攻击者利用线上订餐支付 API 漏洞窃取高达 4,074,382 条记录（含客户邮箱、电话、会话登录令牌及已删账号记录），并推翻此前「无卡信息泄露」表述，承认有 14,570 条记录含信用卡末四位及有效期。",
+      "response_actions": "1. 于 10 月 21 日前全部停用可能泄露的会话登录令牌、阻断攻击 IP 并修补支付 API 漏洞及访问控制配置；\n2. 向日本个人信息保护委员会（PPC）报备并分批通知受影响客户。",
+      "mitigation": "1. 对支付网关交互 API 实施严格字段最小化返回，严禁透传信用卡末位与有效期等非必要回显；\n2. 为用户账号注销流程引入定时物理销毁机制与令牌短生命周期管控。",
+      "official_url": "https://www.ithome.com.tw/news/181420",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ithome.com.tw/news/181420"
+      ],
+      "incident_date": "2026-10-19",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-10-19",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "攻击者利用日本必胜客线上订餐支付 API 漏洞读取后台客户库",
+          "detail": "10 月 21 日前官方停用风险登录令牌并调整访问控制，10 月 23 日首次对外披露。",
+          "source_url": "https://www.ithome.com.tw/news/181420"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DATA_LEAK",
+          "title": "最新调查确认 4,074,382 条资料外泄且含 14,570 条信用卡末四位与有效期",
+          "detail": "官方修正此前「未涉信用卡」说法，同时确认已注销用户留存记录与会话令牌均遭波及。",
+          "source_url": "https://www.ithome.com.tw/news/181420"
+        }
+      ]
     }
   ]
 }

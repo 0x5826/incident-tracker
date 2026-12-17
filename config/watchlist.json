@@ -150,6 +150,22 @@
       "enabled": true,
       "default_incident_type": "APT_ESPIONAGE",
       "default_severity": "CRITICAL"
+    },
+    {
+      "id": "dailysecu-kr",
+      "name": "DailySecu (South Korea)",
+      "type": "rss",
+      "url": "https://www.dailysecu.com/rss/allArticle.xml",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "krcert-kr",
+      "name": "KISA KrCERT/CC (South Korea)",
+      "type": "rss",
+      "url": "https://knvd.krcert.or.kr/rss/security/notice",
+      "enabled": true,
+      "default_severity": "HIGH"
     }
   ],
   "subscriptions": [
