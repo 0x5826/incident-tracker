@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全球安全事件追踪看板 · Incident Tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f8cff'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='32' font-weight='800' letter-spacing='-1' fill='%23ffffff'%3ESI%3C/text%3E%3C/svg%3E">
 <script>
 (function(){try{var p=localStorage.getItem("it_theme_mode")||"auto";var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");var t=p==="auto"?(m&&!m.matches?"light":"dark"):p;document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
@@ -1215,6 +1216,8 @@
   @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
   .trend-wrap { width: 100%; overflow-x: auto; }
   .trend-svg { width: 100%; min-width: 360px; height: 195px; display: block; }
+  .trend-bar .trend-col-bg { fill: transparent; transition: fill 0.12s; }
+  .trend-bar:hover .trend-col-bg { fill: var(--accent-soft); }
 
   .spot-list {
     display: grid;
@@ -3117,9 +3120,11 @@
     list.forEach((inc) => {
       const raw = (inc.disclosed_date || inc.incident_date || "").slice(0, isMonth ? 7 : 10);
       if (!raw) return;
-      if (!buckets[raw]) buckets[raw] = { total: 0, ai: 0 };
+      if (!buckets[raw]) buckets[raw] = { total: 0, ai: 0, types: {} };
       buckets[raw].total++;
       if (isAiIncident(inc)) buckets[raw].ai++;
+      const tk = inc.incident_type || "OTHER";
+      buckets[raw].types[tk] = (buckets[raw].types[tk] || 0) + 1;
     });
     const keys = Object.keys(buckets).sort().slice(isMonth ? -12 : -14);
     if (!keys.length) {
@@ -3142,7 +3147,8 @@
       const yA = padT + plotH - hA;
       const xLabel = isMonth ? k : k.slice(5);
       return `
-        <g>
+        <g class="trend-bar" data-key="${esc(k)}">
+          <rect class="trend-col-bg" x="${(padL + i * step + 1).toFixed(1)}" y="${padT}" width="${Math.max(1, step - 2).toFixed(1)}" height="${plotH}" rx="4"></rect>
           <rect x="${x.toFixed(1)}" y="${yT.toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" rx="4" fill="var(--accent)" opacity="0.82"></rect>
           ${ai > 0 ? `<rect x="${x.toFixed(1)}" y="${yA.toFixed(1)}" width="${bw.toFixed(1)}" height="${hA.toFixed(1)}" rx="4" fill="var(--ai)"></rect>` : ""}
           <text x="${(x + bw / 2).toFixed(1)}" y="${(yT - 5).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--mono)">${total}</text>
@@ -3157,6 +3163,37 @@
         ${bars}
       </svg>
     `;
+
+    const svg = $("trendChart").querySelector("svg");
+    const tooltip = $("mapTooltip");
+    if (svg && tooltip) {
+      svg.onmousemove = (e) => {
+        const g = e.target.closest("[data-key]");
+        if (!g) { tooltip.style.display = "none"; return; }
+        const k = g.dataset.key;
+        const b = buckets[k];
+        if (!b) { tooltip.style.display = "none"; return; }
+        const typeRows = Object.entries(b.types)
+          .sort((a, b2) => b2[1] - a[1])
+          .map(([tk, cnt]) => `<div class="tt-row"><span>${esc(TYPE_LABELS[tk] || tk)}</span><strong>${cnt}</strong></div>`)
+          .join("");
+        tooltip.innerHTML = `
+          <h5>${esc(k)}</h5>
+          <div class="tt-row"><span>事件总数</span><strong>${b.total}</strong></div>
+          ${b.ai > 0 ? `<div class="tt-row"><span>涉及 AI</span><strong>${b.ai}</strong></div>` : ""}
+          <div style="border-top:1px solid var(--border);margin:5px 0;"></div>
+          ${typeRows}
+        `;
+        tooltip.style.display = "block";
+        const tipW = tooltip.offsetWidth || 220;
+        const tipH = tooltip.offsetHeight || 180;
+        const left = Math.max(8, Math.min(window.innerWidth - tipW - 12, e.clientX + 14));
+        const top = Math.max(8, Math.min(window.innerHeight - tipH - 12, e.clientY + 14));
+        tooltip.style.left = left + "px";
+        tooltip.style.top = top + "px";
+      };
+      svg.onmouseleave = () => { tooltip.style.display = "none"; };
+    }
   }
 
   function renderBarList(elId, rows, color, onClick) {
