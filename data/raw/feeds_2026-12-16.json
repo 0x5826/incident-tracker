@@ -1,0 +1,1579 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-20261216-A392BD",
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-59CEA7",
+      "title": "Insurance giant MetLife discloses breach of groups benefits portals",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-CCB116",
+      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-14B6F5",
+      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+      "victim": "",
+      "industry": "",
+      "industry_category": "ENERGY_UTILITIES",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "报道提及 AI 相关攻击手段（关键词：ai-powered），待进一步人工复核细节。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-EF4E27",
+      "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "PHISHING_SOCIAL",
+      "related_cves": [],
+      "summary": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-97833C",
+      "title": "Trend Micro discloses data breach after NemesIIS attacks",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials",
+          "source_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-683F2B",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "victim": "",
+      "industry": "",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "报道涉及金额约 $180 million（特大资损）",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-73A20E",
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2026-142748"
+      ],
+      "summary": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-C398AB",
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "victim": "",
+      "industry": "",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-C089ED",
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-7963F2",
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-173B70",
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "victim": "",
+      "industry": "",
+      "industry_category": "EDUCATION",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant credential-harvesting hooks in four continuous integration (CI) scripts and patch the repository's own log redactor to let the stolen data through — converting its public GitHub",
+      "official_url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "references": [
+        "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant ",
+          "source_url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-041405",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "APT_ESPIONAGE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or",
+      "official_url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "references": [
+        "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped H",
+          "source_url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-365DCE",
+      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+      "victim": "",
+      "industry": "",
+      "industry_category": "EDUCATION",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2026-142748"
+      ],
+      "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover,",
+      "official_url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "references": [
+        "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-14274",
+          "source_url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-5C6B0E",
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of",
+      "official_url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "references": [
+        "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks ",
+          "source_url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-EA7E6C",
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a",
+      "official_url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "references": [
+        "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of million",
+          "source_url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-BC649F",
+      "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to",
+      "official_url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "references": [
+        "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistan",
+          "source_url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-4E3118",
+      "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+      "victim": "",
+      "industry": "",
+      "industry_category": "EDUCATION",
+      "region": "",
+      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse Reports reported today. The company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of",
+      "official_url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "references": [
+        "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative ne",
+          "source_url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-119211",
+      "title": "Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+      "victim": "",
+      "industry": "",
+      "industry_category": "EDUCATION",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "MALWARE_LOADER",
+      "related_cves": [],
+      "summary": "Threat actors compromised \"zotero-mcp-server,\" a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. \"Zotero-mcp-server\" is a Python package that allows AI assistants to directly interact with Zotero, a reference management application designed for collecting, organizing, and citing research",
+      "official_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "references": [
+        "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Threat actors compromised \"zotero-mcp-server,\" a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. \"Zotero-mcp-server\" ",
+          "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-8E6ECF",
+      "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so",
+      "official_url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "references": [
+        "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential a",
+          "source_url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-3AE474",
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "summary": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+      "official_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "references": [
+        "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Ser",
+          "source_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261214-C6EB53",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "报道提及 AI 相关攻击手段（关键词：claude），待进一步人工复核细节。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [
+        "CVE-2026-140097"
+      ],
+      "summary": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability",
+      "official_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "references": [
+        "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+      ],
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Clau",
+          "source_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-62CD5B",
+      "title": "CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "The critical vulnerability allows remote, unauthenticated attackers to execute arbitrary commands. The post CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/",
+      "references": [
+        "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "The critical vulnerability allows remote, unauthenticated attackers to execute arbitrary commands. The post CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
+          "source_url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A8F1DE",
+      "title": "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+      "victim": "",
+      "industry": "",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "references": [
+        "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Aus",
+          "source_url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-1023FE",
+      "title": "EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks",
+      "victim": "",
+      "industry": "",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
+      "references": [
+        "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on Secur",
+          "source_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-43EB27",
+      "title": "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+      "references": [
+        "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on",
+          "source_url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-872FD9",
+      "title": "US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/",
+      "references": [
+        "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appea",
+          "source_url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F1FBA9",
+      "title": "Wi____ L__ F___ 疑遭 Sub-Rosa 勒索组织宣称攻击",
+      "victim": "Wi____ L__ F___",
+      "industry": "Not Found",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Sub-Rosa",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "[AI generated] N/A",
+      "official_url": "https://www.ransomware.live/id/V2lfX19fIExfXyBGX19fQFN1Yi1Sb3Nh",
+      "references": [
+        "https://www.ransomware.live/id/V2lfX19fIExfXyBGX19fQFN1Yi1Sb3Nh"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] N/A",
+          "source_url": "https://www.ransomware.live/id/V2lfX19fIExfXyBGX19fQFN1Yi1Sb3Nh"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F86FF7",
+      "title": "Vanda Pharmaceuticals 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "Vanda Pharmaceuticals",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Deadline: 2026-12-18T01:23:01Z",
+      "official_url": "https://www.ransomware.live/id/VmFuZGEgUGhhcm1hY2V1dGljYWxzQFZvcnRleA==",
+      "references": [
+        "https://www.ransomware.live/id/VmFuZGEgUGhhcm1hY2V1dGljYWxzQFZvcnRleA==",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/56"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-18T01:23:01Z",
+          "source_url": "https://www.ransomware.live/id/VmFuZGEgUGhhcm1hY2V1dGljYWxzQFZvcnRleA=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-158B2B",
+      "title": "ClinChoice Inc 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "ClinChoice Inc",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Deadline: 2026-12-18T01:23:01Z",
+      "official_url": "https://www.ransomware.live/id/Q2xpbkNob2ljZSBJbmNAVm9ydGV4",
+      "references": [
+        "https://www.ransomware.live/id/Q2xpbkNob2ljZSBJbmNAVm9ydGV4",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/57"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-18T01:23:01Z",
+          "source_url": "https://www.ransomware.live/id/Q2xpbkNob2ljZSBJbmNAVm9ydGV4"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-0070DB",
+      "title": "Veracyte, Inc. 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "Veracyte, Inc.",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Deadline: 2026-12-18T01:23:01Z",
+      "official_url": "https://www.ransomware.live/id/VmVyYWN5dGUsIEluYy5AVm9ydGV4",
+      "references": [
+        "https://www.ransomware.live/id/VmVyYWN5dGUsIEluYy5AVm9ydGV4",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/58"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-18T01:23:01Z",
+          "source_url": "https://www.ransomware.live/id/VmVyYWN5dGUsIEluYy5AVm9ydGV4"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-68DBD4",
+      "title": "BioMarin 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "BioMarin",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Deadline: 2026-12-18T01:23:01Z",
+      "official_url": "https://www.ransomware.live/id/QmlvTWFyaW5AVm9ydGV4",
+      "references": [
+        "https://www.ransomware.live/id/QmlvTWFyaW5AVm9ydGV4",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/59"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-18T01:23:01Z",
+          "source_url": "https://www.ransomware.live/id/QmlvTWFyaW5AVm9ydGV4"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-3B12A8",
+      "title": "Lincoln Gustafson & Cercos 疑遭 Wallstreet 勒索组织宣称攻击",
+      "victim": "Lincoln Gustafson & Cercos",
+      "industry": "Professional Services",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Wallstreet",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "\"The Law Offices of Lincoln, Gustafson & Cercos, LLP is a full-service law firm that provides legal representation to clients across California, Arizona, and Nevada. With nearly 200 years of combined legal experience, the firm specializes in various practice areas including civil litigation, business counseling, and insurance coverage. LGC is committed to maintaining high ethical standards and achieving superior results for its clients. The firm aims to build long-term relationships by effectively addressing all aspects of their clients' legal needs.\"",
+      "official_url": "https://www.ransomware.live/id/TGluY29sbiBHdXN0YWZzb24gJiBDZXJjb3NAV2FsbHN0cmVldA==",
+      "references": [
+        "https://www.ransomware.live/id/TGluY29sbiBHdXN0YWZzb24gJiBDZXJjb3NAV2FsbHN0cmVldA=="
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "\"The Law Offices of Lincoln, Gustafson & Cercos, LLP is a full-service law firm that provides legal representation to clients across California, Arizona, and Nevada. With nearly 200 years of combined legal experience, th",
+          "source_url": "https://www.ransomware.live/id/TGluY29sbiBHdXN0YWZzb24gJiBDZXJjb3NAV2FsbHN0cmVldA=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A6C099",
+      "title": "megapalacehotel.com 疑遭 Gorgona 勒索组织宣称攻击",
+      "victim": "megapalacehotel.com",
+      "industry": "Hospitality",
+      "industry_category": "HEALTHCARE",
+      "region": "MX",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Gorgona",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Revenue: 10.5m$ · Employees: 150-200 · Data exfiltrated: 1.7gb financial data",
+      "official_url": "https://www.ransomware.live/id/bWVnYXBhbGFjZWhvdGVsLmNvbUBHb3Jnb25h",
+      "references": [
+        "https://www.ransomware.live/id/bWVnYXBhbGFjZWhvdGVsLmNvbUBHb3Jnb25h"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Revenue: 10.5m$ · Employees: 150-200 · Data exfiltrated: 1.7gb financial data",
+          "source_url": "https://www.ransomware.live/id/bWVnYXBhbGFjZWhvdGVsLmNvbUBHb3Jnb25h"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-D41A23",
+      "title": "Assured Storm Protection 疑遭 play 勒索组织宣称攻击",
+      "victim": "Assured Storm Protection",
+      "industry": "Other",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "play",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "United States",
+      "official_url": "https://www.ransomware.live/id/QXNzdXJlZCBTdG9ybSBQcm90ZWN0aW9uQHBsYXk=",
+      "references": [
+        "https://www.ransomware.live/id/QXNzdXJlZCBTdG9ybSBQcm90ZWN0aW9uQHBsYXk=",
+        "http://ipi4tiumgzjsym6pyuzrfqrtwskokxokqannmd6sa24shvr7x5kxdvqd.onion/topic.php?id=zVSlLj0NCEffJ"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "United States",
+          "source_url": "https://www.ransomware.live/id/QXNzdXJlZCBTdG9ybSBQcm90ZWN0aW9uQHBsYXk="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-CF78F7",
+      "title": "Nuso 疑遭 play 勒索组织宣称攻击",
+      "victim": "Nuso",
+      "industry": "Not Found",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "CL",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "play",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "United States",
+      "official_url": "https://www.ransomware.live/id/TnVzb0BwbGF5",
+      "references": [
+        "https://www.ransomware.live/id/TnVzb0BwbGF5",
+        "http://ipi4tiumgzjsym6pyuzrfqrtwskokxokqannmd6sa24shvr7x5kxdvqd.onion/topic.php?id=wc8DC6tZEfmIMM"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "United States",
+          "source_url": "https://www.ransomware.live/id/TnVzb0BwbGF5"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-279EA4",
+      "title": "Western Water 疑遭 play 勒索组织宣称攻击",
+      "victim": "Western Water",
+      "industry": "Energy & Utilities",
+      "industry_category": "ENERGY_UTILITIES",
+      "region": "GB",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "play",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "USA",
+      "official_url": "https://www.ransomware.live/id/V2VzdGVybiBXYXRlckBwbGF5",
+      "references": [
+        "https://www.ransomware.live/id/V2VzdGVybiBXYXRlckBwbGF5",
+        "http://ipi4tiumgzjsym6pyuzrfqrtwskokxokqannmd6sa24shvr7x5kxdvqd.onion/topic.php?id=ilrkjfgCbsBXFA"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "USA",
+          "source_url": "https://www.ransomware.live/id/V2VzdGVybiBXYXRlckBwbGF5"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-E81AEE",
+      "title": "nshealth.ca 疑遭 BrainCipher 勒索组织宣称攻击",
+      "victim": "nshealth.ca",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "CA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "BrainCipher",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "[AI generated] Nova Scotia Health (nshealth.ca) is the primary public healthcare delivery organization for the province of Nova Scotia, Canada. It operates hospitals, clinics, and community health services, providing medical care, emergency services, mental health support, and public health programs. Part of the healthcare industry, it functions as a government-affiliated health authority serving residents across Nova Scotia under Canada's provincial healthcare system.",
+      "official_url": "https://www.ransomware.live/id/bnNoZWFsdGguY2FAQnJhaW5DaXBoZXI=",
+      "references": [
+        "https://www.ransomware.live/id/bnNoZWFsdGguY2FAQnJhaW5DaXBoZXI=",
+        "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion/n/nshealth-ca"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] Nova Scotia Health (nshealth.ca) is the primary public healthcare delivery organization for the province of Nova Scotia, Canada. It operates hospitals, clinics, and community health services, providing med",
+          "source_url": "https://www.ransomware.live/id/bnNoZWFsdGguY2FAQnJhaW5DaXBoZXI="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-43992B",
+      "title": "railpros.com 疑遭 BrainCipher 勒索组织宣称攻击",
+      "victim": "railpros.com",
+      "industry": "Transportation",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "BrainCipher",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "[AI generated] RailPros is a U.S.-based professional services firm specializing in the rail transportation industry. It provides engineering, construction management, program management, signal and communications design, environmental planning, and safety and flagging services for freight, passenger, and transit railroads. The company primarily serves clients across the United States, supporting infrastructure development, maintenance, and regulatory compliance within the rail sector.",
+      "official_url": "https://www.ransomware.live/id/cmFpbHByb3MuY29tQEJyYWluQ2lwaGVy",
+      "references": [
+        "https://www.ransomware.live/id/cmFpbHByb3MuY29tQEJyYWluQ2lwaGVy",
+        "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion/n/railpros-com"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] RailPros is a U.S.-based professional services firm specializing in the rail transportation industry. It provides engineering, construction management, program management, signal and communications design,",
+          "source_url": "https://www.ransomware.live/id/cmFpbHByb3MuY29tQEJyYWluQ2lwaGVy"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-C85F69",
+      "title": "sperohealth.com 疑遭 BrainCipher 勒索组织宣称攻击",
+      "victim": "sperohealth.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "BrainCipher",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "[AI generated] N/A I don't have reliable, verified information about a specific company operating at \"sperohealth.com.\" Rather than risk providing inaccurate details about its operations, industry specifics, or country of operation, I'm flagging this as unverified. If you have additional context or source material about this company, please share it and I can help analyze it.",
+      "official_url": "https://www.ransomware.live/id/c3Blcm9oZWFsdGguY29tQEJyYWluQ2lwaGVy",
+      "references": [
+        "https://www.ransomware.live/id/c3Blcm9oZWFsdGguY29tQEJyYWluQ2lwaGVy",
+        "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion/n/sperohealth-com"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] N/A I don't have reliable, verified information about a specific company operating at \"sperohealth.com.\" Rather than risk providing inaccurate details about its operations, industry specifics, or country o",
+          "source_url": "https://www.ransomware.live/id/c3Blcm9oZWFsdGguY29tQEJyYWluQ2lwaGVy"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-0B1579",
+      "title": "curanahealth.com 疑遭 BrainCipher 勒索组织宣称攻击",
+      "victim": "curanahealth.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "BrainCipher",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "[AI generated] N/A",
+      "official_url": "https://www.ransomware.live/id/Y3VyYW5haGVhbHRoLmNvbUBCcmFpbkNpcGhlcg==",
+      "references": [
+        "https://www.ransomware.live/id/Y3VyYW5haGVhbHRoLmNvbUBCcmFpbkNpcGhlcg==",
+        "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion/n/curanahealth-com"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] N/A",
+          "source_url": "https://www.ransomware.live/id/Y3VyYW5haGVhbHRoLmNvbUBCcmFpbkNpcGhlcg=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-0FB3D8",
+      "title": "uslawshield.com 疑遭 BrainCipher 勒索组织宣称攻击",
+      "victim": "uslawshield.com",
+      "industry": "Professional Services",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "BrainCipher",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "[AI generated] N/A I don't have verified, reliable information about a company at \"uslawshield.com\" that I can confirm with confidence. Providing fabricated details about its operations, industry specifics, or corporate structure would risk inaccuracy. If you have additional context or source material about this company, I'd be glad to help analyze it.",
+      "official_url": "https://www.ransomware.live/id/dXNsYXdzaGllbGQuY29tQEJyYWluQ2lwaGVy",
+      "references": [
+        "https://www.ransomware.live/id/dXNsYXdzaGllbGQuY29tQEJyYWluQ2lwaGVy",
+        "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion/n/uslawshield-com"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "[AI generated] N/A I don't have verified, reliable information about a company at \"uslawshield.com\" that I can confirm with confidence. Providing fabricated details about its operations, industry specifics, or corporate ",
+          "source_url": "https://www.ransomware.live/id/dXNsYXdzaGllbGQuY29tQEJyYWluQ2lwaGVy"
+        }
+      ]
+    }
+  ]
+}

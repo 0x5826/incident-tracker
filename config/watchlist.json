@@ -53,6 +53,54 @@
       "default_status": "DISPUTED",
       "priority_sectors_only": true,
       "max_items": 15
+    },
+    {
+      "id": "therecord",
+      "name": "The Record",
+      "type": "rss",
+      "url": "https://therecord.media/feed",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "techcrunch-security",
+      "name": "TechCrunch Security",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/security/feed/",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "darkreading",
+      "name": "Dark Reading",
+      "type": "rss",
+      "url": "https://www.darkreading.com/rss.xml",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "databreaches",
+      "name": "DataBreaches.net",
+      "type": "rss",
+      "url": "https://www.databreaches.net/feed/",
+      "enabled": true,
+      "default_incident_type": "DATA_BREACH",
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "sec-edgar-8k",
+      "name": "SEC EDGAR 8-K",
+      "type": "sec_edgar",
+      "url": "https://efts.sec.gov/LATEST/search-index",
+      "query": "\"cybersecurity incident\" OR \"cyberattack\" OR \"cyberattacks\" OR \"unauthorized activity\"",
+      "forms": "8-K",
+      "headers": {
+        "User-Agent": "incident-tracker/1.2 (security-research@seckv.com)"
+      },
+      "enabled": true,
+      "default_incident_type": "DATA_BREACH",
+      "default_severity": "HIGH",
+      "max_items": 15
     }
   ],
   "subscriptions": [

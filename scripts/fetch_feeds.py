@@ -14,6 +14,7 @@ import email.utils
 import hashlib
 import json
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -39,6 +40,8 @@ USD_RE = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|thousand|b|m|k)?\b
 
 INCIDENT_SIGNAL_KEYWORDS = (
     "ransomware", "breach", "data leak", "extortion", "cyberattack", "cyber attack",
+    "cyber incident", "cybersecurity incident", "unauthorized access", "unauthorized activity",
+    "systems offline", "tech outage", "item 1.05", "form 8-k",
     "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "trojanized",
     "apt", "espionage", "zero-day", "0-day", "hijack", "outage", "ddos", "heist",
     "stolen", "exfiltrat", "intrusion", "campaign", "malware", "deepfake", "勒索",
@@ -48,7 +51,9 @@ INCIDENT_SIGNAL_KEYWORDS = (
 TYPE_HINTS: list[tuple[str, tuple[str, ...]]] = [
     ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "投毒")),
     ("RANSOMWARE", ("ransomware", "extortion", "lockbit", "cl0p", "clop", "blackcat", "akira", "play ransomware", "qilin", "勒索")),
-    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "exploited in the wild", "mass exploitation", "在野利用", "零日")),
+    ("NDAY_EXPLOIT_CAMPAIGN", ("n-day", "cisa kev", "patch available", "patched flaw", "released a patch", "fixed in", "已发布补丁", "官方修复", "已披露漏洞")),
+    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "零日")),
+    ("NDAY_EXPLOIT_CAMPAIGN", ("exploited in the wild", "mass exploitation", "在野利用")),
     ("APT_ESPIONAGE", ("apt", "espionage", "nation-state", "state-sponsored", "lazarus", "volt typhoon", "salt typhoon", "间谍")),
     ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "云账户")),
     ("CRYPTO_HEIST", ("crypto", "blockchain", "exchange hack", "wallet drain", "defi", "加密资产", "交易所被盗")),
@@ -68,9 +73,10 @@ ATTACK_METHOD_HINTS: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 AI_CONFIRMED_HINTS = (
-    "deepfake", "voice cloning", "ai-generated", "ai-powered", "llm-generated",
+    "deepfake", "voice cloning", "ai-generated", "ai-powered", "ai-driven",
+    "artificial intelligence-driven", "agentic offensive", "llm-generated",
     "ai-assisted", "using ai", "used ai", "chatgpt", "claude", "ai agent",
-    "深度伪造", "ai 换脸", "ai 生成", "大模型辅助", "使用 ai",
+    "深度伪造", "ai 换脸", "ai 生成", "ai 驱动", "大模型辅助", "使用 ai",
 )
 
 
@@ -244,7 +250,7 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             "threat_actor": "",
             "severity": "CRITICAL" if loss_level == "CATASTROPHIC" else default_sev,
             "status": "INVESTIGATING",
-            "is_active_threat": itype in ("SUPPLY_CHAIN", "ZERO_DAY_CAMPAIGN"),
+            "is_active_threat": itype in ("SUPPLY_CHAIN", "ZERO_DAY_CAMPAIGN", "NDAY_EXPLOIT_CAMPAIGN"),
             "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露")),
             "ransom_demanded": itype == "RANSOMWARE" or "ransom" in lower_blob or "勒索" in lower_blob,
             "supply_chain_impact": itype == "SUPPLY_CHAIN",
@@ -370,6 +376,101 @@ def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlis
     return items
 
 
+def parse_sec_edgar_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> list[dict]:
+    items: list[dict] = []
+    try:
+        data = json.loads(raw_bytes.decode("utf-8"))
+    except Exception as exc:
+        print(f"[WARN] SEC EDGAR JSON parse failed for {feed_cfg.get('id')}: {exc}")
+        return items
+
+    hits = data.get("hits", {}).get("hits", [])
+    feed_name = feed_cfg.get("name") or "SEC EDGAR 8-K"
+    default_type = feed_cfg.get("default_incident_type") or "DATA_BREACH"
+    default_sev = feed_cfg.get("default_severity") or "HIGH"
+    max_items = int(feed_cfg.get("max_items") or 15)
+    seen_adsh: set[str] = set()
+
+    for hit in hits:
+        src = hit.get("_source") or {}
+        file_date = parse_date_to_iso(str(src.get("file_date") or ""))
+        if file_date < cutoff_date:
+            continue
+        raw_items = {str(x).strip() for x in (src.get("items") or [])}
+        if not (raw_items & {"1.05", "8.01"}):
+            continue
+
+        raw_id = str(hit.get("_id") or "")
+        if ":" not in raw_id:
+            continue
+        adsh, doc_name = raw_id.split(":", 1)
+        if adsh in seen_adsh:
+            continue
+        doc_lower = doc_name.lower()
+        if "1.05" not in raw_items and ("exhibit" in doc_lower or "riskfactor" in doc_lower or doc_lower.startswith("ex")):
+            continue
+
+        ciks = src.get("ciks") or []
+        if not ciks:
+            continue
+        cik_num = str(int(str(ciks[0]).lstrip("0") or "0"))
+        filing_url = _safe_http_url(
+            f"https://www.sec.gov/Archives/edgar/data/{cik_num}/{adsh.replace('-', '')}/{doc_name}"
+        )
+        if not filing_url:
+            continue
+
+        display_names = src.get("display_names") or []
+        company = re.sub(r"\s*\([^)]*\)\s*", " ", str(display_names[0] if display_names else "SEC Filing Entity")).strip()
+        company = re.sub(r"\s+", " ", company)
+        form_name = str(src.get("form") or "8-K")
+        item_label = ", ".join(sorted(raw_items))
+        title = f"{company} 提交 SEC {form_name}（Item {item_label}）披露网络安全事件"
+        iid = make_incident_id(file_date, company, filing_url)
+
+        seen_adsh.add(adsh)
+        items.append({
+            "incident_id": iid,
+            "title": title,
+            "victim": company,
+            "industry": "",
+            "industry_category": infer_industry_category("", company, title, ""),
+            "region": "北美（美国）",
+            "country_codes": ["US"],
+            "region_group": "NORTH_AMERICA",
+            "incident_type": default_type,
+            "threat_actor": "",
+            "severity": "CRITICAL" if "1.05" in raw_items else default_sev,
+            "status": "INVESTIGATING",
+            "is_active_threat": False,
+            "data_leaked": False,
+            "ransom_demanded": False,
+            "supply_chain_impact": False,
+            "ai_used": "NONE",
+            "ai_usage_detail": "",
+            "loss_level": "NONE_OR_UNKNOWN",
+            "loss_estimate": "",
+            "attack_method": "UNKNOWN",
+            "related_cves": [],
+            "summary": f"{company} 于 {file_date} 向美国 SEC 提交 {form_name}（Item {item_label}），文件命中网络安全事件披露关键词，待进一步核验正文确认具体影响。",
+            "official_url": filing_url,
+            "references": [filing_url],
+            "disclosed_date": file_date,
+            "timeline": [
+                {
+                    "event_date": file_date,
+                    "event_type": "DISCLOSED",
+                    "title": f"{feed_name} 收录 SEC {form_name} 披露文件",
+                    "detail": f"涉及披露条目 Item {item_label}，待 AI 核查正文细节。",
+                    "source_url": filing_url,
+                }
+            ],
+        })
+        if max_items > 0 and len(items) >= max_items:
+            break
+    return items
+
+
 def merge_records(records: list[dict]) -> list[dict]:
     merged: dict[str, dict] = {}
     ai_rank = {"NONE": 0, "SUSPECTED": 1, "CONFIRMED": 2}
@@ -413,13 +514,25 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
         fid = cfg.get("id", "unknown")
         url = cfg["url"]
         ftype = str(cfg.get("type", "rss")).lower()
+        headers = cfg.get("headers") if isinstance(cfg.get("headers"), dict) else None
         try:
-            raw_bytes = fetch_bytes(url)
-            parsed = (
-                parse_json_feed(raw_bytes, cfg, cutoff_date, watchlist=watchlist)
-                if ftype == "json"
-                else parse_rss_or_atom(raw_bytes, cfg, cutoff_date)
-            )
+            if ftype == "sec_edgar":
+                today_str = datetime.now().strftime("%Y-%m-%d")
+                params = urllib.parse.urlencode({
+                    "q": cfg.get("query") or '"cybersecurity incident" OR "cyberattack"',
+                    "forms": cfg.get("forms") or "8-K",
+                    "dateRange": "custom",
+                    "startdt": cutoff_date,
+                    "enddt": today_str,
+                })
+                url = f"{url}?{params}"
+            raw_bytes = fetch_bytes(url, headers=headers)
+            if ftype == "sec_edgar":
+                parsed = parse_sec_edgar_feed(raw_bytes, cfg, cutoff_date)
+            elif ftype == "json":
+                parsed = parse_json_feed(raw_bytes, cfg, cutoff_date, watchlist=watchlist)
+            else:
+                parsed = parse_rss_or_atom(raw_bytes, cfg, cutoff_date)
             print(f"[INFO] Feed {fid} ({ftype}) fetched {len(parsed)} candidate incidents")
             all_records.extend(parsed)
         except Exception as exc:
@@ -436,7 +549,7 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
                 match_subscriptions(rec, watchlist)
                 or (settings.get("always_include_critical", True) and rec.get("severity") == "CRITICAL")
                 or (settings.get("always_include_supply_chain", True) and rec.get("supply_chain_impact"))
-                or (settings.get("always_include_zero_day_campaign", True) and rec.get("incident_type") == "ZERO_DAY_CAMPAIGN")
+                or (settings.get("always_include_zero_day_campaign", True) and rec.get("incident_type") in ("ZERO_DAY_CAMPAIGN", "NDAY_EXPLOIT_CAMPAIGN"))
                 or (settings.get("always_include_ransomware_major", True) and rec.get("incident_type") == "RANSOMWARE")
                 or (settings.get("always_include_ai_incidents", True) and str(rec.get("ai_used", "NONE")).upper() != "NONE")
             )

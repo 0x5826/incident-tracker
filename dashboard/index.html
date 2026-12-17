@@ -792,6 +792,7 @@
     right: 0;
     width: min(760px, 100vw);
     height: 100vh;
+    height: 100dvh;
     background: var(--surface);
     border-left: 1px solid var(--border);
     box-shadow: var(--shadow);
@@ -855,6 +856,43 @@
     gap: 11px 16px;
   }
   @media (max-width: 600px) { .kv-grid { grid-template-columns: 1fr; } }
+  #dId {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+  }
+  .did-dates {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+  }
+  @media (max-width: 640px) {
+    .drawer-header {
+      padding: 12px 14px 14px;
+    }
+    .drawer-body {
+      padding: 14px;
+    }
+    .drawer-top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .drawer-actions {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    #dId {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .did-sep {
+      display: none;
+    }
+  }
   .kv-label { font-size: 11.5px; color: var(--text-dim); margin-bottom: 3px; }
   .kv-val {
     font-size: 13px;
@@ -1720,6 +1758,8 @@
       <span class="chip" data-chip="supplyOnly">供应链波及</span>
       <span class="chip" data-chip="leakOnly">数据泄露</span>
       <span class="chip" data-chip="ransomOnly">涉及勒索</span>
+      <span class="chip" data-chip="todayDisc">今日发现</span>
+      <span class="chip" data-chip="todayUpd">今日更新</span>
       <span class="chip" data-chip="new24h">近 24h 新增</span>
       <span class="chip" data-chip="upd24h">近 24h 进展</span>
     </div>
@@ -1733,7 +1773,7 @@
 <aside class="drawer" id="detailDrawer" aria-hidden="true">
   <div class="drawer-header">
     <div class="drawer-top-bar">
-      <div class="inc-id" id="dId" style="flex-wrap:wrap;"></div>
+      <div class="inc-id" id="dId"></div>
       <div class="drawer-actions">
         <a class="btn" id="btnOfficialLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">核心来源 ↗</a>
         <button class="btn" id="btnExportMd" type="button">导出 Markdown</button>
@@ -1772,6 +1812,7 @@
     SUPPLY_CHAIN: "供应链攻击",
     APT_ESPIONAGE: "APT 间谍活动",
     ZERO_DAY_CAMPAIGN: "0-Day 在野利用",
+    NDAY_EXPLOIT_CAMPAIGN: "已披露漏洞利用",
     CLOUD_IDENTITY: "云与身份入侵",
     DDOS_OUTAGE: "DDoS / 服务中断",
     CRYPTO_HEIST: "加密资产窃取",
@@ -2007,6 +2048,8 @@
     supplyOnly: false,
     leakOnly: false,
     ransomOnly: false,
+    todayDisc: false,
+    todayUpd: false,
     new24h: false,
     upd24h: false,
     archiveMonth: "",
@@ -2075,6 +2118,29 @@
     t.classList.add("show");
     clearTimeout(t._timer);
     t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function localDateStr(d) {
+    const dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return "";
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, "0");
+    const day = String(dt.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function localTodayStr() {
+    return localDateStr(new Date());
+  }
+
+  function isoLocalDate(val) {
+    const s = String(val || "").trim();
+    if (!s) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const ms = Date.parse(s);
+    if (!isNaN(ms)) return localDateStr(new Date(ms));
+    const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : "";
   }
 
   function hoursAgo(isoStr) {
@@ -2276,11 +2342,19 @@
     setDropdownOptions("ddActor", opts);
   }
 
+  const HASH_STR_KEYS = ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"];
+  const HASH_BOOL_KEYS = ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "todayDisc", "todayUpd", "new24h", "upd24h"];
+
   function loadHashState() {
+    state.tab = "overview";
+    state.view = "incidents";
+    HASH_STR_KEYS.forEach((k) => { state[k] = ""; });
+    HASH_BOOL_KEYS.forEach((k) => { state[k] = false; });
+
     const hash = location.hash.replace(/^#/, "");
     if (!hash) return;
     const params = new URLSearchParams(hash);
-    const trackerKeys = ["view", "q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"];
+    const trackerKeys = ["view", ...HASH_STR_KEYS.filter((k) => k !== "selectedId"), ...HASH_BOOL_KEYS];
     const hasTrackerFilter = trackerKeys.some((k) => params.has(k));
     if (params.has("tab")) {
       const t = params.get("tab");
@@ -2288,26 +2362,35 @@
     } else if (hasTrackerFilter) {
       state.tab = "tracker";
     }
-    ["view", "q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"].forEach((k) => {
+    ["view", ...HASH_STR_KEYS].forEach((k) => {
       if (params.has(k)) state[k] = params.get(k) || "";
     });
-    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+    HASH_BOOL_KEYS.forEach((k) => {
       if (params.has(k)) state[k] = params.get(k) === "1";
     });
   }
 
-  function syncHashState() {
+  function syncHashState(opts) {
+    const o = opts || {};
     const params = new URLSearchParams();
     if (state.tab === "tracker") params.set("tab", "tracker");
     if (state.view && state.view !== "incidents") params.set("view", state.view);
-    ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"].forEach((k) => {
+    HASH_STR_KEYS.forEach((k) => {
       if (state[k]) params.set(k, state[k]);
     });
-    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+    HASH_BOOL_KEYS.forEach((k) => {
       if (state[k]) params.set(k, "1");
     });
     const str = params.toString();
-    history.replaceState(null, "", str ? "#" + str : location.pathname + location.search);
+    const targetUrl = str ? "#" + str : location.pathname + location.search;
+    const curFull = location.hash || (location.pathname + location.search);
+    const curDepth = (history.state && typeof history.state.appDepth === "number") ? history.state.appDepth : 0;
+    if (o.push && targetUrl !== curFull) {
+      history.pushState({ appDepth: curDepth + 1, pushedDrawer: Boolean(o.pushedDrawer) }, "", targetUrl);
+    } else {
+      const keepDrawer = ("pushedDrawer" in o) ? Boolean(o.pushedDrawer) : Boolean(history.state && history.state.pushedDrawer);
+      history.replaceState({ appDepth: curDepth, pushedDrawer: keepDrawer }, "", targetUrl);
+    }
   }
 
   function syncControlsFromState() {
@@ -2356,6 +2439,9 @@
       if (state.supplyOnly && !inc.supply_chain_impact) return false;
       if (state.leakOnly && !inc.data_leaked) return false;
       if (state.ransomOnly && !inc.ransom_demanded) return false;
+      const todayStr = (state.todayDisc || state.todayUpd) ? localTodayStr() : "";
+      if (state.todayDisc && isoLocalDate(inc.disclosed_date) !== todayStr) return false;
+      if (state.todayUpd && isoLocalDate(inc.last_updated_at) !== todayStr) return false;
       if (state.new24h && hoursAgo(inc.first_seen_at) > 24) return false;
       if (state.upd24h && !(inc.has_recent_update && hoursAgo(inc.last_updated_at) <= 24)) return false;
 
@@ -2839,17 +2925,19 @@
     state.supplyOnly = false;
     state.leakOnly = false;
     state.ransomOnly = false;
+    state.todayDisc = false;
+    state.todayUpd = false;
     state.new24h = false;
     state.upd24h = false;
     state.view = p.view || "incidents";
     ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub"].forEach((k) => {
       if (p[k]) state[k] = p[k];
     });
-    ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "new24h", "upd24h"].forEach((k) => {
+    HASH_BOOL_KEYS.forEach((k) => {
       if (p[k] === "1" || p[k] === true) state[k] = true;
     });
     state.tab = "tracker";
-    render();
+    render({ pushHistory: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (p.selectedId) openDrawer(p.selectedId);
   }
@@ -3176,9 +3264,10 @@
     renderOvCharts(list);
   }
 
-  function render() {
+  function render(opts) {
+    const o = opts || {};
     syncControlsFromState();
-    syncHashState();
+    if (!o.skipHistory) syncHashState({ push: !!o.pushHistory });
 
     if (state.tab === "overview") {
       renderOverview();
@@ -3323,13 +3412,19 @@
     return lines.join("\n");
   }
 
-  function openDrawer(id) {
+  function openDrawer(id, opts) {
+    const o = opts || {};
     const inc = findIncidentById(id);
     if (!inc) return;
+    const prevId = state.selectedId;
+    const wasOpen = $("detailDrawer").classList.contains("open") && !!prevId;
     state.selectedId = id;
-    syncHashState();
+    if (!o.skipHistory) {
+      syncHashState({ push: !wasOpen || prevId !== id, pushedDrawer: true });
+    }
 
-    $("dId").textContent = `${inc.incident_id} · 披露于 ${inc.disclosed_date || "--"} · 更新于 ${(inc.last_updated_at || "--").slice(0, 16).replace("T", " ")}`;
+    const updatedLabel = (inc.last_updated_at || "--").slice(0, 16).replace("T", " ");
+    $("dId").innerHTML = `<span class="did-code">${esc(inc.incident_id)}</span><span class="did-sep">·</span><span class="did-dates"><span>披露于 ${esc(inc.disclosed_date || "--")}</span><span>·</span><span>更新于 ${esc(updatedLabel)}</span></span>`;
     $("dTitle").textContent = inc.title;
     $("dBadges").innerHTML = [
       `<span class="badge sev-${esc(inc.severity)}">${esc(inc.severity)}</span>`,
@@ -3638,9 +3733,19 @@
     setTimeout(() => { document.title = prevTitle; }, 500);
   }
 
-  function closeDrawer() {
+  let closingViaHistory = false;
+  function closeDrawer(opts) {
+    const o = opts || {};
+    if (!o.fromPopstate && history.state && history.state.pushedDrawer && history.state.appDepth > 0) {
+      if (closingViaHistory) return;
+      closingViaHistory = true;
+      history.back();
+      setTimeout(() => { closingViaHistory = false; }, 400);
+      return;
+    }
+    closingViaHistory = false;
     state.selectedId = "";
-    syncHashState();
+    if (!o.fromPopstate) syncHashState({ pushedDrawer: false });
     $("mapTooltip").style.display = "none";
     $("drawerBackdrop").classList.remove("open");
     $("detailDrawer").classList.remove("open");
@@ -3666,6 +3771,8 @@
     state.supplyOnly = false;
     state.leakOnly = false;
     state.ransomOnly = false;
+    state.todayDisc = false;
+    state.todayUpd = false;
     state.new24h = false;
     state.upd24h = false;
     render();
@@ -3700,8 +3807,9 @@
 
     document.querySelectorAll(".tab-btn").forEach((b) => {
       b.addEventListener("click", () => {
+        if (state.view === b.dataset.view) return;
         state.view = b.dataset.view;
-        render();
+        render({ pushHistory: true });
       });
     });
 
@@ -3767,7 +3875,7 @@
         e.stopPropagation();
         state.actor = actorBtn.dataset.filterActor;
         state.view = "incidents";
-        render();
+        render({ pushHistory: true });
         return;
       }
       const indBtn = e.target.closest("[data-filter-industry]");
@@ -3775,7 +3883,7 @@
         e.stopPropagation();
         state.ind = indBtn.dataset.filterIndustry;
         state.view = "incidents";
-        render();
+        render({ pushHistory: true });
         return;
       }
       const monthBtn = e.target.closest("[data-archive-month]");
@@ -3790,8 +3898,60 @@
       }
     });
 
-    $("btnCloseDrawer").addEventListener("click", closeDrawer);
-    $("drawerBackdrop").addEventListener("click", closeDrawer);
+    $("btnCloseDrawer").addEventListener("click", () => closeDrawer());
+    $("drawerBackdrop").addEventListener("click", () => closeDrawer());
+
+    const drawerEl = $("detailDrawer");
+    let swipeState = null;
+    drawerEl.addEventListener("touchstart", (e) => {
+      if (!drawerEl.classList.contains("open") || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (t.clientX < 24) return;
+      if (e.target && e.target.closest("input, textarea, select, button, a")) return;
+      let node = e.target;
+      while (node && node !== drawerEl) {
+        if (node.scrollWidth > node.clientWidth + 2) {
+          const ox = getComputedStyle(node).overflowX;
+          if (ox === "auto" || ox === "scroll") return;
+        }
+        node = node.parentElement;
+      }
+      swipeState = { startX: t.clientX, startY: t.clientY, startAt: Date.now(), locked: false, dx: 0 };
+    }, { passive: true });
+    drawerEl.addEventListener("touchmove", (e) => {
+      if (!swipeState || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - swipeState.startX;
+      const dy = t.clientY - swipeState.startY;
+      if (!swipeState.locked) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+          swipeState = null;
+          return;
+        }
+        if (dx > 14 && dx > Math.abs(dy) * 1.4) {
+          swipeState.locked = true;
+          drawerEl.style.transition = "none";
+        } else {
+          return;
+        }
+      }
+      if (swipeState.locked) {
+        swipeState.dx = Math.max(0, dx);
+        drawerEl.style.transform = `translateX(${swipeState.dx}px)`;
+      }
+    }, { passive: true });
+    const finishDrawerSwipe = () => {
+      if (!swipeState) return;
+      const { locked, dx, startAt } = swipeState;
+      swipeState = null;
+      drawerEl.style.transition = "";
+      drawerEl.style.transform = "";
+      if (locked && (dx > 85 || (dx > 45 && Date.now() - startAt < 260))) {
+        closeDrawer();
+      }
+    };
+    drawerEl.addEventListener("touchend", finishDrawerSwipe, { passive: true });
+    drawerEl.addEventListener("touchcancel", finishDrawerSwipe, { passive: true });
     const drawerBody = $("drawerBody");
     const ttpTooltip = $("mapTooltip");
     drawerBody.addEventListener("mouseover", (e) => {
@@ -3877,8 +4037,9 @@
   function bindOverviewEvents() {
     $("mainTabSwitch").querySelectorAll("[data-main-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.tab === btn.dataset.mainTab) return;
         state.tab = btn.dataset.mainTab;
-        render();
+        render({ pushHistory: true });
       });
     });
     $("scopeSwitch").querySelectorAll(".seg-btn").forEach((b) => {
@@ -3916,6 +4077,20 @@
     });
   }
 
+  window.addEventListener("popstate", () => {
+    closingViaHistory = false;
+    const prevSelected = state.selectedId;
+    loadHashState();
+    render({ skipHistory: true });
+    if (state.selectedId) {
+      if (state.selectedId !== prevSelected || !$("detailDrawer").classList.contains("open")) {
+        openDrawer(state.selectedId, { skipHistory: true });
+      }
+    } else if ($("detailDrawer").classList.contains("open")) {
+      closeDrawer({ fromPopstate: true });
+    }
+  });
+
   // Init
   initTheme();
   $("metaUpdated").textContent = "数据更新：" + (DATA.generated_at ? DATA.generated_at.slice(0, 16).replace("T", " ") : "--");
@@ -3924,7 +4099,7 @@
   bindEvents();
   bindOverviewEvents();
   render();
-  if (state.selectedId) openDrawer(state.selectedId);
+  if (state.selectedId) openDrawer(state.selectedId, { skipHistory: true });
 })();
 </script>
 </body>

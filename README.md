@@ -20,7 +20,7 @@
 - `reports/YYYY-MM-DD.md`：每日 Markdown 日报归档
 - `outbox/telegram_msg.txt`：待推送给 Telegram 的精简摘要队列
 - `scripts/`：
-  - `fetch_feeds.py`：多源自动化采集脚本（支持 RSS 2.0 / Atom / JSON，含 BleepingComputer、The Hacker News、SecurityWeek、CISA Advisories 与 Ransomware.live）
+  - `fetch_feeds.py`：多源自动化采集脚本（支持 RSS 2.0 / Atom / JSON 与 SEC EDGAR 8-K 检索，覆盖 BleepingComputer、The Hacker News、SecurityWeek、The Record、TechCrunch Security、Dark Reading、DataBreaches.net、CISA Advisories、Ransomware.live 与 SEC 8-K）
   - `db.py`：SQLite 存储、状态/归因/AI/资损/IOC 自动 Diff 引擎及中文防覆盖保护
   - `ingest_intel.py`：将结构化情报 JSON 写入数据库、生成日报并触发看板重建
   - `build_dashboard.py`：同步生成 `dashboard/data.js`、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/archive/` 与双页单文件离线版（支持 `--publish` 发布）

@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "generated_at": "2026-12-16T13:45:06+08:00",
+  "generated_at": "2026-12-17T08:37:37+08:00",
   "count": 1,
   "incidents": [
     {
@@ -31,7 +31,7 @@
       "disclosed_date": "2026-11-02",
       "first_seen_at": "2026-12-16T09:20:29+08:00",
       "last_updated_at": "2026-12-16T09:20:29+08:00",
-      "has_recent_update": true,
+      "has_recent_update": false,
       "ai_used": "CONFIRMED",
       "ai_usage_detail": "Chainalysis 明确确认攻击者使用了「进攻性自主 AI 代理技术（offensive agentic techniques）」，以极少人工干预自动化执行多步骤入侵，访问了公司内部系统与工具。",
       "loss_level": "NONE_OR_UNKNOWN",

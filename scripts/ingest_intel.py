@@ -20,6 +20,7 @@ TYPE_LABELS = {
     "SUPPLY_CHAIN": "供应链攻击",
     "APT_ESPIONAGE": "APT/间谍",
     "ZERO_DAY_CAMPAIGN": "0-Day攻击活动",
+    "NDAY_EXPLOIT_CAMPAIGN": "已披露漏洞利用",
     "CLOUD_IDENTITY": "云与身份劫持",
     "DDOS_OUTAGE": "DDoS/中断",
     "CRYPTO_HEIST": "金融/加密窃取",

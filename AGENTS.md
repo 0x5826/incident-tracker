@@ -7,7 +7,7 @@
 - `config/watchlist.json`：全局收录开关（默认 `always_include_all_global: true` 收录全球全量披露安全事件）、重点订阅高亮规则（`subscriptions`）、威胁组织别名映射（`actor_aliases`）与多源 RSS/JSON 采集配置（`feeds`）。
 - `data/incidents.db`：SQLite 主库，包含 `incidents`、`timeline`、`daily_runs` 三张表。
 - `data/raw/feeds_YYYY-MM-DD.json`：多源采集脚本输出的原始合并数据。
-- `scripts/fetch_feeds.py`：多源自动化采集脚本（读取 `config/watchlist.json` 中启用的 RSS/Atom 与 JSON 情报源），自动识别事件类型、攻击方式、关联 CVE、AI 使用信号与资损级别。
+- `scripts/fetch_feeds.py`：多源自动化采集脚本（读取 `config/watchlist.json` 中启用的 RSS/Atom、JSON 与 SEC EDGAR 8-K 情报源），自动识别事件类型、攻击方式、关联 CVE、AI 使用信号与资损级别。
 - `scripts/db.py`：数据库 Schema、状态/归因/漏洞/AI/资损/数据泄露/IOC 自动 Diff 引擎及中文防覆盖逻辑（`_keep_zh_or_new`）。
 - `scripts/ingest_intel.py`：将结构化 JSON 写入 `data/incidents.db`、生成 `reports/YYYY-MM-DD.md` 与 `outbox/telegram_msg.txt`，并自动触发看板重建。
 - `scripts/build_dashboard.py`：导出近 30 天活跃及持续发酵事件至 `dashboard/data.js`、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/index_standalone.html` 与 `dashboard/overview_standalone.html`，并将 30 天前无近期进展的历史记录按月拆分输出到 `dashboard/archive/`（支持 `--publish` 参数自动发布）。
@@ -27,9 +27,13 @@
 python3 scripts/fetch_feeds.py
 ```
 
-### Step 3：AI 全球全量安全事件联网检索与存量核验
-联网全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
-1. **全类型覆盖**：勒索攻击、数据泄露、供应链投毒、APT/国家级间谍、0-Day 在野攻击活动、云与身份劫持、DDoS/基础设施中断、金融与加密资产窃取、AI 深度伪造/自动化攻击事件；
+### Step 3：AI 全球全量安全事件「四路独立搜索」与存量核验
+**严禁仅围绕 `fetch_feeds.py` 抓取结果做校对，必须脱离固定源独立开展联网泛搜索**，全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
+1. **四路强制独立搜索矩阵**：
+   - **监管与上市披露**：检索美国 SEC Form 8-K（Item 1.05 / Item 8.01 网络安全披露）、ASX/监管机构通报及各国 CERT 警报；
+   - **重大业务中断与勒索/泄露**：检索全球金融、医疗、制造、零售、交通等关键行业 `cyberattack` / `outage` / `systems offline` / `data breach` 事件；
+   - **AI 驱动与供应链/0-Day**：专项检索 `AI-driven cyberattack`、大模型工具投毒、CI/CD 供应链攻击与在野 0-Day 攻击活动；
+   - **“故障转入侵”回溯与区域补盲**：回溯近期持续多日未明原因的重大技术停摆是否改口承认遭攻击，并补充亚太/欧洲/中文生态重大事件；
 2. **六大核心维度必核验**：针对每起事件，从官方声明、监管披露（如 SEC 8-K / 官方状态页 / CERT 警报）或权威安全研究报告中重点核实并提取：
    - **被攻击行业（`industry_category` + `industry`）**：规范归类所属行业枚举，并在 `industry` 补充具体细分行业；
    - **黑客组织（`threat_actor`）**：确认归因组织/勒索家族名（未归因填 `待归因`）；
@@ -38,13 +42,14 @@ python3 scripts/fetch_feeds.py
    - **是否使用 AI（`ai_used` + `ai_usage_detail`）**：明确标记 `CONFIRMED` / `SUSPECTED` / `NONE`，若涉及 AI（如 Deepfake 语音/视频社工、LLM 钓鱼/多态木马、AI 自动化利用等）须在 `ai_usage_detail` 写明具体方式；
    - **资损级别（`loss_level` + `loss_estimate`）**：按标准分级（`CATASTROPHIC` ≥ \$10M、`MAJOR` \$1M–\$10M、`MODERATE` \$100K–\$1M、`MINOR` < \$100K、`NONE_OR_UNKNOWN`）并在 `loss_estimate` 注明披露来源的金额或业务损失规模；
 3. **存量事件进展追踪**：核查 `ONGOING` / `INVESTIGATING` 状态事件的新增归因、漏洞披露、AI 研判、资损更新、IOC 发布或遏制恢复进展；
-4. **重点 / 缺项强制联网补盲**：凡 `severity = CRITICAL`、`ai_used != NONE`、`loss_level` 为 `CATASTROPHIC`/`MAJOR` 或命中 `config/watchlist.json` 重点订阅的事件，若缺少 `victim`、`threat_actor`、`attack_vector`、`loss_estimate`、`detection_and_hunting`、`response_actions` 或 `mitigation`，**必须**联网核查官方公告与权威安全报告补齐；若官方确未披露，明确注明待披露/待归因，严禁编造。
+4. **重点 / 缺项强制联网补盲**：凡 `severity = CRITICAL`、`ai_used != NONE`、`loss_level` 为 `CATASTROPHIC`/`MAJOR` 或命中 `config/watchlist.json` 重点订阅的事件，若缺少 `victim`、`threat_actor`、`attack_vector`、`loss_estimate`、`iocs`、`detection_and_hunting`、`response_actions` 或 `mitigation`，**必须**追查官方公告或原研究团队报告正文补齐；若官方确未披露，明确注明待披露/待归因，严禁编造。
 
 ### Step 4：全量数据 AI 校对与中文化（必做）
 1. **真实性红线**：所有受害方、黑客组织、CVE 编号、AI 使用细节、资损金额、IOC 与 URL 均须来自一手或权威披露，**严禁编造**；存疑或单方勒索宣称标为 `status: "DISPUTED"`。
 2. **枚举规范**：
    - `industry_category`：`GOVERNMENT` / `FINANCE_CRYPTO` / `TECH_CLOUD` / `MANUFACTURING` / `HEALTHCARE` / `ENERGY_UTILITIES` / `TELECOM_ISP` / `RETAIL_COMMERCE` / `TRANSPORT_AVIATION` / `EDUCATION` / `CRITICAL_INFRA` / `CROSS_INDUSTRY` / `OTHER`
-   - `incident_type`：`RANSOMWARE` / `DATA_BREACH` / `SUPPLY_CHAIN` / `APT_ESPIONAGE` / `ZERO_DAY_CAMPAIGN` / `CLOUD_IDENTITY` / `DDOS_OUTAGE` / `CRYPTO_HEIST` / `OTHER`
+   - `incident_type`：`RANSOMWARE` / `DATA_BREACH` / `SUPPLY_CHAIN` / `APT_ESPIONAGE` / `ZERO_DAY_CAMPAIGN` / `NDAY_EXPLOIT_CAMPAIGN` / `CLOUD_IDENTITY` / `DDOS_OUTAGE` / `CRYPTO_HEIST` / `OTHER`
+   - **0-Day 与 N-Day 严格区分原则**：`ZERO_DAY_CAMPAIGN` 仅用于厂商尚无正式补丁或处于未修补零日窗口期的在野利用事件；一旦官方已公开发布修复版本或补丁，存量事件更新时须将 `incident_type` 迁出为 `NDAY_EXPLOIT_CAMPAIGN`（或按实际危害主属性归为 `RANSOMWARE` / `DATA_BREACH` 等），并在 `timeline` 保留最初 0-Day 披露记录。
    - `attack_method`：`VULN_EXPLOIT` / `PHISHING_SOCIAL` / `CREDENTIAL_ABUSE` / `SUPPLY_CHAIN` / `MISCONFIG` / `MALWARE_LOADER` / `DDOS_FLOOD` / `INSIDER_ABUSE` / `AI_DRIVEN` / `UNKNOWN`
    - `ai_used`：`CONFIRMED` / `SUSPECTED` / `NONE`
    - `loss_level`：`CATASTROPHIC` / `MAJOR` / `MODERATE` / `MINOR` / `NONE_OR_UNKNOWN`

@@ -29,6 +29,7 @@ VALID_INCIDENT_TYPES = {
     "SUPPLY_CHAIN",
     "APT_ESPIONAGE",
     "ZERO_DAY_CAMPAIGN",
+    "NDAY_EXPLOIT_CAMPAIGN",
     "CLOUD_IDENTITY",
     "DDOS_OUTAGE",
     "CRYPTO_HEIST",
@@ -514,7 +515,7 @@ def upsert_incident(
         include = True
     if settings.get("always_include_supply_chain", True) and supply_chain_impact:
         include = True
-    if settings.get("always_include_zero_day_campaign", True) and incident_type == "ZERO_DAY_CAMPAIGN":
+    if settings.get("always_include_zero_day_campaign", True) and incident_type in ("ZERO_DAY_CAMPAIGN", "NDAY_EXPLOIT_CAMPAIGN"):
         include = True
     if settings.get("always_include_ransomware_major", True) and incident_type == "RANSOMWARE" and severity in ("CRITICAL", "HIGH"):
         include = True
@@ -683,6 +684,13 @@ def upsert_incident(
         conn.execute(
             "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (incident_id, today, "RANSOM_CLAIM", "勒索组织认领或提出赎金要求", "", refs[0] if refs else "", ts),
+        )
+
+    if existing["incident_type"] == "ZERO_DAY_CAMPAIGN" and incident_type == "NDAY_EXPLOIT_CAMPAIGN":
+        changes.append("官方已发布修复方案，归类转为已披露漏洞利用")
+        conn.execute(
+            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (incident_id, today, "PATCHED", "官方已发布修复版本，由 0-Day 转为已披露漏洞利用", "", refs[0] if refs else "", ts),
         )
 
     if status != existing["status"]:
