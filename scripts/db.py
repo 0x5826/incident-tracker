@@ -6,6 +6,7 @@ import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "incidents.db"
@@ -468,6 +469,250 @@ def _keep_zh_or_new(new_val, old_val) -> str:
     return new_s
 
 
+_OFFICIAL_HOSTS = (
+    "sec.gov", "cisa.gov", "bsi.bund.de", "ncsc.gov.uk", "cyber.gov.au",
+    "msrc.microsoft.com", "fortiguard.com", "support.apple.com", "adobe.com",
+)
+_RESEARCH_HOSTS = (
+    "unit42.paloaltonetworks.com", "microsoft.com", "blog.talosintelligence.com",
+    "mandiant.com", "cloud.google.com", "crowdstrike.com", "sentinelone.com",
+    "sophos.com", "bitdefender.com", "watchtowr.com", "rapid7.com", "wiz.io",
+    "akamai.com", "cloudflare.com", "kaspersky.com", "eset.com",
+)
+_MEDIA_HOSTS = (
+    "bleepingcomputer.com", "therecord.media", "thehackernews.com",
+    "securityweek.com", "darkreading.com", "techcrunch.com",
+    "databreaches.net", "krebsonsecurity.com", "arstechnica.com",
+    "reuters.com", "bloomberg.com", "zdnet.com", "cybersecuritydive.com",
+)
+_DISPUTED_HOSTS = ("ransomware.live", "ransomlook.org")
+_VICTIM_LEGAL_SUFFIX_RE = re.compile(
+    r"\b(?:inc|corp|corporation|ltd|limited|llc|llp|group|holdings|holding|co|company|plc|ag|sa|nv|gmbh|pty)\b",
+    re.I,
+)
+_TITLE_STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "their", "after", "amid", "over", "into",
+    "onto", "via", "under", "about", "more", "than", "says", "said", "reports", "reported", "discloses",
+    "disclosed", "confirms", "confirmed", "warns", "warning", "alert", "blames", "claims", "claimed",
+    "cyberattack", "cyberattacks", "cyber", "attack", "attacks", "attackers", "hackers", "hacked",
+    "breach", "breached", "data", "leak", "leaked", "exposed", "stolen", "steal", "steals", "flaw",
+    "flaws", "bug", "bugs", "vulnerability", "vulnerabilities", "critical", "severe", "high", "new",
+    "security", "incident", "incidents", "exploited", "exploit", "exploits", "actively", "wild",
+    "malware", "ransomware", "gang", "gangs", "group", "company", "giant", "major", "server", "servers",
+    "system", "systems", "service", "services", "disruption", "disruptions", "outage", "offline",
+    "users", "customer", "customers", "client", "clients", "records", "files", "network", "networks",
+    "update", "updates", "patch", "patched", "zero", "campaign", "threat", "actors", "target", "targets",
+    "targeting", "impacting", "affected", "affecting", "million", "thousand",
+}
+_CROWD_VICTIM_MARKERS = ("多家", "全球", "暴露", "用户", "机构", "企业", "部门", "系统", "终端", "未具名", "逾 ", "超过")
+
+
+def source_authority_score(url: str = "", status: str = "") -> int:
+    """Rank source reliability: official/SEC/CERT (40) > vendor research (30) > security media (20) > leak tracker (10)."""
+    u = str(url or "").strip().lower()
+    st = str(status or "").strip().upper()
+    if u:
+        host = urlparse(u).netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        if any(h == host or host.endswith("." + h) for h in _DISPUTED_HOSTS):
+            return 10
+        if host.endswith(".gov") or ".gov." in host or host.startswith(("cert.", "investor.", "investors.", "ir.", "trust.", "status.", "security.")) or "investors." in host or any(h == host or host.endswith("." + h) for h in _OFFICIAL_HOSTS):
+            return 40
+        if "github.com" in host and "/security/advisories" in u:
+            return 40
+        if any(h == host or host.endswith("." + h) for h in _RESEARCH_HOSTS):
+            return 30
+        if any(h == host or host.endswith("." + h) for h in _MEDIA_HOSTS):
+            return 20
+        return 15
+    return 10 if st == "DISPUTED" else 15
+
+
+def best_source_authority(item: dict) -> int:
+    urls = [item.get("official_url", "")] + list(item.get("references") or [])
+    scores = [source_authority_score(u, item.get("status", "")) for u in urls if u]
+    return max(scores) if scores else source_authority_score("", item.get("status", ""))
+
+
+def normalize_victim_key(victim: str) -> str:
+    """Extract canonical named-entity key for victim matching; returns '' for generic crowd descriptions."""
+    raw = str(victim or "").strip()
+    if not raw:
+        return ""
+    if any(m in raw for m in _CROWD_VICTIM_MARKERS) and (len(raw) > 16 or re.match(r"^(?:多家|多个|部分|全球|未具名).*(?:企业|机构|组织|公司|部门|用户|系统|平台|设施)$", raw)):
+        return ""
+    cleaned = re.sub(r"\([^)]*\)|（[^）]*）", " ", raw)
+    cleaned = re.sub(r"^the\s+", "", cleaned.strip(), flags=re.I)
+    cleaned = _VICTIM_LEGAL_SUFFIX_RE.sub(" ", cleaned)
+    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", cleaned.lower()).strip()
+    if len(cleaned) < 4:
+        return ""
+    return cleaned
+
+
+def extract_title_tokens(title: str) -> set[str]:
+    tokens = set()
+    for m in re.finditer(r"[a-z0-9][a-z0-9_-]{2,}", str(title or "").lower()):
+        tok = m.group(0).strip("-_")
+        if len(tok) >= 4 and tok not in _TITLE_STOPWORDS and not tok.isdigit():
+            tokens.add(tok)
+    return tokens
+
+
+def _parse_iso_day(date_str: str):
+    s = str(date_str or "").strip()[:10]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+        return None
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def _dates_within_days(d1: str, d2: str, max_days: int = 3) -> bool:
+    dt1 = _parse_iso_day(d1)
+    dt2 = _parse_iso_day(d2)
+    if dt1 is None or dt2 is None:
+        return False
+    return abs((dt1 - dt2).days) <= max_days
+
+
+def _record_urls(rec: dict) -> set[str]:
+    urls = set()
+    for u in [rec.get("official_url", "")] + list(rec.get("references") or []):
+        s = str(u or "").strip()
+        if s:
+            urls.add(s)
+    return urls
+
+
+def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
+    """Return True if two records describe the same real-world security incident across sources."""
+    if _record_urls(a) & _record_urls(b):
+        return True
+
+    da = a.get("disclosed_date") or a.get("incident_date") or ""
+    db = b.get("disclosed_date") or b.get("incident_date") or ""
+    if not _dates_within_days(da, db, max_days=day_window):
+        return False
+
+    va = normalize_victim_key(a.get("victim", ""))
+    vb = normalize_victim_key(b.get("victim", ""))
+    if va and vb:
+        if va == vb:
+            return True
+        shorter, longer = (va, vb) if len(va) <= len(vb) else (vb, va)
+        if len(shorter) >= 4 and re.search(rf"(?<![a-z0-9\u4e00-\u9fff]){re.escape(shorter)}(?![a-z0-9\u4e00-\u9fff])", longer):
+            return True
+        return False
+
+    if va and not vb:
+        if re.search(rf"(?<![a-z0-9]){re.escape(va)}(?![a-z0-9])", str(b.get("title", "")).lower()):
+            return True
+    if vb and not va:
+        if re.search(rf"(?<![a-z0-9]){re.escape(vb)}(?![a-z0-9])", str(a.get("title", "")).lower()):
+            return True
+
+    cves_a = {str(c).strip().upper() for c in (a.get("related_cves") or []) if str(c).strip()}
+    cves_b = {str(c).strip().upper() for c in (b.get("related_cves") or []) if str(c).strip()}
+    shared_cves = cves_a & cves_b
+    ta = extract_title_tokens(a.get("title", ""))
+    tb = extract_title_tokens(b.get("title", ""))
+    common_tokens = ta & tb
+    if shared_cves and (len(common_tokens) >= 1 or (not va and not vb)):
+        return True
+
+    if len(common_tokens) >= 3 and min(len(ta), len(tb)) > 0:
+        if len(common_tokens) / min(len(ta), len(tb)) >= 0.45:
+            return True
+    return False
+
+
+def merge_incident_pair(cur: dict, rec: dict) -> dict:
+    """Merge secondary-source incident metadata into primary record by authority and completeness."""
+    ai_rank = {"NONE": 0, "SUSPECTED": 1, "CONFIRMED": 2}
+    cur_auth = best_source_authority(cur)
+    rec_auth = best_source_authority(rec)
+
+    if SEVERITY_RANK.get(rec.get("severity", ""), 0) > SEVERITY_RANK.get(cur.get("severity", ""), 0):
+        cur["severity"] = rec["severity"]
+    if LOSS_LEVEL_RANK.get(rec.get("loss_level", "NONE_OR_UNKNOWN"), 0) > LOSS_LEVEL_RANK.get(cur.get("loss_level", "NONE_OR_UNKNOWN"), 0):
+        cur["loss_level"] = rec["loss_level"]
+        cur["loss_estimate"] = _keep_zh_or_new(rec.get("loss_estimate", ""), cur.get("loss_estimate", ""))
+    if ai_rank.get(str(rec.get("ai_used", "NONE")).upper(), 0) > ai_rank.get(str(cur.get("ai_used", "NONE")).upper(), 0):
+        cur["ai_used"] = rec["ai_used"]
+        cur["ai_usage_detail"] = _keep_zh_or_new(rec.get("ai_usage_detail", ""), cur.get("ai_usage_detail", ""))
+
+    for flag in ("is_active_threat", "data_leaked", "ransom_demanded", "supply_chain_impact"):
+        cur[flag] = bool(cur.get(flag) or rec.get(flag))
+
+    if rec_auth > cur_auth and rec.get("official_url"):
+        cur["official_url"] = rec["official_url"]
+        if str(cur.get("status", "")).upper() == "DISPUTED" and str(rec.get("status", "")).upper() != "DISPUTED":
+            cur["status"] = rec["status"]
+    elif not cur.get("official_url") and rec.get("official_url"):
+        cur["official_url"] = rec["official_url"]
+
+    for field in ("title", "victim", "industry", "industry_category", "region", "threat_actor", "attack_method", "summary"):
+        cur_val = cur.get(field) or ""
+        rec_val = rec.get(field) or ""
+        if not rec_val:
+            continue
+        if not cur_val or cur_val in ("UNKNOWN", "OTHER", "待归因"):
+            cur[field] = rec_val
+        elif field in ("title", "summary"):
+            cur[field] = _keep_zh_or_new(rec_val, cur_val) if len(str(rec_val)) > len(str(cur_val)) else cur_val
+
+    cur["related_cves"] = list(dict.fromkeys((cur.get("related_cves") or []) + (rec.get("related_cves") or [])))
+    cur["references"] = list(dict.fromkeys((cur.get("references") or []) + (rec.get("references") or [])))
+    cur["matched_subs"] = list(dict.fromkeys((cur.get("matched_subs") or []) + (rec.get("matched_subs") or [])))
+
+    seen_ev = {(ev.get("event_date", ""), ev.get("event_type", ""), ev.get("title", "")) for ev in (cur.get("timeline") or [])}
+    merged_tl = list(cur.get("timeline") or [])
+    for ev in rec.get("timeline") or []:
+        key = (ev.get("event_date", ""), ev.get("event_type", ""), ev.get("title", ""))
+        if key not in seen_ev:
+            seen_ev.add(key)
+            merged_tl.append(ev)
+    cur["timeline"] = merged_tl
+    return cur
+
+
+def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str], related_cves: list[str]):
+    """Locate an already-ingested record for the same real-world incident when IDs differ across sources."""
+    url_set = {u for u in [item.get("official_url", "")] + refs if u}
+    rows = conn.execute("SELECT * FROM incidents ORDER BY disclosed_date DESC, last_updated_at DESC LIMIT 120").fetchall()
+    if url_set:
+        for r in rows:
+            existing_urls = {r["official_url"] or ""} | set(json.loads(r["references_json"] or "[]"))
+            if url_set & existing_urls:
+                return r
+
+    cand = {
+        "victim": item.get("victim", ""),
+        "title": item.get("title", ""),
+        "disclosed_date": item.get("disclosed_date", ""),
+        "incident_date": item.get("incident_date", ""),
+        "related_cves": related_cves,
+        "official_url": item.get("official_url", ""),
+        "references": refs,
+    }
+    for r in rows:
+        ex_dict = {
+            "victim": r["victim"] or "",
+            "title": r["title"] or "",
+            "disclosed_date": r["disclosed_date"] or "",
+            "incident_date": r["incident_date"] or "",
+            "related_cves": json.loads(r["related_cves"] or "[]"),
+            "official_url": r["official_url"] or "",
+            "references": json.loads(r["references_json"] or "[]"),
+        }
+        if records_match(ex_dict, cand, day_window=3):
+            return r
+    return None
+
+
 def upsert_incident(
     conn: sqlite3.Connection, item: dict, watchlist: dict
 ) -> tuple[str, list[str]]:
@@ -527,13 +772,18 @@ def upsert_incident(
 
     ts = now_iso()
     today = ts[:10]
-    cur = conn.execute("SELECT * FROM incidents WHERE incident_id = ?", (incident_id,))
-    existing = cur.fetchone()
-
     refs = list(dict.fromkeys(r for r in (item.get("references") or []) if r))
     related_cves = list(dict.fromkeys(str(c).strip().upper() for c in (item.get("related_cves") or []) if str(c).strip()))
     if attack_method == "UNKNOWN" and related_cves:
         attack_method = "VULN_EXPLOIT"
+
+    cur = conn.execute("SELECT * FROM incidents WHERE incident_id = ?", (incident_id,))
+    existing = cur.fetchone()
+    if existing is None:
+        existing = _find_matching_existing(conn, item, refs, related_cves)
+        if existing is not None:
+            incident_id = existing["incident_id"]
+
     changes: list[str] = []
 
     if existing is None:
@@ -638,12 +888,24 @@ def upsert_incident(
 
     new_actor = (item.get("threat_actor") or "").strip()
     old_actor = (existing["threat_actor"] or "").strip()
-    if new_actor and new_actor.lower() not in ("unknown", "未知", "待归因") and old_actor.lower() in ("", "unknown", "未知", "待归因"):
+    new_is_unattr = not new_actor or new_actor.lower() in ("unknown", "未知") or new_actor.startswith("待归因")
+    old_is_unattr = not old_actor or old_actor.lower() in ("unknown", "未知") or old_actor.startswith("待归因")
+    if not new_is_unattr and old_is_unattr:
         changes.append(f"黑客组织归因确认: {new_actor}")
         conn.execute(
             "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (incident_id, today, "ATTRIBUTION", f"确认归因黑客组织：{new_actor}", "", refs[0] if refs else "", ts),
         )
+    final_actor = old_actor if (new_is_unattr and not old_is_unattr) else (new_actor or old_actor)
+
+    old_codes = json.loads(existing["country_codes"] or "[]")
+    final_country_codes = (
+        old_codes if (country_codes == ["GLOBAL"] and old_codes and old_codes != ["GLOBAL"]) else country_codes
+    )
+    old_rgroup = str(existing["region_group"] or "").strip().upper()
+    final_region_group = (
+        old_rgroup if (region_group == "GLOBAL" and old_rgroup and old_rgroup != "GLOBAL") else region_group
+    )
 
     if added_cves:
         changes.append(f"新增利用漏洞: {', '.join(added_cves)}")
@@ -693,12 +955,31 @@ def upsert_incident(
             (incident_id, today, "PATCHED", "官方已发布修复版本，由 0-Day 转为已披露漏洞利用", "", refs[0] if refs else "", ts),
         )
 
-    if status != existing["status"]:
-        changes.append(f"状态变更: {existing['status']} → {status}")
-        conn.execute(
-            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (incident_id, today, "STATUS_CHANGE", f"事态状态更新为 {status}", f"由 {existing['status']} 变更为 {status}", refs[0] if refs else "", ts),
+    existing_auth = source_authority_score(existing["official_url"] or "", existing["status"])
+    incoming_auth = best_source_authority({"official_url": item.get("official_url", ""), "references": refs, "status": status})
+    final_status = status
+    if existing["status"] in ("ONGOING", "CONTAINED", "RESOLVED") and status == "INVESTIGATING" and not item.get("force_status"):
+        final_status = existing["status"]
+    elif existing["status"] != "DISPUTED" and status == "DISPUTED" and existing_auth >= incoming_auth:
+        final_status = existing["status"]
+
+    if final_status != existing["status"]:
+        changes.append(f"状态变更: {existing['status']} → {final_status}")
+
+    final_official_url = (
+        item.get("official_url", "")
+        if (
+            item.get("official_url")
+            and (
+                not existing["official_url"]
+                or existing_auth <= 10
+                or (incoming_auth >= 30 and incoming_auth > existing_auth)
+            )
         )
+        else existing["official_url"]
+    )
+    if merged_refs != old_refs and not changes:
+        changes.append("补充多源参考报道")
 
     if SEVERITY_RANK.get(severity, 0) > SEVERITY_RANK.get(existing["severity"], 0):
         changes.append(f"严重度升级: {existing['severity']} → {severity}")
@@ -720,6 +1001,8 @@ def upsert_incident(
         )
 
     for ev in item.get("timeline", []):
+        if ev.get("event_type") == "STATUS_CHANGE" and str(ev.get("title", "")).startswith("事态状态更新为 "):
+            continue
         cur_ev = conn.execute(
             "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
@@ -784,12 +1067,12 @@ def upsert_incident(
                 item.get("industry", ""),
                 industry_category,
                 item.get("region", ""),
-                json.dumps(country_codes, ensure_ascii=False),
-                region_group,
+                json.dumps(final_country_codes, ensure_ascii=False),
+                final_region_group,
                 incident_type,
-                new_actor,
+                final_actor,
                 final_severity,
-                status,
+                final_status,
                 is_active_threat,
                 data_leaked,
                 ransom_demanded,
@@ -809,7 +1092,7 @@ def upsert_incident(
                 _keep_zh_or_new(item.get("summary", ""), existing["summary"]),
                 normalize_numbered_list(_keep_zh_or_new(item.get("response_actions", ""), existing["response_actions"])),
                 normalize_numbered_list(_keep_zh_or_new(item.get("mitigation", ""), existing["mitigation"])),
-                item.get("official_url", ""),
+                final_official_url,
                 _keep_zh_or_new(item.get("agent_prompt", ""), existing["agent_prompt"]),
                 json.dumps(merged_refs, ensure_ascii=False),
                 item.get("incident_date", ""),

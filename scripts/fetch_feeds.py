@@ -19,7 +19,16 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-from db import BASE_DIR, LOSS_LEVEL_RANK, SEVERITY_RANK, infer_industry_category, load_watchlist, match_subscriptions
+from db import (
+    BASE_DIR,
+    LOSS_LEVEL_RANK,
+    SEVERITY_RANK,
+    infer_industry_category,
+    load_watchlist,
+    match_subscriptions,
+    merge_incident_pair,
+    records_match,
+)
 from ingest_intel import ingest_file
 
 PRIORITY_SECTOR_CATEGORIES = {
@@ -472,31 +481,24 @@ def parse_sec_edgar_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> 
 
 
 def merge_records(records: list[dict]) -> list[dict]:
-    merged: dict[str, dict] = {}
-    ai_rank = {"NONE": 0, "SUSPECTED": 1, "CONFIRMED": 2}
+    merged: list[dict] = []
+    by_id: dict[str, dict] = {}
     for rec in records:
         iid = rec["incident_id"]
-        if iid not in merged:
-            merged[iid] = dict(rec)
+        target = by_id.get(iid)
+        if target is None:
+            for existing in merged:
+                if records_match(existing, rec, day_window=3):
+                    target = existing
+                    break
+        if target is None:
+            copy_rec = dict(rec)
+            merged.append(copy_rec)
+            by_id[iid] = copy_rec
             continue
-        cur = merged[iid]
-        if SEVERITY_RANK.get(rec.get("severity", ""), 0) > SEVERITY_RANK.get(cur.get("severity", ""), 0):
-            cur["severity"] = rec["severity"]
-        if LOSS_LEVEL_RANK.get(rec.get("loss_level", "NONE_OR_UNKNOWN"), 0) > LOSS_LEVEL_RANK.get(cur.get("loss_level", "NONE_OR_UNKNOWN"), 0):
-            cur["loss_level"] = rec["loss_level"]
-            cur["loss_estimate"] = rec.get("loss_estimate") or cur.get("loss_estimate", "")
-        if ai_rank.get(str(rec.get("ai_used", "NONE")).upper(), 0) > ai_rank.get(str(cur.get("ai_used", "NONE")).upper(), 0):
-            cur["ai_used"] = rec["ai_used"]
-            cur["ai_usage_detail"] = rec.get("ai_usage_detail") or cur.get("ai_usage_detail", "")
-        for flag in ("is_active_threat", "data_leaked", "ransom_demanded", "supply_chain_impact"):
-            cur[flag] = bool(cur.get(flag) or rec.get(flag))
-        for field in ("title", "victim", "industry", "industry_category", "region", "threat_actor", "attack_method", "summary", "official_url"):
-            if rec.get(field) and (not cur.get(field) or cur.get(field) in ("UNKNOWN", "OTHER") or len(str(rec[field])) > len(str(cur[field]))):
-                cur[field] = rec[field]
-        cur["related_cves"] = list(dict.fromkeys((cur.get("related_cves") or []) + (rec.get("related_cves") or [])))
-        cur["references"] = list(dict.fromkeys((cur.get("references") or []) + (rec.get("references") or [])))
-        cur["timeline"] = (cur.get("timeline") or []) + (rec.get("timeline") or [])
-    return list(merged.values())
+        merge_incident_pair(target, rec)
+        by_id[iid] = target
+    return merged
 
 
 def main(days_back: int = 2, dry_run: bool = False) -> None:

@@ -1,5 +1,5 @@
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-17T08:42:43+08:00",
+  "generated_at": "2026-12-17T10:49:58+08:00",
   "count": 70,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-10",
@@ -303,13 +303,6 @@ window.INCIDENT_TRACKER_DATA = {
         },
         {
           "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 ONGOING",
-          "detail": "由 INVESTIGATING 变更为 ONGOING",
-          "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
-        },
-        {
-          "event_date": "2026-12-16",
           "event_type": "DATA_LEAK",
           "title": "确认发生数据窃取/泄露",
           "detail": "",
@@ -446,20 +439,6 @@ window.INCIDENT_TRACKER_DATA = {
       "actor_label": "待归因 / 未知组织",
       "timeline": [
         {
-          "event_date": "2026-12-17",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
-          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
-        },
-        {
-          "event_date": "2026-12-17",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 INVESTIGATING",
-          "detail": "由 CONTAINED 变更为 INVESTIGATING",
-          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
-        },
-        {
           "event_date": "2026-12-16",
           "event_type": "UPDATE",
           "title": "Redsys 回应延后披露合规依据，银行消息称已拦截数百万次可疑盗刷",
@@ -485,13 +464,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "UPDATE",
           "title": "严重度上调 (HIGH → CRITICAL)",
           "detail": "",
-          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
           "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
         },
         {
@@ -2591,13 +2563,6 @@ window.INCIDENT_TRACKER_DATA = {
       "timeline": [
         {
           "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 ONGOING 变更为 CONTAINED",
-          "source_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
-        },
-        {
-          "event_date": "2026-12-16",
           "event_type": "LOSS_UPDATED",
           "title": "资损级别更新为 MAJOR",
           "detail": "波及法国约 700 家超市并引发食品变质与多起火灾及水电设施受损，损失预计达数百万美元级",
@@ -2704,13 +2669,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "UPDATE",
           "title": "严重度上调 (HIGH → CRITICAL)",
           "detail": "",
-          "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 ONGOING",
-          "detail": "由 INVESTIGATING 变更为 ONGOING",
           "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
         },
         {
@@ -2890,13 +2848,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "UPDATE",
           "title": "严重度上调 (HIGH → CRITICAL)",
           "detail": "",
-          "source_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 ONGOING",
-          "detail": "由 INVESTIGATING 变更为 ONGOING",
           "source_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
         },
         {
@@ -3216,13 +3167,6 @@ window.INCIDENT_TRACKER_DATA = {
         },
         {
           "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 ONGOING",
-          "detail": "由 INVESTIGATING 变更为 ONGOING",
-          "source_url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/"
-        },
-        {
-          "event_date": "2026-12-16",
           "event_type": "ATTRIBUTION",
           "title": "确认归因黑客组织：Hostile Harbor 钓鱼套件运营者及下游攻击团伙",
           "detail": "",
@@ -3304,13 +3248,6 @@ window.INCIDENT_TRACKER_DATA = {
         },
         {
           "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
-          "source_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
-        },
-        {
-          "event_date": "2026-12-16",
           "event_type": "VULN_LINKED",
           "title": "确认利用漏洞：CVE-2026-142748",
           "detail": "",
@@ -3380,13 +3317,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "IOC_PUBLISHED",
           "title": "披露关联 IOC 失陷指标",
           "detail": "",
-          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 ONGOING",
-          "detail": "由 INVESTIGATING 变更为 ONGOING",
           "source_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
         },
         {
@@ -3463,13 +3393,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "IOC_PUBLISHED",
           "title": "披露关联 IOC 失陷指标",
           "detail": "",
-          "source_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
           "source_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
         },
         {
@@ -3563,13 +3486,6 @@ window.INCIDENT_TRACKER_DATA = {
           "source_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
         },
         {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
-          "source_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
-        },
-        {
           "event_date": "2026-12-14",
           "event_type": "DISCLOSED",
           "title": "Etherscan 确认部分服务器遭 ASP.NET/IIS 漏洞利用入侵",
@@ -3640,13 +3556,6 @@ window.INCIDENT_TRACKER_DATA = {
           "event_type": "IOC_PUBLISHED",
           "title": "披露关联 IOC 失陷指标",
           "detail": "",
-          "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
-        },
-        {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
           "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
         },
         {
@@ -4613,13 +4522,6 @@ window.INCIDENT_TRACKER_DATA = {
       "actor_label": "待归因 / 未知组织",
       "timeline": [
         {
-          "event_date": "2026-12-17",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
-          "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
-        },
-        {
           "event_date": "2026-12-16",
           "event_type": "CONTAINED",
           "title": "Ryanair 暂停使用 APEXX 支付通道并锁定线上自助预订修改功能",
@@ -5064,13 +4966,6 @@ window.INCIDENT_TRACKER_DATA = {
           "source_url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
         },
         {
-          "event_date": "2026-12-16",
-          "event_type": "STATUS_CHANGE",
-          "title": "事态状态更新为 CONTAINED",
-          "detail": "由 INVESTIGATING 变更为 CONTAINED",
-          "source_url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
-        },
-        {
           "event_date": "2026-12-15",
           "event_type": "DISCLOSED",
           "title": "Barnes & Noble 通报第三方服务商 Yotpo 遭入侵致客户数据泄露",
@@ -5475,7 +5370,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-17T08:42:43+08:00",
+    "generated_at": "2026-12-17T10:49:58+08:00",
     "cutoff_date": "2026-11-17",
     "window_days": 30,
     "total_archived": 1,
@@ -5491,7 +5386,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-17T08:42:43+08:00",
+    "generated_at": "2026-12-17T10:49:58+08:00",
     "incident_count": 7,
     "indicator_count": 53,
     "summary": {
@@ -6327,30 +6222,6 @@ window.INCIDENT_TRACKER_DATA = {
       "threat_actor": "待归因"
     },
     {
-      "incident_id": "INC-20261211-RYANAIR-APEXX",
-      "event_date": "2026-12-17",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-      "victim": "Ryanair（经第三方支付服务商 APEXX）",
-      "incident_type": "DATA_BREACH",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261216-CCB116",
-      "event_date": "2026-12-17",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "victim": "Redsys",
-      "incident_type": "DATA_BREACH",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因"
-    },
-    {
       "incident_id": "INC-20261214-NEMESIIS-USGOV",
       "event_date": "2026-12-17",
       "event_type": "IOC_PUBLISHED",
@@ -6443,18 +6314,6 @@ window.INCIDENT_TRACKER_DATA = {
       "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
       "victim": "暴露公网管理界面的 Fortinet FortiWeb Web 应用防火墙用户",
       "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261216-CCB116",
-      "event_date": "2026-12-17",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 INVESTIGATING",
-      "detail": "由 CONTAINED 变更为 INVESTIGATING",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "victim": "Redsys",
-      "incident_type": "DATA_BREACH",
       "severity": "CRITICAL",
       "threat_actor": "待归因"
     },
@@ -6833,18 +6692,6 @@ window.INCIDENT_TRACKER_DATA = {
     {
       "incident_id": "INC-20261126-DANFOSS-IRGC",
       "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 ONGOING 变更为 CONTAINED",
-      "source_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
-      "victim": "法国约 700 家连锁超市冷链与 HVAC 控制器及欧洲小型水电设施",
-      "incident_type": "APT_ESPIONAGE",
-      "severity": "CRITICAL",
-      "threat_actor": "Shahid Kaveh (IRGC)"
-    },
-    {
-      "incident_id": "INC-20261126-DANFOSS-IRGC",
-      "event_date": "2026-12-16",
       "event_type": "LOSS_UPDATED",
       "title": "资损级别更新为 MAJOR",
       "detail": "波及法国约 700 家超市并引发食品变质与多起火灾及水电设施受损，损失预计达数百万美元级",
@@ -6965,18 +6812,6 @@ window.INCIDENT_TRACKER_DATA = {
     {
       "incident_id": "INC-20261214-C6EB53",
       "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 ONGOING",
-      "detail": "由 INVESTIGATING 变更为 ONGOING",
-      "source_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
-      "victim": "暴露公网或内网可达 Vite 开发服务器的研发终端与构建主机",
-      "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261214-C6EB53",
-      "event_date": "2026-12-16",
       "event_type": "DATA_LEAK",
       "title": "确认发生数据窃取/泄露",
       "detail": "",
@@ -6999,35 +6834,11 @@ window.INCIDENT_TRACKER_DATA = {
       "threat_actor": "待归因"
     },
     {
-      "incident_id": "INC-20261214-3AE474",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
-      "victim": "Etherscan",
-      "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
       "incident_id": "INC-20261214-119211",
       "event_date": "2026-12-16",
       "event_type": "IOC_PUBLISHED",
       "title": "披露关联 IOC 失陷指标",
       "detail": "",
-      "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
-      "victim": "zotero-mcp-server 0.18.1 / 0.18.2 PyPI 与 GHCR 分发链路",
-      "incident_type": "SUPPLY_CHAIN",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261214-119211",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
       "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
       "victim": "zotero-mcp-server 0.18.1 / 0.18.2 PyPI 与 GHCR 分发链路",
       "incident_type": "SUPPLY_CHAIN",
@@ -7071,35 +6882,11 @@ window.INCIDENT_TRACKER_DATA = {
       "threat_actor": "待归因"
     },
     {
-      "incident_id": "INC-20261215-7963F2",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-      "victim": "Mailbird（Windows Mailbird Next 4.38.2 安装包及更新分发链路）",
-      "incident_type": "SUPPLY_CHAIN",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
       "incident_id": "INC-20261215-C089ED",
       "event_date": "2026-12-16",
       "event_type": "IOC_PUBLISHED",
       "title": "披露关联 IOC 失陷指标",
       "detail": "",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-      "victim": "Popup Maker 官方远程通知基础设施及下游 WordPress 站点",
-      "incident_type": "SUPPLY_CHAIN",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261215-C089ED",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 ONGOING",
-      "detail": "由 INVESTIGATING 变更为 ONGOING",
       "source_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
       "victim": "Popup Maker 官方远程通知基础设施及下游 WordPress 站点",
       "incident_type": "SUPPLY_CHAIN",
@@ -7119,35 +6906,11 @@ window.INCIDENT_TRACKER_DATA = {
       "threat_actor": "待归因"
     },
     {
-      "incident_id": "INC-20261215-C398AB",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-      "victim": "Barnes & Noble",
-      "incident_type": "DATA_BREACH",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
       "incident_id": "INC-20261215-683F2B",
       "event_date": "2026-12-16",
       "event_type": "IOC_PUBLISHED",
       "title": "披露关联 IOC 失陷指标",
       "detail": "",
-      "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
-      "victim": "Woolworths Group",
-      "incident_type": "DDOS_OUTAGE",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261215-683F2B",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 ONGOING",
-      "detail": "由 INVESTIGATING 变更为 ONGOING",
       "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
       "victim": "Woolworths Group",
       "incident_type": "DDOS_OUTAGE",
@@ -7193,18 +6956,6 @@ window.INCIDENT_TRACKER_DATA = {
     {
       "incident_id": "INC-20261216-97833C",
       "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
-      "source_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-      "victim": "Trend Micro",
-      "incident_type": "DATA_BREACH",
-      "severity": "HIGH",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261216-97833C",
-      "event_date": "2026-12-16",
       "event_type": "VULN_LINKED",
       "title": "确认利用漏洞：CVE-2026-142748",
       "detail": "",
@@ -7232,18 +6983,6 @@ window.INCIDENT_TRACKER_DATA = {
       "event_type": "IOC_PUBLISHED",
       "title": "披露关联 IOC 失陷指标",
       "detail": "",
-      "source_url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
-      "victim": "265 家使用 Microsoft 365 的全球企业组织",
-      "incident_type": "CLOUD_IDENTITY",
-      "severity": "HIGH",
-      "threat_actor": "Hostile Harbor 钓鱼套件运营者及下游攻击团伙"
-    },
-    {
-      "incident_id": "INC-20261216-EF4E27",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 ONGOING",
-      "detail": "由 INVESTIGATING 变更为 ONGOING",
       "source_url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
       "victim": "265 家使用 Microsoft 365 的全球企业组织",
       "incident_type": "CLOUD_IDENTITY",
@@ -7292,18 +7031,6 @@ window.INCIDENT_TRACKER_DATA = {
       "event_type": "UPDATE",
       "title": "严重度上调 (HIGH → CRITICAL)",
       "detail": "",
-      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-      "victim": "DEUTZ AG（SerDia 更新基础设施及数百家下游工业用户）",
-      "incident_type": "SUPPLY_CHAIN",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因（疑似使用 Artex 衍生 Agentic 攻击框架）"
-    },
-    {
-      "incident_id": "INC-20261216-14B6F5",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 ONGOING",
-      "detail": "由 INVESTIGATING 变更为 ONGOING",
       "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
       "victim": "DEUTZ AG（SerDia 更新基础设施及数百家下游工业用户）",
       "incident_type": "SUPPLY_CHAIN",
@@ -7400,18 +7127,6 @@ window.INCIDENT_TRACKER_DATA = {
       "event_type": "UPDATE",
       "title": "严重度上调 (HIGH → CRITICAL)",
       "detail": "",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "victim": "Redsys",
-      "incident_type": "DATA_BREACH",
-      "severity": "CRITICAL",
-      "threat_actor": "待归因"
-    },
-    {
-      "incident_id": "INC-20261216-CCB116",
-      "event_date": "2026-12-16",
-      "event_type": "STATUS_CHANGE",
-      "title": "事态状态更新为 CONTAINED",
-      "detail": "由 INVESTIGATING 变更为 CONTAINED",
       "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
       "victim": "Redsys",
       "incident_type": "DATA_BREACH",
