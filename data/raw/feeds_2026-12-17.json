@@ -112,6 +112,43 @@
       ]
     },
     {
+      "incident_id": "INC-20261217-BCF505",
+      "title": "Resy dining reservation service taken offline after security incident",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DDOS_OUTAGE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261217-04DC72",
       "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
       "victim": "",
@@ -265,6 +302,43 @@
           "title": "BleepingComputer 公开披露安全事件",
           "detail": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals. [...]",
           "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-A8B887",
+      "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "报道提及 AI 相关攻击手段（关键词：ai-assisted, using ai），待进一步人工复核细节。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "AI_DRIVEN",
+      "related_cves": [],
+      "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that",
+      "official_url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "references": [
+        "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases ar",
+          "source_url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
         }
       ]
     },
@@ -2225,6 +2299,1005 @@
           "title": "SEC EDGAR 8-K 收录 SEC 8-K 披露文件",
           "detail": "涉及披露条目 Item 8.01, 9.01，待 AI 核查正文细节。",
           "source_url": "https://www.sec.gov/Archives/edgar/data/2101664/000114036126048341/ny20061458x14_ex99-1.htm"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-04C95E",
+      "title": "False convocazioni giudiziarie a nome della Polizia Postale e di Europol",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Il CERT-AGID sta ricevendo, dalle prime ore della giornata odierna, numerose segnalazioni relative a una campagna di scam che sfrutta indebitamente il nome della Polizia Postale e di Europol per intimidire i destinatari attraverso false accuse di reati legati alla pedopornografia. I messaggi di posta elettronica contengono un allegato in formato PDF che riproduce una falsa convocazione giudiziaria e invita il destinatario a fornire chiarimenti in merito a presunte indagini condotte a suo carico.",
+      "official_url": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/",
+      "references": [
+        "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "CERT-AgID (Italy) 公开披露安全事件",
+          "detail": "Il CERT-AGID sta ricevendo, dalle prime ore della giornata odierna, numerose segnalazioni relative a una campagna di scam che sfrutta indebitamente il nome della Polizia Postale e di Europol per intimidire i destinatari ",
+          "source_url": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-43DBD6",
+      "title": "Falsi solleciti di pagamento via PEC: allegati HTML per distribuire il malware Mintsloader su Windows",
+      "victim": "",
+      "industry": "",
+      "industry_category": "ENERGY_UTILITIES",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "MALWARE_LOADER",
+      "related_cves": [],
+      "summary": "Il CERT-AGID ha avuto evidenza di una nuova campagna di malspam che sfrutta falsi solleciti di pagamento per indurre i destinatari ad aprire allegati malevoli. L’analisi dei campioni disponibili ha evidenziato una catena di distribuzione rivolta ai sistemi Windows, basata su HTML, JavaScript e PowerShell, tipica di Mintsloader.",
+      "official_url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+      "references": [
+        "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "CERT-AgID (Italy) 公开披露安全事件",
+          "detail": "Il CERT-AGID ha avuto evidenza di una nuova campagna di malspam che sfrutta falsi solleciti di pagamento per indurre i destinatari ad aprire allegati malevoli. L’analisi dei campioni disponibili ha evidenziato una catena",
+          "source_url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-25316C",
+      "title": "以色列國防相關企業遭攻擊，駭客企圖在UEFI開機階段以惡意程式RandReaper抹除磁碟資料",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "2026年3月下旬，以色列一家與國防產業有往來的營建及設備製造商遭駭客攻擊。資安公司ESET發現，疑為與伊朗有關的駭客組織企圖利用名為RandReaper的資料破壞軟體（Wiper），在UEFI開機階段試圖破壞磁碟資料，使電腦無法運作。不過，這起攻擊駭客是否實際抹除資料，目前仍不清楚。",
+      "official_url": "https://www.ithome.com.tw/news/181445",
+      "references": [
+        "https://www.ithome.com.tw/news/181445"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "2026年3月下旬，以色列一家與國防產業有往來的營建及設備製造商遭駭客攻擊。資安公司ESET發現，疑為與伊朗有關的駭客組織企圖利用名為RandReaper的資料破壞軟體（Wiper），在UEFI開機階段試圖破壞磁碟資料，使電腦無法運作。不過，這起攻擊駭客是否實際抹除資料，目前仍不清楚。",
+          "source_url": "https://www.ithome.com.tw/news/181445"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-4DD9E4",
+      "title": "宏碁資訊代管的售票系統個資外洩、瑞奧服務後臺遭外部攻擊",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "宏碁資訊（6811）與科科科技-KY（6950）分別於12月16日晚間及",
+      "official_url": "https://www.ithome.com.tw/news/181423",
+      "references": [
+        "https://www.ithome.com.tw/news/181423"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "宏碁資訊（6811）與科科科技-KY（6950）分別於12月16日晚間及",
+          "source_url": "https://www.ithome.com.tw/news/181423"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-9225AE",
+      "title": "德國IT服務商Planet IC遭ARTEX攻擊，波及多個地方政府網站，有市政府逾3週仍仰賴替代網站",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "自主AI攻擊對IT服務供應鏈造成的衝擊持續擴大。德國IT服務商Planet IC於12月10日公布資安事故最新調查結果，確認該公司資料中心於11月21日遭到入侵的事件中，攻擊者使用了開源自主AI滲透測試框架ARTEX。更值得關注的是，此次事故波及多個地方政府及企業的資訊服務，事隔逾3週，部分網站仍未恢復正常運作。",
+      "official_url": "https://www.ithome.com.tw/news/181416",
+      "references": [
+        "https://www.ithome.com.tw/news/181416"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "自主AI攻擊對IT服務供應鏈造成的衝擊持續擴大。德國IT服務商Planet IC於12月10日公布資安事故最新調查結果，確認該公司資料中心於11月21日遭到入侵的事件中，攻擊者使用了開源自主AI滲透測試框架ARTEX。更值得關注的是，此次事故波及多個地方政府及企業的資訊服務，事隔逾3週，部分網站仍未恢復正常運作。",
+          "source_url": "https://www.ithome.com.tw/news/181416"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-75F9F9",
+      "title": "CloudSEK揭露疑似中國網路犯罪服務，1美元費用可繞過千次機器人偵測",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "APT_ESPIONAGE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "資安業者CloudSEK於12月9日揭露一套疑似由中國網路犯罪團隊營運的機器人防護繞過服務，鎖定全球94家企業，提供繞過17種商用機器人管理、反詐欺及CAPTCHA驗證系統的能力，將原本需要逆向工程能力的攻擊技術，轉化為任何付費者都能使用的API服務。使用者以加密貨幣付款，即可透過這套服務的API取得有效防護驗證權杖及工作階段Cookie，每1,000次成功繞過的最低費用只需1美元。",
+      "official_url": "https://www.ithome.com.tw/news/181419",
+      "references": [
+        "https://www.ithome.com.tw/news/181419"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "資安業者CloudSEK於12月9日揭露一套疑似由中國網路犯罪團隊營運的機器人防護繞過服務，鎖定全球94家企業，提供繞過17種商用機器人管理、反詐欺及CAPTCHA驗證系統的能力，將原本需要逆向工程能力的攻擊技術，轉化為任何付費者都能使用的API服務。使用者以加密貨幣付款，即可透過這套服務的API取得有效防護驗證權杖及工作階段Cookie，每1,000次成功繞過的最低費用只需1美元。",
+          "source_url": "https://www.ithome.com.tw/news/181419"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-A3CE77",
+      "title": "法國財政部國庫總署遭駭，攻擊者利用微軟重大漏洞入侵，部分資訊服務已預防性下線",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "近期微軟重大資安漏洞遭利用的情況備受關注，不僅盧森堡政府揭露有政府機關遭到入侵，法國也傳出類似事件。法國財政部於12月12日發布公告，指出旗下國庫總署（Direction générale du Trésor，DG Trésor）的資訊系統遭到網路攻擊，攻擊者於12月9日至10日夜間，利用微軟一套應用軟體近期出現的重大資安漏洞，取得該機關資訊系統的存取權限。",
+      "official_url": "https://www.ithome.com.tw/news/181411",
+      "references": [
+        "https://www.ithome.com.tw/news/181411"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "近期微軟重大資安漏洞遭利用的情況備受關注，不僅盧森堡政府揭露有政府機關遭到入侵，法國也傳出類似事件。法國財政部於12月12日發布公告，指出旗下國庫總署（Direction générale du Trésor，DG Trésor）的資訊系統遭到網路攻擊，攻擊者於12月9日至10日夜間，利用微軟一套應用軟體近期出現的重大資安漏洞，取得該機關資訊系統的存取權限。",
+          "source_url": "https://www.ithome.com.tw/news/181411"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-301394",
+      "title": "Linux核心漏洞已成為攻擊者目標，CISA要求美國聯邦機關3天內修補並鑑識",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "美國網路安全與基礎設施安全局（CISA）於12月9日將Linux核心漏洞CVE-2026-52910列入已遭利用漏洞清單（KEV），要求聯邦機關在3天內完成修補，並進行鑑識檢查，確認系統或網路是否曾遭入侵。",
+      "official_url": "https://www.ithome.com.tw/news/181413",
+      "references": [
+        "https://www.ithome.com.tw/news/181413"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "美國網路安全與基礎設施安全局（CISA）於12月9日將Linux核心漏洞CVE-2026-52910列入已遭利用漏洞清單（KEV），要求聯邦機關在3天內完成修補，並進行鑑識檢查，確認系統或網路是否曾遭入侵。",
+          "source_url": "https://www.ithome.com.tw/news/181413"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-E5C0E9",
+      "title": "英國ICO揭重大醫療個資外洩事故的四大資安缺失，受害機構遭駭前就已得知相關問題",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "已知的資安缺失若未能及時改善，尤其涉及身分驗證、存取控制等基礎防護措施，恐釀成重大資安事故。",
+      "official_url": "https://www.ithome.com.tw/news/181408",
+      "references": [
+        "https://www.ithome.com.tw/news/181408"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "已知的資安缺失若未能及時改善，尤其涉及身分驗證、存取控制等基礎防護措施，恐釀成重大資安事故。",
+          "source_url": "https://www.ithome.com.tw/news/181408"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-DA11E5",
+      "title": "Microsoft 365郵件驗證漏洞遭濫用，攻擊者繞過寄件者身分驗證並冒用逾百個品牌",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "使用Microsoft 365郵件服務，或授權微軟郵件伺服器代為寄送郵件的企業，應留意自家網域是否曾遭冒用。資安業者Guardio於12月14日揭露名為SoftSeal的郵件驗證漏洞，指出攻擊者不必入侵企業郵件系統，就能使用企業的真實電子郵件地址作為寄件者地址，寄送釣魚郵件，且這些郵件仍能通過多項驗證機制。微軟已於12月6日部署緊急緩解措施，企業無須自行修補。",
+      "official_url": "https://www.ithome.com.tw/news/181364",
+      "references": [
+        "https://www.ithome.com.tw/news/181364"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "使用Microsoft 365郵件服務，或授權微軟郵件伺服器代為寄送郵件的企業，應留意自家網域是否曾遭冒用。資安業者Guardio於12月14日揭露名為SoftSeal的郵件驗證漏洞，指出攻擊者不必入侵企業郵件系統，就能使用企業的真實電子郵件地址作為寄件者地址，寄送釣魚郵件，且這些郵件仍能通過多項驗證機制。微軟已於12月6日部署緊急緩解措施，企業無須自行修補。",
+          "source_url": "https://www.ithome.com.tw/news/181364"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-535C79",
+      "title": "AI代理改變網路攻擊方式與目標，SentinelOne預測2027年企業須強化威脅情報驗證與營運韌性",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "資安業者SentinelOne發布2027年資安趨勢預測，指出AI代理將成為駭客發動網路攻擊的常用工具，而企業用來處理日常業務的AI代理，由於掌握敏感資料及重要系統的存取權限，也將成為駭客覬覦的目標。",
+      "official_url": "https://www.ithome.com.tw/news/181329",
+      "references": [
+        "https://www.ithome.com.tw/news/181329"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "資安業者SentinelOne發布2027年資安趨勢預測，指出AI代理將成為駭客發動網路攻擊的常用工具，而企業用來處理日常業務的AI代理，由於掌握敏感資料及重要系統的存取權限，也將成為駭客覬覦的目標。",
+          "source_url": "https://www.ithome.com.tw/news/181329"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-3B0562",
+      "title": "教えて杉浦さん ～ 日本ハッカー協会 杉浦隆幸に聞く 1,000万件級漏えいが止まらない理由",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57087.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57087.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57087.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-C5FBE0",
+      "title": "名鉄観光サービスに不正アクセス、パスポート番号など最大約400万件が漏えいの可能性",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-B06D28",
+      "title": "「アララメッセージ」への不正アクセス、サーバに存在したSQLインジェクションの脆弱性を悪用",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-B33CA7",
+      "title": "「m3.com」のポイント交換サービス「Point Club」委託先に不正アクセス",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-7D230D",
+      "title": "試験申込・受験システムに不正アクセス、ログインID・パスワードを改ざんし不正ログイン",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-28C558",
+      "title": "レコード通販ショップ「FreestyleOnline」に不正アクセス、ブログやメールマガジン配信用プログラムの脆弱性を悪用",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A5B3D7",
+      "title": "タワーレコード オンラインに不正アクセス、会員情報約1,100万件が流出",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-071FD1",
+      "title": "漏えい公表55件の最多侵入口はWeb脆弱性だが企業の懸念では6位 ～ MM総研調査",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57068.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57068.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57068.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-CEFEAD",
+      "title": "NTTデータ「ローンデジタルプラットフォーム」に不正アクセス、京都銀行顧客の本人確認書類画像データが漏えい",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A4ED8F",
+      "title": "安楽亭が運用するシステムに不正アクセス、約56万件の個人情報が漏えい",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-4FF771",
+      "title": "ミズノ・ミズノスポーツサービス運営施設で利用している「BIZ MANAGER」に不正アクセス、合計80施設の会員情報漏えいの可能性",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-19282F",
+      "title": "ECサイト「ビールの縁側」に不正アクセス、決済未完了分含む14名のカード情報漏えい",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-8AA9E4",
+      "title": "「GMOサイバー攻撃ネットde診断 ASM」に AI による資産ラベリングと自動トリアージ機能追加",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57063.html",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57063.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "ScanNetSecurity (Japan) 公开披露安全事件",
+          "detail": "",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57063.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F07A9B",
+      "title": "BSI zeigt Hinweis auf Schadsoftware auf betroffenen Geräten",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Das BSI warnt auf Geräten, die mit der Malware Keenadu infiziert sind, mit einem Pop-up vor der Infektion. Der BfDI stimmt zu.",
+      "official_url": "https://www.heise.de/news/BSI-zeigt-Hinweis-auf-Schadsoftware-auf-betroffenen-Geraeten-11562778.html",
+      "references": [
+        "https://www.heise.de/news/BSI-zeigt-Hinweis-auf-Schadsoftware-auf-betroffenen-Geraeten-11562778.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Heise Security (Germany) 公开披露安全事件",
+          "detail": "Das BSI warnt auf Geräten, die mit der Malware Keenadu infiziert sind, mit einem Pop-up vor der Infektion. Der BfDI stimmt zu.",
+          "source_url": "https://www.heise.de/news/BSI-zeigt-Hinweis-auf-Schadsoftware-auf-betroffenen-Geraeten-11562778.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F46166",
+      "title": "Australien: Leere Regale in Woolworths-Filialen, Onlineshopping gestoppt",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Nach zwei Cyberangriffen kämpft Woolworths in Australien und Neuseeland mit Logistikproblemen, viele Regale sind leer. Das Onlineshopping wurde ganz gestoppt.",
+      "official_url": "https://www.heise.de/news/Woolworths-Cyberangriffe-leeren-die-Regale-in-australischen-Supermaerkten-11562748.html",
+      "references": [
+        "https://www.heise.de/news/Woolworths-Cyberangriffe-leeren-die-Regale-in-australischen-Supermaerkten-11562748.html"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Heise Security (Germany) 公开披露安全事件",
+          "detail": "Nach zwei Cyberangriffen kämpft Woolworths in Australien und Neuseeland mit Logistikproblemen, viele Regale sind leer. Das Onlineshopping wurde ganz gestoppt.",
+          "source_url": "https://www.heise.de/news/Woolworths-Cyberangriffe-leeren-die-Regale-in-australischen-Supermaerkten-11562748.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-2A81AC",
+      "title": "300 Server offline: Schlag gegen Ransomwarebande Akira",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "3 Jahre Vorbereitung, koordinierte Zugriffe in 13 Ländern: Behörden beschlagnahmen Hunderte Server und Millionen in Kryptowährung der Ransomwarebande Akira.",
+      "official_url": "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html",
+      "references": [
+        "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html"
+      ],
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "Heise Security (Germany) 公开披露安全事件",
+          "detail": "3 Jahre Vorbereitung, koordinierte Zugriffe in 13 Ländern: Behörden beschlagnahmen Hunderte Server und Millionen in Kryptowährung der Ransomwarebande Akira.",
+          "source_url": "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html"
         }
       ]
     }

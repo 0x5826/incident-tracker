@@ -3593,6 +3593,722 @@
           "source_url": "https://cert-agid.gov.it/wp-content/uploads/2026/12/Mintsloader-15-12-2026.json"
         }
       ]
+    },
+    {
+      "incident_id": "INC-20261216-04C95E",
+      "title": "意大利爆发冒充邮政警察（Polizia Postale）与 Europol 的伪造司法传票欺诈邮件活动",
+      "victim": "意大利及欧洲地区电子邮箱收件用户与公共机构人员",
+      "industry": "政务执法仿冒与公众欺诈",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（意大利）",
+      "country_codes": [
+        "IT"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因（跨国司法仿冒欺诈团伙）",
+      "severity": "MEDIUM",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露具体直接经济损失金额（CERT-AgID 接获大量企业与公民举报）",
+      "attack_method": "PHISHING_SOCIAL",
+      "attack_vector": "攻击者发送主题为“LETTERA UFFICIALE – RISPOSTA RICHIESTA”的钓鱼邮件，夹带冒用意大利邮政警察与 Europol 高层署名的伪造 PDF 司法传票，以涉嫌儿童色情罪行及 72 小时内签发逮捕令相威慑，诱骗收件人回信进行敲诈勒索。",
+      "related_cves": [],
+      "mitre_ttps": "T1566.001, T1656",
+      "impact_scope": "1. 自 2026 年 12 月 16 日清晨起席卷意大利多地电子邮箱用户，引发 CERT-AgID 紧急预警；\n2. 诱导受恐吓受害者通过邮件联系攻击者实施后续身份核验或勒索转账。",
+      "iocs": "1. 暂未公布独立恶意软件哈希或 IP；常见邮件主题为「LETTERA UFFICIALE – RISPOSTA RICHIESTA」。",
+      "detection_and_hunting": "1. 在邮件网关检索拦截含“LETTERA UFFICIALE – RISPOSTA RICHIESTA”、“Europol”、“Polizia Postale”及 PDF 传票附件的可疑外部邮件；\n2. 提醒员工通过执法机关官方公开渠道核实所谓司法通知，切勿回复发件邮箱。",
+      "summary": "意大利 CERT-AgID 于 12 月 16 日发布紧急安全通报，指出境内出现大规模冒充意大利邮政警察与欧洲刑警组织（Europol）的伪造 PDF 司法传票诈骗活动，借涉刑事调查与 72 小时逮捕令威胁实施心理胁迫与勒索。",
+      "response_actions": "1. CERT-AgID 公开披露诈骗手法与邮件特征并面向公众及机构发布防骗预警；\n2. 引导收件人保留证据并向官方邮箱上报欺诈活动。",
+      "mitigation": "1. 邮件安全网关对未通过 SPF/DKIM/DMARC 校验且带有执法机构关键词及 PDF 附件的邮件执行拦截或警示；\n2. 内部开展反心理胁迫钓鱼专项安全提醒。",
+      "official_url": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/",
+      "agent_prompt": "",
+      "references": [
+        "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "CERT-AgID 通报冒充 Polizia Postale 与 Europol 司法传票诈骗活动",
+          "detail": "攻击者批量发送含伪造 PDF 传票邮件以 72 小时内发布逮捕令施压勒索。",
+          "source_url": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-4DD9E4",
+      "title": "台湾宏碁资讯（6811）代管售票系统与科科科技-KY（6950）子公司瑞奥后台接连遭外部入侵并外泄个资",
+      "victim": "宏碁资讯（Acer eDC，代管售票平台）及科科科技-KY 子公司瑞奥",
+      "industry": "软件外包、票务与数字文娱服务",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（台湾）",
+      "country_codes": [
+        "TW"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "两家公司向台湾证券交易所重大讯息披露目前对财务及业务尚无重大影响",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "1. 宏碁资讯代维的客户售票平台遭黑客利用微软近期公布的系统/IIS 漏洞入侵；\n2. 科科科技-KY 子公司瑞奥服务后台于 12 月 16 日遭外部异常访问入侵。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1078",
+      "impact_scope": "1. 宏碁资讯代管售票平台确认会员姓名、性别、身份证号、加密手机号、邮箱、地址及生日等外泄（未波及信用卡号）；\n2. 瑞奥部分用户个人资料遭未授权访问，已暂停受影响系统功能。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 核查 Windows Server / IIS 近期安全补丁基线及代管第三方应用后台访问日志；\n2. 审计生产库异常批量查询与导出行为，防范外泄资料被用于二次电信诈骗。",
+      "summary": "台湾上市公司宏碁资讯（6811）与科科科技-KY（6950）于 12 月 16–17 日接连发布重大讯息，分别披露其代管售票系统遭利用微软新公布漏洞入侵外泄会员资料，以及子公司瑞奥服务后台遭外部攻击致部分用户个资暴露。",
+      "response_actions": "1. 宏碁资讯在微软发布补丁后完成操作系统与 IIS 漏洞修补及系统重建，并向数字发展部及受影响客户通报；\n2. 瑞奥立即阻断异常访问路径、修补系统安全缺陷、暂停受影响功能并在网站及 App 强化反诈骗宣导。",
+      "mitigation": "1. 收紧代管平台与后台管理接口的访问控制清单（ACL）及双因素认证；\n2. 向受影响会员发送防二次钓鱼提醒。",
+      "official_url": "https://www.ithome.com.tw/news/181423",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ithome.com.tw/news/181423"
+      ],
+      "incident_date": "2026-12-14",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "宏碁资讯发布补充重讯确认代管售票系统会员资料外泄，瑞奥同日遭外部攻击",
+          "detail": "宏碁资讯完成微软漏洞修补与重建并通报监管，科科科技-KY 披露子公司瑞奥服务后台遭未授权访问。",
+          "source_url": "https://www.ithome.com.tw/news/181423"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-9225AE",
+      "title": "德国 IT 服务商 Planet IC 遭自主 AI 渗透框架 ARTEX 入侵，波及多地政府与能源网站逾 3 周",
+      "victim": "Planet IC（波及梅前州至少 6 个地方政府含什未林、格赖夫斯瓦尔德、能源商 WEMAG 与 Wobau）",
+      "industry": "政企 IT 托管与云计算服务",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（德国）",
+      "country_codes": [
+        "DE"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因（使用开源自主 AI 工具 ARTEX）",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "数字取证于 12 月 10 日确认攻击者使用开源自主 AI 渗透测试框架 ARTEX，对其网络与系统基础设施开展自动化探测与入侵。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及梅克伦堡-前波美拉尼亚州至少 6 个地方政府及能源、住宅客户门户，州首府什未林市逾 3 周仍依赖替代网站运行",
+      "attack_method": "AI_DRIVEN",
+      "attack_vector": "攻击者借助开源自主 AI 渗透框架 ARTEX 自动化探测与渗透 Planet IC 数据中心基础设施，进而波及所托管的多家地方政务与公用事业客户系统。",
+      "related_cves": [],
+      "mitre_ttps": "T1595, T1190, T1078, T1489",
+      "impact_scope": "1. 数据中心服务器及部分客户系统遭未授权访问；\n2. 至少 6 个德国地方行政机构及当地能源商 WEMAG、住宅管理商 Wobau 网站下线；州首府什未林市逾 3 周尚未完全恢复主站。",
+      "iocs": "1. 攻击工具指纹：开源自主 AI 渗透测试框架 ARTEX 自动化扫描与探测特征。",
+      "detection_and_hunting": "1. 排查外包 IT/托管服务商接口及内部资产近 30 天高并发自动化路径探测与异常认证日志；\n2. 按德国州数据保护局（LfDI MV）8 项指南全面核验 MFA、网络分段、凭据轮换与备份可用性。",
+      "summary": "德国 IT 服务商 Planet IC 披露自 11 月 21 日数据中心遇袭后，数字取证确认攻击者使用开源自主 AI 渗透框架 ARTEX 探测并入侵其基础设施及部分客户系统，导致梅前州多个地方政府与能源企业服务中断逾 3 周。",
+      "response_actions": "1. 11 月 21 日预防性下线部分网站，引入外部取证团队与州刑事警察局（LKA）联合调查；\n2. 受波及市政机构启用应急替代网站维持在线预约等基本公共服务；\n3. 梅前州个资保护监管机构 LfDI MV 发布 8 项下游客户应急合规处置指南。",
+      "mitigation": "1. 所有托管及第三方运维接入方强制更换凭据并启用 FIDO2/强 MFA；\n2. 对托管服务商与市政内网实施严格分段隔离与全量日志留存审计。",
+      "official_url": "https://www.ithome.com.tw/news/181416",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ithome.com.tw/news/181416"
+      ],
+      "incident_date": "2026-11-21",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-11-21",
+          "event_type": "INITIAL_REPORT",
+          "title": "Planet IC 怀疑遭入侵并预防性下线部分托管网站",
+          "detail": "11 月 24 日确认数据中心未授权访问，12 月 2 日确认部分客户系统亦遭入侵。",
+          "source_url": "https://www.ithome.com.tw/news/181416"
+        },
+        {
+          "event_date": "2026-12-10",
+          "event_type": "AI_CONFIRMED",
+          "title": "取证确认攻击者使用开源自主 AI 渗透框架 ARTEX",
+          "detail": "12 月 16 日外媒跟进显示什未林市政府事隔逾 3 周仍需依赖替代网站提供服务。",
+          "source_url": "https://www.ithome.com.tw/news/181416"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-A3CE77",
+      "title": "法国财政部国库总署（DG Trésor）遭利用微软重大漏洞入侵，部分政务信息服务预防性下线",
+      "victim": "法国财政部国库总署（Direction générale du Trésor, DG Trésor）",
+      "industry": "国家级财政与政务机构",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（法国）",
+      "country_codes": [
+        "FR"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "法国财政部尚未披露入侵波及范围与是否涉及数据外泄",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者于 12 月 9 日至 10 日夜间利用微软应用软件近期公开的重大漏洞突破边界并获取国库总署系统访问权限。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078",
+      "impact_scope": "1. 国库总署（DG Trésor）信息系统遭未授权接入；\n2. 调查期间部分政务信息服务采取预防性断网下线措施。",
+      "iocs": "1. 官方未公布具体被利用的微软软件名称、CVE 编号及技术 IOC。",
+      "detection_and_hunting": "1. 核查公网及内网 Microsoft IIS / .NET 等组件是否完成 12 月全部高危补丁修补；\n2. 审计 12 月 9 日以来微软服务端进程异常派生、Webshell 与高权凭据访问痕迹。",
+      "summary": "法国财政部公告证实，旗下国库总署（DG Trésor）于 12 月 9 日夜间至 10 日遭攻击者利用微软软件近期重大漏洞入侵获取系统权限；机关已协同跨部会安全团队开展调查，并在核查期间预防性下线部分信息服务。",
+      "response_actions": "1. 发现异常后第一时间对部分受影响信息服务执行预防性下线隔离；\n2. 法国财政部联合跨部会网络安全力量全面介入应急处置与系统恢复核验。",
+      "mitigation": "1. 优先排查并全面修补微软 12 月安全更新涉及的高危服务端漏洞（含 IIS/.NET 系列）；\n2. 临时限制非必要政务服务对公网管理面暴露。",
+      "official_url": "https://www.ithome.com.tw/news/181411",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ithome.com.tw/news/181411"
+      ],
+      "incident_date": "2026-12-09",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-12",
+          "event_type": "DISCLOSED",
+          "title": "法国财政部公告确认国库总署信息系统遭微软重大漏洞入侵",
+          "detail": "攻击发生于 12 月 9 日夜间至 10 日，部分信息服务已在调查期间预防性下线。",
+          "source_url": "https://www.ithome.com.tw/news/181411"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-C5FBE0",
+      "title": "日本名铁观光服务（Meitetsu World Travel）Web 预约系统遭入侵，最多约 400 万条含护照号个资疑外泄",
+      "victim": "名铁观光服务株式会社（Meitetsu World Travel）",
+      "industry": "旅游与交通票务服务",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "受查总数据规模达约 400 万条（含敏感护照号），官网线上旅游预约与变更服务全面停摆且恢复未定",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "12 月 10 日外部攻击者对面向公网的旅游预订 Web 服务器实施未授权访问并疑似导出后台客户数据库。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1041",
+      "impact_scope": "1. 最多约 400 万条旅客姓名、出生日期、住址、联系方式及护照号码疑似泄露；\n2. 旅游商品预订及更改 Web 服务紧急关停并断网，重启时间未定。",
+      "iocs": "1. 官方尚未对外公开技术 IOC。",
+      "detection_and_hunting": "1. 排查面向公网的旅游/票务预订 Web 系统近 30 天异常 SQL 查询、批量导库记录与后台越权访问；\n2. 监控涉日旅客护照信息泄露后的精准社工欺诈。",
+      "summary": "日本名铁集团旗下名铁观光服务公告确认其旅游预约 Web 服务器于 12 月 10 日遭外部未授权入侵，最多约 400 万条含旅客姓名、地址与护照号的数据存在外泄风险；公司已立即断网停服并向日本个人信息保护委员会及警方报案。",
+      "response_actions": "1. 发现入侵后立即停用全站旅游预约与变更功能并切断网络隔离取证；\n2. 向日本个人信息保护委员会（PPC）、警方及主管省厅正式上报，设立客户专线处理退改及防范假冒通知。",
+      "mitigation": "1. 在完成外部专业取证并修复全部 Web 入口缺陷前保持对外系统断网隔离；\n2. 发布防范冒充名铁观光及金融/公职机构的二次钓鱼提醒。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html"
+      ],
+      "incident_date": "2026-12-10",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "名铁观光服务公告约 400 万条含护照号数据疑似外泄并全线停服",
+          "detail": "确认 12 月 10 日 Web 服务器遭外部入侵，预约系统已断网停摆并报备监管与警方。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-B06D28",
+      "title": "日本邮件分发服务 Arara Message 遭 SQL 注入跨租户入侵，波及 369 家企业致 8,203 万条资料外泄",
+      "victim": "Arara 株式会社（Arara Message 及 369 家签约企业客户）",
+      "industry": "SaaS 邮件分发与企业营销服务",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "去重后共 82,035,384 条个人信息外泄，波及 369 家签约企业（含 BicCamera 等），并被滥发约 713 万封可疑邮件",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者利用 Arara Message 服务器存在的 SQL 注入漏洞窃取底层数据库连接信息，进而横向登录并导出了 369 家签约企业的共享及专属数据库内容，同时借助合法发信通道投递约 713 万封可疑邮件。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078, T1199, T1530, T1566",
+      "impact_scope": "1. 去重后累计 82,035,384 条个人资料（邮箱、姓名、生日、电话、住址及会员编号）外泄，波及 369 家企业；\n2. 攻击者盗用平台发出最多约 713 万封可疑钓鱼/垃圾邮件；平台已于 10 月 31 日起全面停服并彻底重建。",
+      "iocs": "1. 暂未公布技术 IOC。",
+      "detection_and_hunting": "1. 审计第三方 SaaS 邮件/消息托管平台数据库凭证隔离情况及 SQL 注入防护基线；\n2. 排查近 60 天是否使用过 Arara 关联供应商并核实客户资料外泄与品牌仿冒发信情况。",
+      "summary": "日本 Arara 株式会社发布邮件分发平台「Arara Message」入侵事件最终调查报告：攻击者利用服务端 SQL 注入漏洞获取连接凭据并横向渗透 369 家签约企业环境，导致去重后 8,203 万余条个人资料外泄及约 713 万封可疑邮件遭滥发。",
+      "response_actions": "1. 全面停用受感染服务器，放弃旧环境从零重构系统并彻底拆分管理平面与客户环境租户隔离；\n2. 向 369 家受波及签约企业通报并协同母公司 PayCloud Holdings 申请日本经产省供应链安全评估认证（SCS）。",
+      "mitigation": "1. 严格实施管理账号与跨租户数据库连接凭据最小权限隔离与加密存储；\n2. 在 Web 层全面部署防 SQL 注入预编译及异常数据库登录告警。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html"
+      ],
+      "incident_date": "2026-10-27",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-10-31",
+          "event_type": "CONTAINED",
+          "title": "发现数据外泄并全面关停 Arara Message 服务",
+          "detail": "10 月 27–30 日共用与专属环境相继遭攻破，10 月 31 日确认外泄后立即全面停服。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html"
+        },
+        {
+          "event_date": "2026-12-04",
+          "event_type": "DATA_LEAK",
+          "title": "发布最终取证报告确认波及 369 家企业、去重外泄 8,203.5 万条资料",
+          "detail": "定性根因为服务端 SQL 注入漏洞致数据库连接凭据被窃，决定从零重构系统隔离租户。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-B33CA7",
+      "title": "日本医疗门户 m3.com 积分兑换委托商遭入侵，致 6.16 万名医疗从业者个资外泄",
+      "victim": "M3 株式会社（m3.com Point Club 委托方 Creance Merde）",
+      "industry": "医疗专业服务与供应链外包",
+      "industry_category": "HEALTHCARE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "61,650 名医疗从业者个人信息外泄，未公布具体财务金额",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "负责 m3.com 积分兑换商品采购配送业务的第三方外包商 Creance Merde 系统遭外部未授权访问，导致其代管的兑换用户资料泄露。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1530",
+      "impact_scope": "1. 共 61,650 名注册用户姓名、邮箱、住址、电话、订单号、下单时间与会员识别码外泄；\n2. M3 自 12 月 3 日起紧急下架该委托商在 Point Club 的全部商品。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 审查商城/积分外包配送商数据回传与留存周期，核验委托方是否具备独立访问隔离控制；\n2. 监测受影响医疗从业者针对积分兑换或配送异常的钓鱼联络。",
+      "summary": "日本医疗专业平台 m3.com 运营商 M3 发布公告称，其积分兑换服务「Point Club」物流委托商 Creance Merde 遭第三方入侵，导致 61,650 名用户个人与订单信息泄露；M3 已下架涉事委托商商品并协同开展外部取证。",
+      "response_actions": "1. 自 12 月 3 日起全面停用并下架涉事委托商在 Point Club 的全部商品；\n2. 协同外部安全专家对委托商系统开展持续取证并准备向受影响用户单独致函说明。",
+      "mitigation": "1. 收紧对外包物流/积分兑换服务商的 API 与批量客户数据同步字段，仅保留最小必要脱敏配送字段；\n2. 建立委托商安全定期审计与异常数据访问熔断机制。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
+      ],
+      "incident_date": "2026-12-02",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-04",
+          "event_type": "DISCLOSED",
+          "title": "M3 公告确认外包商 Creance Merde 遭入侵致 61,650 名用户资料泄露",
+          "detail": "12 月 3 日起下架全部委托商商品并联合外部安全机构开展深入调查。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-7D230D",
+      "title": "日本在线考试系统 CBT Solutions 遭非法请求篡改账密，波及 121 万名多类职业资格考生",
+      "victim": "CBT Solutions（apps.ibt-cloud.com 及世界遗产检定、N 检等 9 家主办机构）",
+      "industry": "教育考试与 SaaS 认证服务",
+      "industry_category": "EDUCATION",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及 9 项资格与能力考试系统约 121 万条账号记录（其中约 53 万条遭越权查看个人主页、68 万条账密被篡改）",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "11 月 28 日外部攻击者向考试报名与受试系统发送恶意构造请求，直接篡改多个租户考生的登录 ID 与密码，随后利用篡改后的凭据登录考生个人页面窃取信息。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1098, T1078",
+      "impact_scope": "1. 新闻时事能力检定（N 检）约 53 万条账号密码被改且确认个人主页资料遭查看；\n2. 世界遗产检定、Web 设计技能检定、消费生活顾问等另 8 项考试约 68 万条账号密码遭恶意篡改。",
+      "iocs": "1. 受影响平台域名特征：apps[.]ibt-cloud[.]com。",
+      "detection_and_hunting": "1. 审计 Web 系统密码修改、账号 ID 变更接口是否缺少鉴权校验或存在 IDOR/越权漏洞；\n2. 排查短时间内大批量修改账户登录凭据并紧接着异地登录查阅数据的异常会话。",
+      "summary": "日本考试云平台运营方 CBT Solutions 披露其系统于 11 月 28 日遭恶意 HTTP 请求篡改大量考生登录 ID 与密码，并导致「N 检」约 53 万条考生主页资料被查看，另波及世界遗产检定等 8 家机构约 68 万条账号密码被改；公司已封堵入口并完成程序修复。",
+      "response_actions": "1. 发现后立即阻断未授权访问路径并完成程序接口权限缺陷修复，于 12 月 2 日恢复服务；\n2. 联合各考试主办方逐一向受影响考生发送致歉及密码强制重设指引。",
+      "mitigation": "1. 强制全部受波及系统账号重置密码，并在敏感账户变更操作中增加原密码校验与二次验证码；\n2. 对管理与考生端登录修改接口实施严格速率限制与参数签名保护。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
+      ],
+      "incident_date": "2026-11-28",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-02",
+          "event_type": "CONTAINED",
+          "title": "CBT Solutions 公告已完成接口修复与系统恢复并披露 121 万名考生受影响",
+          "detail": "确认 11 月 28 日遭非法请求篡改 121 万个考务账号凭据，其中 53 万份个人主页已遭查看。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-28C558",
+      "title": "日本唱片电商 FreestyleOnline 遭博客与邮件程序组合漏洞入侵，约 2,530 名用户资料外泄",
+      "victim": "有限会社 Perfect Pitch（FreestyleOnline 唱片电商）",
+      "industry": "零售与垂直电商",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "约 2,530 名注册及游客订单客户数据外泄",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者先利用网站博客页面漏洞读取数据库会员数据，再结合网站使用的邮件简报分发程序漏洞上传 Webshell/后门并整体导出全库数据。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1505.003, T1530",
+      "impact_scope": "1. 约 2,310 名会员（含已退会）与 220 名非注册买家姓名、地址、电话、邮箱、订单记录及加密口令外泄；\n2. 攻击者还在系统内植入了虚假注册与虚假订单数据。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 排查自建或老旧电商系统附属博客插件、邮件营销模块的未授权访问与文件写入行为；\n2. 审计数据库近 30 天新增的异常测试/伪造用户记录。",
+      "summary": "日本唱片电商 FreestyleOnline 于 11 月 30 日凌晨遭攻击者组合利用博客模块与邮件群发程序漏洞入侵，植入恶意程序并窃取约 2,530 名客户个人与订单记录；站方已关停迁移至新环境并向监管与警方报告。",
+      "response_actions": "1. 删除被利用的老旧邮件分发程序与攻击者植入后门，全面轮换服务器、数据库与支付密钥并迁移至全新安全环境；\n2. 清除伪造数据并向个人信息保护委员会及警方报案。",
+      "mitigation": "1. 下线清理历史遗留非必要 Web 插件与老旧邮件脚本；\n2. 为全部后台与数据库访问启用白名单限制与完整性监控。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html"
+      ],
+      "incident_date": "2026-11-30",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-01",
+          "event_type": "DISCLOSED",
+          "title": "Perfect Pitch 公告 FreestyleOnline 遭入侵并完成环境迁移与全密钥轮换",
+          "detail": "确认 11 月 30 日凌晨遭利用博客与邮件程序漏洞拖库约 2,530 名用户资料。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57071.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A5B3D7",
+      "title": "日本 Tower Records Online 遭入侵致约 1,100 万条会员数据外泄，电商服务紧急停摆",
+      "victim": "Tower Records（Tower Records Online）",
+      "industry": "零售电商与文娱出版",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "约 1,100 万条会员资料外泄（含 1,021.4 万条登录哈希），主站与第三方卖家平台停摆致恢复日期未定",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "11 月 19 日外部攻击者对「Tower Records Online」EC 平台实施未授权访问，批量窃取“Tower Records Members”（含退会 3 年内用户）全量登录凭据、个人资料与收货地址库。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1041",
+      "impact_scope": "1. 约 1,100 万条数据外泄，包括 10,214,652 条邮箱/ID/密码哈希、2,784,514 条姓名/生日/邮编、776,953 条收货地址与电话（不含信用卡）；\n2. 在线商城与第三方卖家管理站停摆维护，开放时间未定。",
+      "iocs": "1. 官方暂未公布技术 IOC。",
+      "detection_and_hunting": "1. 排查大型电商会员库近 30 天异常全表导出与接口越权读取行为；\n2. 监测用户复用邮箱/口令遭撞库攻击以及冒充 Tower Records 的二次钓鱼邮件。",
+      "summary": "日本音乐零售巨头 Tower Records 披露其电商网站「Tower Records Online」遭外部未授权入侵，导致约 1,100 万条会员资料（含逾 1,021 万条密码哈希与邮箱、近 278 万条基本资料及 77 万余条收件地址）外泄，电商服务持续停摆核查中。",
+      "response_actions": "1. 11 月 19 日发现异常后立即停止商城与卖家管理平台进入紧急安全检修；\n2. 面向全体会员发布通告警示防范仿冒官方钓鱼邮件与附件。",
+      "mitigation": "1. 建议涉及用户立即修改在其他平台复用的同款密码；\n2. 在全面完成漏洞修复与主机取证前维持受影响卖家平台与商城隔离。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html"
+      ],
+      "incident_date": "2026-11-19",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-11-21",
+          "event_type": "DATA_LEAK",
+          "title": "Tower Records 确认约 1,100 万条会员信息外泄并持续停服核查",
+          "detail": "含 1,021 万余条登录哈希、278 万条会员资料及 77 万条地址，未涉信用卡；卖家管理平台恢复期仍未定。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57070.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-CEFEAD",
+      "title": "日本 NTT Data 金融贷款平台遭入侵，波及京都银行等多家机构致客户身份证件影像外泄",
+      "victim": "NTT Data（Loan Digital Platform 及京都银行等合作金融机构）",
+      "industry": "银行与金融科技供应链",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及多家使用同平台的日本金融机构的网上贷款业务暂停；京都银行确认 10,638 名客户消息及 26 人身份证件图像外泄",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者于 11 月 30 日入侵 NTT Data 提供给多家日本银行共用的「Loan Digital Platform」Web 系统，突破多租户消息框与附件存储权限读取客户贷款申办资料与实名证件照片。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1190, T1530",
+      "impact_scope": "1. 京都银行 2026 年 6 月以来 10,638 名网贷申办客户的站内对话信息（姓名、住址、电话与申办内容）以及 26 名客户驾照/个人编号卡/医保卡照片外泄；\n2. 京都银行紧急下线车贷、教育贷、消费贷等 7 类网贷受理，NTT Data 联动多家同平台金融机构暂停服务。",
+      "iocs": "1. 官方尚未公布技术 IOC。",
+      "detection_and_hunting": "1. 排查外包网贷/金融中台系统的对象存储访问鉴权及站内附件越权访问日志；\n2. 核查身份证件图像（KYC）留存策略，清理超期高敏证照档案。",
+      "summary": "日本 IT 巨头 NTT Data 向多家银行提供的「Loan Digital Platform」于 11 月 30 日遭未授权入侵，造成合作方京都银行 10,638 名客户贷款咨询内容及 26 人驾照与个人编号卡影像外泄，并迫使京都银行及多家使用该系统的金融机构紧急暂停线上贷款受理。",
+      "response_actions": "1. NTT Data 发现入侵后紧急停服并通知全部接入同平台的金融机构暂停网贷业务开展安全核验；\n2. 京都银行停办 7 项线上贷款业务、向金融监管当局报告并单独联系受影响客户。",
+      "mitigation": "1. 强制对银行客户实名证件影像（eKYC）实行最短留存期限与独立加密隔离；\n2. 修复多租户云金融系统访问控制并经第三方复测合格后再恢复业务。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html"
+      ],
+      "incident_date": "2026-11-30",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-02",
+          "event_type": "DATA_LEAK",
+          "title": "京都银行与 NTT Data 公告「Loan Digital Platform」遭入侵并暂停网贷服务",
+          "detail": "确认 11 月 30 日遭未授权访问，10,638 人消息资料及 26 人实名证件图像外泄，多家银行同步暂停业务核查。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57067.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-A4ED8F",
+      "title": "日本连锁餐饮集团安乐亭（Anrakutei）系统遭入侵，约 56 万条顾客与员工资料外泄",
+      "victim": "株式会社安乐亭（Anrakutei 及子公司 Arcmeal）",
+      "industry": "连锁餐饮与消费服务",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "约 56 万条顾客、订座/外卖及在职与离职员工个人信息外泄",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "11 月 27 日外部攻击者渗透安乐亭自营业务系统服务器并导出库内留存的客户与员工个人信息，11 月 28 日监测到可疑通信记录后东窗事发。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1530, T1041",
+      "impact_scope": "1. 累计约 56 万条个人信息外泄，覆盖 App 会员、官网与第三方平台订座/外卖顾客、意见反馈客户、子公司 Arcmeal 会员及集团在职/离职员工信息；\n2. 含姓名、电话、邮箱、地址、出生日期及企业内部邮箱等。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 排查自营餐饮 O2O/预约服务器异常外联通信记录及数据库大批量读取行为；\n2. 监测员工企业邮箱遭受的二次针对性钓鱼攻击。",
+      "summary": "日本连锁餐饮企业安乐亭披露其业务系统服务器于 11 月 27 日遭外部入侵并出现可疑外传通信，最终确认约 56 万条涵盖 App 会员、外卖订座顾客及集团在职/离职员工信息外泄。",
+      "response_actions": "1. 立即切断非法访问路径并强化涉事服务器防火墙策略与出站流量监控；\n2. 启动全系统漏洞扫描与权限审计，向受影响顾客发送邮件说明。",
+      "mitigation": "1. 对在职/离职员工档案与消费历史记录执行冷热分离及定时清理；\n2. 收紧业务服务器出站访问控制（Egress Filtering）。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html"
+      ],
+      "incident_date": "2026-11-27",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-02",
+          "event_type": "DATA_LEAK",
+          "title": "安乐亭公告系统遭入侵致约 56 万条顾客与员工资料外泄",
+          "detail": "确认 11 月 27 日入侵及 28 日异常外传通信，已完成通路封堵与全网排查。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-4FF771",
+      "title": "日本美津浓（Mizuno）旗下 80 座体育场馆管理系统「BIZ MANAGER」遭入侵，约 5.5 万会员受波及",
+      "victim": "美津浓株式会社及美津浓体育服务（Mizuno / Mizuno Sports Service）",
+      "industry": "体育场馆运营与消费服务",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "波及全国合计 80 座体育场馆、约 55,000 条会员及学生监护人资料",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "11 月 25 日攻击者非法登录体育设施运营管理系统「BIZ MANAGER」管理后台（疑似存在 IP 校验缺陷与弱凭据保护），随后浏览并导出 CSV 格式会员档案。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1530, T1213",
+      "impact_scope": "1. 由首报的 2 座场馆扩大至合计 80 座由美津浓及子公司运营的公共/商业体育场馆；\n2. 约 55,000 条会员姓名、住址、电话、监护人姓名、学校名称与缴费合同信息疑似泄露。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 排查公共场馆/SaaS 管理后台源 IP 校验绕过（如 X-Forwarded-For 伪造）及异常 CSV 批量下载记录；\n2. 审计全部存量管理会话有效性。",
+      "summary": "日本运动巨头美津浓发布第二份调查通报，确认旗下运营管理的设施平台「BIZ MANAGER」于 11 月 25 日遭非法后台登录并下载会员 CSV 档案，受影响范围由最初 2 座场馆大幅扩大至 80 座场馆、约 55,000 名会员与学生资料。",
+      "response_actions": "1. 阻断非法访问通道并删除被盗用账号，修正后台 IP 校验逻辑；\n2. 强化 WAF 规则、引入额外身份认证并强制吊销重置全量现有登录会话。",
+      "mitigation": "1. 后台管理界面严禁仅依赖可伪造的 HTTP 请求头作来源 IP 验证，必须启用 MFA；\n2. 对含未成年人及监护人信息的导出权限实施审批与水印控制。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html"
+      ],
+      "incident_date": "2026-11-25",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-02",
+          "event_type": "DATA_LEAK",
+          "title": "美津浓第二报确认「BIZ MANAGER」入侵波及 80 座体育设施约 5.5 万条会员资料",
+          "detail": "已完成 IP 校验修正、WAF 加固、额外认证接入及全量登录会话重置。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57065.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-19282F",
+      "title": "日本原田产业酒类电商「ビールの縁側」遭 EC-CUBE 插件漏洞 CVE-2026-103671 入侵植入盗卡木马",
+      "victim": "原田产业株式会社（EC 网站「ビールの縁側」）",
+      "industry": "零售电商与支付安全",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+      "threat_actor": "待归因（EC-CUBE Magecart 盗卡团伙）",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "14 名顾客完整信用卡 CVV 信息与最多 400 名订单客户个人资料外泄",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者利用 EC-CUBE 4 系 Amazon Pay 插件高危参数外部控制漏洞 CVE-2026-103671，在后台创建隐匿管理员账号并于订单确认页植入前端/服务端盗卡侧录程序。",
+      "related_cves": [
+        "CVE-2026-103671"
+      ],
+      "mitre_ttps": "T1190, T1136, T1059.007",
+      "impact_scope": "1. 2026 年 8 月 11–14 日输入银行卡的 14 名顾客（含未完成支付）卡号、有效期与安全码遭侧录外泄；\n2. 截至 8 月 14 日的最多 400 名历年下单客户姓名与收货信息暴露；网站已关停调查。",
+      "iocs": "1. 关联利用漏洞：CVE-2026-103671（EC-CUBE4 系 Amazon Pay 插件 Web 参数外部控制漏洞）。",
+      "detection_and_hunting": "1. 排查基于 EC-CUBE 4 的线上商城是否仍存在未修补的 Amazon Pay 插件（CVE-2026-103671）；\n2. 审计管理后台是否存在未授权新增的高权管理员账号，以及结账确认页源码是否遭篡改注入侧录脚本。",
+      "summary": "日本原田产业公布旗下精酿啤酒电商「ビールの縁側」入侵最终取证结果：攻击者利用 EC-CUBE Amazon Pay 插件漏洞 CVE-2026-103671 越权创建管理员账号并在结账页植入盗卡恶意程序，致 14 名用户信用卡完整信息与最多 400 名顾客资料泄露。",
+      "response_actions": "1. 接获 EC-CUBE 厂商告警排查发现异常管理员后当日立即关停网站并委托第三方开展取证；\n2. 向警方咨询并于 10 月 22 日向日本个人信息保护委员会提交最终报告，联合发卡行开展欺诈交易监控。",
+      "mitigation": "1. 立即升级 EC-CUBE 及 Amazon Pay 等第三方支付插件至安全版本；\n2. 结账页面严格实施内容安全策略（CSP）与子资源完整性校验（SRI）。",
+      "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html",
+      "agent_prompt": "",
+      "references": [
+        "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
+      ],
+      "incident_date": "2026-08-11",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-01",
+          "event_type": "DATA_LEAK",
+          "title": "原田产业发布最终取证报告确认 CVE-2026-103671 被利用植入盗卡脚本",
+          "detail": "确认 14 名输入卡片用户信息及最多 400 名订单用户资料泄露，已完成监管终报与发卡行联防。",
+          "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
+        }
+      ]
     }
   ]
 }
