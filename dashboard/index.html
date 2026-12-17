@@ -216,6 +216,8 @@
     color: var(--text);
     font-size: 12.5px;
     font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
   }
@@ -625,7 +627,7 @@
   .ioc-stat-v { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .ioc-group-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
     gap: 14px;
   }
   .ioc-group-card {
@@ -636,6 +638,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
   }
   .ioc-group-head {
     display: flex;
@@ -670,6 +673,9 @@
     font-size: 12.5px;
     font-weight: 600;
     word-break: break-all;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1;
     color: var(--text);
   }
   .ioc-item-src {
@@ -2414,7 +2420,7 @@
     document.querySelectorAll("#chipRow .chip").forEach((c) => {
       c.classList.toggle("active", !!state[c.dataset.chip]);
     });
-    $("filterPanel").style.display = ["incidents", "actors", "industries", "iocs", "archive"].includes(state.view) ? "flex" : "none";
+    $("filterPanel").style.display = ["incidents", "actors", "industries", "archive"].includes(state.view) ? "flex" : "none";
   }
 
   function filterList(list) {
@@ -2775,7 +2781,7 @@
     };
 
     if (!iocIncidents.length || !allUniqueValues.length) {
-      return `<div class="table-wrap"><div class="empty-state"><h3>暂无已披露可拦截 IOC 的安全事件</h3><p>当前筛选条件下未包含具体 IP、域名、URL 或文件哈希指标，请放宽筛选条件或重置筛选。</p></div></div>`;
+      return `<div class="table-wrap"><div class="empty-state"><h3>暂无已披露可拦截 IOC 的安全事件</h3><p>当前已收录的安全事件中暂未提取到可拦截 IP、域名、URL 或文件哈希指标。</p></div></div>`;
     }
 
     const statCards = typeMeta.map((tm) => `
@@ -2896,12 +2902,16 @@
     $("mainView").innerHTML = `<div class="archive-bar">${bar}</div>` + renderIncidentsTable(filtered);
   }
 
-  function getOverviewDataset() {
+  function getAllIncidents() {
     const active = DATA.incidents || [];
-    if (state.ovScope === "active") return active;
     const arch = DATA.archived_summary || [];
     const seen = new Set(active.map((x) => x.incident_id));
     return active.concat(arch.filter((x) => !seen.has(x.incident_id)));
+  }
+
+  function getOverviewDataset() {
+    if (state.ovScope === "active") return DATA.incidents || [];
+    return getAllIncidents();
   }
 
   function goTracker(params) {
@@ -3321,16 +3331,16 @@
       renderArchiveView();
       return;
     }
-    currentIncidents = getOverviewDataset();
-    const filtered = filterList(currentIncidents);
     if (state.view === "iocs") {
-      const iocHtml = renderIocPreventionView(filtered);
+      const iocHtml = renderIocPreventionView(getAllIncidents());
       const iocTotal = currentIocExportState ? currentIocExportState.jsonPayload.indicator_count : 0;
       const incTotal = currentIocExportState ? currentIocExportState.incidentCount : 0;
       $("resultCount").textContent = `${incTotal} 起含 IOC 事件 · ${iocTotal} 项指标`;
       $("mainView").innerHTML = iocHtml;
       return;
     }
+    currentIncidents = getOverviewDataset();
+    const filtered = filterList(currentIncidents);
     $("resultCount").textContent = `共 ${filtered.length} / ${currentIncidents.length} 条事件`;
     $("mainView").innerHTML = state.view === "actors"
       ? renderActorsView(filtered)

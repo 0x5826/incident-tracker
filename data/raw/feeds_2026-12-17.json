@@ -1,6 +1,43 @@
 {
   "incidents": [
     {
+      "incident_id": "INC-20261217-FCEF5C",
+      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "victim": "",
+      "industry": "",
+      "industry_category": "ENERGY_UTILITIES",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "报道提及 AI 相关攻击手段（关键词：ai-powered），待进一步人工复核细节。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
+          "source_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261217-CCEA45",
       "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
       "victim": "",
@@ -114,10 +151,10 @@
     {
       "incident_id": "INC-20261216-91237D",
       "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-      "victim": "",
+      "victim": "ALLSTATE CORP",
       "industry": "",
       "industry_category": "OTHER",
-      "region": "",
+      "region": "北美（美国）",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "",
       "severity": "HIGH",
@@ -133,9 +170,10 @@
       "attack_method": "AI_DRIVEN",
       "related_cves": [],
       "summary": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" [...]",
-      "official_url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+      "official_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
       "references": [
-        "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+        "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+        "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -145,8 +183,16 @@
           "title": "BleepingComputer 公开披露安全事件",
           "detail": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" [...]",
           "source_url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+        },
+        {
+          "event_date": "2026-12-15",
+          "event_type": "DISCLOSED",
+          "title": "SEC EDGAR 8-K 收录 SEC 8-K 披露文件",
+          "detail": "涉及披露条目 Item 8.01，待 AI 核查正文细节。",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
         }
-      ]
+      ],
+      "matched_subs": []
     },
     {
       "incident_id": "INC-20261216-A392BD",
@@ -223,39 +269,41 @@
       ]
     },
     {
-      "incident_id": "INC-20261216-CCB116",
-      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+      "incident_id": "INC-20261217-64F8F5",
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
       "victim": "",
       "industry": "",
-      "industry_category": "FINANCE_CRYPTO",
+      "industry_category": "CRITICAL_INFRA",
       "region": "",
-      "incident_type": "CLOUD_IDENTITY",
+      "incident_type": "SUPPLY_CHAIN",
       "threat_actor": "",
       "severity": "HIGH",
       "status": "INVESTIGATING",
-      "is_active_threat": false,
+      "is_active_threat": true,
       "data_leaked": false,
       "ransom_demanded": false,
-      "supply_chain_impact": false,
+      "supply_chain_impact": true,
       "ai_used": "NONE",
       "ai_usage_detail": "",
       "loss_level": "NONE_OR_UNKNOWN",
       "loss_estimate": "",
       "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards. [...]",
-      "official_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "references": [
-        "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+      "related_cves": [
+        "CVE-2026-142383"
       ],
-      "disclosed_date": "2026-12-16",
+      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability",
+      "official_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "references": [
+        "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+      ],
+      "disclosed_date": "2026-12-17",
       "timeline": [
         {
-          "event_date": "2026-12-16",
+          "event_date": "2026-12-17",
           "event_type": "DISCLOSED",
-          "title": "BleepingComputer 公开披露安全事件",
-          "detail": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards. [...]",
-          "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the G",
+          "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
         }
       ]
     },
@@ -504,10 +552,11 @@
       "related_cves": [
         "CVE-2026-142748"
       ],
-      "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover,",
+      "summary": "Alexander Martin reports: Hackers exploited a critical Microsoft vulnerability to steal passwords and other personal information from Trend Micro’s partner portal, the Japanese cybersecurity company said Tuesday. The vulnerability, known as NemesIIS and tracked as CVE-2026-142748, has driven a surge in cyberattacks since Microsoft released a fix earlier this month. It carries a severity rating...",
       "official_url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
       "references": [
-        "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+        "https://databreaches.net/2026/12/16/japanese-cybersecurity-giant-trend-micro-breached-through-nemesiis-vulnerability/"
       ],
       "disclosed_date": "2026-12-15",
       "timeline": [
@@ -517,8 +566,16 @@
           "title": "The Hacker News 公开披露安全事件",
           "detail": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-14274",
           "source_url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "DataBreaches.net 公开披露安全事件",
+          "detail": "Alexander Martin reports: Hackers exploited a critical Microsoft vulnerability to steal passwords and other personal information from Trend Micro’s partner portal, the Japanese cybersecurity company said Tuesday. The vul",
+          "source_url": "https://databreaches.net/2026/12/16/japanese-cybersecurity-giant-trend-micro-breached-through-nemesiis-vulnerability/"
         }
-      ]
+      ],
+      "matched_subs": []
     },
     {
       "incident_id": "INC-20261215-5C6B0E",
@@ -743,52 +800,14 @@
       ]
     },
     {
-      "incident_id": "INC-20261216-20DADE",
-      "title": "vwv.co.uk 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "vwv.co.uk",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "GB",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Veale Wasbrough Vizards’ 456-file archive exposes both client legal affairs and the law firm’s own financial controls. A migration workbook contains 811 distinct matter rows, 186 marked open, and 268 contact rows. Client identities, responsible lawyers, budgets and contact details sit beside matter descriptions involving school employment disputes, parental complaints, reputation management and confidential advice. A separate 5,011-row mapping workbook charts the movement of client, matter, timekeeper, billing, accounts-payable and trust-account information into Elite 3E. Migration instructions name the financial database, record-selection methods and field-by-field comparisons; SQL files cover client-account receipts, bank references and transaction amounts. A January 2026 budget recap describes a £1.2 million project request that had not received formal board approval, project costs co",
-      "official_url": "https://www.ransomware.live/id/dnd2LmNvLnVrQDIwMjcgRGF0YWxlYWtz",
-      "references": [
-        "https://www.ransomware.live/id/dnd2LmNvLnVrQDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/vwvcouk/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Veale Wasbrough Vizards’ 456-file archive exposes both client legal affairs and the law firm’s own financial controls. A migration workbook contains 811 distinct matter rows, 186 marked open, and 268 contact rows. Client",
-          "source_url": "https://www.ransomware.live/id/dnd2LmNvLnVrQDIwMjcgRGF0YWxlYWtz"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-497B28",
-      "title": "warrigal.com.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "warrigal.com.au",
+      "incident_id": "INC-20261217-58E7E5",
+      "title": "Catalyst MedTech 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "Catalyst MedTech",
       "industry": "Healthcare",
       "industry_category": "HEALTHCARE",
-      "region": "AU",
+      "region": "",
       "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
+      "threat_actor": "Vortex",
       "severity": "HIGH",
       "status": "DISPUTED",
       "is_active_threat": false,
@@ -801,11 +820,87 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "Warrigal’s 15,349 files expose aged-care operations down to residents’ names, dates of birth, accommodation histories and village addresses. One register holds 3,851 accommodation rows, while a separate village report adds another 406 rows covering units, garages and personal details across multiple communities. Resident finances are exposed alongside that identity material. Accommodation-bond records from July 2025 onward show named residents, care homes, bond balances, payments and recurring deductions. Staff material includes shared sign-in details for medication services and site administration, wireless passwords and internal telephone-system addresses. The management budget adds the organisation’s own financial planning, occupancy assumptions, care funding, staffing pressures and technology weaknesses. This is not just an administrative document dump: it connects elderly residents’",
-      "official_url": "https://www.ransomware.live/id/d2FycmlnYWwuY29tLmF1QDIwMjcgRGF0YWxlYWtz",
+      "summary": "Deadline: 2026-12-20T02:00:06Z",
+      "official_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg=",
       "references": [
-        "https://www.ransomware.live/id/d2FycmlnYWwuY29tLmF1QDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/warrigal/"
+        "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg=",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/61"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-20T02:00:06Z",
+          "source_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-5C1488",
+      "title": "Grifols 疑遭 Vortex 勒索组织宣称攻击",
+      "victim": "Grifols",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "ES",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Deadline: 2026-12-20T02:00:06Z",
+      "official_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg=",
+      "references": [
+        "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg=",
+        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/62"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Deadline: 2026-12-20T02:00:06Z",
+          "source_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-304D60",
+      "title": "kmkconsultinginc.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "kmkconsultinginc.com",
+      "industry": "Professional Services",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "KMK Consulting has 5,147 files spanning pharmaceutical research, health-data analysis and client work. One prescription-claim analysis contains 169,145 populated rows, each carrying a distinct pseudonymous patient identifier, claim dates and formulary-restriction outcomes. These are research subjects behind tokens, not named KMK patients. Another research extract links five pseudonymous residents to 6,873 populated data rows covering admissions, diagnoses, assessments, medications and incidents. Current client work includes health-economics analysis, evidence strategy and access to Medicare and Medicaid data for pharmaceutical research. The archive also contains a workforce report with employee IDs, race, gender and job titles, plus a vendor register with tax identifiers and contact details. KMK’s exposure is not just confidential pharmaceutical planning: it holds substantial clinical re",
+      "official_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M=",
+      "references": [
+        "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M=",
+        "https://2027-dataleaks.at/leak/kmkconsultinginc/"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -813,16 +908,16 @@
           "event_date": "2026-12-16",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "Warrigal’s 15,349 files expose aged-care operations down to residents’ names, dates of birth, accommodation histories and village addresses. One register holds 3,851 accommodation rows, while a separate village report ad",
-          "source_url": "https://www.ransomware.live/id/d2FycmlnYWwuY29tLmF1QDIwMjcgRGF0YWxlYWtz"
+          "detail": "KMK Consulting has 5,147 files spanning pharmaceutical research, health-data analysis and client work. One prescription-claim analysis contains 169,145 populated rows, each carrying a distinct pseudonymous patient identi",
+          "source_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M="
         }
       ]
     },
     {
-      "incident_id": "INC-20261216-9013C1",
-      "title": "wilhitelawfirm.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "wilhitelawfirm.com",
-      "industry": "Professional Services",
+      "incident_id": "INC-20261216-15A988",
+      "title": "legacyhealthllc.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "legacyhealthllc.com",
+      "industry": "Healthcare",
       "industry_category": "HEALTHCARE",
       "region": "US",
       "incident_type": "RANSOMWARE",
@@ -839,11 +934,11 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "The Wilhite Law Firm’s files lay open personal-injury practice at case level. A trust workbook contains 3,550 named matter rows with clients, opposing parties, staff handling assignments, trust balances and case costs. Separate litigation and settlement spreadsheets track clients, disbursements and legal fees rather than merely listing legal forms. The exposure extends into individual settlement statements showing injuries, insurers, medical providers, outstanding bills and the money left for the client. Clinical authorisations, medical-record requests and benefits material put sensitive health and employment information beside those financial details. Employee compensation workbooks reveal settlement-derived fees and bonus calculations. For a firm built on confidentiality, this gives clients, opponents, medical providers and staff a detailed view of matters they expected to remain priva",
-      "official_url": "https://www.ransomware.live/id/d2lsaGl0ZWxhd2Zpcm0uY29tQDIwMjcgRGF0YWxlYWtz",
+      "summary": "Legacy Health’s 1,930 files expose a hospital revenue-cycle operation in unusually close detail. Just two monthly exports from October and November 2026 contain 227,318 revenue entries with patient names, birth dates, encounter identifiers, charges and personal demographics. The same months add 72,683 payment and adjustment entries and 6,781 generated-claim rows. A separate medical-document set holds 625 PDFs totaling 12,533 pages. Discharge summaries and insurer appeals identify patients, clinicians, diagnoses, procedures, medications and medical-record numbers; some records extend into late 2026. Older accounting extracts add more than 160,000 rows, including detailed patient and service histories. Remittance documents show claim payments and denials alongside patient billing data. This is not an abstract compliance problem. Legacy’s files connect hospital clients’ finances to identifi",
+      "official_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw==",
       "references": [
-        "https://www.ransomware.live/id/d2lsaGl0ZWxhd2Zpcm0uY29tQDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/wilhitelawfirm/"
+        "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/legacyhealthllc/"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -851,16 +946,206 @@
           "event_date": "2026-12-16",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "The Wilhite Law Firm’s files lay open personal-injury practice at case level. A trust workbook contains 3,550 named matter rows with clients, opposing parties, staff handling assignments, trust balances and case costs. S",
-          "source_url": "https://www.ransomware.live/id/d2lsaGl0ZWxhd2Zpcm0uY29tQDIwMjcgRGF0YWxlYWtz"
+          "detail": "Legacy Health’s 1,930 files expose a hospital revenue-cycle operation in unusually close detail. Just two monthly exports from October and November 2026 contain 227,318 revenue entries with patient names, birth dates, en",
+          "source_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw=="
         }
       ]
     },
     {
-      "incident_id": "INC-20261216-95EE12",
-      "title": "wrksolutions.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "wrksolutions.com",
+      "incident_id": "INC-20261216-56E8BC",
+      "title": "legalaid.nsw.gov.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "legalaid.nsw.gov.au",
+      "industry": "Government & Defense",
+      "industry_category": "GOVERNMENT",
+      "region": "AU",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Legal Aid NSW’s 6,763-file archive exposes 264 trust-payment emails covering 126 numbered requests. Of these, 209 messages populate the client, file and payment total, while a separate receipts-and-payments ledger ties client identities and matter references to trust transactions. Settlement-related files span 75 distinct matter references. The client exposure extends far beyond account administration. One family-law case series contains 405 documents, another client’s legal and medical series contains 322, and a property-matter series contains 233. Their contents include family and mediation correspondence, health records, treatment updates, expert reports, valuations, settlement negotiations and payment instructions. Dormant-trust reports preserve client balances and the internal handling of undistributed funds. Together, these records connect legal problems with medical histories, fam",
+      "official_url": "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw==",
+      "references": [
+        "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/legalaidnswgovau/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Legal Aid NSW’s 6,763-file archive exposes 264 trust-payment emails covering 126 numbered requests. Of these, 209 messages populate the client, file and payment total, while a separate receipts-and-payments ledger ties c",
+          "source_url": "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F5CFA1",
+      "title": "liakaslaw.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "liakaslaw.com",
       "industry": "Professional Services",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "GR",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Liakas Law’s archive exposes 812 named matters in its Platinum working case lists, with 499 entries containing injury or treatment details and 236 containing insurance-coverage information. Clients’ accident histories, surgical treatment, litigation posture and policy limits sit beside the firm’s assessment of settlement prospects. A separate litigation workbook holds 345 named matters across five insurance-focused case lists, including 273 entries with coverage details. Hundreds of settled-case entries preserve client identities and resolution dates, giving a broad view of how injury claims moved through the practice. Medical and surgical records track procedures, providers, follow-up care and case readiness. Personal and surgical funding files connect clients to requested amounts, funding companies and approval decisions, exposing not just medical need but the financial pressure surrou",
+      "official_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "references": [
+        "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/liakaslaw/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Liakas Law’s archive exposes 812 named matters in its Platinum working case lists, with 499 entries containing injury or treatment details and 236 containing insurance-coverage information. Clients’ accident histories, s",
+          "source_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-09F30F",
+      "title": "lifespacecommunities.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "lifespacecommunities.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "LifeSpace Communities’ 14,146-file archive exposes 17,489 populated therapy records across 95 monthly spreadsheets, tying resident names and medical record numbers to diagnoses, treatment dates and insurance payers. Residents’ care histories and coverage details are exposed together across its communities. A separate billing master holds 4,641 resident-payer rows, including 4,310 populated insurance-policy fields. Resident lists add birth dates, admissions and Medicare identifiers, while 3,891 named financial entries record deposits, waiting-list payments, refunds, contract balances and hardship arrangements. Individual resident ledgers, health-insurance claims and patient-trust records widen the exposure from treatment to the money residents and families entrusted to the operator. LifeSpace’s residents now face intimate health, insurance and financial details circulating beyond the comm",
+      "official_url": "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz",
+      "references": [
+        "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz",
+        "https://2027-dataleaks.at/leak/lifespacecommunities/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "LifeSpace Communities’ 14,146-file archive exposes 17,489 populated therapy records across 95 monthly spreadsheets, tying resident names and medical record numbers to diagnoses, treatment dates and insurance payers. Resi",
+          "source_url": "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-BCD57C",
+      "title": "majesticcare.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "majesticcare.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Majestic Care’s 5,473-file archive exposes 3,740 populated clinical-summary entries across 378 spreadsheets, placing resident names beside medication changes, falls, treatment refusals and nursing follow-up. Repeated therapy reviews add insurance classifications and assessment information, exposing the daily realities of vulnerable residents’ care across multiple facilities. The workforce exposure is equally personal: 11,289 named employee roster records across 118 spreadsheets connect staff to roles, hiring dates, employment status, usernames and contact details. A separate 733-row payroll dataset contains Social Security numbers, home addresses and base pay rates, giving workers a direct identity-theft and financial-privacy problem. Residents’ intimate care histories and employees’ identity and pay information sit together in one archive. For Majestic Care, the consequences reach famil",
+      "official_url": "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "references": [
+        "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/majesticcare/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Majestic Care’s 5,473-file archive exposes 3,740 populated clinical-summary entries across 378 spreadsheets, placing resident names beside medication changes, falls, treatment refusals and nursing follow-up. Repeated the",
+          "source_url": "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-7415D3",
+      "title": "manniksmithgroup.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "manniksmithgroup.com",
+      "industry": "Professional Services",
+      "industry_category": "GOVERNMENT",
+      "region": "GB",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Mannik & Smith Group’s internal reporting exposes staff utilization and newly opened work for government agencies, manufacturers, developers and healthcare organizations. Forward pursuit records map municipal clients, grant opportunities and prospective engineering contracts through 2027, giving competitors and clients an unusually clear view of future workload, funding strategies and projects still being shaped. Employee billing records attach named engineers and technical staff to hourly rates, hours worked and charges on client projects. Staffing schedules also expose individual assignments, billable time and availability across bridge work. Leadership circulated a 57-person acquisition internally before its public announcement, placing a major corporate move and its workforce implications inside the same collection. Clients can now examine how opportunities are prioritized and priced",
+      "official_url": "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M=",
+      "references": [
+        "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M=",
+        "https://2027-dataleaks.at/leak/manniksmithgroup/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Mannik & Smith Group’s internal reporting exposes staff utilization and newly opened work for government agencies, manufacturers, developers and healthcare organizations. Forward pursuit records map municipal clients, gr",
+          "source_url": "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-C5DEDA",
+      "title": "marylandattorneygeneral.gov 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "marylandattorneygeneral.gov",
+      "industry": "Government & Defense",
       "industry_category": "GOVERNMENT",
       "region": "US",
       "incident_type": "RANSOMWARE",
@@ -875,51 +1160,13 @@
       "ai_usage_detail": "",
       "loss_level": "NONE_OR_UNKNOWN",
       "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Workforce Solutions’ 19,575 files reach deep into the lives of Texas jobseekers, trainees and the people who employ them. One workforce workbook contains more than 4,100 named credential-history rows with state and application identifiers, training providers and participation dates. Other sheets carry participant names, contact numbers, ages, assigned staff and follow-up notes. A separate training table lists 81 workers with Social Security numbers and hourly wages. Payroll records show hours, tax deductions and net pay, while reimbursement files connect workers’ identities and earnings to childcare employers, program administrators and government identifiers. Some records also expose medical and maternity-leave discussions. This is a detailed employment and social-services dossier, not a collection of course brochures. It can link vulnerable participants to where they trained or worked,",
-      "official_url": "https://www.ransomware.live/id/d3Jrc29sdXRpb25zLmNvbUAyMDI3IERhdGFsZWFrcw==",
-      "references": [
-        "https://www.ransomware.live/id/d3Jrc29sdXRpb25zLmNvbUAyMDI3IERhdGFsZWFrcw==",
-        "https://2027-dataleaks.at/leak/wrksolutions/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Workforce Solutions’ 19,575 files reach deep into the lives of Texas jobseekers, trainees and the people who employ them. One workforce workbook contains more than 4,100 named credential-history rows with state and appli",
-          "source_url": "https://www.ransomware.live/id/d3Jrc29sdXRpb25zLmNvbUAyMDI3IERhdGFsZWFrcw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-B65038",
-      "title": "geldards.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "geldards.com",
-      "industry": "Professional Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "GB",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "Geldards LLP’s 7,150-file archive exposes hundreds of legal matters alongside client-account payment instructions and internal office procedures. An aged-exposure ledger has 553 entries naming private individuals, estates, councils and businesses, with property disputes, probate and other matters linked to outstanding balances and work in progress. A separate framework list records 291 clients, named contacts authorised to instruct the firm and detailed charging terms. A separate register identifies 49 clients who asked for their files to be excluded from external audits, including public bodies, businesses and deceased-client matters. The exposed material connects sensitive legal business to financial pressure and banking details. For a law firm handling family wealth, property and public-sector work, disclosure risks client confidentiality, payment diversion and uncomfortable questions",
-      "official_url": "https://www.ransomware.live/id/Z2VsZGFyZHMuY29tQDIwMjcgRGF0YWxlYWtz",
+      "summary": "The Maryland Attorney General’s 5,598-file archive exposes 4,233 open and closed claim records naming alleged victims, injuries, state agencies and court cases. Its most sensitive slice includes 490 open CVA claims tied to juvenile services and related agencies, with case numbers and allegations of bodily injury or emotional distress. Claimants’ deeply personal histories are exposed beside the state’s legal handling of their cases. A separate tracker profiles 108 open or inactive cases, recording plaintiffs, attorneys, case strategies, expert deadlines, discovery and settlement posture. Privileged settlement analysis, treatment records, expert engagements and evidence-preservation material reveal how disputes are assessed and prepared behind closed doors. The exposure gives opposing parties and the public a window into sensitive allegations and litigation planning spanning health, juveni",
+      "official_url": "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz",
       "references": [
-        "https://www.ransomware.live/id/Z2VsZGFyZHMuY29tQDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/geldards/"
+        "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz",
+        "https://2027-dataleaks.at/leak/marylandattorneygeneral/"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -927,55 +1174,17 @@
           "event_date": "2026-12-16",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "Geldards LLP’s 7,150-file archive exposes hundreds of legal matters alongside client-account payment instructions and internal office procedures. An aged-exposure ledger has 553 entries naming private individuals, estate",
-          "source_url": "https://www.ransomware.live/id/Z2VsZGFyZHMuY29tQDIwMjcgRGF0YWxlYWtz"
+          "detail": "The Maryland Attorney General’s 5,598-file archive exposes 4,233 open and closed claim records naming alleged victims, injuries, state agencies and court cases. Its most sensitive slice includes 490 open CVA claims tied ",
+          "source_url": "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz"
         }
       ]
     },
     {
-      "incident_id": "INC-20261216-806A19",
-      "title": "hcrlaw.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "hcrlaw.com",
-      "industry": "Professional Services",
+      "incident_id": "INC-20261216-E18ECB",
+      "title": "metrofin.com.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "metrofin.com.au",
+      "industry": "Financial Services",
       "industry_category": "FINANCE_CRYPTO",
-      "region": "GB",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "HCR Law’s 4,958-file archive contains legal-work pipelines, client financial records and a disaster-recovery playbook describing how the firm operates when systems fail. A 2026 fee-estimate workbook holds 255 property transaction entries with client names, addresses, proposed fees and referral sources. A separate December pipeline records hundreds of matters with client references, expected billing and staff assignments. Monthly debt ledgers from 2021–22 contain thousands of named invoice entries and candid comments about probate, disputes, instalments and unpaid bills. The archive also lists approved estate-agent and HMRC payment destinations with bank details, plus recovery instructions covering document access, email, infrastructure dependencies and external support. Clients’ property plans, financial difficulties and confidential legal relationships are exposed together. That gives p",
-      "official_url": "https://www.ransomware.live/id/aGNybGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
-      "references": [
-        "https://www.ransomware.live/id/aGNybGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
-        "https://2027-dataleaks.at/leak/hcrlaw/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "HCR Law’s 4,958-file archive contains legal-work pipelines, client financial records and a disaster-recovery playbook describing how the firm operates when systems fail. A 2026 fee-estimate workbook holds 255 property tr",
-          "source_url": "https://www.ransomware.live/id/aGNybGF3LmNvbUAyMDI3IERhdGFsZWFrcw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-F06569",
-      "title": "hearing.com.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "hearing.com.au",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
       "region": "AU",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -991,11 +1200,11 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "Hearing Australia’s 6,458-file archive exposes 59,326 appointment rows across 732 exports and 76,970 voucher entries across another 776, alongside children’s clinical reports and stored site-account passwords. The appointment material places clients at particular hearing centres and times, with contact and location details. The voucher records connect names to hearing-service funding, contributions and signature-related information. Together they reveal where families sought care, how treatment was arranged and how services were paid for across a national network. Populated paediatric reports add the deeply personal layer: children’s hearing measurements, diagnoses, hearing aids, treatment plans and referrals, with family circumstances woven into the clinical narrative. A workbook of hearing-site accounts adds operational exposure to the privacy breach. For parents, this can reveal a chi",
-      "official_url": "https://www.ransomware.live/id/aGVhcmluZy5jb20uYXVAMjAyNyBEYXRhbGVha3M=",
+      "summary": "Metro Finance’s leak exposes 688,623 dated payment and refund entries tied to 81,483 loan accounts, alongside 118,836 detailed account records containing borrower names, addresses, financed amounts, balances, repayment terms and broker details. Bank account fields appear on 63,844 rows, putting borrowers’ identities, debts and banking information together at exceptional scale. A February 2026 treasury extract adds 13,801 loan records with balances and hardship fields, including credit scores, employment and living situations for 1,664 consumers. Another 14,359 asset records contain addresses, with 13,637 populated VINs. Settlement records into June 2026 continue exposing borrower finances, brokerage and vehicle details. Complaint records add hardship, repossession, privacy and payout disputes. Internal assessments describe hardship calls recorded without notification for three years, per",
+      "official_url": "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz",
       "references": [
-        "https://www.ransomware.live/id/aGVhcmluZy5jb20uYXVAMjAyNyBEYXRhbGVha3M=",
-        "https://2027-dataleaks.at/leak/hearingcomau/"
+        "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz",
+        "https://2027-dataleaks.at/leak/metrofincomau/"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -1003,93 +1212,131 @@
           "event_date": "2026-12-16",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "Hearing Australia’s 6,458-file archive exposes 59,326 appointment rows across 732 exports and 76,970 voucher entries across another 776, alongside children’s clinical reports and stored site-account passwords. The appoin",
-          "source_url": "https://www.ransomware.live/id/aGVhcmluZy5jb20uYXVAMjAyNyBEYXRhbGVha3M="
+          "detail": "Metro Finance’s leak exposes 688,623 dated payment and refund entries tied to 81,483 loan accounts, alongside 118,836 detailed account records containing borrower names, addresses, financed amounts, balances, repayment t",
+          "source_url": "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz"
         }
       ]
     },
     {
-      "incident_id": "INC-20261216-9B16B1",
-      "title": "hglaw.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "hglaw.com",
+      "incident_id": "INC-20261216-9AF918",
+      "title": "miorthosurgeons.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "miorthosurgeons.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Michigan Orthopaedic Surgeons’ 15,961-file archive exposes 19,443 joint-injection billing entries tied to 8,417 distinct patient identifiers, including 12,980 entries with both patient name fields. Procedures, service dates, clinicians, clinic locations, charges, payments and adjustments appear together across 288 populated export sheets. The series reaches into October 2026 and includes reconciliation notes questioning whether injections were bilateral or unilateral and how they were billed. That places patients’ treatment beside questioned coding, payment and receivable information, exposing intimate clinical activity through the practice’s own billing operations. For patients, the archive can reveal where they were treated, which clinician provided care and what was charged or adjusted. For the practice, thousands of linked treatment and billing entries create a concentrated privacy a",
+      "official_url": "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "references": [
+        "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/miorthosurgeons/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Michigan Orthopaedic Surgeons’ 15,961-file archive exposes 19,443 joint-injection billing entries tied to 8,417 distinct patient identifiers, including 12,980 entries with both patient name fields. Procedures, service da",
+          "source_url": "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-771083",
+      "title": "muh.org.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "muh.org.au",
+      "industry": "Not Found",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "AU",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Macquarie University Hospital's archive contains 7,969 files, led by 146,218 populated expense transactions tying employees to dates, vendors, purposes, amounts and approval or payment status. A separate procurement export holds 66,569 populated invoice records with suppliers, purchase orders, dates and payment values reaching into 2025, exposing hospital and university spending in operational detail. Research applications and governance papers expose named academics, project plans, grant histories and internal concerns about funding commitments, integrity and workloads. These are not abstract administrative files: they reveal researchers' plans, institutional judgments and decisions that could affect careers, grants and collaborations. Hospital recruitment material includes 84 applications with resumes, cover letters, home addresses, telephone numbers and email addresses; many also reco",
+      "official_url": "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw==",
+      "references": [
+        "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw==",
+        "https://2027-dataleaks.at/leak/muhorgau/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "Macquarie University Hospital's archive contains 7,969 files, led by 146,218 populated expense transactions tying employees to dates, vendors, purposes, amounts and approval or payment status. A separate procurement expo",
+          "source_url": "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-47C452",
+      "title": "nshorehc.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "nshorehc.com",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "North Shore Healthcare's archive contains 12,649 files, including 9,469 populated dated clinical entries recording residents' diagnoses, wounds, laboratory monitoring, medication concerns, therapy and discharge planning. Running into December 2026, these records expose changing conditions and daily care decisions rather than mere administrative paperwork. Resident immunization records add consent, refusal and administration details, while infection surveillance identifies organisms, treatments and resolution. Wound histories and behavior reviews further expose intimate medical needs and vulnerabilities outside the care setting, with direct consequences for residents and their families. Employee payroll records cover 318 staff with Social Security numbers, wages, taxes, benefits, deductions and direct-deposit allocations. Vaccination, tuberculosis-screening and illness records add persona",
+      "official_url": "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz",
+      "references": [
+        "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz",
+        "https://2027-dataleaks.at/leak/nshorehccom/"
+      ],
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Ransomware.live 收录事件信号",
+          "detail": "North Shore Healthcare's archive contains 12,649 files, including 9,469 populated dated clinical entries recording residents' diagnoses, wounds, laboratory monitoring, medication concerns, therapy and discharge planning.",
+          "source_url": "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-6E2941",
+      "title": "pageexecutive.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
+      "victim": "pageexecutive.com",
       "industry": "Professional Services",
       "industry_category": "CRITICAL_INFRA",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "HG Law’s 6,984 files expose confidential client strategy, from transferred patent portfolios to assertion rankings, technical claim mapping and privileged licensing discussions. One transferred-client portfolio export contains 4,783 entries identifying clients, matters, responsible lawyers, transfer dates and destinations. A separate portfolio sheet holds 3,964 entries with technology classifications, assertion and prosecution rankings, campaign categories and attorney assignments. These are not just public patent bibliographies: they show how HG organised client assets, judged their usefulness and prepared pressure against selected targets. Current privileged work product goes further. Lawyers investigate product features, map them to claims, rank targets and plan dossiers and proof charts. An attorney-client message assesses a counterparty’s arguments, identifies implicated products an",
-      "official_url": "https://www.ransomware.live/id/aGdsYXcuY29tQDIwMjcgRGF0YWxlYWtz",
-      "references": [
-        "https://www.ransomware.live/id/aGdsYXcuY29tQDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/hglaw/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "HG Law’s 6,984 files expose confidential client strategy, from transferred patent portfolios to assertion rankings, technical claim mapping and privileged licensing discussions. One transferred-client portfolio export co",
-          "source_url": "https://www.ransomware.live/id/aGdsYXcuY29tQDIwMjcgRGF0YWxlYWtz"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-67B63D",
-      "title": "hilgerslaw.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "hilgerslaw.com",
-      "industry": "Professional Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Hilgers Graben’s 4,941 files expose prescription histories, employment disputes and confidential settlement strategy. One prescription-review workbook contains 26,089 populated narrative rows. The entries include medication and patient-consultation details, with columns for raw narratives, PHI review, automated redaction, approval decisions and reviewer annotations. Health information and lawyers’ handling of it sit side by side. An employment-dispute workbook adds 50,353 rows tied to 2,561 matter keys. It includes 13,762 narrative entries and 15,033 spending figures, exposing workplace allegations, responsible lawyers, claim classifications and the money attached to disputes. Confidential settlement messages and draft terms reveal the other side of litigation: staged payments, product transfers, trust-account instructions and proposed conditions communicated to opposing counsel and the ",
-      "official_url": "https://www.ransomware.live/id/aGlsZ2Vyc2xhdy5jb21AMjAyNyBEYXRhbGVha3M=",
-      "references": [
-        "https://www.ransomware.live/id/aGlsZ2Vyc2xhdy5jb21AMjAyNyBEYXRhbGVha3M=",
-        "https://2027-dataleaks.at/leak/hilgerslaw/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Hilgers Graben’s 4,941 files expose prescription histories, employment disputes and confidential settlement strategy. One prescription-review workbook contains 26,089 populated narrative rows. The entries include medicat",
-          "source_url": "https://www.ransomware.live/id/aGlsZ2Vyc2xhdy5jb21AMjAyNyBEYXRhbGVha3M="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-2CB1FA",
-      "title": "howardkennedy.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "howardkennedy.com",
-      "industry": "Professional Services",
-      "industry_category": "FINANCE_CRYPTO",
       "region": "GB",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1105,11 +1352,11 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "Howard Kennedy’s 2,345 files expose banking clients’ transaction pipelines, trust balances, litigation budgets and privileged legal strategy across the firm’s work. A banking pipeline records dozens of live or prospective matters with clients, responsible teams, anticipated fees and monthly billing expectations. A separate residual-balance workbook maps clients and property matters to trust balances, work in progress, unpaid amounts and the lawyers expected to resolve them. Quarterly client reporting names borrowers and their property transactions, completion status and legal fees. The litigation material exposes the economics and conduct of major disputes. A 2026 High Court costs budget totals £1.66 million and itemises lawyers’ rates, disclosure, experts, trial preparation and settlement work. Draft common-interest arrangements and confidential debt-recovery procedures add family defen",
-      "official_url": "https://www.ransomware.live/id/aG93YXJka2VubmVkeS5jb21AMjAyNyBEYXRhbGVha3M=",
+      "summary": "Page Executive's archive contains 14,987 files, led by a placement ledger containing 78,352 rows naming candidates, employers, hiring contacts and salary or fee values across Europe. A related executive set holds 13,506 placements for packages above €80,000, exposing who was hired, where, by whom and on what terms. Another export exposes 7,256 rejected Brazilian candidates with personal email addresses, including 6,852 mobile numbers, 5,743 birth dates and thousands of home addresses. Recent Latin American trackers add named candidate rows carrying salaries, bonuses, benefits, private contacts and interview notes from 2025 and 2026, extending the exposure beyond completed placements into sourcing and negotiation. Candidates' identities, compensation and career discussions become visible to people outside the recruitment process. Clients' hiring plans, decision-makers and pay structures a",
+      "official_url": "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M=",
       "references": [
-        "https://www.ransomware.live/id/aG93YXJka2VubmVkeS5jb21AMjAyNyBEYXRhbGVha3M=",
-        "https://2027-dataleaks.at/leak/howardkennedy/"
+        "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M=",
+        "https://2027-dataleaks.at/leak/pageexecutivecom/"
       ],
       "disclosed_date": "2026-12-16",
       "timeline": [
@@ -1117,198 +1364,8 @@
           "event_date": "2026-12-16",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "Howard Kennedy’s 2,345 files expose banking clients’ transaction pipelines, trust balances, litigation budgets and privileged legal strategy across the firm’s work. A banking pipeline records dozens of live or prospectiv",
-          "source_url": "https://www.ransomware.live/id/aG93YXJka2VubmVkeS5jb21AMjAyNyBEYXRhbGVha3M="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-17000C",
-      "title": "infinityrehab.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "infinityrehab.com",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
-      "region": "AE",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Infinity Rehab’s patient records expose rehabilitation as a continuing, deeply personal timeline rather than a stack of blank care forms. One workbook carries 412 named entries across 16 weekly clinical worksheets, with hundreds of rows recording treatment progress, mobility, cognition, swallowing, diet, discharge needs or rounds decisions. Patients reappear across successive reviews as therapists track strength, balance, speech, independence and daily care needs. The repeated entries show clinical judgment developing over time: who is improving, who is struggling, which equipment or discharge arrangements are needed and what staff intend to do next. Scanned evaluations, referrals and signed outpatient material add diagnoses, payer details, treatment plans and consent records. A telehealth roster connects named providers to phone numbers and geographic coverage, while clinical operations",
-      "official_url": "https://www.ransomware.live/id/aW5maW5pdHlyZWhhYi5jb21AMjAyNyBEYXRhbGVha3M=",
-      "references": [
-        "https://www.ransomware.live/id/aW5maW5pdHlyZWhhYi5jb21AMjAyNyBEYXRhbGVha3M=",
-        "https://2027-dataleaks.at/leak/infinityrehab/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Infinity Rehab’s patient records expose rehabilitation as a continuing, deeply personal timeline rather than a stack of blank care forms. One workbook carries 412 named entries across 16 weekly clinical worksheets, with ",
-          "source_url": "https://www.ransomware.live/id/aW5maW5pdHlyZWhhYi5jb21AMjAyNyBEYXRhbGVha3M="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-23E42E",
-      "title": "intersolutions.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "intersolutions.com",
-      "industry": "Professional Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "InterSolutions’ 2,909-file exposure turns staffing operations into a ready-made identity-theft and payroll-fraud dataset. One payroll export contains 9,088 named rows with employee IDs, 9,084 populated Social Security number fields and 8,352 primary bank account and routing fields. Another repeated export retains 9,257 rows and 9,253 Social Security number fields. A separate timesheet export contains 8,875 named entries linking workers to client properties, assignments, clock-in and clock-out times, hours and paid or billed status. Employee profiles add home addresses, contact details, pay rates and tax information. Garnishment reports connect workers to support or tax agencies, case identifiers and deductions. Client invoice exports, overdue balances, liens and payment plans reveal the properties and commercial relationships behind those assignments. Workers’ identities, bank details an",
-      "official_url": "https://www.ransomware.live/id/aW50ZXJzb2x1dGlvbnMuY29tQDIwMjcgRGF0YWxlYWtz",
-      "references": [
-        "https://www.ransomware.live/id/aW50ZXJzb2x1dGlvbnMuY29tQDIwMjcgRGF0YWxlYWtz",
-        "https://2027-dataleaks.at/leak/intersolutions/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "InterSolutions’ 2,909-file exposure turns staffing operations into a ready-made identity-theft and payroll-fraud dataset. One payroll export contains 9,088 named rows with employee IDs, 9,084 populated Social Security nu",
-          "source_url": "https://www.ransomware.live/id/aW50ZXJzb2x1dGlvbnMuY29tQDIwMjcgRGF0YWxlYWtz"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-1DBC27",
-      "title": "Company #404 疑遭 N0n 勒索组织宣称攻击",
-      "victim": "Company #404",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "N0n",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "equipment financing · United States | [PENDING EXPOSURE]",
-      "official_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDA0QE4wbg==",
-      "references": [
-        "https://www.ransomware.live/id/Q29tcGFueSAjNDA0QE4wbg==",
-        "http://nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad.onion"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "equipment financing · United States | [PENDING EXPOSURE]",
-          "source_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDA0QE4wbg=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-B53B4B",
-      "title": "Company #403 疑遭 N0n 勒索组织宣称攻击",
-      "victim": "Company #403",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "CA",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "N0n",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "department store retail · Canada | [PENDING EXPOSURE]",
-      "official_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDAzQE4wbg==",
-      "references": [
-        "https://www.ransomware.live/id/Q29tcGFueSAjNDAzQE4wbg==",
-        "http://nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad.onion"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "department store retail · Canada | [PENDING EXPOSURE]",
-          "source_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDAzQE4wbg=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-F98F89",
-      "title": "Company #402 疑遭 N0n 勒索组织宣称攻击",
-      "victim": "Company #402",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "N0n",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "cloud data platform software · United States | [PENDING EXPOSURE]",
-      "official_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDAyQE4wbg==",
-      "references": [
-        "https://www.ransomware.live/id/Q29tcGFueSAjNDAyQE4wbg==",
-        "http://nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad.onion"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "cloud data platform software · United States | [PENDING EXPOSURE]",
-          "source_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDAyQE4wbg=="
+          "detail": "Page Executive's archive contains 14,987 files, led by a placement ledger containing 78,352 rows naming candidates, employers, hiring contacts and salary or fee values across Europe. A related executive set holds 13,506 ",
+          "source_url": "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M="
         }
       ]
     },
@@ -2053,45 +2110,6 @@
       ]
     },
     {
-      "incident_id": "INC-20261216-B44825",
-      "title": "Japanese cybersecurity giant Trend Micro breached through NemesIIS vulnerability",
-      "victim": "",
-      "industry": "",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [
-        "CVE-2026-142748"
-      ],
-      "summary": "Alexander Martin reports: Hackers exploited a critical Microsoft vulnerability to steal passwords and other personal information from Trend Micro’s partner portal, the Japanese cybersecurity company said Tuesday. The vulnerability, known as NemesIIS and tracked as CVE-2026-142748, has driven a surge in cyberattacks since Microsoft released a fix earlier this month. It carries a severity rating...",
-      "official_url": "https://databreaches.net/2026/12/16/japanese-cybersecurity-giant-trend-micro-breached-through-nemesiis-vulnerability/",
-      "references": [
-        "https://databreaches.net/2026/12/16/japanese-cybersecurity-giant-trend-micro-breached-through-nemesiis-vulnerability/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "DataBreaches.net 公开披露安全事件",
-          "detail": "Alexander Martin reports: Hackers exploited a critical Microsoft vulnerability to steal passwords and other personal information from Trend Micro’s partner portal, the Japanese cybersecurity company said Tuesday. The vul",
-          "source_url": "https://databreaches.net/2026/12/16/japanese-cybersecurity-giant-trend-micro-breached-through-nemesiis-vulnerability/"
-        }
-      ]
-    },
-    {
       "incident_id": "INC-20261216-6362EB",
       "title": "Praxis EMR Listed by Three Threat Groups",
       "victim": "",
@@ -2125,47 +2143,6 @@
           "title": "DataBreaches.net 公开披露安全事件",
           "detail": "Good catch by Steve Alder over on HIPAA Journal: Three threat actors (two ransomware groups and one data theft and extortion group) have added Praxis EMR to their data leak sites. The Insomnia ransomware group added Prax",
           "source_url": "https://databreaches.net/2026/12/15/praxis-emr-listed-by-three-threat-groups/"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261215-E6E8D6",
-      "title": "ALLSTATE CORP 提交 SEC 8-K（Item 8.01）披露网络安全事件",
-      "victim": "ALLSTATE CORP",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "北美（美国）",
-      "country_codes": [
-        "US"
-      ],
-      "region_group": "NORTH_AMERICA",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "ALLSTATE CORP 于 2026-12-15 向美国 SEC 提交 8-K（Item 8.01），文件命中网络安全事件披露关键词，待进一步核验正文确认具体影响。",
-      "official_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
-      "references": [
-        "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
-      ],
-      "disclosed_date": "2026-12-15",
-      "timeline": [
-        {
-          "event_date": "2026-12-15",
-          "event_type": "DISCLOSED",
-          "title": "SEC EDGAR 8-K 收录 SEC 8-K 披露文件",
-          "detail": "涉及披露条目 Item 8.01，待 AI 核查正文细节。",
-          "source_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
         }
       ]
     },

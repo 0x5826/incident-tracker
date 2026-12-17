@@ -7,7 +7,9 @@
       "industry": "餐饮预订与生活服务平台",
       "industry_category": "RETAIL_COMMERCE",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "待归因",
@@ -28,8 +30,8 @@
       "impact_scope": "1. Resy 官网（resy.com）、iOS/Android 客户端、商户侧 ResyOS 及 Reserve with Google 等 27 个组件全面中断逾 7 小时；\n2. 同属 American Express 旗下的姊妹平台 Tock 未受波及。",
       "iocs": "1. 暂未公开技术 IOC，建议餐饮商户与集成第三方警惕借系统恢复名义发起的钓鱼邮件或凭据重置诱导。",
       "detection_and_hunting": "1. 合作商户核查 ResyOS 账号近期异常登录、API 令牌调用及导出的顾客预订记录；\n2. 审计第三方预订插件与 Webhook 接口异常错误率及非授权访问尝试。",
-      "summary": "American Express 旗下知名餐厅预订平台 Resy 于 12 月 16 日遭遇持续逾 7 小时的全面服务中断，官方随后确认因检测到系统可疑活动而采取预防性下线隔离措施，影响逾 2.5 万家合作餐厅运营，目前仍在取证调查是否涉及数据泄露。",
-      "response_actions": "1. 发现可疑活动后立即主动下线 resy.com、移动应用与 ResyOS 管理后台进行安全隔离；\n2. 启动安全事件调查并持续更新状态页向商户与消费者通报。",
+      "summary": "American Express 旗下餐厅预订平台 Resy 自 12 月 16 日凌晨因检测到可疑安全活动而下线全线核心服务，截至 12 月 17 日平台仍基本处于不可用状态；官方正向合作餐厅提供手动预订备份报表以维持节假日接待，是否涉及数据泄露仍在调查中。",
+      "response_actions": "1. 发现可疑活动后立即主动下线 resy.com、移动应用与 ResyOS 管理后台进行安全隔离；\n2. 截至 12 月 17 日向受影响餐厅紧急分发手动预订备份报表以维持前台运营，姊妹平台 Tock 维持正常。",
       "mitigation": "1. 受影响餐厅临时启用离线纸质或本地备用台位登记表维持节假日高峰期接待；\n2. 商户管理员提前准备独立密码与 MFA 核查，避免使用重复口令。",
       "official_url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
       "agent_prompt": "",
@@ -52,19 +54,28 @@
           "title": "官方承认检测到可疑安全活动并主动下线系统以保护客户",
           "detail": "美东时间 13:16 状态页更新确认因检测到系统可疑活动而采取预防性关停措施。",
           "source_url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "UPDATE",
+          "title": "Resy 服务停摆延续至次日，官方为商户提供手动预订备份报表",
+          "detail": "平台核心预订功能仍基本不可用，食客被建议直接联系餐厅核实既有订座。",
+          "source_url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/"
         }
       ]
     },
     {
       "incident_id": "INC-20261217-04DC72",
-      "title": "Fortinet FortiWeb 严重认证绕过漏洞 CVE-2026-142383 遭在野积极利用，攻击者批量创建后门管理员",
+      "title": "Fortinet FortiWeb 严重认证绕过漏洞 CVE-2026-142383 遭在野积极利用，植入可跨补丁存活的后门管理员",
       "victim": "暴露公网管理界面的 Fortinet FortiWeb Web 应用防火墙用户",
       "industry": "网络安全设备与跨行业基础设施",
       "industry_category": "CROSS_INDUSTRY",
       "region": "全球",
-      "country_codes": ["GLOBAL"],
+      "country_codes": [
+        "GLOBAL"
+      ],
       "region_group": "GLOBAL",
-      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "incident_type": "CLOUD_IDENTITY",
       "threat_actor": "待归因",
       "severity": "CRITICAL",
       "status": "ONGOING",
@@ -78,18 +89,21 @@
       "loss_estimate": "暂未披露整体经济损失，已被用于窃取企业 TLS 密钥、设备配置及内网渗透跳板",
       "attack_method": "VULN_EXPLOIT",
       "attack_vector": "攻击者利用 Fortinet FortiWeb 管理界面路径混淆/路径遍历认证绕过漏洞 CVE-2026-142383（CVSS 9.8），在无需身份认证的情况下直接发送特制 HTTP/HTTPS 请求接管管理权限。",
-      "related_cves": ["CVE-2026-142383"],
+      "related_cves": [
+        "CVE-2026-142383"
+      ],
       "mitre_ttps": "T1190, T1136, T1552",
-      "impact_scope": "1. 受影响版本涵盖 FortiWeb 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13 及 7.2.12；\n2. 攻击者创建持久化后门管理员账号、窃取配置与 TLS 私钥并横向访问受保护内部应用。",
-      "iocs": "1. 暂未公布统一外部攻击源 IP 清单，重点核查 FortiWeb 设备中异常新增的本地管理员用户名及未知管理界面访问日志。",
+      "impact_scope": "1. 受影响版本涵盖 FortiWeb 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13 及 7.2.12；\n2. 攻击者植入伪装名为 test_admin、wafadmin、sys_admin 或随机十六进制字符的持久化管理员账号，且单纯升级固件补丁后该后门账号依然保留；\n3. CISA 已将该漏洞紧急列入 KEV 目录，要求联邦机构于 2026 年 12 月 19 日前完成修复。",
+      "iocs": "1. 攻击源 IP：159[.]26[.]103[.]4、159[.]26[.]119[.]4、5[.]253[.]204[.]199、27[.]100[.]38[.]10、45[.]76[.]69[.]213、194[.]127[.]166[.]240、79[.]127[.]186[.]240、130[.]94[.]122[.]108、149[.]102[.]224[.]170、176[.]123[.]21[.]248；\n2. 可疑后门本地管理员账号模式：test_admin、wafadmin、sys_admin 及随机十六进制/哈希用户名。",
       "detection_and_hunting": "1. 立即盘点全部 FortiWeb 实例版本并审计是否存在非授权创建的管理员账号；\n2. 检查近 14 天管理平面 HTTP/HTTPS 日志中的异常路径遍历或未经认证的管理员操作记录；\n3. 对确认曾暴露或被入侵设备吊销并轮换全部 TLS 私钥及存储凭据。",
-      "summary": "Fortinet FortiWeb 管理界面的高危认证绕过漏洞 CVE-2026-142383（CVSS 9.8）在 12 月初发布补丁与 PoC 后已遭大规模在野利用，威胁行为体正借此批量植入隐藏管理员账号、窃取配置与私钥并渗透企业内部应用。",
+      "summary": "Fortinet FortiWeb 管理界面的高危认证绕过漏洞 CVE-2026-142383（CVSS 9.8）遭大规模在野利用。最新蜜罐与应急响应监测显示攻击者自 12 月 15 日起批量创建 test_admin 等持久化后门管理员（升级补丁后仍留存），已公开 10 个活跃攻击源 IP；CISA 已将其列入 KEV 并责令联邦机构于 12 月 19 日前修复。",
       "response_actions": "1. 立即升级至 Fortinet 官方修复版本（8.0.6+、7.6.10+、7.4.14+ 或 7.2.13+）；\n2. 撤销公网对 FortiWeb 管理界面的直接暴露并核查清除可疑管理员账号及轮换密钥。",
       "mitigation": "1. 在完成升级前通过 ACL/VPN 严格限制管理接口仅允许受信任堡垒机 IP 访问；\n2. 启用异地/异常管理员登录实时告警。",
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
       "agent_prompt": "",
       "references": [
         "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+        "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
         "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
       ],
       "incident_date": "2026-12-16",
@@ -108,6 +122,13 @@
           "title": "安全机构监测到 CVE-2026-142383 遭在野积极利用创建后门账号",
           "detail": "攻击者绕过认证后创建后门管理员、窃取 TLS 密钥与配置并向内网应用渗透。",
           "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "IOC_PUBLISHED",
+          "title": "CISA 将 CVE-2026-142383 列入 KEV，安全研究公开 10 个在野攻击源 IP 与后门账号特征",
+          "detail": "确认植入的后门管理员在固件升级后仍会留存，CISA 要求 12 月 19 日前修复并排查账号与轮换凭据。",
+          "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
         }
       ]
     },
@@ -118,7 +139,9 @@
       "industry": "奢侈品与跨境电商",
       "industry_category": "RETAIL_COMMERCE",
       "region": "欧洲（瑞士）",
-      "country_codes": ["CH"],
+      "country_codes": [
+        "CH"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -173,7 +196,9 @@
       "industry": "在线旅游与酒店预订",
       "industry_category": "RETAIL_COMMERCE",
       "region": "欧洲（爱尔兰）",
-      "country_codes": ["IE"],
+      "country_codes": [
+        "IE"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -228,7 +253,10 @@
       "industry": "消费电子与移动终端供应链",
       "industry_category": "MANUFACTURING",
       "region": "欧洲（德国）/ 全球",
-      "country_codes": ["DE", "GLOBAL"],
+      "country_codes": [
+        "DE",
+        "GLOBAL"
+      ],
       "region_group": "EUROPE",
       "incident_type": "SUPPLY_CHAIN",
       "threat_actor": "待归因（出厂固件供应链植入团伙）",
@@ -276,7 +304,10 @@
       "industry": "开源软件与开发工具链",
       "industry_category": "TECH_CLOUD",
       "region": "北美（美国）/ 全球",
-      "country_codes": ["US", "GLOBAL"],
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "SUPPLY_CHAIN",
       "threat_actor": "待归因",
@@ -324,7 +355,10 @@
       "industry": "云数据库与基础软件",
       "industry_category": "TECH_CLOUD",
       "region": "北美（美国）/ 全球",
-      "country_codes": ["US", "GLOBAL"],
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "SUPPLY_CHAIN",
       "threat_actor": "待归因",
@@ -386,7 +420,9 @@
       "industry": "国家邮政与物流服务",
       "industry_category": "TRANSPORT_AVIATION",
       "region": "亚太（澳大利亚）",
-      "country_codes": ["AU"],
+      "country_codes": [
+        "AU"
+      ],
       "region_group": "APAC",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -434,7 +470,9 @@
       "industry": "政府机构、金融银行与关键基础设施",
       "industry_category": "CROSS_INDUSTRY",
       "region": "亚太（澳大利亚）",
-      "country_codes": ["AU"],
+      "country_codes": [
+        "AU"
+      ],
       "region_group": "APAC",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "多个犯罪团伙及疑似自动化 AI 攻击活动",
@@ -490,7 +528,9 @@
       "industry": "地方政府与公共服务",
       "industry_category": "GOVERNMENT",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "待归因",
@@ -511,7 +551,7 @@
       "impact_scope": "1. DOTComm 服务的约 70 个政府实体电话、互联网及办公电脑中断，卫生局、退伍军人服务及综合援助办公室被迫关闭；\n2. 法院取消陪审员报到与卫生委员会会议，警局后端失灵迫使警员恢复纸笔手工登记嫌疑人。",
       "iocs": "1. 暂未公开技术 IOC，联邦及州级执法部门正在联合取证。",
       "detection_and_hunting": "1. 同区域市政共享 IT 托管平台核查跨域信任关系、域控权限变更与异常远程管理隧道；\n2. 审计周末非工作时段核心网络与电话系统（VoIP）异常登录与配置改动。",
-      "summary": "美国内布拉斯加州最大城市奥马哈市与道格拉斯县自 12 月 13 日起遭受严重网络攻击，导致共享 IT 中心 DOTComm 托管的约 70 个政府机构通信与网络瘫痪，多个公共服务大厅被迫关闭，执法部门转入纸笔手工作业，FBI 已介入刑事调查。",
+      "summary": "美国内布拉斯加州奥马哈市与道格拉斯县共享 IT 中心 DOTComm（托管约 70 个政府实体）自 12 月 13 日起遭严重网络攻击，FBI 与内布拉斯加州巡警已介入刑事调查；当地官员最新预警，全面系统恢复可能需要“数天甚至数周”。",
       "response_actions": "1. 确认事态为持续性安全事件并关停受影响部门系统开展遏制；\n2. 通报州级与 FBI 等联邦执法机构联合介入取证与系统恢复。",
       "mitigation": "1. 紧急启用离线纸质应急流程维持基本应急救援与治安运转；\n2. 隔离未受波及的独立政务子网并审查备份介质完整性。",
       "official_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
@@ -535,6 +575,13 @@
           "title": "官方通报多家市政机构停业并由 FBI 介入刑事调查",
           "detail": "卫生与退伍军人部门关闭、法院暂停陪审、警方转入手工笔录，事件仍处于持续处置中。",
           "source_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "UPDATE",
+          "title": "内布拉斯加州巡警与 FBI 联合调查，官方预警全面恢复或耗时数天至数周",
+          "detail": "911 应急通信仍维持运转，但警务、卫生与法院多项业务持续依赖手工与离线模式。",
+          "source_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
         }
       ]
     },
@@ -545,7 +592,9 @@
       "industry": "建筑制造与国防安全生态",
       "industry_category": "MANUFACTURING",
       "region": "中东（以色列）",
-      "country_codes": ["IL"],
+      "country_codes": [
+        "IL"
+      ],
       "region_group": "MEA",
       "incident_type": "APT_ESPIONAGE",
       "threat_actor": "Rusty Boots（伊朗关联组织）",
@@ -595,7 +644,10 @@
       "industry": "企业服务与跨行业",
       "industry_category": "CROSS_INDUSTRY",
       "region": "欧洲（英国、意大利）",
-      "country_codes": ["GB", "IT"],
+      "country_codes": [
+        "GB",
+        "IT"
+      ],
       "region_group": "EUROPE",
       "incident_type": "APT_ESPIONAGE",
       "threat_actor": "待归因（关联 OpsAgent / Orion / AuditTeam 基础设施）",
@@ -644,7 +696,9 @@
       "industry": "基础教育与学区",
       "industry_category": "EDUCATION",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "CLOUD_IDENTITY",
       "threat_actor": "待归因（黑客论坛新注册账号认领）",
@@ -687,12 +741,14 @@
     },
     {
       "incident_id": "INC-20261216-A07421",
-      "title": "美国多州失业保险与政务系统遭疑似 AI 驱动连环攻击，密苏里宣布紧急状态、弗吉尼亚出动国民警卫队",
-      "victim": "美国密苏里州、弗吉尼亚州、马里兰州等多州失业保险及政府系统",
+      "title": "美国至少 17 州失业保险与政务系统遭 AI 赋能连环攻击，劳工部与 OIG 介入刑事调查",
+      "victim": "美国至少 17 个州的失业保险与政务系统（含密苏里、弗吉尼亚、马里兰、德克萨斯、新泽西、堪萨斯等）",
       "industry": "州政府与社会保障",
       "industry_category": "GOVERNMENT",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "CLOUD_IDENTITY",
       "threat_actor": "待归因",
@@ -710,10 +766,10 @@
       "attack_vector": "威胁行为体并发探测并攻击美国多州政府及外包供应商系统，其中弗吉尼亚州除失业门户外另有 4 个州级机构共 8 套系统及 1 家外部供应商遭入侵。",
       "related_cves": [],
       "mitre_ttps": "T1595, T1199, T1078",
-      "impact_scope": "1. 密苏里州州长宣布进入紧急状态应对针对州计算机系统的攻击；\n2. 弗吉尼亚州虽守住失业保险门户，但另有 4 个部门 8 套系统与 1 家供应商遭突破并出动国民警卫队；\n3. 美国社会保障局（SSA）担忧横向蔓延而临时断开多州数据连接。",
+      "impact_scope": "1. 至少 17 个州失业保险系统成为目标，其中至少 7 州（含马里兰、德州、新泽西、堪萨斯等）一度被迫下线门户遏制威胁；\n2. 密苏里与马里兰州长宣布进入紧急状态，弗吉尼亚与马里兰出动国民警卫队，弗州另有 4 部门 8 套系统与 1 家供应商遭入侵；\n3. 攻击者利用 AI 自动化撞库劫持申领人账号并篡改收款银行与邮箱实施欺诈，SSA 临时切断跨州连接，美国劳工部与 OIG 已启动刑事调查。",
       "iocs": "1. 暂未公开跨州攻击源 IP IOC，建议重点监控政务社保接口及外部供应商 VPN/API 异常访问。",
       "detection_and_hunting": "1. 政务及社保系统审计与联邦/跨州数据库互联接口的认证凭证与非正常时段调用；\n2. 对所有外包政务软件供应商开展横向隔离与后门排查。",
-      "summary": "美国多州失业保险与政府门户在 12 月中旬遭遇连续网络攻击波及：密苏里州于 12 月 15 日宣布进入紧急状态，弗吉尼亚州确认 8 套州政府系统与一家外部供应商被突破并出动国民警卫队网安力量；美国社会保障局（SSA）亦因防扩散风险临时切断多州数据直连。",
+      "summary": "美国多州失业保险与政务系统连环遭袭范围进一步明确：至少 17 个州受靶向、7 个州门户一度下线。攻击者利用 AI 工具自动化撞库劫持申领账户并篡改银行收款信息；密苏里与马里兰宣布紧急状态并出动国民警卫队，美国劳工部及监察长办公室（OIG）已全面介入刑事调查。",
       "response_actions": "1. 密苏里州与马里兰州宣布州级紧急状态，弗吉尼亚与马里兰调动国民警卫队网安专家协助隔离处置；\n2. 弗吉尼亚州迅速隔离涉事 8 套系统（未发现个人数据外泄），SSA 临时切断跨州接口保护联邦核心库。",
       "mitigation": "1. 政务外网与联邦互联接口实行零信任微隔离与动态熔断机制；\n2. 加速替换遗留社保系统认证组件并部署自动化异常探测拦截。",
       "official_url": "https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/",
@@ -730,6 +786,13 @@
           "title": "密苏里与弗吉尼亚州长公布多州政务及失业系统遭网络攻击应对举措",
           "detail": "密苏里宣布紧急状态、弗吉尼亚确认 8 套系统被破并出动国民警卫队，SSA 切断多州直连。",
           "source_url": "https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/"
+        },
+        {
+          "event_date": "2026-12-17",
+          "event_type": "UPDATE",
+          "title": "波及范围扩大至至少 17 州、7 州门户一度离线，美国劳工部与 OIG 启动刑事调查",
+          "detail": "确认攻击者借助 AI 自动化撞库与账号接管手段篡改银行路由实施失业金欺诈。",
+          "source_url": "https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/"
         }
       ]
     },
@@ -740,7 +803,10 @@
       "industry": "办公协同软件与跨行业",
       "industry_category": "CROSS_INDUSTRY",
       "region": "北美（美国）/ 全球",
-      "country_codes": ["US", "GLOBAL"],
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
       "region_group": "GLOBAL",
       "incident_type": "ZERO_DAY_CAMPAIGN",
       "threat_actor": "待归因",
@@ -756,7 +822,9 @@
       "loss_estimate": "暂未披露整体财务损失，最早于 10 月应急响应中即被发现遭 0-Day 入侵利用",
       "attack_method": "VULN_EXPLOIT",
       "attack_vector": "攻击者针对运行在 Mono 上的 Linux 版 OnlyOffice Workspace / Community Server 登录页 ViewState 数据校验缺失漏洞 CVE-2026-142119（CVSS 9.8），发送恶意构造请求以服务账号权限执行任意系统命令。",
-      "related_cves": ["CVE-2026-142119"],
+      "related_cves": [
+        "CVE-2026-142119"
+      ],
       "mitre_ttps": "T1190, T1059",
       "impact_scope": "1. 影响 OnlyOffice Workspace / Community Server 1.0 至 12.8.0（Linux Mono 部署）；\n2. Barricade Cyber Solutions 早于 10 月应急响应即捕获在野 0-Day 利用，CISA 于 12 月 15 日列入 KEV。",
       "iocs": "1. 暂未公布通用恶意 IP 清单，重点审计 OnlyOffice 登录认证接口异常 ViewState POST 请求及服务进程派生的可疑 Shell。",
@@ -795,7 +863,10 @@
       "industry": "云计算与虚拟化基础设施",
       "industry_category": "TECH_CLOUD",
       "region": "北美（美国）/ 全球",
-      "country_codes": ["US", "GLOBAL"],
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
       "region_group": "GLOBAL",
       "incident_type": "RANSOMWARE",
       "threat_actor": "多个勒索软件团伙（曾被 UNC3886 用于 0-Day 攻击）",
@@ -811,7 +882,9 @@
       "loss_estimate": "暂未披露具体受害名单与赎金损失，但已演变为勒索团伙控管 ESXi 后横向入侵客户机载体",
       "attack_method": "VULN_EXPLOIT",
       "attack_vector": "攻击者在获取 ESXi 宿主机 root 权限后，利用 VMware Tools vgauth 模块认证绕过漏洞 CVE-2023-20867 绕过宿主机到客户机（host-to-guest）身份验证，直接窃取文件或投放勒索载荷。",
-      "related_cves": ["CVE-2023-20867"],
+      "related_cves": [
+        "CVE-2023-20867"
+      ],
       "mitre_ttps": "T1078, T1486, T1021",
       "impact_scope": "1. 已攻陷 ESXi 宿主机的勒索软件团伙可借此无认证渗透全部关联虚拟机客户机；\n2. CISA 于 12 月 15 日正式在 KEV 目录中将该漏洞标记为“已知用于勒索软件攻击”。",
       "iocs": "1. 暂未公布特定勒索团伙 IOC，重点监测 ESXi vmx/vmtoolsd 异常 host-to-guest 跨界命令执行与 vgauth 认证绕过日志。",
@@ -843,7 +916,9 @@
       "industry": "科技、航空、酒店与金融跨行业",
       "industry_category": "CROSS_INDUSTRY",
       "region": "全球",
-      "country_codes": ["GLOBAL"],
+      "country_codes": [
+        "GLOBAL"
+      ],
       "region_group": "GLOBAL",
       "incident_type": "CLOUD_IDENTITY",
       "threat_actor": "待归因（SoftSeal 活动运营者）",
@@ -898,7 +973,9 @@
       "industry": "企业与公共目标",
       "industry_category": "OTHER",
       "region": "中东（以色列）",
-      "country_codes": ["IL"],
+      "country_codes": [
+        "IL"
+      ],
       "region_group": "MEA",
       "incident_type": "APT_ESPIONAGE",
       "threat_actor": "Operation Fake Badge 运营者",
@@ -946,7 +1023,14 @@
       "industry": "动力电池制造与工业 IT",
       "industry_category": "MANUFACTURING",
       "region": "亚太（韩国及全球 15 座工厂）",
-      "country_codes": ["KR", "US", "CN", "PL", "ID", "CA"],
+      "country_codes": [
+        "KR",
+        "US",
+        "CN",
+        "PL",
+        "ID",
+        "CA"
+      ],
       "region_group": "APAC",
       "incident_type": "OTHER",
       "threat_actor": "待归因",
@@ -1002,7 +1086,10 @@
       "industry": "非政府组织与公共部门",
       "industry_category": "GOVERNMENT",
       "region": "亚太（尼泊尔及周边地区）",
-      "country_codes": ["NP", "IN"],
+      "country_codes": [
+        "NP",
+        "IN"
+      ],
       "region_group": "APAC",
       "incident_type": "APT_ESPIONAGE",
       "threat_actor": "StormBamboo（又名 Evasive Panda / Daggerfly）",
@@ -1051,7 +1138,9 @@
       "industry": "公立医疗卫生系统",
       "industry_category": "HEALTHCARE",
       "region": "欧洲（英国苏格兰）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "RANSOMWARE",
       "threat_actor": "INC Ransom",
@@ -1099,7 +1188,9 @@
       "industry": "电信运营商",
       "industry_category": "TELECOM_ISP",
       "region": "欧洲（荷兰）",
-      "country_codes": ["NL"],
+      "country_codes": [
+        "NL"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -1147,7 +1238,9 @@
       "industry": "共享出行与交通服务",
       "industry_category": "TRANSPORT_AVIATION",
       "region": "亚太（日本）",
-      "country_codes": ["JP"],
+      "country_codes": [
+        "JP"
+      ],
       "region_group": "APAC",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -1195,7 +1288,9 @@
       "industry": "连锁零售与家居电商",
       "industry_category": "RETAIL_COMMERCE",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -1243,7 +1338,9 @@
       "industry": "医疗信息化与电子病历",
       "industry_category": "HEALTHCARE",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "Insomnia / Qilin / PEAR",
@@ -1291,7 +1388,9 @@
       "industry": "能源与关键基础设施",
       "industry_category": "ENERGY_UTILITIES",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "APT_ESPIONAGE",
       "threat_actor": "FSB Centre 16（俄罗斯联邦安全局第 16 中心）",
@@ -1340,7 +1439,9 @@
       "industry": "航空枢纽与机场运营",
       "industry_category": "TRANSPORT_AVIATION",
       "region": "亚太（新加坡）",
-      "country_codes": ["SG"],
+      "country_codes": [
+        "SG"
+      ],
       "region_group": "APAC",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -1395,7 +1496,9 @@
       "industry": "养老金管理与金融服务",
       "industry_category": "FINANCE_CRYPTO",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "待归因",
@@ -1450,7 +1553,9 @@
       "industry": "保险与年金金融服务",
       "industry_category": "FINANCE_CRYPTO",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -1506,7 +1611,9 @@
       "industry": "法律服务与律师事务所",
       "industry_category": "OTHER",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1554,7 +1661,9 @@
       "industry": "养老护理与医疗健康",
       "industry_category": "HEALTHCARE",
       "region": "亚太（澳大利亚）",
-      "country_codes": ["AU"],
+      "country_codes": [
+        "AU"
+      ],
       "region_group": "APAC",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1602,7 +1711,9 @@
       "industry": "法律服务与律师事务所",
       "industry_category": "OTHER",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1650,7 +1761,9 @@
       "industry": "公共就业与人力资源服务",
       "industry_category": "GOVERNMENT",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1698,7 +1811,9 @@
       "industry": "法律服务与律师事务所",
       "industry_category": "OTHER",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1746,7 +1861,9 @@
       "industry": "法律服务与律师事务所",
       "industry_category": "OTHER",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1794,7 +1911,9 @@
       "industry": "听力健康与公立医疗服务",
       "industry_category": "HEALTHCARE",
       "region": "亚太（澳大利亚）",
-      "country_codes": ["AU"],
+      "country_codes": [
+        "AU"
+      ],
       "region_group": "APAC",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1842,7 +1961,9 @@
       "industry": "知识产权法律服务",
       "industry_category": "OTHER",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1890,7 +2011,9 @@
       "industry": "法律服务与诉讼代理",
       "industry_category": "OTHER",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1938,7 +2061,9 @@
       "industry": "法律服务与金融法务",
       "industry_category": "OTHER",
       "region": "欧洲（英国）",
-      "country_codes": ["GB"],
+      "country_codes": [
+        "GB"
+      ],
       "region_group": "EUROPE",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -1986,7 +2111,9 @@
       "industry": "康复医疗服务",
       "industry_category": "HEALTHCARE",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -2034,7 +2161,9 @@
       "industry": "人力资源与劳务派遣",
       "industry_category": "OTHER",
       "region": "北美（美国）",
-      "country_codes": ["US"],
+      "country_codes": [
+        "US"
+      ],
       "region_group": "NORTH_AMERICA",
       "incident_type": "RANSOMWARE",
       "threat_actor": "2027 Dataleaks",
@@ -2078,13 +2207,16 @@
     {
       "incident_id": "INC-20261214-NEMESIIS-USGOV",
       "title": "Microsoft .NET NemesIIS 漏洞遭 AI 驱动、自传播蠕虫及极速勒索团伙规模化利用，57 秒即可完成加密",
-      "victim": "美国多家联邦与州级政府机构服务器及暴露企业 IIS 主机（含 Trend Micro、Etherscan 等）",
+      "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
       "industry": "政府与公共部门及跨行业 IIS 基础设施",
       "industry_category": "GOVERNMENT",
       "region": "北美（美国）及全球暴露主机",
-      "country_codes": ["US", "GLOBAL"],
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
       "region_group": "NORTH_AMERICA",
-      "incident_type": "ZERO_DAY_CAMPAIGN",
+      "incident_type": "RANSOMWARE",
       "threat_actor": "Weaxor / Mallox / Sorry / 疑似使用 Artex 的攻击者",
       "severity": "CRITICAL",
       "status": "ONGOING",
@@ -2098,7 +2230,10 @@
       "loss_estimate": "波及 81 台美国政府 IIS/ASP.NET 服务器及 Trend Micro、Etherscan 等全球多家企业主机，部分软件公司 24 小时内即遭全网勒索加密",
       "attack_method": "VULN_EXPLOIT",
       "attack_vector": "利用 Microsoft .NET Framework / ASP.NET 严重漏洞 NemesIIS（CVE-2026-142748）与 IIS2Bleed（CVE-2026-145705）远程代码注入植入 Webshell、窃取 MachineKey、启动 sihosts.exe 自传播蠕虫并极速投递 Weaxor/Mallox 勒索载荷。",
-      "related_cves": ["CVE-2026-145705", "CVE-2026-142748"],
+      "related_cves": [
+        "CVE-2026-145705",
+        "CVE-2026-142748"
+      ],
       "mitre_ttps": "T1190, T1505.003, T1486",
       "impact_scope": "1. 81 台美国政府服务器被植入 Webshell，其中 31 台遭系统级接管，Trend Micro 与 Etherscan 等企业确认受波及；\n2. 12 月 16–17 日 CISA、ThreatDown 与 Sophos 联合预警多个勒索组织利用 NemesIIS 实现最快 57 秒完成加密与日志清除。",
       "iocs": "1. Bitdefender 披露载荷与 C2 IP：38[.]33[.]137[.]165（30858/21053 端口）、hxxp://38[.]33[.]137[.]165:30858/Wmdrb、hxxp://38[.]33[.]137[.]165:21053/Swagger/Display/ver2/v9.26/cloud/2A8GE；\n2. Sophos 与 ThreatDown 披露勒索 C2 与载荷 URL：193[.]143[.]1[.]163（Weaxor C2）、180[.]71[.]194[.]241、198[.]211[.]104[.]54、132[.]243[.]175[.]158、84[.]32[.]70[.]155、hxxp://45[.]86[.]68[.]64/1.ps1、hxxp://84[.]32[.]70[.]155:23457/rs_pool_000.exe；\n3. 恶意样本哈希：0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7（Mallox SHA256）、c130b2232e6b2370bb7cc4ebbb370421（Mallox MD5）、b97191ad4bdd5a681304d037e1d09870dca0a82a7c35f98cdc69b3b53c770410（winhost.exe SHA256）；重点监测 w3wp.exe 派生 vbc.exe、sihosts.exe 及 iis.exe。",
@@ -2133,7 +2268,10 @@
       "industry": "大型商超与全渠道零售",
       "industry_category": "RETAIL_COMMERCE",
       "region": "亚太（澳大利亚 / 新西兰）",
-      "country_codes": ["AU", "NZ"],
+      "country_codes": [
+        "AU",
+        "NZ"
+      ],
       "region_group": "APAC",
       "incident_type": "DDOS_OUTAGE",
       "threat_actor": "待归因",
@@ -2181,7 +2319,9 @@
       "industry": "电子支付与银行卡清算",
       "industry_category": "FINANCE_CRYPTO",
       "region": "欧洲（西班牙）",
-      "country_codes": ["ES"],
+      "country_codes": [
+        "ES"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -2229,7 +2369,9 @@
       "industry": "航空与支付服务",
       "industry_category": "FINANCE_CRYPTO",
       "region": "欧洲（爱尔兰）",
-      "country_codes": ["IE"],
+      "country_codes": [
+        "IE"
+      ],
       "region_group": "EUROPE",
       "incident_type": "DATA_BREACH",
       "threat_actor": "待归因",
@@ -2267,6 +2409,1072 @@
           "title": "Ryanair 暂停使用 APEXX 支付通道并锁定线上自助预订修改功能",
           "detail": "确认银行卡数据未受影响，同期波及欧洲其他航司（Jet2、Wizz Air），防 PNR 被恶意滥用。",
           "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-FCEF5C",
+      "title": "美国司法部（DOJ）证实应急通信系统遭 AI 驱动网络攻击入侵，联邦执法人员通信记录恐外泄",
+      "victim": "U.S. Department of Justice (DOJ)",
+      "industry": "联邦司法与政府部门",
+      "industry_category": "GOVERNMENT",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因（使用 ARTEX AI 渗透测试框架）",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "网络安全公司 Gambit Security 因攻击者意外暴露操作日志而发现该事件，证实攻击者使用了自动化 AI 渗透测试框架 ARTEX 实施漏洞利用与入侵。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "疑似访问含联邦执法人员手机号与短信通信内容的数据库，具体受影响人数与财务损失仍在调查中",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者借助 AI 驱动渗透框架 ARTEX 利用微软 IIS / ASP.NET 严重远程代码执行漏洞 NemesIIS（CVE-2026-142748），在未认证条件下入侵司法部遗留应急通信系统。",
+      "related_cves": [
+        "CVE-2026-142748"
+      ],
+      "mitre_ttps": "T1190, T1530, T1005",
+      "impact_scope": "1. 用于向司法部人员发送紧急通知的应急通信系统遭攻陷；\n2. 暴露的攻击者日志显示其访问了包含联邦执法人员手机号码与短信通信记录的数据库。",
+      "iocs": "1. 暂未公开本次涉案 ARTEX 控制端 IP，重点按照 NemesIIS（CVE-2026-142748）检测规则排查暴露 IIS 服务器与异常 w3wp.exe 子进程行为。",
+      "detection_and_hunting": "1. 全面排查所有尚未退役或处于过渡期的政府/企业遗留 IIS + ASP.NET 系统的 CVE-2026-142748 补丁状态；\n2. 审计历史访问日志并核查是否被植入 Webshell 或导出敏感通讯录库。",
+      "summary": "美国司法部（DOJ）于 12 月 16–17 日证实正调查一起数据泄露事件：攻击者借助 AI 渗透测试框架 ARTEX 利用 NemesIIS 漏洞（CVE-2026-142748）入侵了其用于向人员发送紧急警报的遗留通信系统，并疑似窃取联邦执法人员手机号码与短信记录；DOJ 接获 Gambit Security 通报后已将该系统下线。",
+      "response_actions": "1. 接获 Gambit Security 预警后迅速将受影响的遗留应急通信系统下线隔离；\n2. 确认未造成核心司法业务中断，并启动内部取证调查与人员影响评估。",
+      "mitigation": "1. 加速下线并清理已列入退役计划但仍公网可达的遗留业务系统；\n2. 对涉密人员通信预警系统实施零信任网络隔离与补丁强校验。",
+      "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "agent_prompt": "",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+      ],
+      "incident_date": "2026-12-12",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "AI_CONFIRMED",
+          "title": "美国司法部证实应急通信系统遭 ARTEX AI 攻击利用 NemesIIS 攻陷",
+          "detail": "Gambit Security 因攻击者暴露 ARTEX 日志发现入侵并通报，受影响遗留系统已紧急下线。",
+          "source_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-CISAFW-ASA",
+      "title": "Cisco Secure Firewall ASA/FTD 满分严重漏洞 CVE-2026-131524 遭在野利用，CISA 列入 KEV 限期修复",
+      "victim": "暴露公网 VPN Web 服务的 Cisco Secure Firewall ASA 与 FTD 企业及政府用户",
+      "industry": "网络边界防火墙与跨行业基础设施",
+      "industry_category": "CROSS_INDUSTRY",
+      "region": "全球",
+      "country_codes": [
+        "US",
+        "GLOBAL"
+      ],
+      "region_group": "GLOBAL",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "可致边界防火墙被以 root 权限完全接管或拒绝服务，具体受害清单暂未披露",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者向运行 Cisco Secure Firewall ASA 或 FTD 软件设备的 VPN Web 服务器发送特制 HTTP 请求，利用堆缓冲区溢出漏洞 CVE-2026-131524（CVSS 10.0）在未认证下以 root 权限执行任意代码。",
+      "related_cves": [
+        "CVE-2026-131524"
+      ],
+      "mitre_ttps": "T1190, T1068",
+      "impact_scope": "1. Cisco 确认最早于 2026 年 11 月即已察觉该漏洞遭在野积极利用；\n2. 成功利用可导致设备崩溃或直接以 root 权限完全控制企业核心边界防火墙，CISA 于 12 月 16 日列入 KEV 并限期 12 月 19 日修复。",
+      "iocs": "1. 暂未公布特定攻击源 IP，重点审计 Cisco ASA/FTD VPN Web 接口异常 HTTP 请求、设备非预期重启崩溃及未授权配置更改。",
+      "detection_and_hunting": "1. 立即核查全网 Cisco Secure Firewall ASA 与 FTD 设备固件版本并检查是否已应用官方补丁；\n2. 审计防火墙本地用户列表、VPN 证书、路由规则与内存异常崩溃转储日志。",
+      "summary": "Cisco 披露其 Secure Firewall ASA 与 FTD 软件 VPN Web 服务存在满分严重堆缓冲区溢出漏洞 CVE-2026-131524（CVSS 10.0），且早于 2026 年 11 月即已遭在野积极利用；未认证远程攻击者可通过特制 HTTP 请求直接获取设备 root 控制权。CISA 于 12 月 16 日将其列入 KEV 目录，要求联邦机构于 12 月 19 日前完成修复。",
+      "response_actions": "1. Cisco 发布官方安全补丁并披露 11 月以来的在野利用态势；\n2. CISA 将其列入 KEV 目录并签发 12 月 19 日强制修复期限。",
+      "mitigation": "1. 在未完成固件升级前严格限制边界 VPN Web 管理端口暴露并开启异常 HTTP 报文过滤；\n2. 升级完成后核查设备配置完整性并轮换关联 VPN 预共享密钥及管理员凭据。",
+      "official_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "agent_prompt": "",
+      "references": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+      ],
+      "incident_date": "2026-11-15",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "Cisco 确认 CVE-2026-131524 自 11 月起遭在野利用，CISA 紧急列入 KEV",
+          "detail": "CVSS 10.0 满分漏洞允许远程未认证获取 root 权限，CISA 要求 12 月 19 日前修补。",
+          "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-VMWARE-VCENTER",
+      "title": "VMware vCenter 漏洞 CVE-2026-123903 遭疑似 AI 辅助 69 秒夺权并导出 Golden SAML 签名私钥",
+      "victim": "暴露公网的 VMware vCenter Server 8.0.0（含日本机构实例）及未修补企业虚拟化环境",
+      "industry": "企业虚拟化与云基础设施",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）/ 全球",
+      "country_codes": [
+        "JP",
+        "US",
+        "GLOBAL"
+      ],
+      "region_group": "GLOBAL",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因（疑似 AI 辅助攻击者）",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "SUSPECTED",
+      "ai_usage_detail": "Hive Pro 捕获到疑似 AI 辅助威胁行为体在漏洞公开仅 5 天后即自动化利用 PoC，在 1 秒内夺取 SSO 管理权限并于 69 秒内完成持久化账号植入与私钥窃取。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "攻击者窃取整个 SSO 目录及身份提供商 SAML 签名私钥，可实施跨补丁 Golden SAML 伪造",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者利用 VMware vCenter Server 目录服务（vmdir）严重认证绕过漏洞 CVE-2026-123903（CVSS 9.8），在未认证下直接夺取 SSO 管理员权限、创建名为 Service Monitor（svcmon）的后门账号并导出 SAML 签名私钥。",
+      "related_cves": [
+        "CVE-2026-123903"
+      ],
+      "mitre_ttps": "T1190, T1136, T1606.002",
+      "impact_scope": "1. Hive Pro 在日本一台暴露公网的 vCenter Server 8.0.0 实例捕获 69 秒全自动夺权链；\n2. 攻击者即使在目标打补丁和修改密码后仍可凭借被盗 SAML 签名私钥伪造 Golden SAML 令牌；CISA 已于 12 月 15–16 日列入 KEV。",
+      "iocs": "1. 重点排查 vCenter SSO 目录中异常新增的内置管理员组用户：Service Monitor（svcmon）；\n2. 审计针对 vSphere Client、REST API 及 VAMI（5480 端口）的异常登录与 SSH 爆破尝试。",
+      "detection_and_hunting": "1. 立即核查全网 vCenter Server 是否曾暴露于公网并审计 vmdir SSO 目录新增用户（特别是 svcmon / Service Monitor）；\n2. 凡确认暴露或可疑受侵的 vCenter 实例，须在打补丁后彻底轮换身份提供商 SAML 签名证书及私钥以阻断 Golden SAML。",
+      "summary": "CISA 于 12 月中旬将 VMware vCenter Server 严重认证绕过漏洞 CVE-2026-123903（CVSS 9.8）紧急列入 KEV。威胁情报机构 Hive Pro 披露已捕获疑似 AI 辅助攻击者在漏洞公开 5 天后即自动化武器化该漏洞，对日本一台公网 vCenter 8.0.0 在 1 秒内夺取 SSO 控制权、69 秒植入持久化账号 svcmon 并窃取 SAML 签名私钥实施 Golden SAML 伪造。",
+      "response_actions": "1. Broadcom/VMware 发布 vCenter 安全修复补丁；\n2. CISA 将 CVE-2026-123903 列入 KEV 强制修复目录并要求展开取证排查。",
+      "mitigation": "1. 严禁将 VMware vCenter 与 VAMI 管理面直接暴露于互联网；\n2. 如怀疑设备曾被利用，单靠升级无法清除隐患，必须轮换 SSO SAML 令牌签名私钥与全部特权凭据。",
+      "official_url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "agent_prompt": "",
+      "references": [
+        "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+        "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      ],
+      "incident_date": "2026-12-10",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-15",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "CISA 将 CVE-2026-123903 列入 KEV，Hive Pro 披露 69 秒夺权与 Golden SAML 窃密案例",
+          "detail": "疑似 AI 辅助攻击者在日本公网 vCenter 实例创建 svcmon 后门并盗取 SAML 签名私钥。",
+          "source_url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-ALBERTA-GOV",
+      "title": "加拿大阿尔伯塔省政府证实 IT 系统遭网络攻击，部分省民个人资料遭未授权访问",
+      "victim": "Government of Alberta（加拿大阿尔伯塔省政府）",
+      "industry": "省级政府与公共行政",
+      "industry_category": "GOVERNMENT",
+      "region": "北美（加拿大）",
+      "country_codes": [
+        "CA"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未公布受影响省民具体人数与直接财务损失",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "未知攻击者突破阿尔伯塔省政府 IT 系统漏洞并实现未授权访问省民个人信息；官方最初声称未见数据失窃，随后改口确认部分个人信息已被访问。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 加拿大阿尔伯塔省政府信息系统遭入侵，确认部分省民个人隐私信息被未授权访问；\n2. 省长此前强调需强化 AI 时代防御应对外部 AI 攻击威胁。",
+      "iocs": "1. 暂未公开技术 IOC，建议加拿大政务与公共机构留意省府后续技术披露。",
+      "detection_and_hunting": "1. 省级及市政公共部门全面排查面向公众服务的 Web 门户、身份库漏洞与异常数据访问；\n2. 审计近期对外提供服务的系统漏洞修补闭环情况。",
+      "summary": "加拿大阿尔伯塔省科技与创新部长 Nate Glubish 于 12 月 16 日证实省政府 IT 系统遭遇网络攻击，且确认部分省民个人信息已遭未授权访问（推翻此前暂无失窃迹象的初步评估）；政府目前正加紧修补系统漏洞并准备向受影响居民发送通知。",
+      "response_actions": "1. 省政府网安团队启动系统漏洞修补与渗透范围评估；\n2. 公开通报数据暴露事实并筹备对受影响省民逐一发送通知与处置指引。",
+      "mitigation": "1. 提醒阿尔伯塔省民警惕冒充省政府补贴、税务或数据核验的钓鱼邮件与短信；\n2. 对政务信息库实施分级访问隔离与全量异常导出告警。",
+      "official_url": "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-readiness-9.7464254",
+      "agent_prompt": "",
+      "references": [
+        "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-readiness-9.7464254"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DATA_LEAK",
+          "title": "阿尔伯塔省部长改口证实省府系统遭入侵且省民个人信息被访问",
+          "detail": "政府此前初步评估未发现失窃，随后确认部分数据遭未授权读取并启动漏洞修复与通知筹备。",
+          "source_url": "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-readiness-9.7464254"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-MERCOR-AI",
+      "title": "AI 数据标注独角兽 Mercor 遭网络攻击波及前沿大模型供应链，Anthropic 与 Google 相继暂停合作",
+      "victim": "Mercor（波及 Anthropic、Google 等前沿 AI 实验室数据供应链）",
+      "industry": "人工智能数据标注与模型训练供应链",
+      "industry_category": "TECH_CLOUD",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "估值 200 亿美元的 AI 数据平台业务受阻，Google 与 Anthropic 相继暂停合作开展审计",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "未知攻击者于 2026 年 11 月底入侵负责为多家前沿 AI 实验室提供专家标注数据的初创平台 Mercor，引发下游 AI 巨头对其数据供应链安全与合规风险的隔离审查。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1530",
+      "impact_scope": "1. Google 已在事件发生后暂停与 Mercor 的数据标注业务并展开调查；\n2. Anthropic 于 12 月中旬跟进暂停合作，同时声明暂未发现其自有模型权重或客户数据在此次事件中被访问。",
+      "iocs": "1. 暂未公开技术 IOC，建议大模型研发企业审计第三方众包标注平台的 API 密钥、数据回传通道与专家账号隔离度。",
+      "detection_and_hunting": "1. AI 研发机构盘点外部数据标注与评估供应商的访问凭证、S3/云存储共享权限与历史数据导出日志；\n2. 审计外包标注环境内敏感提示词或未公开基准测试集是否存在泄漏风险。",
+      "summary": "据 Forbes 12 月 16 日披露，继 Google 之后，Anthropic 亦因估值 200 亿美元的 AI 专家数据标注平台 Mercor 在 11 月底遭遇网络攻击而宣布暂停双方合作。Anthropic 表示目前未发现自身模型或客户数据受损，但事件凸显了前沿 AI 模型训练外包供应链的潜在安全隐患。",
+      "response_actions": "1. Google 与 Anthropic 先后采取风险隔离措施暂停与 Mercor 的标注项目合作；\n2. 各方分别开展内部安全审查以确认敏感训练样本与模型资产未受波及。",
+      "mitigation": "1. 对 AI 数据标注供应商实施最小数据集脱敏分发与零信任沙箱作业环境；\n2. 建立第三方 AI 数据供应链安全事件应急熔断协议。",
+      "official_url": "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/",
+      "agent_prompt": "",
+      "references": [
+        "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/"
+      ],
+      "incident_date": "2026-11-28",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Forbes 披露 Anthropic 因 11 月底网攻事件正式暂停与 AI 数据平台 Mercor 合作",
+          "detail": "此前 Google 已暂停合作展开调查，Anthropic 称尚未发现自有模型或客户数据被访问。",
+          "source_url": "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-MUTUAL-OMAHA",
+      "title": "美国互助保险公司 Mutual of Omaha 披露内部服务器遭入侵，逾 12 万名客户姓名与 SSN 泄露",
+      "victim": "Mutual of Omaha Insurance Company",
+      "industry": "保险与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "仅德克萨斯州即报告逾 12 万人受影响（含 SSN 泄露），已引发集体诉讼调查并触发免费信用监测赔付成本",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "未知第三方未授权侵入 Mutual of Omaha 内部服务器（于 2026 年 10 月 30 日发现），导致存储的投保人高敏个人与社会安全号数据被访问或窃取。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1005, T1530",
+      "impact_scope": "1. 客户全名、家庭住址及社会安全号（SSN）遭泄露；\n2. 向德克萨斯州与佛蒙特州等提交的监管通报显示仅德州即波及逾 12 万居民。",
+      "iocs": "1. 暂未公开攻击源技术 IOC，建议保险业用户警惕利用 SSN 实施的精准身份盗用与税务/理赔欺诈。",
+      "detection_and_hunting": "1. 保险机构排查内部遗留文件服务器中明文或弱保护存放的客户 SSN 档案库；\n2. 审计 10 月下旬以来内部服务器非业务时段的异常访问与数据传出。",
+      "summary": "美国大型保险机构 Mutual of Omaha 于 12 月向多州总检察长提交监管披露，证实其内部服务器于 10 月 30 日遭未授权第三方入侵并导致逾 12 万名客户（仅德州统计）的姓名、住址与社会安全号（SSN）泄露，目前已引发多起集体诉讼调查。",
+      "response_actions": "1. 发现异常后完成涉事内部服务器隔离遏制并向德克萨斯、佛蒙特等州监管机构报备；\n2. 向受影响客户寄发通知函并提供免费信用监测服务。",
+      "mitigation": "1. 对内部服务器中的客户 SSN 等高敏 PII 实施字段级加密与严格脱敏；\n2. 建议受波及用户立即冻结信用报告并启用身份盗用预警。",
+      "official_url": "https://www.claimdepot.com/data-breach/mutual-of-omaha-2026-12",
+      "agent_prompt": "",
+      "references": [
+        "https://www.claimdepot.com/data-breach/mutual-of-omaha-2026-12"
+      ],
+      "incident_date": "2026-10-30",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Mutual of Omaha 向多州监管机构披露内部服务器入侵与逾 12 万人 SSN 泄露",
+          "detail": "事件最早于 10 月 30 日检出，已触发信用监测通知与集体诉讼调查。",
+          "source_url": "https://www.claimdepot.com/data-breach/mutual-of-omaha-2026-12"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-56E8BC",
+      "title": "澳大利亚新南威尔士州法律援助署 Legal Aid NSW 遭语音钓鱼入侵，2027 Dataleaks 挂出 6,763 份法律与医疗文件",
+      "victim": "Legal Aid NSW (legalaid.nsw.gov.au)",
+      "industry": "公共法律援助与政府机构",
+      "industry_category": "GOVERNMENT",
+      "region": "亚太（澳大利亚）",
+      "country_codes": [
+        "AU"
+      ],
+      "region_group": "APAC",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "官方确认内部系统遭入侵并泄露家事法、健康记录与信托支付档案，2027 Dataleaks 挂出 6,763 份文件",
+      "attack_method": "PHISHING_SOCIAL",
+      "attack_vector": "攻击者通过冒充 ICT 服务台的语音钓鱼（Vishing）电话诱骗 Legal Aid NSW 员工交出账号凭据，进而突破系统窃取大量案件与信托资金文档。",
+      "related_cves": [],
+      "mitre_ttps": "T1566.004, T1078, T1567",
+      "impact_scope": "1. Legal Aid NSW 官方发布 12 月网络安全事件通告证实员工遭电话社工诱骗导致敏感档案外泄；\n2. 2027 Dataleaks 暗网泄密站点已列出 6,763 份文件（含 264 封信托支付邮件、家事法及医疗和解文档）。",
+      "iocs": "1. 暂未公开攻击源 IP 与恶意载荷，高度防范 2027 Dataleaks 团伙冒充内部 ICT 帮助台的语音钓鱼来电与 MFA 疲劳轰炸。",
+      "detection_and_hunting": "1. 政府及法律机构立即审查 IT 服务台口令与 MFA 重置工单的线下回拨验证记录；\n2. 审计文件共享与邮件系统近期异常大规模导出家事法与信托账簿的行为。",
+      "summary": "澳大利亚新南威尔士州法律援助署（Legal Aid NSW）官方证实遭遇严重网络安全事件：一名员工受骗于冒充 ICT 服务台的语音钓鱼（Vishing）电话，导致攻击者进入系统并窃取了大量敏感家事法、医疗报告及信托支付文件；勒索组织 2027 Dataleaks 已在其暗网站点挂出 6,763 份涉案档案。",
+      "response_actions": "1. Legal Aid NSW 官网发布 2026 年 12 月安全事件公告证实入侵并协同新州政府网安团队阻断访问；\n2. 启动对受影响客户隐私数据与法律和解文档的排查和通知。",
+      "mitigation": "1. 严禁 IT 服务台仅凭来电口头核验重置密码或 MFA，全面切换至 FIDO2 硬件密钥认证；\n2. 对信托支付邮件与高度敏感案件卷宗实施 DLP 阻断策略。",
+      "official_url": "https://www.legalaid.nsw.gov.au/about-us/news/other-news/cyber-security-incident-december-2026",
+      "agent_prompt": "",
+      "references": [
+        "https://www.legalaid.nsw.gov.au/about-us/news/other-news/cyber-security-incident-december-2026",
+        "https://www.cyberdaily.au/security/14602-fears-of-worst-case-scenario-after-legal-aid-nsw-hack",
+        "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-14",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "Legal Aid NSW 官方证实遭冒充 ICT 服务台语音钓鱼入侵并确认档案外泄",
+          "detail": "2027 Dataleaks 同步在暗网发布 6,763 份含家事法与信托支付文件的档案。",
+          "source_url": "https://www.legalaid.nsw.gov.au/about-us/news/other-news/cyber-security-incident-december-2026"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-58E7E5",
+      "title": "Vortex 勒索组织暗网站点宣称入侵美国医疗设备服务商 Catalyst MedTech",
+      "victim": "Catalyst MedTech",
+      "industry": "医疗设备与放射科服务",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "Vortex 设定 2026-12-20 泄密倒计时，受害方尚未公开证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "Vortex 勒索组织暗网站点单方列出受害企业并设置倒计时，暂无官方确认入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1486, T1567",
+      "impact_scope": "1. Vortex 暗网站点将 Catalyst MedTech 列入受害名单并设定 12 月 20 日公开期限；\n2. 暂缺受害方官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 医疗服务企业核查边界 VPN、远程维护设备（如 FortiWeb/IIS）漏洞与异常外传；\n2. 监测暗网倒计时到期前后的数据动向。",
+      "summary": "Vortex 勒索软件组织于 12 月 17 日在其暗网泄密站点单方宣称入侵美国医疗设备与影像服务商 Catalyst MedTech，并设定 12 月 20 日为公开倒计时截止期；因尚未见公司官方确认，状态暂标为 DISPUTED。",
+      "response_actions": "1. 暂缺 Catalyst MedTech 官方确认通报。",
+      "mitigation": "1. 医疗设备服务商检查公网边界设备补丁与特权账号异常活动；\n2. 确保核心业务离线备份安全。",
+      "official_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg=",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg="
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "RANSOM_CLAIM",
+          "title": "Vortex 暗网挂出 Catalyst MedTech 并设定 12 月 20 日泄密期限",
+          "detail": "单方勒索宣称，尚未获受害方官方证实。",
+          "source_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-5C1488",
+      "title": "Vortex 勒索组织暗网站点宣称入侵跨国生物制药巨头 Grifols",
+      "victim": "Grifols",
+      "industry": "生物制药与血液制品",
+      "industry_category": "HEALTHCARE",
+      "region": "欧洲（西班牙）/ 全球",
+      "country_codes": [
+        "ES",
+        "US",
+        "GLOBAL"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "Vortex",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "Vortex 设定 2026-12-20 泄密倒计时，Grifols 尚未公开发布证实声明",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "Vortex 勒索组织暗网单方发布宣称，具体入侵向量暂未明。",
+      "related_cves": [],
+      "mitre_ttps": "T1486, T1567",
+      "impact_scope": "1. Vortex 近期密集靶向制药与生物技术企业，将跨国血液制品巨头 Grifols 列入倒计时清单；\n2. 尚待企业官方与监管回应证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 生物制药行业重点核查针对 Citrix/Fortinet/IIS 等边界设施的异常利用与横向移动；\n2. 持续监测 Vortex 暗网发布动态。",
+      "summary": "继 BioMarin 与 Vanda Pharmaceuticals 之后，Vortex 勒索组织于 12 月 17 日再度在其暗网站点单方宣称入侵跨国生物制药与血液制品巨头 Grifols，并设定 12 月 20 日公开倒计时；因暂缺 Grifols 官方确认，状态标为 DISPUTED。",
+      "response_actions": "1. 尚待 Grifols 官方披露核实或监管备案。",
+      "mitigation": "1. 制药与医疗供应链企业加强边界漏洞即时修补与大文件外发监控；\n2. 验证核心研发与生产系统备份隔离有效性。",
+      "official_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg=",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg="
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "RANSOM_CLAIM",
+          "title": "Vortex 暗网挂出 Grifols 并设定 12 月 20 日泄密期限",
+          "detail": "单方勒索宣称，尚未获 Grifols 官方证实。",
+          "source_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-C5DEDA",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国马里兰州总检察长办公室 5,598 份案件与索赔档案",
+      "victim": "Office of the Attorney General of Maryland (marylandattorneygeneral.gov)",
+      "industry": "州政府司法与检察机关",
+      "industry_category": "GOVERNMENT",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 5,598 份文件及 4,233 条案件索赔记录（含青少年服务相关诉讼），待官方证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方发布宣称，具体入侵路径暂未获官方公开确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 泄密站点声称暴露 4,233 条索赔记录（含 490 起青少年服务机构相关案件）、律师策略与和解评估档案；\n2. 暂缺马里兰州总检察长办公室专项证实，暂标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 司法与政府机关审计案件管理系统近期批量导出与服务台电话社工记录；\n2. 核查与马里兰州近期网络紧急状态事件是否存在关联。",
+      "summary": "2027 Dataleaks 组织在暗网站点单方宣称窃取美国马里兰州总检察长办公室 5,598 份涉未决/已决索赔及诉讼策略的内部档案；因目前尚属单方宣称且未见专门官方声明，暂标为 DISPUTED。",
+      "response_actions": "1. 待马里兰州总检察长办公室公开回应确认。",
+      "mitigation": "1. 司法部门强化案件机密档案库零信任访问控制与 FIDO2 MFA；\n2. 严防冒充 IT 支持人员的语音钓鱼攻击。",
+      "official_url": "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取马里兰州总检察长办公室 5,598 份案件档案",
+          "detail": "单方泄密宣称，待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bWFyeWxhbmRhdHRvcm5leWdlbmVyYWwuZ292QDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-771083",
+      "title": "2027 Dataleaks 勒索组织宣称窃取澳大利亚麦考瑞大学医院近 8,000 份财务、采购与科研档案",
+      "victim": "Macquarie University Hospital (muh.org.au)",
+      "industry": "大学附属医院与科研医疗",
+      "industry_category": "HEALTHCARE",
+      "region": "亚太（澳大利亚）",
+      "country_codes": [
+        "AU"
+      ],
+      "region_group": "APAC",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 7,969 份文件（含 14.6 万条报销与 6.6 万条采购发票及招聘简历），待官方证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称窃取医院与科研财务文件，尚无官方披露入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称包含 146,218 条报销交易、66,569 条采购发票、科研资助申请及 84 份含个人联系方式的招聘简历；\n2. 尚未见院方官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 医疗与高校系统审计 ERP 财务导出、招聘简历库及科研申报平台异常访问；\n2. 核查内部 IT 帮助台近期工单安全。",
+      "summary": "2027 Dataleaks 勒索团伙在暗网宣称窃取澳大利亚麦考瑞大学医院（Macquarie University Hospital）7,969 份包含报销、采购发票、科研治理及求职简历的内部档案；因属单方宣称，暂列为 DISPUTED。",
+      "response_actions": "1. 待麦考瑞大学医院官方与澳洲监管部门核实通报。",
+      "mitigation": "1. 强化医院 ERP 财务与人力资源数据访问审计及防钓鱼 MFA；\n2. 核验供应商发票付款变更防商贸欺诈。",
+      "official_url": "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw==",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取麦考瑞大学医院 7,969 份档案",
+          "detail": "单方宣称涉财务、采购及招聘文件，待院方证实。",
+          "source_url": "https://www.ransomware.live/id/bXVoLm9yZy5hdUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-15A988",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国医疗机构 Legacy Health 逾 22 万条患者账单与诊疗文件",
+      "victim": "Legacy Health (legacyhealthllc.com)",
+      "industry": "医院与医疗健康服务",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 1,930 份含 227,318 条患者营收记录与 625 份出院病历 PDF 文件，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，暂缺受害方官方证实入侵途径。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称暴露 2026 年 10–11 月逾 22.7 万条含患者姓名、出生日期与诊疗费用的收入周期导出及 625 份出院小结 PDF；\n2. 暂缺机构正式公告，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 医疗收入周期（RCM）与病历归档系统审计大批量导出日志；\n2. 强化 MFA 与服务台回拨身份核验。",
+      "summary": "2027 Dataleaks 勒索团伙在暗网宣称入侵美国医疗机构 Legacy Health 并窃取 1,930 份含逾 22 万条患者收费与出院病历 PDF 的档案；属单方宣称，暂标为 DISPUTED。",
+      "response_actions": "1. 待 Legacy Health 官方与 HHS/OCR 核实通报。",
+      "mitigation": "1. 医疗计费与档案导出系统强制实施最小权限与加密存储；\n2. 启用防钓鱼 MFA。",
+      "official_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Legacy Health 患者营收与病历档案",
+          "detail": "单方泄密宣称，待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-09F30F",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国养老社区运营商 LifeSpace Communities 1.4 万份住户档案",
+      "victim": "LifeSpace Communities (lifespacecommunities.com)",
+      "industry": "养老社区与健康护理",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 14,146 份含 17,489 条康复治疗及 Medicare 医保号文件，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方列出样本，尚未见官方证实入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称包含 17,489 条诊疗记录、4,641 条计费主表、Medicare 号及 3,891 条住户财务押金记录；\n2. 暂缺官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 养老社区运营方核查康复治疗与账务系统批量下载行为；\n2. 审计近期账户权限异常。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称窃取美国养老社区 LifeSpace Communities 14,146 份涵盖住户诊疗、医保号与财务账目的档案；暂属单方宣称，标为 DISPUTED。",
+      "response_actions": "1. 待 LifeSpace Communities 官方确认核查。",
+      "mitigation": "1. 对住户诊疗与财务托管表实行分级隔离与 DLP 防外发；\n2. 强制实行防钓鱼 MFA。",
+      "official_url": "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 LifeSpace Communities 1.4 万份档案",
+          "detail": "单方泄密宣称，待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bGlmZXNwYWNlY29tbXVuaXRpZXMuY29tQDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-BCD57C",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国护理机构 Majestic Care 住户临床记录与员工 SSN",
+      "victim": "Majestic Care (majesticcare.com)",
+      "industry": "长期照护与医疗服务",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 5,473 份含 3,740 条临床护理记录与 733 条含 SSN 员工薪资数据，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，尚无官方确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称暴露 3,740 条住户用药与护理评估、11,289 条员工花名册及 733 条含 SSN 薪资记录；\n2. 状态暂标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 核查临床评估导出目录及 HR 薪资表非授权访问记录；\n2. 审计近期服务台凭据重置工单。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵美国护理机构 Majestic Care 并窃取 5,473 份含住户临床记录及员工 SSN 薪资的档案；因尚缺官方证实，暂标为 DISPUTED。",
+      "response_actions": "1. 待 Majestic Care 官方核实回应。",
+      "mitigation": "1. 对含 SSN 的薪资表实施强加密与严格下载审批；\n2. 全面强制启用 MFA。",
+      "official_url": "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Majestic Care 临床与员工 SSN 数据",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bWFqZXN0aWNjYXJlLmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-9AF918",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国密歇根骨科机构 Michigan Orthopaedic Surgeons 1.59 万份病患账单档案",
+      "victim": "Michigan Orthopaedic Surgeons (miorthosurgeons.com)",
+      "industry": "专科医疗与骨科诊所",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 15,961 份含 8,417 名患者手术及计费记录的文件，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，尚无官方披露入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称包含 19,443 条关联 8,417 名患者的注射诊疗与计费对账记录（延至 2026 年 10 月）；\n2. 暂缺机构官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 诊所审计诊疗计费导出表格及对账共享文件夹的异常访问；\n2. 启用强制 MFA。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称窃取美国 Michigan Orthopaedic Surgeons 15,961 份含逾 8,400 名患者骨科诊疗与计费信息的文档；尚属单方宣称，标为 DISPUTED。",
+      "response_actions": "1. 待机构官方及 HHS/OCR 核实通报。",
+      "mitigation": "1. 限制患者计费表格批量下载与外部共享；\n2. 实施防钓鱼 MFA 与端点监控。",
+      "official_url": "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Michigan Orthopaedic Surgeons 1.59 万份文件",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bWlvcnRob3N1cmdlb25zLmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-47C452",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国护理机构 North Shore Healthcare 1.26 万份临床与员工档案",
+      "victim": "North Shore Healthcare (nshorehc.com)",
+      "industry": "护理康复与医疗机构",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 12,649 份含住户临床监测及 318 名员工 SSN 薪资记录，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，暂缺官方证实。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称包含延至 2026 年 12 月的 9,469 条住户临床与感染监测记录，以及 318 名员工 SSN 与直接存款账户信息；\n2. 暂缺官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 审计临床护理日志及 HR 薪资表的近期导出操作；\n2. 排查服务台语音社工风险。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵美国护理机构 North Shore Healthcare 并窃取 12,649 份包含截至 12 月的最新住户临床及员工 SSN 薪资档案；暂属单方宣称，标为 DISPUTED。",
+      "response_actions": "1. 待 North Shore Healthcare 官方核实回应。",
+      "mitigation": "1. 对住户敏感医疗档案及员工 SSN 实施强加密与最小权限访问；\n2. 强制启用防钓鱼 MFA。",
+      "official_url": "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 North Shore Healthcare 1.26 万份档案",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bnNob3JlaGMuY29tQDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-304D60",
+      "title": "2027 Dataleaks 勒索组织宣称窃取医药数据咨询机构 KMK Consulting 逾 5,000 份临床研究与处方档案",
+      "victim": "KMK Consulting (kmkconsultinginc.com)",
+      "industry": "医药研发咨询与健康数据分析",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 5,147 份含 16.9 万条匿名化处方索赔分析及客户医药商业数据，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，尚无官方确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称涵盖 5,147 份医药研究、Medicare/Medicaid 数据分析、员工花名册与供应商税号档案；\n2. 暂缺官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 医药数据咨询企业审计研究数据集与客户项目库的外部访问及导出日志；\n2. 强化 MFA 防护。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵美国医药咨询与健康数据分析企业 KMK Consulting 并窃取 5,147 份临床研究与商业分析档案；尚属单方宣称，暂标为 DISPUTED。",
+      "response_actions": "1. 待 KMK Consulting 官方核实回应。",
+      "mitigation": "1. 对药企客户临床数据与供应商税号档案实施严格加密与 DLP 审计；\n2. 加强防电话社工验证。",
+      "official_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M=",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 KMK Consulting 5,147 份研究与商业文件",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-F5CFA1",
+      "title": "2027 Dataleaks 勒索组织宣称入侵美国人身伤害律所 Liakas Law 窃取诉讼与手术融资档案",
+      "victim": "Liakas Law (liakaslaw.com)",
+      "industry": "法律服务与诉讼代理",
+      "industry_category": "OTHER",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉逾 800 条含医疗伤情、保险理赔及手术融资信息的诉讼清单，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，尚无官方确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称暴露 812 条在办案件清单、345 条保险诉讼表及客户医疗手术与融资记录；\n2. 暂缺律所官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 律所核查案件管理系统与医疗文档库异常批量导出记录；\n2. 启用防钓鱼 MFA。",
+      "summary": "2027 Dataleaks 组织在暗网宣称入侵美国纽约律所 Liakas Law 并窃取涵盖客户伤情、医疗手术与诉讼融资细节的案件档案；暂属单方宣称，标为 DISPUTED。",
+      "response_actions": "1. 待 Liakas Law 官方核实回应。",
+      "mitigation": "1. 严格限制诉讼案件表与客户医疗记录的批量导出；\n2. 加强服务台凭据重置人工复核。",
+      "official_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw=="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称入侵 Liakas Law 窃取诉讼与医疗档案",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw=="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-7415D3",
+      "title": "2027 Dataleaks 勒索组织宣称窃取美国工程咨询商 Mannik & Smith Group 市政项目与并购机密",
+      "victim": "Mannik & Smith Group (manniksmithgroup.com)",
+      "industry": "工程设计与基础设施咨询",
+      "industry_category": "MANUFACTURING",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称暴露政府及工业客户至 2027 年项目管线与未公开并购信息，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方发布宣称，暂无官方确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称暴露市政工程项目追踪、工程师工时费率及未公开 57 人规模收购内部简报；\n2. 暂缺官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 工程咨询企业排查项目管理与财务内网文件共享异常导出行为；\n2. 审计高管邮箱与内部并购文档访问权限。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵美国工程咨询公司 Mannik & Smith Group，声称获取涵盖市政桥梁工程管线、人员费率及内部收购计划的档案；因属单方宣称，暂标为 DISPUTED。",
+      "response_actions": "1. 待 Mannik & Smith Group 官方核实回应。",
+      "mitigation": "1. 对未公开商业并购及市政基础设施投标文件实行独立加密存储；\n2. 强制实行 MFA 与外发审计。",
+      "official_url": "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M=",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Mannik & Smith Group 工程与并购档案",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bWFubmlrc21pdGhncm91cC5jb21AMjAyNyBEYXRhbGVha3M="
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-E18ECB",
+      "title": "2027 Dataleaks 勒索组织宣称窃取澳大利亚汽车金融商 Metro Finance 逾 11.8 万条贷款与银行账户记录",
+      "victim": "Metro Finance (metrofin.com.au)",
+      "industry": "汽车金融与消费信贷",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（澳大利亚）",
+      "country_codes": [
+        "AU"
+      ],
+      "region_group": "APAC",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 8.1 万贷款账户、11.8 万借款人详情与 6.3 万条银行账号记录，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方宣称，暂缺机构官方披露。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称暴露 688,623 条还款与退款流水、118,836 条借款人详细档案（含 63,844 条银行账户）及 13,637 条车架号 VIN；\n2. 暂缺 Metro Finance 官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 金融信贷机构审计贷款台账与资金结算导出日志；\n2. 排查特权账户与电话社工风险。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵澳大利亚商业与汽车金融商 Metro Finance，声称窃取逾 11.8 万条含借款人银行账户、信用评分及车辆 VIN 在内的贷款档案；因尚缺官方证实，暂标为 DISPUTED。",
+      "response_actions": "1. 待 Metro Finance 及澳洲监管部门核实通报。",
+      "mitigation": "1. 金融机构加强借贷账户敏感流水表的隔离加密与下载审批；\n2. 全面强制启用防钓鱼 MFA。",
+      "official_url": "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Metro Finance 逾 11.8 万条贷款与银行记录",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/bWV0cm9maW4uY29tLmF1QDIwMjcgRGF0YWxlYWtz"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-6E2941",
+      "title": "2027 Dataleaks 勒索组织宣称窃取高管猎头机构 Page Executive 近 1.5 万份候选人薪资档案",
+      "victim": "Page Executive (pageexecutive.com)",
+      "industry": "高管猎头与人力资源服务",
+      "industry_category": "OTHER",
+      "region": "欧洲（英国）/ 全球",
+      "country_codes": [
+        "GB",
+        "BR",
+        "GLOBAL"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "2027 Dataleaks",
+      "severity": "HIGH",
+      "status": "DISPUTED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "单方宣称涉 14,987 份含 7.8 万条欧洲及拉美高管薪酬与联系信息档案，待证实",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2027 Dataleaks 暗网单方发布宣称，暂无官方确认。",
+      "related_cves": [],
+      "mitre_ttps": "T1567, T1657",
+      "impact_scope": "1. 宣称涵盖 78,352 条招聘入职台账（含 13,506 条年薪逾 8 万欧元高管记录）及数千名候选人手机、住址与出生日期；\n2. 暂缺 PageGroup 官方证实，标为 DISPUTED。",
+      "iocs": "1. 暂未公开技术 IOC。",
+      "detection_and_hunting": "1. 猎头与 HR 机构审计 CRM 候选人数据库异常大规模导出；\n2. 强化 MFA 与端点安全检测。",
+      "summary": "2027 Dataleaks 团伙在暗网宣称入侵国际高管猎头机构 Page Executive 并窃取 14,987 份涉及欧洲及拉美地区逾 7.8 万条候选人薪酬、面试评估与个人联系方式的档案；暂属单方宣称，标为 DISPUTED。",
+      "response_actions": "1. 待 Page Executive 及母公司 PageGroup 官方核实回应。",
+      "mitigation": "1. 对猎头 CRM 系统中高管薪酬与个人证件信息实施脱敏隔离与导出限流；\n2. 强制启用防钓鱼 MFA。",
+      "official_url": "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M=",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M="
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-12-16",
+          "event_type": "RANSOM_CLAIM",
+          "title": "2027 Dataleaks 暗网宣称窃取 Page Executive 近 1.5 万份高管招聘档案",
+          "detail": "单方宣称待官方证实。",
+          "source_url": "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M="
         }
       ]
     }
