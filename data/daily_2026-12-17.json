@@ -3477,6 +3477,122 @@
           "source_url": "https://www.ransomware.live/id/cGFnZWV4ZWN1dGl2ZS5jb21AMjAyNyBEYXRhbGVha3M="
         }
       ]
+    },
+    {
+      "incident_id": "INC-20261214-KOTAK-CLOUD",
+      "title": "印度 Kotak Mahindra Bank 云基础设施检测到可疑活动，预防性停摆网银、手机银行与 UPI 长达 19 小时",
+      "victim": "Kotak Mahindra Bank",
+      "industry": "银行业与数字支付",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（印度）",
+      "country_codes": [
+        "IN"
+      ],
+      "region_group": "APAC",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "尚未公布直接财务损失金额（网上银行、手机银行 App 与 UPI 支付服务中断约 19 小时；事后宣布将网络安全预算占科技总预算比例由 10% 翻倍至 20%）",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "银行安全监控系统于部分云基础设施检测到未明可疑活动，官方暂未披露具体初始触发或入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1078.004, T1489",
+      "impact_scope": "1. 2026 年 12 月 13 日深夜至 12 月 14 日傍晚期间，Kotak Net Banking、New Kotak Bank App、Kotak 811 及 UPI 支付通道连续停摆约 19 小时；\n2. 银行向印度 BSE 与 NSE 交易所披露初步评估未发现客户数据泄露或资金损失。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 金融及云上业务机构排查云控制平面异常 API 调用、高权 IAM 账号变更及维护窗口后的异常安全告警；\n2. 核查核心交易与手机银行系统的隔离熔断策略，确保可疑事件发生时可实现分级止损。",
+      "summary": "印度大型私营银行 Kotak Mahindra Bank 于 12 月 13 日深夜在部分云基础设施检测到“可疑活动”，为防止系统与客户数据受损主动暂停网银、手机银行 App 与 UPI 等核心服务约 19 小时；12 月 14 日傍晚协同云服务商核查后逐步恢复全部通道，并向 BSE/NSE 提交监管公告称初步未见客户数据泄露或资金损失，同时计划将网络安全预算占比翻倍至科技总预算的 20%。",
+      "response_actions": "1. 检测到云侧可疑活动后第一时间预防性停用数字银行与 UPI 服务通道实施隔离；\n2. 联合云服务商完成安全核查与系统恢复，并于 12 月 14 日向 BSE/NSE 发布正式披露；\n3. 宣布将网络安全投入占科技预算比例由 10% 翻倍至 20%，重点加强云安全与第三方风险管控。",
+      "mitigation": "1. 对云上关键金融应用建立精细化分区熔断预案，避免单区域疑情触发全渠道长时中断；\n2. 强化云控制台多因素认证与异常行为实时审计。",
+      "official_url": "https://www.business-standard.com/companies/news/kotak-mahindra-bank-net-banking-app-upi-services-disruption-126121400428_1.html",
+      "agent_prompt": "",
+      "references": [
+        "https://www.business-standard.com/companies/news/kotak-mahindra-bank-net-banking-app-upi-services-disruption-126121400428_1.html",
+        "https://www.thetechbag.com/blog/kotak-mahindra-bank-suspicious-activity-cloud-net-banking-upi"
+      ],
+      "incident_date": "2026-12-13",
+      "disclosed_date": "2026-12-14",
+      "timeline": [
+        {
+          "event_date": "2026-12-13",
+          "event_type": "INITIAL_REPORT",
+          "title": "云基础设施检测到可疑活动，银行主动暂停数字服务",
+          "detail": "深夜触发云安全监测告警后，Net Banking、手机银行 App 与 UPI 服务相继下线停摆。",
+          "source_url": "https://www.thetechbag.com/blog/kotak-mahindra-bank-suspicious-activity-cloud-net-banking-upi"
+        },
+        {
+          "event_date": "2026-12-14",
+          "event_type": "CONTAINED",
+          "title": "协同云服务商恢复全部服务并向 BSE/NSE 监管披露",
+          "detail": "经历约 19 小时中断后全面恢复通道，初步评估未发生客户数据泄露或资金损失。",
+          "source_url": "https://www.business-standard.com/companies/news/kotak-mahindra-bank-net-banking-app-upi-services-disruption-126121400428_1.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261215-ITPEC-MINTSLOADER",
+      "title": "意大利数百个 PEC 认证邮箱遭劫持用于大规模投毒，通过伪造发票 HTML 链路分发 MintsLoader 恶意软件",
+      "victim": "数百家使用意大利 PEC 认证邮箱（Posta Elettronica Certificata）的政企机构与收件组织",
+      "industry": "政务通信、法律财税与跨行业机构",
+      "industry_category": "CROSS_INDUSTRY",
+      "region": "欧洲（意大利）",
+      "country_codes": [
+        "IT"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因（MintsLoader 投毒团伙）",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露直接财务损失金额（数百个合法 PEC 认证邮箱遭接管滥用，动用逾 250 个发送源 IP 与 21 类仿冒催款主题）",
+      "attack_method": "PHISHING_SOCIAL",
+      "attack_vector": "攻击者预先窃取并劫持数百个合法意大利 PEC 认证邮箱账号，利用“PEC 对 PEC”高信任传输通道批量投递伪造未付发票主题的 ZIP 压缩包；内嵌 HTML 检测 Windows 环境后诱导下载混淆 JavaScript，再经由 WMI 隐匿拉起 PowerShell 解密外连下载并执行 MintsLoader 载荷。",
+      "related_cves": [],
+      "mitre_ttps": "T1566.001, T1047, T1059.001, T1059.007, T1568.002",
+      "impact_scope": "1. 数百个合法 PEC 认证邮箱账号沦陷，被用作高可信跳板批量投递恶意邮件；\n2. 攻击依托逾 250 个源 IP 与 DGA 域名向意大利及欧洲企事业单位分发 MintsLoader 恶意软件。",
+      "iocs": "1. 恶意基础设施 IP（CERT-AgID 公开清单）：179[.]67[.]229[.]22、179[.]67[.]229[.]27、201[.]58[.]228[.]152\n2. 恶意投毒及 DGA 域名（部分示例，共 17 个）：dmkvvbplzchmfqbuiqih7fi7c9ov8nziirg4mrb9ka[.]empowerhome-buyer[.]com、nhhy02p3f7xk68lrqmq9mwkn3tjiuhrj5nb[.]styletutors[.]com、w6vdpygat2mckvrurmthzzwhfc2nzpszlqhjoz8ucp[.]eaxpay[.]com、wkfganhod19jwysjtlduzttdrcwt360efscv[.]stahlsrental[.]com、5t02rpyfjbnnkmyhirpna8ccxwgktmwmelrvi8vx[.]stonerockdmca[.]com、eumum5ttwnn9mzd5uw5blwusssij0shxi[.]starpointpub[.]com、9tWKUvB4l5OSHzrhVoEek2o8koPLUno5ZIBTUKc[.]empowerhome-buyer[.]com、styletutors[.]com\n3. 恶意载荷分发 URL（部分示例，共 12 条）：hxxps://w6vdpygat2mckvrurmthzzwhfc2nzpszlqhjoz8ucp[.]eaxpay[.]com/MoGLCQ6ZUG?files=IT5494051961143[.]html,IT5494051961143[.]zip,NZAvUdNIj9x8Y[.]js、hxxp://sweetwiner[.]com/1[.]php?s=2CE5B1A1-70D5-42F5-B62F-08C837740D13、hxxp://sweetwiner[.]com/1[.]php?s=21A4D871-37B4-4802-ADC8-D15A1AA2FFEC、hxxps://9tWKUvB4l5OSHzrhVoEek2o8koPLUno5ZIBTUKc[.]empowerhome-buyer[.]com/WzoK98DSkN?files=IT0001582754683[.]html,IT0001582754683[.]zip,vrRnwgCuBfZuT[.]js、hxxps://wkfganhod19jwysjtlduzttdrcwt360efscv[.]stahlsrental[.]com/foXsbb4pzc?files=IT7634041725410[.]html,IT7634041725410[.]zip,PT19Lgv6WGKwS[.]js\n4. 样本 SHA256 哈希（部分示例，共 39 组）：f24ec6f6d093d21227dc4fe60c5b66aabff933d11d0985a9a6d97d9c6255709f、9fe48cc563221fea3a5620e14fbdad49f4168fb5522a6175a8969fdfdb34da1c、fab46d4988b27b11097de80f19a17d29a02151fef81b02780e0013d346b227ca、8ba375a0cf972c965d2ebe72205da4d58b853d845de9b049d849eff61cd7dece、c2dc642b44a0be61eee83782d7c0130cc1d19d0a669ab5e2c440268756680bde、edf1e9274af471550f64de47a5fcc1554769c1fc28ab57e1d91b5a9df78cb5fa",
+      "detection_and_hunting": "1. 审计邮件网关近期收到的 PEC 认证邮件中含 ZIP 嵌套 HTML/JS 附件的异常发信与收信日志，排查内部邮箱是否存在凭据窃取与异常代发；\n2. 在终端 EDR 中排查 WMI 派生隐藏窗口 PowerShell 脚本及 XOR 解码外连行为；\n3. 回溯并封堵 CERT-AgID 发布的上述恶意 IP、DGA 域名、URL 与样本哈希。",
+      "summary": "意大利国家计算机应急响应小组 CERT-AgID 于 12 月 15 日通报，攻击者自 12 月 14 日深夜起利用数百个遭窃密劫持的合法 PEC 认证邮箱及逾 250 个源 IP，以“未付电子发票催款”为主题发动“PEC 对 PEC”大规模恶意邮件投毒，通过 ZIP 内嵌 HTML 诱导 Windows 终端下载混淆 JavaScript 并借助 WMI/PowerShell 植入 MintsLoader 木马。",
+      "response_actions": "1. CERT-AgID 发布正式安全预警并公开 MintsLoader 完整 IOC 情报文件（包含 39 组样本哈希、17 个域名、12 条分发 URL 与 3 个恶意 IP），同步协调 PEC 服务商对受陷账户执行凭据重置；\n2. 若终端已运行附件下载的 JavaScript，须立即断网隔离并保留原始邮件与取证镜像。",
+      "mitigation": "1. 在邮件网关拦截或高危隔离含 .zip/.html/.js 嵌套附件及催款诱饵的入站 PEC 邮件，并通过独立电话渠道核实异常付款通知；\n2. 全面封堵 CERT-AgID 公布的恶意 IP、DGA 域名与样本哈希，强制 PEC 认证邮箱启用多因素认证与异常登录告警。",
+      "official_url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+      "agent_prompt": "",
+      "references": [
+        "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+        "https://cert-agid.gov.it/wp-content/uploads/2026/12/Mintsloader-15-12-2026.json"
+      ],
+      "incident_date": "2026-12-14",
+      "disclosed_date": "2026-12-15",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "ACTIVE_EXPLOIT",
+          "title": "攻击者劫持数百个合法 PEC 认证邮箱发起 MintsLoader 投毒",
+          "detail": "利用 250+ 源 IP 与 21 类仿冒电子发票催款主题向其他 PEC 邮箱批量投递 ZIP/HTML 恶意附件。",
+          "source_url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/"
+        },
+        {
+          "event_date": "2026-12-15",
+          "event_type": "IOC_PUBLISHED",
+          "title": "CERT-AgID 发布安全通告并公开 MintsLoader 完整 IOC 清单",
+          "detail": "披露 39 组载荷哈希、17 个域名、12 条分发 URL 与 3 个恶意 IP，协助协调 PEC 服务商重置受陷凭据。",
+          "source_url": "https://cert-agid.gov.it/wp-content/uploads/2026/12/Mintsloader-15-12-2026.json"
+        }
+      ]
     }
   ]
 }

@@ -61,6 +61,9 @@
 • `INC-20261216-E18ECB` (HIGH | 勒索攻击 / 行业:金融与加密资产 / 组织:2027 Dataleaks) 2027 Dataleaks 勒索组织宣称窃取澳大利亚汽车金融商 Metro Finance 逾 11.8 万条贷款与银行账户记录
 • `INC-20261216-6E2941` (HIGH | 勒索攻击 / 行业:高管猎头与人力资源服务 / 组织:2027 Dataleaks) 2027 Dataleaks 勒索组织宣称窃取高管猎头机构 Page Executive 近 1.5 万份候选人薪资档案
 
+• `INC-20261214-KOTAK-CLOUD` (HIGH | 云与身份劫持 / 行业:金融与加密资产) 印度 Kotak Mahindra Bank 云基础设施检测到可疑活动，预防性停摆网银、手机银行与 UPI 长达 19 小时
+• `INC-20261215-ITPEC-MINTSLOADER` (HIGH | 云与身份劫持 / 行业:跨行业 / 组织:待归因（MintsLoader 投毒团伙） / 供应链波及) 意大利数百个 PEC 认证邮箱遭劫持用于大规模投毒，通过伪造发票 HTML 链路分发 MintsLoader 恶意软件
+
 *🔄 已有事件新进展*
 • `INC-20261216-RESY-INCIDENT`: Resy 服务停摆延续至次日，官方为商户提供手动预订备份报表
 • `INC-20261217-04DC72`: CISA 将 CVE-2026-142383 列入 KEV，公开 10 个在野攻击源 IP 及跨补丁后门账号特征

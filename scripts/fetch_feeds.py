@@ -50,24 +50,34 @@ USD_RE = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|thousand|b|m|k)?\b
 INCIDENT_SIGNAL_KEYWORDS = (
     "ransomware", "breach", "data leak", "extortion", "cyberattack", "cyber attack",
     "cyber incident", "cybersecurity incident", "unauthorized access", "unauthorized activity",
+    "suspicious activity", "precautionary", "cloud infrastructure", "service disruption",
     "systems offline", "tech outage", "item 1.05", "form 8-k",
     "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "trojanized",
     "apt", "espionage", "zero-day", "0-day", "hijack", "outage", "ddos", "heist",
-    "stolen", "exfiltrat", "intrusion", "campaign", "malware", "deepfake", "勒索",
-    "数据泄露", "入侵", "供应链", "投毒", "攻击活动", "瘫痪", "窃取", "安全事件",
+    "stolen", "exfiltrat", "intrusion", "campaign", "malware", "malspam", "deepfake",
+    "compromesse", "compromissione", "violazione", "attacco", "campagna", "falsi solleciti",
+    "資安事件", "駭客", "勒索軟體", "資料外洩", "個資外洩", "網路攻擊", "異常入侵",
+    "不正アクセス", "情報漏洩", "漏えい", "ランサムウェア", "サイバー攻撃", "システム障害",
+    "해킹", "랜섬웨어", "개인정보 유출", "침해사고",
+    "cyberangriff", "sicherheitsvorfall", "datenleck", "erpressung",
+    "cyberattaque", "rançongiciel", "fuite de données",
+    "ciberataque", "brecha de datos", "vazamento de dados",
+    "кібератака", "витік даних", "скомпрометованих", "кибератака", "утечка данных",
+    "勒索", "数据泄露", "入侵", "供应链", "投毒", "攻击活动", "瘫痪", "窃取", "安全事件",
 )
 
 TYPE_HINTS: list[tuple[str, tuple[str, ...]]] = [
-    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "投毒")),
-    ("RANSOMWARE", ("ransomware", "extortion", "lockbit", "cl0p", "clop", "blackcat", "akira", "play ransomware", "qilin", "勒索")),
+    ("SUPPLY_CHAIN", ("supply chain", "supply-chain", "npm", "pypi", "backdoor", "trojanized", "malicious package", "供应链", "供應鏈", "投毒", "サプライチェーン")),
+    ("RANSOMWARE", ("ransomware", "extortion", "lockbit", "cl0p", "clop", "blackcat", "akira", "play ransomware", "qilin", "勒索", "勒索軟體", "ランサムウェア", "랜섬웨어", "rançongiciel", "erpressung")),
     ("NDAY_EXPLOIT_CAMPAIGN", ("n-day", "cisa kev", "patch available", "patched flaw", "released a patch", "fixed in", "已发布补丁", "官方修复", "已披露漏洞")),
-    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "零日")),
+    ("ZERO_DAY_CAMPAIGN", ("zero-day", "0-day", "零日", "ゼロデイ")),
     ("NDAY_EXPLOIT_CAMPAIGN", ("exploited in the wild", "mass exploitation", "在野利用")),
-    ("APT_ESPIONAGE", ("apt", "espionage", "nation-state", "state-sponsored", "lazarus", "volt typhoon", "salt typhoon", "间谍")),
-    ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "云账户")),
+    ("APT_ESPIONAGE", ("apt", "espionage", "nation-state", "state-sponsored", "lazarus", "volt typhoon", "salt typhoon", "间谍", "間諜", "uac-")),
+    ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "憑證", "云账户", "caselle pec compromesse")),
     ("CRYPTO_HEIST", ("crypto", "blockchain", "exchange hack", "wallet drain", "defi", "加密资产", "交易所被盗")),
-    ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "瘫痪", "服务中断")),
-    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "数据泄露", "拖库")),
+    ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "suspicious activity", "precautionary", "瘫痪", "癱瘓", "服务中断", "システム障害")),
+    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "violazione", "数据泄露", "拖库", "資料外洩", "個資外洩", "情報漏洩", "漏えい", "개인정보 유출", "datenleck", "fuite de données", "brecha de datos", "vazamento de dados", "витік даних", "утечка данных")),
+    ("OTHER", ("malspam", "mintsloader")),
 ]
 
 ATTACK_METHOD_HINTS: list[tuple[str, tuple[str, ...]]] = [
@@ -200,17 +210,22 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
         return items
 
     entries = root.findall(".//item")
-    is_atom = False
+    feed_mode = "rss"
     if not entries:
         entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-        is_atom = True
+        if entries:
+            feed_mode = "atom"
+    if not entries:
+        entries = root.findall(".//{http://purl.org/rss/1.0/}item")
+        if entries:
+            feed_mode = "rdf"
 
     feed_name = feed_cfg.get("name") or feed_cfg.get("id") or "RSS"
     default_type = feed_cfg.get("default_incident_type") or "OTHER"
     default_sev = feed_cfg.get("default_severity") or "HIGH"
 
     for node in entries:
-        if is_atom:
+        if feed_mode == "atom":
             title = (node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
             summary = strip_html(
                 node.findtext("{http://www.w3.org/2005/Atom}summary")
@@ -224,10 +239,15 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             )
             link_el = node.find("{http://www.w3.org/2005/Atom}link")
             link = _safe_http_url(link_el.attrib.get("href", "") if link_el is not None else "")
+        elif feed_mode == "rdf":
+            title = (node.findtext("{http://purl.org/rss/1.0/}title") or "").strip()
+            summary = strip_html(node.findtext("{http://purl.org/rss/1.0/}description") or "")
+            pub_raw = node.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
+            link = _safe_http_url(node.findtext("{http://purl.org/rss/1.0/}link") or "")
         else:
             title = (node.findtext("title") or "").strip()
             summary = strip_html(node.findtext("description") or "")
-            pub_raw = node.findtext("pubDate") or node.findtext("dc:date") or ""
+            pub_raw = node.findtext("pubDate") or node.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
             link = _safe_http_url(node.findtext("link") or "")
 
         if not title:

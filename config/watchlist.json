@@ -101,6 +101,55 @@
       "default_incident_type": "DATA_BREACH",
       "default_severity": "HIGH",
       "max_items": 15
+    },
+    {
+      "id": "cert-agid",
+      "name": "CERT-AgID (Italy)",
+      "type": "rss",
+      "url": "https://cert-agid.gov.it/feed/",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "ncsc-uk",
+      "name": "NCSC (UK)",
+      "type": "rss",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "ithome-tw",
+      "name": "iThome (Taiwan)",
+      "type": "rss",
+      "url": "https://www.ithome.com.tw/rss",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "scannet-jp",
+      "name": "ScanNetSecurity (Japan)",
+      "type": "rss",
+      "url": "https://scan.netsecurity.ne.jp/rss/index.rdf",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "heise-sec-de",
+      "name": "Heise Security (Germany)",
+      "type": "rss",
+      "url": "https://www.heise.de/security/rss/news-atom.xml",
+      "enabled": true,
+      "default_severity": "HIGH"
+    },
+    {
+      "id": "cert-ua",
+      "name": "CERT-UA (Ukraine)",
+      "type": "rss",
+      "url": "https://cert.gov.ua/api/articles/rss",
+      "enabled": true,
+      "default_incident_type": "APT_ESPIONAGE",
+      "default_severity": "CRITICAL"
     }
   ],
   "subscriptions": [
