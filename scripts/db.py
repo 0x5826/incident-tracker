@@ -1088,7 +1088,7 @@ def upsert_incident(
                 _keep_zh_or_new(item.get("attack_vector", ""), existing["attack_vector"]),
                 item.get("mitre_ttps", ""),
                 normalize_numbered_list(_keep_zh_or_new(item.get("impact_scope", ""), existing["impact_scope"])),
-                normalize_numbered_list(_keep_zh_or_new(item.get("iocs", ""), existing["iocs"])),
+                normalize_numbered_list(_merge_iocs_text(item.get("iocs", ""), existing["iocs"])),
                 normalize_numbered_list(_keep_zh_or_new(item.get("detection_and_hunting", ""), existing["detection_and_hunting"])),
                 _keep_zh_or_new(item.get("summary", ""), existing["summary"]),
                 normalize_numbered_list(_keep_zh_or_new(item.get("response_actions", ""), existing["response_actions"])),
@@ -1120,6 +1120,25 @@ _IOC_NOISE_HOSTS = {
     "example.invalid",
     "example-c2.invalid",
     "localhost.localdomain",
+    "jsdelivr.net",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com",
+    "cloudflare.com",
+    "github.com",
+    "raw.githubusercontent.com",
+    "cloudfront.net",
+    "googleapis.com",
+    "gstatic.com",
+    "amazonaws.com",
+    "s3.amazonaws.com",
+}
+
+_IOC_FILE_EXTS = {
+    "html", "htm", "js", "mjs", "css", "php", "asp", "aspx", "jsp",
+    "exe", "dll", "ps1", "bat", "cmd", "sh", "py", "rb", "pl",
+    "zip", "rar", "7z", "tar", "gz", "pdf", "doc", "docx", "xls", "xlsx",
+    "txt", "json", "xml", "csv", "log", "png", "jpg", "jpeg", "svg", "gif", "woff", "woff2",
 }
 
 _IOC_VALID_TLDS = {
@@ -1140,6 +1159,30 @@ def _refang_iocs(text: str) -> str:
     s = s.replace("[:]", ":").replace("[.]", ".").replace("(.)", ".")
     s = re.sub(r"\[dot\]|\(dot\)", ".", s, flags=re.I)
     return s
+
+
+def _merge_iocs_text(new_val: str, old_val: str) -> str:
+    """Preserve previously recorded technical IOCs when incremental updates add new notes."""
+    chosen = _keep_zh_or_new(new_val, old_val)
+    old_s = (old_val or "").strip()
+    new_s = (new_val or "").strip()
+    if not old_s or not new_s or chosen == old_s:
+        return chosen
+    old_ext = extract_iocs(old_s)
+    if old_ext["total"] == 0:
+        return chosen
+    new_ext = extract_iocs(chosen)
+    old_tokens = set(old_ext["ips"] + old_ext["domains"] + old_ext["urls"] + old_ext["hashes"])
+    new_tokens = set(new_ext["ips"] + new_ext["domains"] + new_ext["urls"] + new_ext["hashes"])
+    if old_tokens.issubset(new_tokens):
+        return chosen
+    old_lines = [ln.strip() for ln in old_s.splitlines() if ln.strip()]
+    new_lines = [ln.strip() for ln in chosen.splitlines() if ln.strip()]
+    merged = list(old_lines)
+    for ln in new_lines:
+        if ln not in merged:
+            merged.append(ln)
+    return "\n".join(merged)
 
 
 def extract_iocs(iocs_text: str) -> dict:
@@ -1202,6 +1245,8 @@ def extract_iocs(iocs_text: str) -> dict:
         if dom in _IOC_NOISE_HOSTS or raw_tok.isupper():
             continue
         tld = dom.rsplit(".", 1)[-1]
+        if tld in _IOC_FILE_EXTS:
+            continue
         if tld not in _IOC_VALID_TLDS:
             if not (has_defang and f"{dom.rsplit('.', 1)[0]}[.]{tld}" in raw.lower()):
                 continue
