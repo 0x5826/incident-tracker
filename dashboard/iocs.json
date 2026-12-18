@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T08:50:26+08:00",
+  "generated_at": "2026-12-18T15:35:19+08:00",
   "incident_count": 13,
   "indicator_count": 89,
   "summary": {
@@ -106,32 +106,6 @@
     "edf1e9274af471550f64de47a5fcc1554769c1fc28ab57e1d91b5a9df78cb5fa"
   ],
   "items": [
-    {
-      "type": "domain",
-      "value": "auroraex.info",
-      "incident_id": "INC-20261217-3E22E9",
-      "incident_title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
-      "severity": "HIGH",
-      "status": "ONGOING",
-      "threat_actor": "AuroraEx 欺诈团伙",
-      "industry_category": "FINANCE_CRYPTO",
-      "disclosed_date": "2026-12-17",
-      "is_active_window": true,
-      "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
-    },
-    {
-      "type": "domain",
-      "value": "drive.idstatus.co",
-      "incident_id": "INC-20261217-057774",
-      "incident_title": "雇佣黑客组织 TA393（关联 Bahamut）长期开展高定制 AiTM 钓鱼定向渗透海湾国家关键部门",
-      "severity": "HIGH",
-      "status": "ONGOING",
-      "threat_actor": "TA393（关联 Bahamut）",
-      "industry_category": "GOVERNMENT",
-      "disclosed_date": "2026-12-17",
-      "is_active_window": true,
-      "official_url": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
-    },
     {
       "type": "ip",
       "value": "159.26.103.4",
@@ -263,6 +237,19 @@
       "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
     },
     {
+      "type": "domain",
+      "value": "auroraex.info",
+      "incident_id": "INC-20261217-3E22E9",
+      "incident_title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "threat_actor": "AuroraEx 欺诈团伙",
+      "industry_category": "CRITICAL_INFRA",
+      "disclosed_date": "2026-12-17",
+      "is_active_window": true,
+      "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+    },
+    {
       "type": "hash",
       "value": "d044b0b4883ac69edc316d8d7f56b63c314214d695320a64902a6b340865b379",
       "incident_id": "INC-20261217-1C222E",
@@ -339,6 +326,19 @@
       "disclosed_date": "2026-12-17",
       "is_active_window": true,
       "official_url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/"
+    },
+    {
+      "type": "domain",
+      "value": "drive.idstatus.co",
+      "incident_id": "INC-20261217-057774",
+      "incident_title": "雇佣黑客组织 TA393（关联 Bahamut）长期开展高定制 AiTM 钓鱼定向渗透海湾国家关键部门",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "threat_actor": "TA393（关联 Bahamut）",
+      "industry_category": "GOVERNMENT",
+      "disclosed_date": "2026-12-17",
+      "is_active_window": true,
+      "official_url": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
     },
     {
       "type": "domain",

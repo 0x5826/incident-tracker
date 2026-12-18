@@ -900,572 +900,6 @@
       ]
     },
     {
-      "incident_id": "INC-20261217-E047CA",
-      "title": "Goods And Services Network Gstn 疑遭 medusalocker 勒索组织宣称攻击",
-      "victim": "Goods And Services Network Gstn",
-      "industry": "Other",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "IN",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "medusalocker",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Data is being prepared for publication.",
-      "official_url": "https://www.ransomware.live/id/R29vZHMgQW5kIFNlcnZpY2VzIE5ldHdvcmsgR3N0bkBtZWR1c2Fsb2NrZXI=",
-      "references": [
-        "https://www.ransomware.live/id/R29vZHMgQW5kIFNlcnZpY2VzIE5ldHdvcmsgR3N0bkBtZWR1c2Fsb2NrZXI=",
-        "http://t33zoj4qwv455fog7qnb2azi5xcdxkixughmmduzbw2rtdgryqfbh6id.onion/company/basaxae/"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Data is being prepared for publication.",
-          "source_url": "https://www.ransomware.live/id/R29vZHMgQW5kIFNlcnZpY2VzIE5ldHdvcmsgR3N0bkBtZWR1c2Fsb2NrZXI="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-72789B",
-      "title": "lonsmith.com 疑遭 lockbit5 勒索组织宣称攻击",
-      "victim": "lonsmith.com",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "GB",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "lockbit5",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Lon Smith Roofing is a highly-rated roofing company based in Dallas and Fort Worth, Texas, with over...",
-      "official_url": "https://www.ransomware.live/id/bG9uc21pdGguY29tQGxvY2tiaXQ1",
-      "references": [
-        "https://www.ransomware.live/id/bG9uc21pdGguY29tQGxvY2tiaXQ1",
-        "http://lockbitapt67g6rwzjbcxnww5efpg4qok6vpfeth7wx3okj52ks4wtad.onion/post/75a0bd2518977f9ef806825590124afe"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Lon Smith Roofing is a highly-rated roofing company based in Dallas and Fort Worth, Texas, with over...",
-          "source_url": "https://www.ransomware.live/id/bG9uc21pdGguY29tQGxvY2tiaXQ1"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-B12D16",
-      "title": "Gateway Medical Associates 疑遭 Booba Project 勒索组织宣称攻击",
-      "victim": "Gateway Medical Associates",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Booba Project",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Hospitals & Physicians Clinics Stolen data: 31 gb",
-      "official_url": "https://www.ransomware.live/id/R2F0ZXdheSBNZWRpY2FsIEFzc29jaWF0ZXNAQm9vYmEgUHJvamVjdA==",
-      "references": [
-        "https://www.ransomware.live/id/R2F0ZXdheSBNZWRpY2FsIEFzc29jaWF0ZXNAQm9vYmEgUHJvamVjdA=="
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Hospitals & Physicians Clinics Stolen data: 31 gb",
-          "source_url": "https://www.ransomware.live/id/R2F0ZXdheSBNZWRpY2FsIEFzc29jaWF0ZXNAQm9vYmEgUHJvamVjdA=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-EB584C",
-      "title": "Prima Assicurazioni 疑遭 N0n 勒索组织宣称攻击",
-      "victim": "Prima Assicurazioni",
-      "industry": "Financial Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "IT",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "N0n",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "direct insurance · Italy | [NOT PAID — LEAKED: leaked 1970-01-06 00:00 UTC]",
-      "official_url": "https://www.ransomware.live/id/UHJpbWEgQXNzaWN1cmF6aW9uaUBOMG4=",
-      "references": [
-        "https://www.ransomware.live/id/UHJpbWEgQXNzaWN1cmF6aW9uaUBOMG4=",
-        "http://nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad.onion/leak/prima"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "direct insurance · Italy | [NOT PAID — LEAKED: leaked 1970-01-06 00:00 UTC]",
-          "source_url": "https://www.ransomware.live/id/UHJpbWEgQXNzaWN1cmF6aW9uaUBOMG4="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-6CE535",
-      "title": "PWX Solutions 疑遭 morpheus 勒索组织宣称攻击",
-      "victim": "PWX Solutions",
-      "industry": "Other",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "morpheus",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "CATASTROPHIC",
-      "loss_estimate": "报道涉及金额约 $15.1 Million（特大资损）",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "**Website**: pwxsolutions.com **Revenue**: $15.1 Million PWX Solutions is a digital optimization firm specializing in the redesign and enhancement of online subscription and order management platfor",
-      "official_url": "https://www.ransomware.live/id/UFdYIFNvbHV0aW9uc0Btb3JwaGV1cw==",
-      "references": [
-        "https://www.ransomware.live/id/UFdYIFNvbHV0aW9uc0Btb3JwaGV1cw=="
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "**Website**: pwxsolutions.com **Revenue**: $15.1 Million PWX Solutions is a digital optimization firm specializing in the redesign and enhancement of online subscription and order management platfor",
-          "source_url": "https://www.ransomware.live/id/UFdYIFNvbHV0aW9uc0Btb3JwaGV1cw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-2B7520",
-      "title": "LanzaTech 疑遭 AiLock 勒索组织宣称攻击",
-      "victim": "LanzaTech",
-      "industry": "Energy & Utilities",
-      "industry_category": "ENERGY_UTILITIES",
-      "region": "NZ",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "AiLock",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "LanzaTech Global, Inc. operates as a nature-based carbon refining company in the United States and internationally. The company transforms waste carbon into the chemical building blocks for consumer goods, such as sustainable fuels, fabrics, and packaging.",
-      "official_url": "https://www.ransomware.live/id/TGFuemFUZWNoQEFpTG9jaw==",
-      "references": [
-        "https://www.ransomware.live/id/TGFuemFUZWNoQEFpTG9jaw=="
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "LanzaTech Global, Inc. operates as a nature-based carbon refining company in the United States and internationally. The company transforms waste carbon into the chemical building blocks for consumer goods, such as sustai",
-          "source_url": "https://www.ransomware.live/id/TGFuemFUZWNoQEFpTG9jaw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-BBCDA9",
-      "title": "Weinberg Wheeler Hudgins Gunn & Dial 疑遭 SilentRansomGroup 勒索组织宣称攻击",
-      "victim": "Weinberg Wheeler Hudgins Gunn & Dial",
-      "industry": "Professional Services",
-      "industry_category": "OTHER",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "SilentRansomGroup",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Weinberg, Wheeler, Hudgins, Gunn & Dial, LLC is a national litigation firm specializing in constructio…",
-      "official_url": "https://www.ransomware.live/id/V2VpbmJlcmcgV2hlZWxlciBIdWRnaW5zIEd1bm4gJiBEaWFsQFNpbGVudFJhbnNvbUdyb3Vw",
-      "references": [
-        "https://www.ransomware.live/id/V2VpbmJlcmcgV2hlZWxlciBIdWRnaW5zIEd1bm4gJiBEaWFsQFNpbGVudFJhbnNvbUdyb3Vw"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Weinberg, Wheeler, Hudgins, Gunn & Dial, LLC is a national litigation firm specializing in constructio…",
-          "source_url": "https://www.ransomware.live/id/V2VpbmJlcmcgV2hlZWxlciBIdWRnaW5zIEd1bm4gJiBEaWFsQFNpbGVudFJhbnNvbUdyb3Vw"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-18D361",
-      "title": "Chesterfield Township 疑遭 rhysida 勒索组织宣称攻击",
-      "victim": "Chesterfield Township",
-      "industry": "Government & Defense",
-      "industry_category": "GOVERNMENT",
-      "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "rhysida",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Chesterfield Township 19,863 PDFs: letters, applications, permits, court papers, scans3,376 DOCX, 1,161 DOC, 2,471 XLSX, 595 XLS, 116 PPTX - working documents1,794 images: scanned IDs, licences, birth certificates, photos1,166 unique Social Security numbers8 Outlook archives (PST): about 14,000 e-mails, 2005-20265 Exchange databasesOutlook messages, CSV registers (checks, ACH, Positive Pay) More",
-      "official_url": "https://www.ransomware.live/id/Q2hlc3RlcmZpZWxkIFRvd25zaGlwQHJoeXNpZGE=",
-      "references": [
-        "https://www.ransomware.live/id/Q2hlc3RlcmZpZWxkIFRvd25zaGlwQHJoeXNpZGE=",
-        "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion/archive.php?company=342"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Chesterfield Township 19,863 PDFs: letters, applications, permits, court papers, scans3,376 DOCX, 1,161 DOC, 2,471 XLSX, 595 XLS, 116 PPTX - working documents1,794 images: scanned IDs, licences, birth certificates, photo",
-          "source_url": "https://www.ransomware.live/id/Q2hlc3RlcmZpZWxkIFRvd25zaGlwQHJoeXNpZGE="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-58E7E5",
-      "title": "Catalyst MedTech 疑遭 Vortex 勒索组织宣称攻击",
-      "victim": "Catalyst MedTech",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
-      "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Vortex",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Deadline: 2026-12-20T02:00:06Z",
-      "official_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg=",
-      "references": [
-        "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg=",
-        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/61"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Deadline: 2026-12-20T02:00:06Z",
-          "source_url": "https://www.ransomware.live/id/Q2F0YWx5c3QgTWVkVGVjaEBWb3J0ZXg="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-5C1488",
-      "title": "Grifols 疑遭 Vortex 勒索组织宣称攻击",
-      "victim": "Grifols",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
-      "region": "ES",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Vortex",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Deadline: 2026-12-20T02:00:06Z",
-      "official_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg=",
-      "references": [
-        "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg=",
-        "http://zyz6phauvraxghujxmecpwzlg34gtogybb4wzcmw6pvps5m2nzvsriid.onion/c/62"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Deadline: 2026-12-20T02:00:06Z",
-          "source_url": "https://www.ransomware.live/id/R3JpZm9sc0BWb3J0ZXg="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-567A1D",
-      "title": "Marshall Municipal Utilities 疑遭 qilin 勒索组织宣称攻击",
-      "victim": "Marshall Municipal Utilities",
-      "industry": "Energy & Utilities",
-      "industry_category": "ENERGY_UTILITIES",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "qilin",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "N/A",
-      "official_url": "https://www.ransomware.live/id/TWFyc2hhbGwgTXVuaWNpcGFsIFV0aWxpdGllc0BxaWxpbg==",
-      "references": [
-        "https://www.ransomware.live/id/TWFyc2hhbGwgTXVuaWNpcGFsIFV0aWxpdGllc0BxaWxpbg==",
-        "http://ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion/site/blog?uuid=a2cf35c5-3c57-4097-a107-1eb3834d777c"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "N/A",
-          "source_url": "https://www.ransomware.live/id/TWFyc2hhbGwgTXVuaWNpcGFsIFV0aWxpdGllc0BxaWxpbg=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-304D60",
-      "title": "kmkconsultinginc.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "kmkconsultinginc.com",
-      "industry": "Professional Services",
-      "industry_category": "HEALTHCARE",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "KMK Consulting has 5,147 files spanning pharmaceutical research, health-data analysis and client work. One prescription-claim analysis contains 169,145 populated rows, each carrying a distinct pseudonymous patient identifier, claim dates and formulary-restriction outcomes. These are research subjects behind tokens, not named KMK patients. Another research extract links five pseudonymous residents to 6,873 populated data rows covering admissions, diagnoses, assessments, medications and incidents. Current client work includes health-economics analysis, evidence strategy and access to Medicare and Medicaid data for pharmaceutical research. The archive also contains a workforce report with employee IDs, race, gender and job titles, plus a vendor register with tax identifiers and contact details. KMK’s exposure is not just confidential pharmaceutical planning: it holds substantial clinical re",
-      "official_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M=",
-      "references": [
-        "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M=",
-        "https://2027-dataleaks.at/leak/kmkconsultinginc/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "KMK Consulting has 5,147 files spanning pharmaceutical research, health-data analysis and client work. One prescription-claim analysis contains 169,145 populated rows, each carrying a distinct pseudonymous patient identi",
-          "source_url": "https://www.ransomware.live/id/a21rY29uc3VsdGluZ2luYy5jb21AMjAyNyBEYXRhbGVha3M="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-15A988",
-      "title": "legacyhealthllc.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "legacyhealthllc.com",
-      "industry": "Healthcare",
-      "industry_category": "HEALTHCARE",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Legacy Health’s 1,930 files expose a hospital revenue-cycle operation in unusually close detail. Just two monthly exports from October and November 2026 contain 227,318 revenue entries with patient names, birth dates, encounter identifiers, charges and personal demographics. The same months add 72,683 payment and adjustment entries and 6,781 generated-claim rows. A separate medical-document set holds 625 PDFs totaling 12,533 pages. Discharge summaries and insurer appeals identify patients, clinicians, diagnoses, procedures, medications and medical-record numbers; some records extend into late 2026. Older accounting extracts add more than 160,000 rows, including detailed patient and service histories. Remittance documents show claim payments and denials alongside patient billing data. This is not an abstract compliance problem. Legacy’s files connect hospital clients’ finances to identifi",
-      "official_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw==",
-      "references": [
-        "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw==",
-        "https://2027-dataleaks.at/leak/legacyhealthllc/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Legacy Health’s 1,930 files expose a hospital revenue-cycle operation in unusually close detail. Just two monthly exports from October and November 2026 contain 227,318 revenue entries with patient names, birth dates, en",
-          "source_url": "https://www.ransomware.live/id/bGVnYWN5aGVhbHRobGxjLmNvbUAyMDI3IERhdGFsZWFrcw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-56E8BC",
-      "title": "legalaid.nsw.gov.au 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "legalaid.nsw.gov.au",
-      "industry": "Government & Defense",
-      "industry_category": "GOVERNMENT",
-      "region": "AU",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Legal Aid NSW’s 6,763-file archive exposes 264 trust-payment emails covering 126 numbered requests. Of these, 209 messages populate the client, file and payment total, while a separate receipts-and-payments ledger ties client identities and matter references to trust transactions. Settlement-related files span 75 distinct matter references. The client exposure extends far beyond account administration. One family-law case series contains 405 documents, another client’s legal and medical series contains 322, and a property-matter series contains 233. Their contents include family and mediation correspondence, health records, treatment updates, expert reports, valuations, settlement negotiations and payment instructions. Dormant-trust reports preserve client balances and the internal handling of undistributed funds. Together, these records connect legal problems with medical histories, fam",
-      "official_url": "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw==",
-      "references": [
-        "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw==",
-        "https://2027-dataleaks.at/leak/legalaidnswgovau/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Legal Aid NSW’s 6,763-file archive exposes 264 trust-payment emails covering 126 numbered requests. Of these, 209 messages populate the client, file and payment total, while a separate receipts-and-payments ledger ties c",
-          "source_url": "https://www.ransomware.live/id/bGVnYWxhaWQubnN3Lmdvdi5hdUAyMDI3IERhdGFsZWFrcw=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-F5CFA1",
-      "title": "liakaslaw.com 疑遭 2027 Dataleaks 勒索组织宣称攻击",
-      "victim": "liakaslaw.com",
-      "industry": "Professional Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "GR",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "2027 Dataleaks",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Liakas Law’s archive exposes 812 named matters in its Platinum working case lists, with 499 entries containing injury or treatment details and 236 containing insurance-coverage information. Clients’ accident histories, surgical treatment, litigation posture and policy limits sit beside the firm’s assessment of settlement prospects. A separate litigation workbook holds 345 named matters across five insurance-focused case lists, including 273 entries with coverage details. Hundreds of settled-case entries preserve client identities and resolution dates, giving a broad view of how injury claims moved through the practice. Medical and surgical records track procedures, providers, follow-up care and case readiness. Personal and surgical funding files connect clients to requested amounts, funding companies and approval decisions, exposing not just medical need but the financial pressure surrou",
-      "official_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
-      "references": [
-        "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw==",
-        "https://2027-dataleaks.at/leak/liakaslaw/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Liakas Law’s archive exposes 812 named matters in its Platinum working case lists, with 499 entries containing injury or treatment details and 236 containing insurance-coverage information. Clients’ accident histories, s",
-          "source_url": "https://www.ransomware.live/id/bGlha2FzbGF3LmNvbUAyMDI3IERhdGFsZWFrcw=="
-        }
-      ]
-    },
-    {
       "incident_id": "INC-20261218-FCE429",
       "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
       "victim": "",
@@ -1503,8 +937,8 @@
       ]
     },
     {
-      "incident_id": "INC-20261217-64FE25",
-      "title": "Cybersecurity leaders are not all right",
+      "incident_id": "INC-20261217-768100",
+      "title": "Cybersecurity leaders are not alright",
       "victim": "",
       "industry": "",
       "industry_category": "GOVERNMENT",
@@ -1836,6 +1270,43 @@
       ]
     },
     {
+      "incident_id": "INC-20261218-22BCA7",
+      "title": "HHS Office for Civil Rights Settles Ransomware Investigation of Central Kentucky Radiology, PLLC",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "Settlement Marks OCR’s 24th Ransomware Enforcement Action and 15th Enforcement Action in OCR’s Risk Analysis Initiative WASHINGTON, D.C.—DECEMBER 17, 2026—The United States Department of Health and Human Services (HHS) Oﬃce for Civil Rights (OCR) today announced a settlement with Central Kentucky Radiology, PLLC (CKR) concerning a potential violation of the Health Insurance Portability and Accountability...",
+      "official_url": "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/",
+      "references": [
+        "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DataBreaches.net 公开披露安全事件",
+          "detail": "Settlement Marks OCR’s 24th Ransomware Enforcement Action and 15th Enforcement Action in OCR’s Risk Analysis Initiative WASHINGTON, D.C.—DECEMBER 17, 2026—The United States Department of Health and Human Services (HHS) O",
+          "source_url": "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261218-EE2C5A",
       "title": "Switzerland Indicted Two Russian Nationals in 8Base Ransomware Investigation; They Admitted to Crimes",
       "victim": "",
@@ -2095,43 +1566,6 @@
       ]
     },
     {
-      "incident_id": "INC-20261216-0B4EED",
-      "title": "UK: Scottish health board warned twice before hackers stole two decades of patient data",
-      "victim": "",
-      "industry": "",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Alexander Martin reports: A ransomware group that broke into a Scottish health board’s network in 2024 stole sensitive personal information on hundreds of thousands of people — including children’s mental health records, genetic test results and sexual health information — Britain’s data protection regulator has found. The Information Commission — formerly the Information Commissioner’s Office...",
-      "official_url": "https://databreaches.net/2026/12/16/uk-scottish-health-board-warned-twice-before-hackers-stole-two-decades-of-patient-data/",
-      "references": [
-        "https://databreaches.net/2026/12/16/uk-scottish-health-board-warned-twice-before-hackers-stole-two-decades-of-patient-data/"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "DataBreaches.net 公开披露安全事件",
-          "detail": "Alexander Martin reports: A ransomware group that broke into a Scottish health board’s network in 2024 stole sensitive personal information on hundreds of thousands of people — including children’s mental health records,",
-          "source_url": "https://databreaches.net/2026/12/16/uk-scottish-health-board-warned-twice-before-hackers-stole-two-decades-of-patient-data/"
-        }
-      ]
-    },
-    {
       "incident_id": "INC-20261216-0853FD",
       "title": "Criteo S.A. 提交 SEC 8-K（Item 1.01, 8.01, 9.01）披露网络安全事件",
       "victim": "Criteo S.A.",
@@ -2247,6 +1681,80 @@
           "title": "CERT-AgID (Italy) 公开披露安全事件",
           "detail": "Il CERT-AGID sta ricevendo, dalle prime ore della giornata odierna, numerose segnalazioni relative a una campagna di scam che sfrutta indebitamente il nome della Polizia Postale e di Europol per intimidire i destinatari ",
           "source_url": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-A0ECD2",
+      "title": "美國CISA警告思科、Fortinet、Veeam、SAP等22個漏洞遭積極利用",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "美國網路安全與基礎設施安全局（CISA）於12月16日宣布，將22個遭駭客利用的漏洞新增至已知遭利用漏洞名單（KEV），影響範圍涵蓋網路設備、伺服器、企業應用程式、資料庫及作業系統，包括思科、Fortinet、Veeam、SAP、F5、微軟及蘋果等廠商產品。",
+      "official_url": "https://www.ithome.com.tw/news/181468",
+      "references": [
+        "https://www.ithome.com.tw/news/181468"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "美國網路安全與基礎設施安全局（CISA）於12月16日宣布，將22個遭駭客利用的漏洞新增至已知遭利用漏洞名單（KEV），影響範圍涵蓋網路設備、伺服器、企業應用程式、資料庫及作業系統，包括思科、Fortinet、Veeam、SAP、F5、微軟及蘋果等廠商產品。",
+          "source_url": "https://www.ithome.com.tw/news/181468"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-74C9EF",
+      "title": "企業加速部署AI，資安防護卻未能跟上，Accenture調查僅一成大型企業具備足以因應AI威脅的安全措施",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "國際管理與科技顧問公司埃森哲（Accenture）發布的2026年資安現況報告（State of Cybersecurity 2026）顯示，高達95%的受訪大型企業已在部分業務部署進階AI（Advanced AI，包括代理式AI、機器人技術及實體AI），卻僅有一成已建立完善的安全措施，足以保護AI應用並防範AI驅動的網路攻擊。這份報告的調查對象為全球17國、18種產業的2,275位大型企業高階資訊及資安主管，其所屬企業的全球營收均超過3億美元。",
+      "official_url": "https://www.ithome.com.tw/news/181405",
+      "references": [
+        "https://www.ithome.com.tw/news/181405"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "國際管理與科技顧問公司埃森哲（Accenture）發布的2026年資安現況報告（State of Cybersecurity 2026）顯示，高達95%的受訪大型企業已在部分業務部署進階AI（Advanced AI，包括代理式AI、機器人技術及實體AI），卻僅有一成已建立完善的安全措施，足以保護AI應用並防範AI驅動的網路攻擊。這份報告的調查對象為全球17國、18種產業的2,275位大型企業高階資訊及資安主管，其所屬企業的全球營收均超過",
+          "source_url": "https://www.ithome.com.tw/news/181405"
         }
       ]
     },
@@ -2395,228 +1903,6 @@
           "title": "iThome (Taiwan) 公开披露安全事件",
           "detail": "本日新聞焦點 ● 法國財政部國庫總署遭駭，攻擊者利用微軟重大漏洞入侵 ● 法國巴黎Bizet醫院疑遭勒索軟體攻擊，約150臺手術被迫取消 ● SaaS管理服務applog遭駭波及261家企業，API金鑰及服務帳密遭竊",
           "source_url": "https://www.ithome.com.tw/news/181431"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-4DD9E4",
-      "title": "宏碁資訊代管的售票系統個資外洩、瑞奧服務後臺遭外部攻擊",
-      "victim": "",
-      "industry": "",
-      "industry_category": "TECH_CLOUD",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "宏碁資訊（6811）與科科科技-KY（6950）分別於12月16日晚間及",
-      "official_url": "https://www.ithome.com.tw/news/181423",
-      "references": [
-        "https://www.ithome.com.tw/news/181423"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "宏碁資訊（6811）與科科科技-KY（6950）分別於12月16日晚間及",
-          "source_url": "https://www.ithome.com.tw/news/181423"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-9225AE",
-      "title": "德國IT服務商Planet IC遭ARTEX攻擊，波及多個地方政府網站，有市政府逾3週仍仰賴替代網站",
-      "victim": "",
-      "industry": "",
-      "industry_category": "GOVERNMENT",
-      "region": "",
-      "incident_type": "SUPPLY_CHAIN",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": true,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": true,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "自主AI攻擊對IT服務供應鏈造成的衝擊持續擴大。德國IT服務商Planet IC於12月10日公布資安事故最新調查結果，確認該公司資料中心於11月21日遭到入侵的事件中，攻擊者使用了開源自主AI滲透測試框架ARTEX。更值得關注的是，此次事故波及多個地方政府及企業的資訊服務，事隔逾3週，部分網站仍未恢復正常運作。",
-      "official_url": "https://www.ithome.com.tw/news/181416",
-      "references": [
-        "https://www.ithome.com.tw/news/181416"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "自主AI攻擊對IT服務供應鏈造成的衝擊持續擴大。德國IT服務商Planet IC於12月10日公布資安事故最新調查結果，確認該公司資料中心於11月21日遭到入侵的事件中，攻擊者使用了開源自主AI滲透測試框架ARTEX。更值得關注的是，此次事故波及多個地方政府及企業的資訊服務，事隔逾3週，部分網站仍未恢復正常運作。",
-          "source_url": "https://www.ithome.com.tw/news/181416"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-747A3F",
-      "title": "每千次繞過資安偵測服務僅需1美元！攻擊者可以超低價獲得讓17種網站機器人防護平臺失效的能力",
-      "victim": "",
-      "industry": "",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "",
-      "incident_type": "APT_ESPIONAGE",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "資安業者CloudSEK於12月9日揭露一套疑似由中國網路犯罪團隊營運的機器人防護繞過服務，鎖定全球94家企業，提供繞過17種商用機器人管理、反詐欺及CAPTCHA驗證系統的能力，將原本需要逆向工程能力的攻擊技術，轉化為任何付費者都能使用的API服務。使用者以加密貨幣付款，即可透過這套服務的API取得有效防護驗證權杖及工作階段Cookie，每1,000次成功繞過的最低費用只需1美元。",
-      "official_url": "https://www.ithome.com.tw/news/181419",
-      "references": [
-        "https://www.ithome.com.tw/news/181419"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "資安業者CloudSEK於12月9日揭露一套疑似由中國網路犯罪團隊營運的機器人防護繞過服務，鎖定全球94家企業，提供繞過17種商用機器人管理、反詐欺及CAPTCHA驗證系統的能力，將原本需要逆向工程能力的攻擊技術，轉化為任何付費者都能使用的API服務。使用者以加密貨幣付款，即可透過這套服務的API取得有效防護驗證權杖及工作階段Cookie，每1,000次成功繞過的最低費用只需1美元。",
-          "source_url": "https://www.ithome.com.tw/news/181419"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-A3CE77",
-      "title": "法國財政部國庫總署遭駭，攻擊者利用微軟重大漏洞入侵，部分資訊服務已預防性下線",
-      "victim": "",
-      "industry": "",
-      "industry_category": "GOVERNMENT",
-      "region": "",
-      "incident_type": "OTHER",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "近期微軟重大資安漏洞遭利用的情況備受關注，不僅盧森堡政府揭露有政府機關遭到入侵，法國也傳出類似事件。法國財政部於12月12日發布公告，指出旗下國庫總署（Direction générale du Trésor，DG Trésor）的資訊系統遭到網路攻擊，攻擊者於12月9日至10日夜間，利用微軟一套應用軟體近期出現的重大資安漏洞，取得該機關資訊系統的存取權限。",
-      "official_url": "https://www.ithome.com.tw/news/181411",
-      "references": [
-        "https://www.ithome.com.tw/news/181411"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "近期微軟重大資安漏洞遭利用的情況備受關注，不僅盧森堡政府揭露有政府機關遭到入侵，法國也傳出類似事件。法國財政部於12月12日發布公告，指出旗下國庫總署（Direction générale du Trésor，DG Trésor）的資訊系統遭到網路攻擊，攻擊者於12月9日至10日夜間，利用微軟一套應用軟體近期出現的重大資安漏洞，取得該機關資訊系統的存取權限。",
-          "source_url": "https://www.ithome.com.tw/news/181411"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-301394",
-      "title": "Linux核心漏洞已成為攻擊者目標，CISA要求美國聯邦機關3天內修補並鑑識",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "OTHER",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "美國網路安全與基礎設施安全局（CISA）於12月9日將Linux核心漏洞CVE-2026-52910列入已遭利用漏洞清單（KEV），要求聯邦機關在3天內完成修補，並進行鑑識檢查，確認系統或網路是否曾遭入侵。",
-      "official_url": "https://www.ithome.com.tw/news/181413",
-      "references": [
-        "https://www.ithome.com.tw/news/181413"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "美國網路安全與基礎設施安全局（CISA）於12月9日將Linux核心漏洞CVE-2026-52910列入已遭利用漏洞清單（KEV），要求聯邦機關在3天內完成修補，並進行鑑識檢查，確認系統或網路是否曾遭入侵。",
-          "source_url": "https://www.ithome.com.tw/news/181413"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-E5C0E9",
-      "title": "英國ICO揭重大醫療個資外洩事故的四大資安缺失，受害機構遭駭前就已得知相關問題",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "已知的資安缺失若未能及時改善，尤其涉及身分驗證、存取控制等基礎防護措施，恐釀成重大資安事故。",
-      "official_url": "https://www.ithome.com.tw/news/181408",
-      "references": [
-        "https://www.ithome.com.tw/news/181408"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "已知的資安缺失若未能及時改善，尤其涉及身分驗證、存取控制等基礎防護措施，恐釀成重大資安事故。",
-          "source_url": "https://www.ithome.com.tw/news/181408"
         }
       ]
     },
@@ -2917,6 +2203,43 @@
       ]
     },
     {
+      "incident_id": "INC-20261217-1784B4",
+      "title": "Datenlecks bei Flaconi, Douglas, Hostelworld und weiteren",
+      "victim": "",
+      "industry": "",
+      "industry_category": "CRITICAL_INFRA",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "Mehrere Firmen melden Datenlecks: Flaconi beim Dienstleister Yotpo, Douglas in seiner Kundendatenplattform, Hostelworld durch eine Sicherheitslücke.",
+      "official_url": "https://www.heise.de/news/Datenlecks-bei-Flaconi-Douglas-Hostelworld-und-weiteren-11565288.html",
+      "references": [
+        "https://www.heise.de/news/Datenlecks-bei-Flaconi-Douglas-Hostelworld-und-weiteren-11565288.html"
+      ],
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "Heise Security (Germany) 公开披露安全事件",
+          "detail": "Mehrere Firmen melden Datenlecks: Flaconi beim Dienstleister Yotpo, Douglas in seiner Kundendatenplattform, Hostelworld durch eine Sicherheitslücke.",
+          "source_url": "https://www.heise.de/news/Datenlecks-bei-Flaconi-Douglas-Hostelworld-und-weiteren-11565288.html"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261217-269B33",
       "title": "Nach Ionos-Angriff: Betroffene Ärzte fürchten Identitätsmissbrauch",
       "victim": "",
@@ -3061,6 +2384,413 @@
           "title": "Heise Security (Germany) 公开披露安全事件",
           "detail": "Nach zwei Cyberangriffen kämpft Woolworths in Australien und Neuseeland mit Logistikproblemen, viele Regale sind leer. Das Onlineshopping wurde ganz gestoppt.",
           "source_url": "https://www.heise.de/news/Woolworths-Cyberangriffe-leeren-die-Regale-in-australischen-Supermaerkten-11562748.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-38F9AB",
+      "title": "학원 관리 플랫폼 ‘에듀클릭’, 개인정보 유출 사고 여파로 홈페이지 축소 운영",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "학원 학생관리 및 운영관리 솔루션 ‘에듀클릭(EduClick)’이 개인정보 유출 사고에 따른 전체 시스템 점검을 위해 공식 홈페이지를 축소 운영하고 있다.데일리시큐가 18일 에듀클릭 공식 홈페이지를 확인한 결과, 회사는 개인정보 유출 사고에 따른 전체 시스템 점검으로 홈페이지를 축소 운영하고 있다고 안내했다. 기존 이용자는 별도의 로그인 페이지를 통해 서비스를 이용할 수 있도록 했으며, 사고 관련 내용은 운영사인 페이소프트 홈페이지에서 확인하도록 했다.앞서 페이소프트는 지난 11월 28~29일 발생한 침해사고로 6,694명의 정기결",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210352",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210352"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "학원 학생관리 및 운영관리 솔루션 ‘에듀클릭(EduClick)’이 개인정보 유출 사고에 따른 전체 시스템 점검을 위해 공식 홈페이지를 축소 운영하고 있다.데일리시큐가 18일 에듀클릭 공식 홈페이지를 확인한 결과, 회사는 개인정보 유출 사고에 따른 전체 시스템 점검으로 홈페이지를 축소 운영하고 있다고 안내했다. 기존 이용자는 별도의 로그인 페이지를 통해 서비스를 이용할 수 있도록 했으며, 사고",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210352"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-D6E102",
+      "title": "행사장비 렌탈 플랫폼 ‘한칸’ 해킹…고객정보·입점업체 정산계좌까지 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "행사·전시 장비 렌탈 플랫폼 ‘한칸’이 외부 해킹 공격을 받아 회원과 주문 고객, 입점업체의 개인정보 및 금융정보가 유출된 것으로 확인됐다. 데이터베이스뿐 아니라 암호화된 정보를 복호화하는 데 사용되는 보안 설정 파일까지 유출됐다.데일리시큐가 한칸의 고객용 홈페이지와 입점업체 전용 홈페이지에 게시된 개인정보 유출 공지문을 확인한 결과, 지난 11월 20일 외부 공격자가 서버 설정 오류를 악용해 데이터베이스를 외부로 반출한 것으로 파악됐다.최초 유출 시점은 입점업체 서비스가 지난 11월 20일 오후 1시 20분경, 쇼핑몰은 같은 날",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210351",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210351"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "행사·전시 장비 렌탈 플랫폼 ‘한칸’이 외부 해킹 공격을 받아 회원과 주문 고객, 입점업체의 개인정보 및 금융정보가 유출된 것으로 확인됐다. 데이터베이스뿐 아니라 암호화된 정보를 복호화하는 데 사용되는 보안 설정 파일까지 유출됐다.데일리시큐가 한칸의 고객용 홈페이지와 입점업체 전용 홈페이지에 게시된 개인정보 유출 공지문을 확인한 결과, 지난 11월 20일 외부 공격자가 서버 설정 오류를 악용",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210351"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-1073A1",
+      "title": "골프존카운티·골프존클라우드 잇따라 해킹…고객 연락처·라운드 일정·동반자 정보 유출 우려",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "골프존그룹 계열사인 골프존카운티와 골프존클라우드에서 잇따라 해킹 사고가 발생해 고객 개인정보가 유출됐을 가능성이 확인됐다. 이름과 휴대전화번호뿐 아니라 골프장 이용 일정, 동반자, 경기 스코어 등 개인의 활동 내역까지 노출됐을 가능성이 제기됐다.특히 골프존카운티는 지난 1일 자체 서버 침해사고를 겪은 데 이어 외부 서비스 제공사인 골프존클라우드의 서버 침해로 추가 개인정보 유출 가능성을 확인했다.◇골프존카운티, 자체 서버 침해 이어 외부 서비스 통한 2차 피해 우려앞서 데일리시큐가 지난 4일 단독 보도한 골프존카운티 해킹 사고와 관",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210350",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210350"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "골프존그룹 계열사인 골프존카운티와 골프존클라우드에서 잇따라 해킹 사고가 발생해 고객 개인정보가 유출됐을 가능성이 확인됐다. 이름과 휴대전화번호뿐 아니라 골프장 이용 일정, 동반자, 경기 스코어 등 개인의 활동 내역까지 노출됐을 가능성이 제기됐다.특히 골프존카운티는 지난 1일 자체 서버 침해사고를 겪은 데 이어 외부 서비스 제공사인 골프존클라우드의 서버 침해로 추가 개인정보 유출 가능성을 확인",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210350"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-B4A21A",
+      "title": "상상인플러스저축은행 해킹 피해 확대…고객 통장 비밀번호까지 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "상상인플러스저축은행이 지난 11월 발생한 해킹 사고와 관련해 고객의 통장 비밀번호까지 유출된 사실을 추가로 파악한 것으로 알려졌다. 사고 초기에는 금융거래 인증정보가 유출되지 않았다고 밝혔으나 후속 조사에서 통장 비밀번호 유출 사실이 드러나면서 고객들의 금융 피해 우려가 커지고 있다.상상인플러스저축은행은 지난 16일 고객의 통장 비밀번호 유출 사실을 추가로 파악하고 18일 고객들에게 관련 사실을 안내하며 비밀번호 변경을 당부했다.현재까지 파악된 유출 정보는 △성명 △사용자 아이디(ID) △계좌번호 △통장 비밀번호(4자리) 등이다.",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210349",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210349"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "상상인플러스저축은행이 지난 11월 발생한 해킹 사고와 관련해 고객의 통장 비밀번호까지 유출된 사실을 추가로 파악한 것으로 알려졌다. 사고 초기에는 금융거래 인증정보가 유출되지 않았다고 밝혔으나 후속 조사에서 통장 비밀번호 유출 사실이 드러나면서 고객들의 금융 피해 우려가 커지고 있다.상상인플러스저축은행은 지난 16일 고객의 통장 비밀번호 유출 사실을 추가로 파악하고 18일 고객들에게 관련 사",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210349"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-CA60CD",
+      "title": "정부, AI 해킹 확산에 범정부 사이버보안 종합대책 발표…해커 무력화·처벌 강화·상시 능동 방어 추진",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "인공지능을 활용한 사이버 공격이 급속히 확산되고 산업 전반에서 해킹과 개인정보 유출 사고가 잇따르자 정부가 국가 사이버보안 및 개인정보보호 체계의 전면적인 개편에 나섰다. 기존 정기점검과 사고 발생 이후 조사·제재 중심의 대응 방식에서 벗어나 상시 위험관리와 선제적 예방, 능동 방어, 신속한 피해 복구를 중심으로 국가 정보보호 체계를 전환한다는 방침이다.과학기술정보통신부와 개인정보보호위원회 등 관계부처는 지난 16~17일 서면으로 진행된 과학기술관계장관회의에서 의결한 ‘선제적·회복력 중심 사이버보안·개인정보보호 종합대책’을 18일",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210342",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210342"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "인공지능을 활용한 사이버 공격이 급속히 확산되고 산업 전반에서 해킹과 개인정보 유출 사고가 잇따르자 정부가 국가 사이버보안 및 개인정보보호 체계의 전면적인 개편에 나섰다. 기존 정기점검과 사고 발생 이후 조사·제재 중심의 대응 방식에서 벗어나 상시 위험관리와 선제적 예방, 능동 방어, 신속한 피해 복구를 중심으로 국가 정보보호 체계를 전환한다는 방침이다.과학기술정보통신부와 개인정보보호위원회 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210342"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-E576A3",
+      "title": "북한 해커, 올해 80억 달러 규모 디지털자산 탈취…역대 최대",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "CRYPTO_HEIST",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "북한 연계 해커들이 2026년 41건의 해킹을 통해 약 80억 달러 규모의 디지털자산을 탈취한 것으로 추정됐다. 역대 최대 규모로, 전 세계 디지털자산 서비스를 대상으로 한 해킹 피해액의 약 86%에 해당한다.글로벌 블록체인 데이터 플랫폼 체이널리시스(Chainalysis)는 18일 ‘2027 디지털자산 범죄 보고서(2027 Crypto Crime Report)’의 도난 자금 부문을 공개하고 이같이 밝혔다.◇전 세계 디지털자산 탈취액 100억 달러 돌파…해킹 건수 전년 대비 3배북한 연계 해킹 피해가 급증하면서 전 세계 디지털자산",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210341",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210341"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "북한 연계 해커들이 2026년 41건의 해킹을 통해 약 80억 달러 규모의 디지털자산을 탈취한 것으로 추정됐다. 역대 최대 규모로, 전 세계 디지털자산 서비스를 대상으로 한 해킹 피해액의 약 86%에 해당한다.글로벌 블록체인 데이터 플랫폼 체이널리시스(Chainalysis)는 18일 ‘2027 디지털자산 범죄 보고서(2027 Crypto Crime Report)’의 도난 자금 부문을 공개하고",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210341"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-45DDC0",
+      "title": "플레인비트, KISA 사이버보안전문단 4년 연속 우수 연구 선정…올해 최우수·우수 동시 수상",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "디지털 포렌식 및 침해사고 대응 전문기업 플레인비트(대표 김진국)가 한국인터넷진흥원(KISA) 사이버보안전문단에서 4년 연속 우수 연구 성과를 인정받았다. 올해는 디지털 증거 수집과 랜섬웨어 대응 분야에서 최우수 및 우수 연구프로젝트에 동시에 선정됐다.플레인비트는 지난 12월 2일 서울 잠실 롯데월드타워 SKY31 컨퍼런스에서 열린 ‘2026 사이버보안전문단 워크숍’에서 최우수 및 우수 연구프로젝트상을 수상했다고 밝혔다.KISA가 주관한 이번 워크숍은 사이버 위협 정보와 우수 연구 성과를 공유하고 보안 전문가들의 기술 역량을 강화하",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210340",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210340"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "디지털 포렌식 및 침해사고 대응 전문기업 플레인비트(대표 김진국)가 한국인터넷진흥원(KISA) 사이버보안전문단에서 4년 연속 우수 연구 성과를 인정받았다. 올해는 디지털 증거 수집과 랜섬웨어 대응 분야에서 최우수 및 우수 연구프로젝트에 동시에 선정됐다.플레인비트는 지난 12월 2일 서울 잠실 롯데월드타워 SKY31 컨퍼런스에서 열린 ‘2026 사이버보안전문단 워크숍’에서 최우수 및 우수 연구",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210340"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-B18612",
+      "title": "부킹닷컴 본인확인 위탁사 침해…신분증 정보·인증용 이미지 노출 가능성",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "온라인 여행 예약 플랫폼 부킹닷컴이 외부 본인확인 업체에서 침해 사고가 발생해 이용자가 제출한 개인정보에 제3자가 접근했을 가능성을 고객에게 알렸다. 17일 자 외신에 따르면, 노출 가능성이 있는 자료에는 여권과 신분증에 기재된 개인정보가 포함된다. 회사는 자체 예약 플랫폼과 시스템은 이번 사고의 영향을 받지 않았다고 밝혔다.고객 통지문에는 신분증에 적힌 개인정보 외에 본인확인 과정에서 제출한 이미지와 인증 결과도 포함됐다. 한 이용자가 12월 16일 통지문을 공개했다. 부킹닷컴에 따르면 위탁사는 사고를 조사해 침해 확산을 차단하고",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210339",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210339"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "온라인 여행 예약 플랫폼 부킹닷컴이 외부 본인확인 업체에서 침해 사고가 발생해 이용자가 제출한 개인정보에 제3자가 접근했을 가능성을 고객에게 알렸다. 17일 자 외신에 따르면, 노출 가능성이 있는 자료에는 여권과 신분증에 기재된 개인정보가 포함된다. 회사는 자체 예약 플랫폼과 시스템은 이번 사고의 영향을 받지 않았다고 밝혔다.고객 통지문에는 신분증에 적힌 개인정보 외에 본인확인 과정에서 제출",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210339"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-6030C9",
+      "title": "외교부, 해외안전여행 앱 여권번호 수집 중단…개인정보 보관기간 2년서 72시간으로 단축",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "외교부가 해외안전여행 애플리케이션 이용자의 개인정보 유출 위험을 줄이기 위해 개인정보 수집 항목을 축소하고 보관기간을 대폭 단축한다.외교부는 17일 공식 홈페이지를 통해 여행일정 등록 서비스인 ‘동행’의 이용약관을 개정하고 18일부터 적용한다고 밝혔다.이번 약관 개정에 따라 개인정보 수집 항목에서 여권번호가 제외되며, 개인정보 보유 및 이용기간도 기존 2년에서 여행일정 종료 후 72시간 이내로 단축된다.기존에 수집한 개인정보에 대한 삭제 조치도 시행한다. 여행일정이 종료돼 개인정보 수집·이용 목적이 달성된 이용자의 정보는 여권번호",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210336",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210336"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "외교부가 해외안전여행 애플리케이션 이용자의 개인정보 유출 위험을 줄이기 위해 개인정보 수집 항목을 축소하고 보관기간을 대폭 단축한다.외교부는 17일 공식 홈페이지를 통해 여행일정 등록 서비스인 ‘동행’의 이용약관을 개정하고 18일부터 적용한다고 밝혔다.이번 약관 개정에 따라 개인정보 수집 항목에서 여권번호가 제외되며, 개인정보 보유 및 이용기간도 기존 2년에서 여행일정 종료 후 72시간 이내",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210336"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-E3A2D4",
+      "title": "콘텐츠 플랫폼 라이키, 믹스패널 해킹 여파로 이용자 개인정보 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "크리에이터와 팬을 연결하는 콘텐츠 플랫폼 라이키(LIKEY)에서 외부 데이터 분석 서비스의 해킹 사고로 이용자 60명의 개인정보가 유출됐다.라이키의 공식 공지에 따르면, 운영사인 티피씨(TPC)는 서비스 이용 분석 업무를 위탁한 믹스패널(Mixpanel)에서 보안 침해사고가 발생해 이용자 개인정보가 외부로 반출된 사실을 확인했다.외부 공격자는 지난 11월 26일부터 믹스패널이 사용하는 소프트웨어의 보안 취약점을 악용해 시스템에 무단으로 접근했으며, 12월 1일 오전 2시 12분경 라이키 이용자 60명의 프로필 정보를 반출한 것으로",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210335",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210335"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "크리에이터와 팬을 연결하는 콘텐츠 플랫폼 라이키(LIKEY)에서 외부 데이터 분석 서비스의 해킹 사고로 이용자 60명의 개인정보가 유출됐다.라이키의 공식 공지에 따르면, 운영사인 티피씨(TPC)는 서비스 이용 분석 업무를 위탁한 믹스패널(Mixpanel)에서 보안 침해사고가 발생해 이용자 개인정보가 외부로 반출된 사실을 확인했다.외부 공격자는 지난 11월 26일부터 믹스패널이 사용하는 소프트",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210335"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-1853C0",
+      "title": "게임사 모비릭스 해킹…임직원·게임 이용자 개인정보 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "코스닥 상장 모바일 게임 개발·퍼블리싱 기업 모비릭스(MOBIRIX)가 외부 해킹 공격을 받아 임직원과 게임 이용자의 개인정보가 유출된 사실을 공개했다.모비릭스 공식 홈페이지의 개인정보 유출 안내문을 확인한 결과, 지난 8일경 외부인이 회사 시스템에 무단으로 접근했으며 이 과정에서 개인정보 유출 및 추가 유출 가능성이 확인됐다.회사가 공개한 피해 항목은 ▲임직원 이름 ▲회사 이메일 주소 ▲게임 이용자 식별값 등이다. 다만 전체 피해 인원과 영향을 받은 게임 서비스, 항목별 유출 확정 범위는 공개하지 않았다.모비릭스는 사고가 발생한",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210334",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210334"
+      ],
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "코스닥 상장 모바일 게임 개발·퍼블리싱 기업 모비릭스(MOBIRIX)가 외부 해킹 공격을 받아 임직원과 게임 이용자의 개인정보가 유출된 사실을 공개했다.모비릭스 공식 홈페이지의 개인정보 유출 안내문을 확인한 결과, 지난 8일경 외부인이 회사 시스템에 무단으로 접근했으며 이 과정에서 개인정보 유출 및 추가 유출 가능성이 확인됐다.회사가 공개한 피해 항목은 ▲임직원 이름 ▲회사 이메일 주소 ▲게",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210334"
         }
       ]
     },
@@ -3659,274 +3389,13 @@
       ]
     },
     {
-      "incident_id": "INC-20261217-9267D3",
-      "title": "그룹아이비, 13개국 아키라 랜섬웨어 합동 수사 지원...서버 300개 차단",
+      "incident_id": "INC-20261217-8AFFDC",
+      "title": "Cisco 제품 보안 업데이트 권고",
       "victim": "",
       "industry": "",
-      "industry_category": "OTHER",
+      "industry_category": "CRITICAL_INFRA",
       "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "그룹아이비가 13개국이 참여한 아키라(Akira) 랜섬웨어 대응 국제 공조 작전 '오퍼레이션 디스토피아'를 지원했다고 17일 밝혔다.유럽형사경찰기구(유로폴)와 유럽사법협력기구(유로저스트) 조율로 지난 9일 진행된 이번 작전에는 핀란드, 프랑스, 독일, 이탈리아, 일본, 네덜란드, 폴란드, 루마니아, 싱가포르, 스웨덴, 스위스, 영국, 미국 등 13개국 수사기관과 사법 당국이 참여했다. 작전 결과 루마니아에서 아키라 등 사이버 범죄 조직에 불법 호스팅 서비스를 제공한 혐의를 받는 인물이 체포됐다. 범죄에 쓰인 서버와 도메인 300개",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210301",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210301"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "그룹아이비가 13개국이 참여한 아키라(Akira) 랜섬웨어 대응 국제 공조 작전 '오퍼레이션 디스토피아'를 지원했다고 17일 밝혔다.유럽형사경찰기구(유로폴)와 유럽사법협력기구(유로저스트) 조율로 지난 9일 진행된 이번 작전에는 핀란드, 프랑스, 독일, 이탈리아, 일본, 네덜란드, 폴란드, 루마니아, 싱가포르, 스웨덴, 스위스, 영국, 미국 등 13개국 수사기관과 사법 당국이 참여했다. 작전 ",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210301"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-0D21AD",
-      "title": "SK쉴더스, \"올해 국내 침해사고 190건 분석...공급망·웹취약점 등 보안 기본기 흔들\"",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "SUPPLY_CHAIN",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": true,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": true,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "SUPPLY_CHAIN",
-      "related_cves": [],
-      "summary": "SK쉴더스가 올해 국내에서 공개된 주요 침해사고와 개인정보 유출 사례를 분석해 기업이 우선 점검해야 할 5대 보안 과제를 내놓았다.SK쉴더스의 침해사고 대응 전문팀 탑서트는 2026년 1월부터 12월 9일까지 국내에 공개된 침해사고 및 개인정보 유출 사례 중 주요 190건을 선별해 사고 유형과 산업별 분포, 피해 확산 양상을 살폈다.조사 대상 190건 중 상당수는 10월에서 12월 사이에 공개됐다. 외부 서비스 제공업체가 뚫리면서 연쇄 피해가 발생했고, 실제 사고 시점과 외부 공개 시점 사이에 시차가 존재했기 때문이다. 앞서 10월",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210299",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210299"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "SK쉴더스가 올해 국내에서 공개된 주요 침해사고와 개인정보 유출 사례를 분석해 기업이 우선 점검해야 할 5대 보안 과제를 내놓았다.SK쉴더스의 침해사고 대응 전문팀 탑서트는 2026년 1월부터 12월 9일까지 국내에 공개된 침해사고 및 개인정보 유출 사례 중 주요 190건을 선별해 사고 유형과 산업별 분포, 피해 확산 양상을 살폈다.조사 대상 190건 중 상당수는 10월에서 12월 사이에 공",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210299"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-132683",
-      "title": "나이스정보통신 해킹 여파로 공주페이 이용자 622명 카드정보 유출 의심",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "나이스정보통신의 지역사랑상품권 운영 시스템 침해사고로 충남 공주시의 지역화폐 ‘공주페이’ 이용자 약 622명의 카드정보가 유출됐을 가능성이 제기됐다. 공주시는 카드 재발급 안내와 금융사기 보상보험 가입 지원 등 이용자 보호 조치에 나섰다.공주시는 17일 공주페이 운영대행사인 나이스정보통신의 시스템에서 비정상적인 접근이 탐지됨에 따라 긴급 대응체계를 운영하고 있다고 밝혔다.나이스정보통신은 지난 12일 인공지능(AI)을 활용한 공격으로 추정되는 비정상 접근을 확인하고 해당 계정과 접근 경로를 차단했다. 13일에는 일부 서비스를 긴급 중",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210298",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210298"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "나이스정보통신의 지역사랑상품권 운영 시스템 침해사고로 충남 공주시의 지역화폐 ‘공주페이’ 이용자 약 622명의 카드정보가 유출됐을 가능성이 제기됐다. 공주시는 카드 재발급 안내와 금융사기 보상보험 가입 지원 등 이용자 보호 조치에 나섰다.공주시는 17일 공주페이 운영대행사인 나이스정보통신의 시스템에서 비정상적인 접근이 탐지됨에 따라 긴급 대응체계를 운영하고 있다고 밝혔다.나이스정보통신은 지난",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210298"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-64C0CD",
-      "title": "나이스정보통신 해킹 여파…온통대전 카드정보 1만2259건 유출 가능성",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "나이스정보통신의 지역사랑상품권 시스템 침해사고로 대전 지역화폐 ‘온통대전’의 카드정보 1만2259건이 유출됐을 가능성이 확인됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 파악됐다.대전시가 17일 공개한 공식 발표자료에 따르면 대전시와 나이스정보통신, 하나은행, 하나카드는 지난 16일 대전시청에서 합동 브리핑을 열고 침해사고 조사 경과와 이용자 보호 대책을 발표했다.◇AI 활용 공격 추정…카드정보 담긴 압축파일 내부 서버서 발견나이스정보통신은 지난 12일 오후 10시경 자사가 운영하는",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210297",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210297"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "나이스정보통신의 지역사랑상품권 시스템 침해사고로 대전 지역화폐 ‘온통대전’의 카드정보 1만2259건이 유출됐을 가능성이 확인됐다. 일부 카드정보에는 카드번호와 유효기간뿐 아니라 카드 보안코드(CVC)까지 포함된 것으로 파악됐다.대전시가 17일 공개한 공식 발표자료에 따르면 대전시와 나이스정보통신, 하나은행, 하나카드는 지난 16일 대전시청에서 합동 브리핑을 열고 침해사고 조사 경과와 이용자 ",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210297"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-30484E",
-      "title": "광안이앤씨 해킹 사고 발생…주민등록번호·계좌번호 등 개인정보 유출 가능성",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "전기·정보통신 공사업체 광안이앤씨가 외부 해킹 공격을 받아 주민등록번호와 계좌번호 등 개인정보가 유출됐을 가능성이 있는 것으로 확인됐다. 회사는 침입 경로를 차단하고 관계기관 신고와 함께 구체적인 피해 범위를 조사하고 있다.광안이앤씨의 ‘외부 침해 사고 안내’ 공지에 따르면 회사는 지난 8일 홈페이지와 업무 시스템에 대한 외부 불법 접근 등 침해사고 정황을 확인했다.현재까지 파악된 유출 가능 개인정보 항목은 ▲성명 ▲주민등록번호 ▲계좌번호 ▲연락처 ▲이메일 등이다. 실제 개인정보 유출 여부와 피해 인원, 구체적인 침해 경로는 아직",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210296"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "전기·정보통신 공사업체 광안이앤씨가 외부 해킹 공격을 받아 주민등록번호와 계좌번호 등 개인정보가 유출됐을 가능성이 있는 것으로 확인됐다. 회사는 침입 경로를 차단하고 관계기관 신고와 함께 구체적인 피해 범위를 조사하고 있다.광안이앤씨의 ‘외부 침해 사고 안내’ 공지에 따르면 회사는 지난 8일 홈페이지와 업무 시스템에 대한 외부 불법 접근 등 침해사고 정황을 확인했다.현재까지 파악된 유출 가능",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210296"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-59AB89",
-      "title": "VMware Tools 인증 우회 취약점, 랜섬웨어 공격에도 악용…가상머신 보안 주의",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [
-        "CVE-2023-20867"
-      ],
-      "summary": "기존 사이버 첩보 활동에 악용됐던 VMware Tools의 인증 우회 취약점이 랜섬웨어 공격에도 사용된 것으로 확인됐다. 가상화 인프라를 운영하는 기업과 기관의 각별한 주의가 요구된다.미국 사이버보안·인프라보안국(CISA)은 12월 15일(현지시간) 실제 악용 취약점 목록(KEV)에 등재된 VMware Tools의 인증 우회 취약점 CVE-2023-20867(CVSS 3.9)을 랜섬웨어 캠페인에 악용된 취약점으로 분류했다.해당 취약점은 2023년 6월 13일 제조사의 보안 권고를 통해 처음 공개됐다. 공개된 지 3년 이상 지난 취약",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210294",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210294"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "기존 사이버 첩보 활동에 악용됐던 VMware Tools의 인증 우회 취약점이 랜섬웨어 공격에도 사용된 것으로 확인됐다. 가상화 인프라를 운영하는 기업과 기관의 각별한 주의가 요구된다.미국 사이버보안·인프라보안국(CISA)은 12월 15일(현지시간) 실제 악용 취약점 목록(KEV)에 등재된 VMware Tools의 인증 우회 취약점 CVE-2023-20867(CVSS 3.9)을 랜섬웨어 캠페",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210294"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-7C77EB",
-      "title": "기업 교육 플랫폼 겟스마트 해킹…외부 클라우드 접근 키 유출로 회원정보 탈취",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "SUPPLY_CHAIN",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": true,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": true,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "SUPPLY_CHAIN",
-      "related_cves": [],
-      "summary": "기업 교육 플랫폼 겟스마트(GetSmart)가 해킹 공격을 받아 회원들의 개인정보와 기업 내부 인사정보, 교육 이력 등이 유출된 사실이 확인됐다. 특히 외부 클라우드 관리 서비스의 보안사고로 유출된 클라우드 접근 키가 실제 공격에 이용된 것으로 드러나 공급망 침해에 따른 추가 피해 여부에도 관심이 쏠린다.겟스마트의 16일자 개인정보 유출 안내 및 사과문에 따르면, 외부 공격자는 지난 13일 오후 11시 17분부터 14일 오전 10시 11분까지 약 11시간에 걸쳐 교육 플랫폼 관리자 사이트의 보안 취약점을 이용해 무단으로 접근하고 회",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210290"
-      ],
-      "disclosed_date": "2026-12-17",
-      "timeline": [
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "기업 교육 플랫폼 겟스마트(GetSmart)가 해킹 공격을 받아 회원들의 개인정보와 기업 내부 인사정보, 교육 이력 등이 유출된 사실이 확인됐다. 특히 외부 클라우드 관리 서비스의 보안사고로 유출된 클라우드 접근 키가 실제 공격에 이용된 것으로 드러나 공급망 침해에 따른 추가 피해 여부에도 관심이 쏠린다.겟스마트의 16일자 개인정보 유출 안내 및 사과문에 따르면, 외부 공격자는 지난 13일 ",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210290"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261217-C7D01C",
-      "title": "[긴급] 시스코 VPN 최고 위험도 취약점 CVSS 10.0…국내 기업·기관 긴급 패치 및 조사 필요",
-      "victim": "",
-      "industry": "",
-      "industry_category": "ENERGY_UTILITIES",
-      "region": "",
-      "incident_type": "OTHER",
+      "incident_type": "APT_ESPIONAGE",
       "threat_actor": "",
       "severity": "HIGH",
       "status": "INVESTIGATING",
@@ -3944,9 +3413,8 @@
         "CVE-2026-131525"
       ],
       "summary": "□ 개요 o Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \\[1\\]\\~\\[3\\] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 설명 o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Heap-based Buffer Overflow 취약점(CVE-2026-131524) \\[1\\]\\[2\\]\\[4\\] o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Improper Restriction of Security Token Assignment 취약점(CVE-2026-131525) \\[3\\]\\[5\\] □ 영향을 받는 제품 및 해결 방안 | 취약점 | 제품명 | 영향받는 버전 | 해결 버전 | |:---:|:---:|:---:|:---:| | CVE-2026-131524 | Secure Firewall ASA | 9.16 이하 (9.16.4.103 미만) | 9.16.4.103 | | CVE-2026-131524 | Secure Firewall ASA | 9.18 (9.18.4.94 미만, 9.18.4.135) | 9.18.4.94 | | CVE-2026-131524 | Secure Firewall ASA | 9.20 (9.20.4.49 미만, 9.20.4.235) | 9.20.4.49 | | CVE-2026-131524 | Secure Firewall ASA | 9.22 (9.22.3.26 미만, 9.22.3.191) | 9.22.3.26 | | CVE-2026-13",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210289",
+      "official_url": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33",
       "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210289",
         "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33"
       ],
       "disclosed_date": "2026-12-17",
@@ -3954,128 +3422,9 @@
         {
           "event_date": "2026-12-17",
           "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "시스코의 기업용 방화벽 제품에서 공격자가 별도의 인증 절차 없이 시스템 최고 관리자 권한으로 악성코드를 실행할 수 있는 치명적인 보안 취약점이 발견됐다. 이미 실제 공격에 악용된 사실까지 확인되면서 해당 제품을 사용하는 기업과 기관의 신속한 보안 업데이트 및 침해 여부 점검이 요구된다.시스코는 16일 시큐어 방화벽 ASA(Secure Firewall ASA)와 FTD(Firepower Thr",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210289"
-        },
-        {
-          "event_date": "2026-12-17",
-          "event_type": "DISCLOSED",
           "title": "KISA KrCERT/CC (South Korea) 公开披露安全事件",
           "detail": "□ 개요 o Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \\[1\\]\\~\\[3\\] o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 □ 설명 o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Hea",
           "source_url": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33"
-        }
-      ],
-      "matched_subs": []
-    },
-    {
-      "incident_id": "INC-20261216-48AF28",
-      "title": "[단독] 다크웹에 '국내 대형 물류 운송 기업 배송정보 1천만건 판매’ 게시물 등장…진위 여부 파악 필요",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "국내 대형 종합물류기업의 택배 배송 관련 데이터 1,000만건을 확보했다는 주장이 해외 해킹 포럼에 올라왔다.게시자는 발송인과 수취인의 개인정보, 운송장번호, 물류 처리 내역 등이 담긴 샘플을 공개하고 판매에 나섰다. 다만 해당 데이터가 실제 해당 기업에서 유출된 자료인지는 확인되지 않아 신속한 사실관계 조사가 필요하다.16일 씨엔시큐리티 사이버 위협 인텔리전스 플랫폼 더스트아이(DustEYE)는 이날 오전 9시 50분(한국시간) 해외 해킹 포럼에 게시된 내용을 오전 11시 50분 탐지했다.‘모더(modder)’라는 닉네임을 사용하",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210287"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "국내 대형 종합물류기업의 택배 배송 관련 데이터 1,000만건을 확보했다는 주장이 해외 해킹 포럼에 올라왔다.게시자는 발송인과 수취인의 개인정보, 운송장번호, 물류 처리 내역 등이 담긴 샘플을 공개하고 판매에 나섰다. 다만 해당 데이터가 실제 해당 기업에서 유출된 자료인지는 확인되지 않아 신속한 사실관계 조사가 필요하다.16일 씨엔시큐리티 사이버 위협 인텔리전스 플랫폼 더스트아이(DustEY",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210287"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-50D384",
-      "title": "효성에프엠에스 해킹 여파 확산…테이블오더 업체 메뉴잇 고객정보 유출",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "자동이체 및 전자결제 서비스 기업 효성에프엠에스(효성FMS)의 해킹 사고가 고객사 개인정보 유출로 이어지고 있다. 테이블오더 서비스 기업 메뉴잇(MENUIT)은 결제 업무를 위탁한 효성에프엠에스의 침해사고로 고객 개인정보가 유출됐다고 지난 7일 공식 홈페이지를 통해 밝혔다.이번 사고는 지난 11월 28일 오전 11시 9분경 효성에프엠에스와 연동된 프로그램의 접근정보가 외부에 노출되고, 이를 이용한 비정상적인 시스템 접근이 발생하면서 비롯됐다.유출 대상은 메뉴잇 서비스 이용요금을 자동이체 또는 카드 정기결제로 납부하는 고객이다. 효성",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210284"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "자동이체 및 전자결제 서비스 기업 효성에프엠에스(효성FMS)의 해킹 사고가 고객사 개인정보 유출로 이어지고 있다. 테이블오더 서비스 기업 메뉴잇(MENUIT)은 결제 업무를 위탁한 효성에프엠에스의 침해사고로 고객 개인정보가 유출됐다고 지난 7일 공식 홈페이지를 통해 밝혔다.이번 사고는 지난 11월 28일 오전 11시 9분경 효성에프엠에스와 연동된 프로그램의 접근정보가 외부에 노출되고, 이를 ",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210284"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261216-1514CC",
-      "title": "스마일게이트 내부 시스템 해킹…이용자 이메일·회원번호 유출 확인",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "MISCONFIG",
-      "related_cves": [],
-      "summary": "국내 게임기업 스마일게이트가 외부 공격자의 내부 시스템 비인가 접근으로 일부 이용자의 개인정보가 유출된 사실을 16일 밝혔다.스마일게이트는 지난 13일 외부인이 내부 시스템에 접근해 일부 이용자의 개인정보를 조회한 사실을 확인했다. 현재까지 유출이 확인된 개인정보는 이용자 이메일 주소와 회원번호다.회사는 개인정보 유출 사실을 인지한 직후 공격에 사용된 IP를 차단하고 해당 시스템에 대한 외부 접근을 차단하는 등 긴급 보안조치를 실시했다.다만 전체 피해 이용자 수와 구체적인 침투 경로, 피해 서비스 범위, 관계기관 신고 여부 등은 공",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210283"
-      ],
-      "disclosed_date": "2026-12-16",
-      "timeline": [
-        {
-          "event_date": "2026-12-16",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "국내 게임기업 스마일게이트가 외부 공격자의 내부 시스템 비인가 접근으로 일부 이용자의 개인정보가 유출된 사실을 16일 밝혔다.스마일게이트는 지난 13일 외부인이 내부 시스템에 접근해 일부 이용자의 개인정보를 조회한 사실을 확인했다. 현재까지 유출이 확인된 개인정보는 이용자 이메일 주소와 회원번호다.회사는 개인정보 유출 사실을 인지한 직후 공격에 사용된 IP를 차단하고 해당 시스템에 대한 외부",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210283"
         }
       ]
     }

@@ -37,7 +37,8 @@
       "official_url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
       "agent_prompt": "",
       "references": [
-        "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+        "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+        "https://www.dailysecu.com/news/articleView.html?idxno=210339"
       ],
       "incident_date": "2026-12-17",
       "disclosed_date": "2026-12-18",
@@ -48,6 +49,13 @@
           "title": "Booking.com 披露第三方身份核验供应商发生数据泄露",
           "detail": "确认旅客护照、身份证件与核验自拍图像外泄，平台自身核心系统未遭入侵。",
           "source_url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "UPDATE",
+          "title": "亚太及韩媒跟进证实 Booking.com 身份核验外包商遭入侵",
+          "detail": "重申护照与核验图像可能受暴露风险，提醒亚洲旅客防范精准旅游诈骗。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210339"
         }
       ]
     },
@@ -104,7 +112,7 @@
     },
     {
       "incident_id": "INC-20261217-E5B71E",
-      "title": "Barracuda Email Security Gateway 高危漏洞链遭在野利用，攻击者夺取 Root 权限并擦除日志",
+      "title": "Barracuda ESG 多项高危漏洞（含 CVE-2026-151754 与 116606 漏洞链）遭在野利用，CISA 紧急列入 KEV",
       "victim": "暴露管理界面的 Barracuda Email Security Gateway (ESG) 企业用户",
       "industry": "企业安全网关与跨行业基础设施",
       "industry_category": "CROSS_INDUSTRY",
@@ -130,14 +138,15 @@
       "attack_vector": "未认证攻击者向暴露公网的 ESG 管理界面发起请求，串联预认证授权绕过漏洞 CVE-2026-116606（CVSS 9.3）导入恶意备份配置，再借助时区字段命令注入漏洞 CVE-2026-111560（CVSS 8.6）获取完整 Root 执行权限并清除系统日志。",
       "related_cves": [
         "CVE-2026-116606",
-        "CVE-2026-111560"
+        "CVE-2026-111560",
+        "CVE-2026-151754"
       ],
       "mitre_ttps": "T1190, T1059.004, T1070",
-      "impact_scope": "1. 影响 Barracuda ESG 9.4.0.030 之前版本（管理界面暴露场景）；\n2. 攻击者可持久化植入后门、篡改全局配置并主动擦除攻击日志掩盖踪迹。",
+      "impact_scope": "1. 影响 Barracuda ESG 9.4.0.030 前版本（CVE-2026-116606/111560 链）及 9.4.0.033 前版本（CVE-2026-151754，CVSS v4.0 9.2 邮件日志 Web 端点 OS 命令注入）；\n2. 攻击者可无认证获取 Root 权限、植入持久化后门并擦除日志，CISA 已于 12 月 17 日将 CVE-2026-151754 列入 KEV（限 12 月 20 日前修复）。",
       "iocs": "1. 暂未公布通用恶意 IP 清单，重点排查针对 ESG 管理端口的配置导入异常请求、时区字段 Shell 元字符注入及日志被截断清空迹象。",
       "detection_and_hunting": "1. 核查所有 Barracuda ESG 设备固件版本是否已升级至 9.4.0.030 及以上；\n2. 比对设备外部 Syslog 留存与本地日志连续性，检查是否存在未知备份导入或持久化脚本。",
-      "summary": "安全研究机构与 Barracuda 证实，影响 Barracuda Email Security Gateway 的高危预认证授权绕过漏洞 CVE-2026-116606 与命令注入漏洞 CVE-2026-111560 正在野遭到串联利用，攻击者借此远程获取邮件安全网关 Root 控制权、植入持久化后门并擦除日志。",
-      "response_actions": "1. 立即将 Barracuda ESG 设备升级至官方修复版本（9.4.0.030 或更高版本）；\n2. 若发现可疑配置导入或日志抹除迹象，联系官方支持重建/更换受损设备并轮换关联凭据。",
+      "summary": "Barracuda Email Security Gateway 在野利用态势进一步升级：继 CVE-2026-116606 与 CVE-2026-111560 漏洞链后，CISA 于 12 月 17 日再将同产品高危无认证命令注入漏洞 CVE-2026-151754（CVSS v4.0 9.2，影响 9.4.0.033 前版本）列入 KEV 强制修复目录并限期 12 月 20 日前完成修补。",
+      "response_actions": "1. 立即将 Barracuda ESG 升级至 9.4.0.033 及以上版本并部署补丁 BNSF-40690；\n2. 若发现可疑配置导入或日志抹除迹象，联系官方支持重建受损设备并轮换关联凭据。",
       "mitigation": "1. 严禁将 Barracuda ESG 管理界面直接暴露于公网，强制隔离至 VPN 或白名单管理网段；\n2. 启用独立异地 Syslog 实时转发防止本地日志被擦除。",
       "official_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
       "agent_prompt": "",
@@ -153,6 +162,13 @@
           "title": "安全报告确认 Barracuda ESG 漏洞链遭在野利用劫持设备并清日志",
           "detail": "攻击者串联 CVE-2026-116606 与 CVE-2026-111560 实现无认证 Root 接管。",
           "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "UPDATE",
+          "title": "CISA 将 Barracuda ESG 新命令注入漏洞 CVE-2026-151754 列入 KEV（限 12 月 20 日修复）",
+          "detail": "需升级至 9.4.0.033+ 并应用补丁 BNSF-40690，同期 CISA 批处理新增 22 项 KEV 漏洞。",
+          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
         }
       ]
     },
@@ -1444,7 +1460,7 @@
       "impact_scope": "1. 国务院多套计算机系统采取预防性下线措施以配合网络事件应急响应团队排查；\n2. 具体受影响范围与是否发生涉密或人员数据外泄正在评估中。",
       "iocs": "1. 暂未公布涉事系统及技术 IOC，重点关注涉外政务支付与通信系统异常认证活动。",
       "detection_and_hunting": "1. 联邦机构比对 CISA KEV 近期强制清单（如 NemesIIS、FortiWeb、OnlyOffice）排查外交及海外分支网关补丁状态；\n2. 审计特权账号近期异地登录与横向移动轨迹。",
-      "summary": "据 12 月 17 日披露的美国国务院内部备忘录，美国国务院因检测到「潜在网络安全事件」及数据泄露隐患，已预防性将多套计算机系统下线，并由网络事件应急响应团队展开取证调查；此次停摆紧随本月初驻外使馆 SHIFTS 支付系统遭入侵关停事件。",
+      "summary": "据 12 月 17–18 日路透社等媒体披露的内部备忘录，美国国务院因检测到「潜在网络安全事件」及数据泄露隐患，已预防性将部分网络与计算机系统下线，并交由网络事件应急响应小组（CIRG）展开调查；该事件正值微软 IIS 漏洞波及多家美国联邦机构的高危窗口期。",
       "response_actions": "1. 预防性关停并隔离多套关联计算机系统；\n2. 调动国务院网络事件应急响应团队（CIRT）开展全盘取证与风险评估。",
       "mitigation": "1. 对驻外使领馆及核心政务网关全面实施高强度多因素认证与补丁应急基线核查；\n2. 暂缓受排查系统与外部网络的非必要数据交换。",
       "official_url": "https://gulfnews.com/world/americas/us-state-department-takes-systems-offline-after-security-incident-1.500787931",
@@ -1461,6 +1477,13 @@
           "event_type": "DISCLOSED",
           "title": "内部备忘录披露美国国务院因潜在安全事件预防性下线多套系统",
           "detail": "应急团队已介入调查潜在入侵与数据泄露风险，多套系统暂时离线。",
+          "source_url": "https://gulfnews.com/world/americas/us-state-department-takes-systems-offline-after-security-incident-1.500787931"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "UPDATE",
+          "title": "路透社等跟进披露国务院由网络事件应急响应小组（CIRG）主导排查",
+          "detail": "部分网络系统持续离线隔离，调查背景关联近期美联邦机构遭遇的 IIS 攻击波。",
           "source_url": "https://gulfnews.com/world/americas/us-state-department-takes-systems-offline-after-security-incident-1.500787931"
         }
       ]
@@ -2249,7 +2272,7 @@
       "attack_vector": "多州失业保险公共门户遭遇协同自动化 AI 撞库与账户接管攻击，篡改申领人银行打款账号；美国社会保障署（SSA）一度主动切断与部分州门户的互联以保护核心数据库。",
       "related_cves": [],
       "mitre_ttps": "T1110.004, T1078, T1565",
-      "impact_scope": "1. 最新进展确认康涅狄格州劳工部 ReEmployCT 系统自 12 月 13 日遭袭关停，约 66,399 名申领人（占比约 3%）个人与银行资料受损，预计 12 月 22 日恢复；\n2. 至少 17 州受靶向、多州进入紧急状态或出动国民警卫队，SSA 临时切断部分州政务数据接口。",
+      "impact_scope": "1. 康涅狄格州劳工部 ReEmployCT 系统自 12 月 13 日遭袭关停，约 66,399 名申领人个人与银行资料受损，预计 12 月 22 日恢复；\n2. 至少 17 州失业系统受靶向、SSA 临时切断部分州接口；此外阿拉斯加、科罗拉多、亚利桑那、伊利诺伊、艾奥瓦与缅因等州财政薪资/HR 平台亦出现强制停摆或安全锁定；\n3. 白宫发布总统备忘录要求联邦及州关联机构全面盘点暴露公网资产并紧急加固。",
       "iocs": "1. 暂未公布攻击源 IP 清单，重点审计跨州同步高频账号登录及紧随其后的银行路由号批量变更。",
       "detection_and_hunting": "1. 全美州级社保与财政系统回溯 12 月以来所有异常收款银行账号修改记录；\n2. 审计与 SSA 联邦枢纽接口的异动调用与异常验证流量。",
       "summary": "美国多州失业保险与政务系统连环遭袭持续发酵：康涅狄格州劳工部官方最新披露其 ReEmployCT 系统自 12 月 13 日因网络攻击关停，确认约 66,399 名申领人的个人及银行数据受损（目标 12 月 22 日恢复）；此前美国社会保障署（SSA）亦临时切断与部分州门户的连接以防扩散。",
@@ -2269,6 +2292,13 @@
           "event_type": "UPDATE",
           "title": "康涅狄格州确认 ReEmployCT 遭袭关停致 66,399 名申领人信息受损，SSA 切断部分州接口",
           "detail": "ReEmployCT 自 12 月 13 日起关停排查，计划 12 月 22 日恢复并提供信用监控。",
+          "source_url": "https://portal.ct.gov/dol/communications/press-room/2026/ct-dept-of-labor-reemployct-cyberattack-update"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "UPDATE",
+          "title": "波及面扩至逾二十州政务与财政薪资平台，总统备忘录责令盘点公网资产",
+          "detail": "阿拉斯加、科罗拉多、亚利桑那、伊利诺伊、艾奥瓦及缅因等州行政财政系统受安全锁定或停摆波及。",
           "source_url": "https://portal.ct.gov/dol/communications/press-room/2026/ct-dept-of-labor-reemployct-cyberattack-update"
         }
       ]
@@ -2458,7 +2488,7 @@
       "ai_used": "NONE",
       "ai_usage_detail": "",
       "loss_level": "CATASTROPHIC",
-      "loss_estimate": "Akira 累计勒索全球约 3.815 亿美元，本次行动查封逾 300 台服务器并拦截数百万美元级加密货币",
+      "loss_estimate": "FBI 评估 Akira 累计自逾 1,830 名美国受害者勒索约 4 亿美元，本次行动截获超 300 万美元加密货币并事前预警全球 1,650+ 目标避免加密",
       "attack_method": "VULN_EXPLOIT",
       "attack_vector": "Akira 勒索团伙历史上主要利用未打补丁边界 VPN 设备漏洞与失窃凭据横向渗透并实施双重勒索。",
       "related_cves": [],
@@ -2469,9 +2499,10 @@
       "summary": "美国司法部、欧洲刑警组织及日欧等 13 国执法机构联合 Group-IB 等安全企业开展代号「Dystopia」的跨国执法行动，重创知名勒索组织 Akira：查封其逾 300 台核心服务器与域名、在罗马尼亚逮捕一名关键嫌疑人并截获数百万加密货币与 300 万欧元资产。",
       "response_actions": "1. 13 国执法力量协同司法查封、域名接管与嫌疑人逮捕收网；\n2. Group-IB 等私营情报机构协助追溯并封堵 300 余台攻击服务器节点。",
       "mitigation": "1. 彻底修补边界 VPN 与远程接入设备已知漏洞并启用硬件 MFA；\n2. 定期验证不可变离线备份，防范残余附属团伙二次作案。",
-      "official_url": "https://www.justice.gov/opa/pr/operation-akira-international-law-enforcement-disrupts-ransomware-group",
+      "official_url": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks",
       "agent_prompt": "",
       "references": [
+        "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks",
         "https://www.justice.gov/opa/pr/operation-akira-international-law-enforcement-disrupts-ransomware-group",
         "https://www.dailysecu.com/news/articleView.html?idxno=210301"
       ],
@@ -2484,6 +2515,13 @@
           "title": "披露 Group-IB 协助 13 国行动查封 300 台服务器及拦截数百万加密货币细节",
           "detail": "确认罗马尼亚逮捕行动及多国执法联手重创 Akira（累计关联超 1,800 起医院及学校等目标）。",
           "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210301"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "UPDATE",
+          "title": "美国司法部详述行动事前向全球逾 1,650 家目标预警成功阻断加密",
+          "detail": "FBI 估算 Akira 历史涉案勒索约 4 亿美元，跨国行动已截获逾 300 万美元加密资产。",
+          "source_url": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks"
         }
       ]
     },
@@ -2585,6 +2623,758 @@
           "title": "核心在线及交易功能逐步恢复，事件引发 ERISA 集体诉讼与美劳工部调查",
           "detail": "CEO 表示初步迹象指向攻击疑涉 AI，参保人资金安全但停摆引发诉讼与监管调查。",
           "source_url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-22BCA7",
+      "title": "美国 Central Kentucky Radiology 就 16.7 万人勒索数据泄露与 HHS 达成 18.5 万美元和解",
+      "victim": "Central Kentucky Radiology, PLLC",
+      "industry": "放射医学诊断与医疗健康",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及 166,953 名患者医疗隐私，被美国 HHS OCR 处以 18.5 万美元罚款并签署两年整改协议",
+      "attack_method": "MALWARE_LOADER",
+      "attack_vector": "攻击者于 2024 年 10 月入侵 Central Kentucky Radiology 网络部署勒索软件并窃取患者敏感信息，事后执法调查发现该机构未开展全面准确的 HIPAA 风险评估。",
+      "related_cves": [],
+      "mitre_ttps": "T1486, T1567",
+      "impact_scope": "1. 累计暴露 166,953 名患者的受保护健康信息（PHI）；\n2. 机构于 2026 年 12 月 17 日与美国卫生与公众服务部民权办公室（HHS OCR）正式达成 18.5 万美元和解。",
+      "iocs": "1. 本次属 HIPAA 合规执法结案通报，未披露历史入侵样本哈希或源 IP。",
+      "detection_and_hunting": "1. 医疗机构定期对照 HIPAA 安全规则审计资产风险评估覆盖度与访问日志留存；\n2. 排查放射影像归档（PACS）及文件共享服务器的未授权外传。",
+      "summary": "美国卫生与公众服务部民权办公室（HHS OCR）于 12 月 17 日通报与放射诊断机构 Central Kentucky Radiology, PLLC（CKR）达成 HIPAA 执法和解。此前 CKR 于 2024 年 10 月遭勒索攻击致 166,953 人数据泄露，因未履行准确全面的安全风险分析被罚 18.5 万美元并须接受两年监督整改。",
+      "response_actions": "1. 机构向 HHS OCR 支付 18.5 万美元民事和解金并签订为期两年的强制纠正行动计划（CAP）；\n2. 完成全网合规安全风险分析、风险管理计划落地及员工 HIPAA 培训。",
+      "mitigation": "1. 对医疗影像与电子病历库严格实行分区隔离、MFA 保护及离线不可变备份；\n2. 建立年度与重大变更触发的合规安全评估基线。",
+      "official_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/central-kentucky-radiology-resolution-agreement/index.html",
+      "agent_prompt": "",
+      "references": [
+        "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/",
+        "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/central-kentucky-radiology-resolution-agreement/index.html"
+      ],
+      "incident_date": "2024-10-01",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "RESOLVED",
+          "title": "HHS OCR 与 Central Kentucky Radiology 就 16.7 万人勒索泄露达成 18.5 万美元和解",
+          "detail": "因未执行全面风险评估被罚 18.5 万美元并实施两年监督整改计划。",
+          "source_url": "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-38F9AB",
+      "title": "韩国学院管理平台 EduClick 因个人信息泄露事件缩减官网运营并全面安全核查",
+      "victim": "EduClick（에듀클릭）",
+      "industry": "教育培训 SaaS 平台",
+      "industry_category": "EDUCATION",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "造成平台收缩官网功能开展全面安全检查，具体受影响学员数量待通报",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "韩国学院学生与教务运营管理解决方案 EduClick 发生个人信息泄露事件，伴随教育科技行业针对历史冗余数据销毁不足与防护缺失的集中暴露。",
+      "related_cves": [],
+      "mitre_ttps": "T1530, T1190",
+      "impact_scope": "1. EduClick 平台涉学员及教务机构个人资料发生泄露风险；\n2. 官方已对门户网站实施功能缩减运营以配合整体系统安全排查。",
+      "iocs": "1. 暂未公布入侵源 IP 与技术 IOC，待韩国监管部门核查报告。",
+      "detection_and_hunting": "1. 审计教培 SaaS 平台历史过期学员档案是否按期清理与加密；\n2. 核查门户后台管理权限与 SQL 查询日志。",
+      "summary": "韩国学院教务管理解决方案「EduClick（에듀클릭）」因遭遇个人信息泄露事故，目前已缩减官方网站服务功能并对全平台展开安全检查与漏洞整改。",
+      "response_actions": "1. 收缩官网对外服务功能模块并开展系统全面安全检查；\n2. 核查个人资料保存与销毁合规流程并向相关机构报备。",
+      "mitigation": "1. 对教育 SaaS 平台过期学生档案执行自动脱敏与定时清理策略；\n2. 加固教务管理后台的多因素认证与访问速率限制。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210352",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210352"
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "韩国学院管理平台 EduClick 因个资泄露事件缩减官网运营",
+          "detail": "受个人信息泄露事件波及，官方暂停部分官网功能推进全面安全检查。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210352"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-D6E102",
+      "title": "韩国活动设备租赁平台 Hankan 遭黑客入侵，客户资料与入驻商家结算银行账号外泄",
+      "victim": "Hankan（한칸）",
+      "industry": "B2B 租赁与电商平台",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "涉会员、订单客户及入驻商家结算银行账户信息外泄，具体受害规模正在核查",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部黑客入侵韩国活动展览设备租赁平台 Hankan 数据库及后台系统，批量窃取消费者与入驻供应商财务结算资料。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 确认会员与订单客户个人资料遭泄露；\n2. 入驻租赁商家的注册信息及对公/结算银行账户亦遭到外泄。",
+      "iocs": "1. 暂未公布攻击源 IP 与恶意载荷特征，重点防范针对入驻商家的结算账户变更欺诈邮件。",
+      "detection_and_hunting": "1. 审计电商平台商家结算模块与数据库导出记录；\n2. 核查近两周商户银行结算账号变更审核记录。",
+      "summary": "韩国活动与展览设备租赁平台 Hankan（한칸）证实遭外部黑客入侵，导致平台数据库被攻破，会员与下单客户的个人资料以及入驻商家的结算银行账户信息均发生外泄，目前正展开损害规模调查。",
+      "response_actions": "1. 阻断外部未授权访问并开展数据库入侵取证调查；\n2. 向入驻商家及客户发出风险告知并协助防范结算欺诈。",
+      "mitigation": "1. 对平台内商家结算银行账户信息实施字段级加密与修改双人线下复核；\n2. 封堵 Web/API 注入与越权查询接口。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210351",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210351"
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "韩国租赁平台 Hankan 遭黑客入侵致客户及商家结算账户外泄",
+          "detail": "确认会员个人资料及入驻商户银行结算账户信息泄露，损害规模排查中。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210351"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-1073A1",
+      "title": "韩国高尔夫连锁 Golfzon County 及关联云平台接连遭黑客入侵，预约与同行人资料恐外泄",
+      "victim": "Golfzon County & Golfzon Cloud（골프존카운티·골프존클라우드）",
+      "industry": "体育休闲运营与云服务",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露精确受影响人数，涉及高净值客户联系方式、球局日程与同行人员资料",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者对 Golfzon County 及 Golfzon Cloud 服务器实施异常未授权访问，可能窃取球场预订与会员日程数据。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1530",
+      "impact_scope": "1. 涉事客户姓名、联系方式、打球日期、开球时间（Tee Time）、球场课程及果岭费、同行者信息存在外泄风险；\n2. 韩国安全界预警可能引发针对高尔夫会员的精准短信钓鱼（Smishing）二次侵害。",
+      "iocs": "1. 暂未公布入侵源 IP 与载荷细节，重点警惕冒充高尔夫球场预约变更的钓鱼短信。",
+      "detection_and_hunting": "1. 审计球场预订服务器与云平台近期异常非授权 API 查询与批量导出；\n2. 排查外部管理员账号及第三方对接接口访问状态。",
+      "summary": "韩国高尔夫球场运营巨头 Golfzon County 及 Golfzon Cloud 服务器近期接连检测到外部异常入侵活动，官方确认存在客户姓名、联系方式、球局预约日程（Tee Time）及同行人员信息等外泄风险，现已向监管部门通报并开展取证调查。",
+      "response_actions": "1. 阻断外部异常访问连接并排查服务器安全漏洞；\n2. 通知受影响潜在用户防范利用预约与同行信息发起的精准短信诈骗。",
+      "mitigation": "1. 对云端预约数据库加强脱敏与异常批量导出阻断；\n2. 收紧集团关联子公司间共享服务域的权限隔离与 MFA 保护。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210350",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210350"
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "Golfzon County 与 Golfzon Cloud 接连遭异常访问，预约及同行人信息恐外泄",
+          "detail": "涉及姓名、电话、开球日程及同行人员明细，正警示防范二次短信钓鱼。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210350"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-B4A21A",
+      "title": "韩国 Sangsangin Plus 储蓄银行入侵受害扩大，客户银行账户及 4 位存折密码确认外泄",
+      "victim": "Sangsangin Plus Savings Bank（상상인플러스저축은행）",
+      "industry": "储蓄银行与零售金融",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "继上月群件遭袭后移动银行相关系统再被突破，客户账号与 4 位存折密码外泄带来直接资金盗转高风险",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者继上月攻陷该行群件系统后，本次再对其移动银行应用「크크크」关联系统发起入侵，导致高敏认证与交易凭证外泄。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1552, T1530",
+      "impact_scope": "1. 确认外泄信息涵盖客户姓名、用户 ID、银行账号及 4 位数存折交易密码；\n2. 金融监管与行方已紧急敦促全量受影响客户立即修改存折与网银密码。",
+      "iocs": "1. 暂未公布攻击源 IP 与恶意载荷哈希，高危监测涉事银行账号异地转账与密码尝试异常。",
+      "detection_and_hunting": "1. 银行侧实时监控被泄露账户的异常跨行转账、密码验证试错与设备指纹突变；\n2. 彻查手机银行后端 API 是否存在明文或可逆存储客户 4 位交易密码的严重安全缺陷。",
+      "summary": "韩国 Sangsangin Plus 储蓄银行（상상인플러스저축은행）继上月群件系统遭袭泄露居民身份证号后，12 月中旬再次遭遇严重入侵：其移动银行应用「크크크」关联系统遭突破，致使客户姓名、账号、账户号乃至 4 位数存折密码外泄，金融当局与行方紧急呼吁客户立即改密。",
+      "response_actions": "1. 阻断外部异常访问并配合韩国金融监管与安全部门开展深度调查；\n2. 发布紧急公告要求客户立即更改存折与电子银行密码，并加强异常转账拦截。",
+      "mitigation": "1. 对所有涉事客户账户立即强制触发临时密码重设或额外生物/OTP 二次风控；\n2. 彻底整改交易密码哈希存储与关键移动银行后端隔离架构。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210349",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210349"
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DATA_LEAK",
+          "title": "Sangsangin Plus 储蓄银行确认受害扩大，客户 4 位存折密码外泄",
+          "detail": "移动银行关联系统遭入侵致姓名、账号与存折密码外泄，行方紧急敦促改密。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210349"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-E3A2D4",
+      "title": "韩国创作者平台 Likey 受第三方分析工具 Mixpanel 入侵波及，用户资料外泄",
+      "victim": "Likey（라이키 / 经第三方 Mixpanel）",
+      "industry": "数字内容与创作者平台",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暴露用户识别号、昵称、地区时区与兴趣标签，属于第三方分析 SaaS 连锁泄露波及",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "外部攻击者未授权访问第三方数据分析服务商 Mixpanel 系统，致使接入该分析工具的韩国内容平台 Likey 用户画像数据被导出外泄。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1530",
+      "impact_scope": "1. 暴露 Likey 用户的会员识别编号、昵称、接入地区与时区及兴趣标签等画像信息；\n2. 未直接波及支付密码或核心认证凭证。",
+      "iocs": "1. 暂未公布涉事 Mixpanel 异常访问凭证或导出源 IP。",
+      "detection_and_hunting": "1. 审计接入 Mixpanel 等第三方行为分析 SDK 的企业项目传参字段，排查是否超范围上送 PII；\n2. 轮换 Mixpanel API Token 与服务集成密钥。",
+      "summary": "韩国创作者粉丝平台 Likey（라이키）发布公告证实，受外部第三方数据分析平台 Mixpanel 遭未授权访问事件波及，Likey 用户的会员识别编号、昵称、接入地区/时区及兴趣标签等部分信息发生外泄。",
+      "response_actions": "1. 核查并轮换与 Mixpanel 对接的 API 访问凭据，限制同步上送的用户字段范围；\n2. 依法向韩国监管部门申报并向用户公告情况。",
+      "mitigation": "1. 对所有第三方前端埋点与行为分析 SaaS 强制剥离可直接关联真实身份的字段，统一采用不可逆单向匿名 ID；\n2. 定期复盘外部 SaaS 供应商数据安全合规状态。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210335",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210335"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "Likey 披露受第三方 Mixpanel 入侵波及致部分用户资料外泄",
+          "detail": "确认会员编号、昵称与地区标签等被外部非法导出，已清理集成风险。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210335"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-1853C0",
+      "title": "韩国上市手游企业 Mobirix 遭黑客入侵，员工及游戏玩家识别数据外泄",
+      "victim": "Mobirix（모비릭스）",
+      "industry": "移动游戏开发与发行",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "涉公司员工姓名与工作邮箱以及游戏玩家识别信息外泄，公司已停止涉事系统与访问密钥",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者入侵韩国科斯达克上市移动游戏公司 Mobirix 内部关联系统，窃取部分在职人员及玩家标识数据。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1530",
+      "impact_scope": "1. 确认外泄员工姓名及公司邮箱地址、部分游戏玩家的账户识别值；\n2. 公司已第一时间关停受损系统、吊销全部涉事访问密钥并向监管报案。",
+      "iocs": "1. 暂未公布入侵源 IP 与恶意脚本详情，待韩国 KISA 协助取证结果。",
+      "detection_and_hunting": "1. 审计游戏企业员工邮箱系统异常转发规则与内部开发/运维密钥泄露风险；\n2. 监测针对已泄露员工邮箱的鱼叉式钓鱼来信。",
+      "summary": "韩国上市移动游戏研发与发行企业 Mobirix（모비릭스）发布官方公告证实遭到外部黑客入侵，导致部分员工姓名与公司邮箱及游戏玩家识别数据外泄；公司已关停涉事系统并停用相关访问密钥，同步向韩国监管机构申报展开调查。",
+      "response_actions": "1. 立即停用受影响系统并吊销全部关联访问密钥；\n2. 向韩国主管机构正式通报并开展深入入侵取证与受影响人员通知。",
+      "mitigation": "1. 对游戏运维管理后台与员工邮箱全面强制硬件 MFA；\n2. 开展全公司代码仓库与运维环境中硬编码密钥的自动扫描与轮换。",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210334",
+      "agent_prompt": "",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210334"
+      ],
+      "incident_date": "2026-12-17",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "Mobirix 公示遭黑客入侵致员工与游戏玩家识别信息外泄",
+          "detail": "已停用受波及系统及访问密钥并向监管申报调查。",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210334"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-WOORI-BANK",
+      "title": "韩国友利银行遭 AI 驱动境外攻击致 14,175 件个人资料外泄，韩国四大商银均遭波及",
+      "victim": "Woori Bank（韩国友利银行 / 우리은행）",
+      "industry": "商业银行与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因（境外 AI 自动化攻击活动）",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "韩媒及监管通报确认该攻击源自境外 IP 并疑似运用 AI 技术自动化快速探测并突破银行外部合作申请系统漏洞。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "累计 14,175 件员工与外部合作申请人个人资料外泄，引发韩国金融委员会紧急召集五大金控与银行闭门督查",
+      "attack_method": "AI_DRIVEN",
+      "attack_vector": "源自巴西、哥伦比亚、英国等南美与欧洲 IP 的攻击者利用友利银行「外部合作服务申请系统」漏洞并借助 AI 自动化工具实施高速入侵提取。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1595, T1530",
+      "impact_scope": "1. 共计 14,175 件涉及银行职员及合作服务申请人的姓名、ID、电话号码及电子邮箱外泄；\n2. 居民身份证号与金融交易明细未受损，但使韩国四大商业银行（KB 国民、新韩、韩亚、友利）全数遭遇入侵波及。",
+      "iocs": "1. 境外攻击来源地理分布：源自巴西、哥伦比亚及英国等地 IP 对外部合作申请系统的自动化请求。",
+      "detection_and_hunting": "1. 银行业立即全面排查面向外部合作方与供应商的边缘申请门户是否存在未纳入核心 WAF 保护的孤立系统；\n2. 审计来自高风险境外区域 IP 的自动化高速扫描与 API 枚举。",
+      "summary": "韩国四大商业银行之一的友利银行（Woori Bank）于 12 月 17 日披露，其外部合作服务申请系统遭到来自巴西、哥伦比亚及英国等境外 IP 的 AI 驱动攻击突破，导致共 14,175 件职员与申请人姓名、电话及邮箱资料外泄（不含身份证号及账户交易）；至此韩国四大商银均已中招，韩国金融委员会宣布于 22 日紧急召集五大金控及银行高层闭门检查。",
+      "response_actions": "1. 封堵外部合作申请系统漏洞、封禁涉事境外 IP 并向金融监管机关上报；\n2. 通知受影响 1.4 万余名人员并配合韩国金融委员会 12 月 22 日全行业安全督查。",
+      "mitigation": "1. 对所有非核心、外部合作类边缘 Web 系统全面强制地理 IP 限制、强认证与定期渗透清零；\n2. 部署针对 AI 高速自动化探测的动态 WAF 限流策略。",
+      "official_url": "https://www.mediatoday.co.kr/news/articleView.html?idxno=339182",
+      "agent_prompt": "",
+      "references": [
+        "https://www.mediatoday.co.kr/news/articleView.html?idxno=339182"
+      ],
+      "incident_date": "2026-12-15",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "友利银行披露外部申请系统遭 AI 驱动攻击致 14,175 件资料外泄",
+          "detail": "源自南美与欧洲境外 IP，不含身份证与交易数据，韩国金融委已紧急介入督查。",
+          "source_url": "https://www.mediatoday.co.kr/news/articleView.html?idxno=339182"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-SC-FIRST-KR",
+      "title": "韩国 SC 第一银行网上银行附加服务遭异常查询，236 名客户账户号等信用信息外泄",
+      "victim": "SC First Bank（韩国渣打第一银行 / SC제일은행）",
+      "industry": "商业银行与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "确认 236 名客户网银用户编号及存取款账户号外泄，金融当局已纳入银行业连环督查范围",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "外部攻击者针对 SC 第一银行网上银行附加服务接口发起异常查询尝试，越权获取部分客户信用与账户基础信息。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 公示确认 236 名客户的网上银行用户编号及存取款账户号码等个人信用信息外泄；\n2. 发生于韩国银行业密集遭袭窗口期，监管高度戒备账户信息被用于金融欺诈。",
+      "iocs": "1. 暂未公布攻击源 IP 与接口路径，重点审计网银附加服务接口异常枚举与越权查询。",
+      "detection_and_hunting": "1. 对网上银行全部附加/周边服务接口实施越权访问（IDOR）安全复测；\n2. 监控涉事 236 名客户账户异常登录或社会工程诈骗企图。",
+      "summary": "韩国渣打第一银行（SC First Bank / SC제일은행）于 12 月 17 日发布安全公示，确认其网上银行附加服务中发生异常未授权查询，导致 236 名客户的网银用户编号及存取款账户号等个人信用信息遭到泄露。",
+      "response_actions": "1. 阻断异常查询接口访问并修复相关鉴权逻辑缺陷；\n2. 向金融监管部门报告并通知受影响 236 名客户加强账户监测。",
+      "mitigation": "1. 对网银所有附加功能模块执行严格的会话对象级权限校验（防止 IDOR）；\n2. 对异常高频账号信息查询实施实时阻断与人工核查。",
+      "official_url": "https://ichannela.com/news/detail/000000564952.do",
+      "agent_prompt": "",
+      "references": [
+        "https://ichannela.com/news/detail/000000564952.do"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "SC 第一银行公示网银附加服务遭异常查询致 236 人账户信息外泄",
+          "detail": "涉及网银用户编号与存取款账户号，已向监管报告并启动保护措施。",
+          "source_url": "https://ichannela.com/news/detail/000000564952.do"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-SHINKONG-LIFE",
+      "title": "台湾新光人寿电子保单下载系统遭境外 IP 突破验证，逾 500 名保户保单外泄",
+      "victim": "新光人寿（Shin Kong Life）",
+      "industry": "人寿保险与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（中国台湾）",
+      "country_codes": [
+        "TW"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因（境外 IP 攻击活动）",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "逾 500 名要保人电子保单及个人资料被非法下载，金管会已确认境外 IP 攻击并督导限期整改",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "境外攻击者利用新光人寿电子保单下载专区在一次性密码（OTP）及身份验证流程中的设计瑕疵，于 11 月底至 12 月初批量绕过校验并下载客户电子保单。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1556, T1530",
+      "impact_scope": "1. 造成超过 500 名要保人的电子保单文件及所载个人身份资料遭到未授权下载；\n2. 台湾金管会于 12 月 17 日正式证实系境外 IP 攻击，要求全面检讨 OTP 验证机制并依法评估赔偿责任。",
+      "iocs": "1. 暂未公布涉事境外 IP 列表，重点审计电子保单下载端点 OTP 校验旁路与并发重放请求。",
+      "detection_and_hunting": "1. 复核金融保险客户自助服务区全部 OTP 验证接口是否绑定会话状态与错误次数熔断；\n2. 审计过去 30 天内境外 IP 批量下载保单 PDF 文档行为。",
+      "summary": "中国台湾金融监管机构于 12 月 17 日证实，继台湾人寿之后，新光人寿（Shin Kong Life）于 11 月末至 12 月初亦遭境外 IP 攻击：攻击者利用其电子保单下载专区验证（OTP）瑕疵绕过校验，非法下载并外泄逾 500 名要保人的电子保单与个人资料。",
+      "response_actions": "1. 紧急停用存在瑕疵的电子保单下载认证流程并修补验证逻辑；\n2. 向金融监管部门提交事件报告并通知受影响逾 500 名保户防范衍生诈骗。",
+      "mitigation": "1. 强制电子保单下载实施强会话绑定 OTP、验证码防刷与境外高危 IP 拦截；\n2. 对敏感保单 PDF 生成添加动态密码保护及下载水印。",
+      "official_url": "https://www.cna.com.tw/news/afe/202612170337.aspx",
+      "agent_prompt": "",
+      "references": [
+        "https://www.cna.com.tw/news/afe/202612170337.aspx"
+      ],
+      "incident_date": "2026-12-01",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "金管会证实新光人寿电子保单系统遭境外 IP 突破致逾 500 人资料外泄",
+          "detail": "攻击者利用下载专区认证瑕疵绕过校验并批量下载电子保单。",
+          "source_url": "https://www.cna.com.tw/news/afe/202612170337.aspx"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-HOTAI-MOTOR",
+      "title": "和泰汽车委托行销平台外包商遭漏洞攻击，3,117 名车主姓名、手机号与车牌暴露",
+      "victim": "和泰汽车（经委外活动平台厂商「一起资讯有限公司」）",
+      "industry": "汽车销售与经销服务",
+      "industry_category": "MANUFACTURING",
+      "region": "亚太（中国台湾）",
+      "country_codes": [
+        "TW"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "波及 3,117 名商用车线上活动参与者资料，上市公司重讯称对营运财务无重大影响",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "外部攻击者利用和泰汽车商用车线上行销活动平台委外合作厂商「一起资讯有限公司」系统的安全漏洞入侵，接触并暴露参与者数据。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1190",
+      "impact_scope": "1. 共计 3,117 名活动参与者的车主姓名、手机号码及车牌号码等资料存在暴露风险；\n2. 和泰汽车核心车联网与企业主系统未受波及。",
+      "iocs": "1. 暂未公布攻击源 IP 与恶意载荷特征，需防范针对商用车主的假冒原厂召回或维保诈骗。",
+      "detection_and_hunting": "1. 核查汽车经销商营销外包活动微站（Microsite）的生命周期下线与数据库脱敏；\n2. 审计外包活动方 Web 漏洞与后台导出权限。",
+      "summary": "台湾汽车龙头企业和泰汽车于 12 月 17 日晚间发布证券交易所重大讯息，披露其商用车线上行销活动平台委外合作商「一起资讯有限公司」遭外部利用系统漏洞攻击，导致约 3,117 名活动参与者的车主姓名、手机号及车牌号等资料面临暴露风险。",
+      "response_actions": "1. 责成委外合作厂商立即封堵漏洞、阻断异常访问并下线清理活动页面数据；\n2. 发布上市公司重大讯息并启动对受影响车主的风险告知。",
+      "mitigation": "1. 严禁第三方行销活动外包商长期留存车主明文手机号与车牌资料，活动结束即刻销毁；\n2. 将外包微站纳入上线前强制安全渗透测试清单。",
+      "official_url": "https://finance.ettoday.net/news/3290621",
+      "agent_prompt": "",
+      "references": [
+        "https://finance.ettoday.net/news/3290621"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "和泰汽车重讯披露外包活动平台遭袭致 3,117 名车主资料暴露",
+          "detail": "委外商一起资讯有限公司系统遭漏洞入侵，涉姓名、手机与车牌号。",
+          "source_url": "https://finance.ettoday.net/news/3290621"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-NTT-WEST-CERT",
+      "title": "日本 NTT 西日本「证书发放服务」遭未授权访问，9 所大学约 12 万人学历与成绩证明外泄",
+      "victim": "NTT 西日本（NTT West / 大学证书发放服务）",
+      "industry": "电信运营商与教育政务 SaaS",
+      "industry_category": "TELECOM_ISP",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及 9 所大学约 12 万名学生及毕业生的成绩单与毕业证明被非法下载外泄",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "外部攻击者未授权访问 NTT 西日本面向日本大学与专门学校提供的便利店及电子证书发放服务系统，批量非法下载电子版毕业证及成绩证明。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1199",
+      "impact_scope": "1. 截至 12 月中旬调查确认，共有 9 所合作大学约 12 万人的学业成绩单与毕业证明文件被非法泄露或下载；\n2. 涉及大量个人学籍敏感隐私及潜在学历伪造与求职精准诈骗风险。",
+      "iocs": "1. 暂未公布攻击源 IP 与具体利用漏洞细节，待 NTT 西日本联合高校发布完整调查报告。",
+      "detection_and_hunting": "1. 审计教育公共服务 SaaS 平台面向多所高校的证书 PDF 生成与批量下载接口；\n2. 核查便利店自助打印终端回调 API 鉴权及访问速率限制。",
+      "summary": "日本电信巨头 NTT 西日本于 12 月中旬最新调查确认，其向日本高校与专门学校提供的「证书发放服务（証明書発行サービス）」遭遇外部未授权访问，目前已核实 9 所大学约 12 万人的学业成绩单及毕业证明遭非法下载或外泄。",
+      "response_actions": "1. 立即暂停相关证书发放服务接口的异常访问通道并展开取证修补；\n2. 协同 9 所受波及大学向毕业生及在校生发布公开致歉与个资泄露通知。",
+      "mitigation": "1. 对多租户高校证书平台实施严格的租户逻辑隔离与单日下载限额熔断；\n2. 对电子成绩单/毕业证明下载增加强身份二次验证。",
+      "official_url": "https://www.fnn.jp/articles/-/1173615",
+      "agent_prompt": "",
+      "references": [
+        "https://www.fnn.jp/articles/-/1173615"
+      ],
+      "incident_date": "2026-12-10",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DATA_LEAK",
+          "title": "NTT 西日本确认证书发放服务遭入侵致 9 所大学约 12 万人资料外泄",
+          "detail": "确认约 12 万名学生的成绩单与毕业证明遭非法下载或泄露。",
+          "source_url": "https://www.fnn.jp/articles/-/1173615"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-SONY-BANK-JP",
+      "title": "日本索尼银行部分 Web 应用客户查询功能遭未授权访问，121 名客户账户与住址外泄",
+      "victim": "Sony Bank（索尼银行 / ソニー銀行）",
+      "industry": "数字银行与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MINOR",
+      "loss_estimate": "影响 121 名客户基本身份与账号信息，未发生密码泄露或未授权资金盗转",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "外部攻击者对索尼银行特定 Web 应用程序的客户信息查询功能实施未授权访问，越权读取部分客户姓名、住址与账户号。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 121 名客户的汉字姓名、居住地址、分行编号及银行账号遭到泄露；\n2. 银行确认登录密码、借记卡号及身份核验文件均安全无虞，尚未发现欺诈交易或公开扩散迹象。",
+      "iocs": "1. 暂未公布攻击源 IP 与接口 URL 细节，待金融厅报备复盘。",
+      "detection_and_hunting": "1. 审计线上银行 Web 应用客户资料查询 API 的对象级权限校验与异常调用；\n2. 监测涉事 121 名客户账户的异常登录及外部电话钓鱼汇报。",
+      "summary": "日本索尼银行（Sony Bank）于 12 月 17 日发布官方公告，披露其特定 Web 应用中的客户信息查询功能遭到未授权访问，致使 121 名客户的汉字姓名、住址、分行编号及银行账号外泄；行方确认密码、借记卡号与证件资料未受影响且未出现资金盗刷。",
+      "response_actions": "1. 立即封堵涉事 Web 应用查询功能缺陷并阻断未授权访问；\n2. 向日本金融厅与个人信息保护委员会报备并逐一联系受影响 121 名客户致歉。",
+      "mitigation": "1. 对网上银行全部客户资料查询接口全面补充严格的会话权限校验与防枚举规则；\n2. 对相关账户启用额外异常交易与变更提醒。",
+      "official_url": "https://sonybank.jp/info/2026/1217-02.html",
+      "agent_prompt": "",
+      "references": [
+        "https://sonybank.jp/info/2026/1217-02.html"
+      ],
+      "incident_date": "2026-12-15",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "索尼银行官方通报 Web 应用遭未授权访问致 121 名客户资料外泄",
+          "detail": "确认姓名、住址及账号泄露，密码及借记卡安全且暂无资金受损。",
+          "source_url": "https://sonybank.jp/info/2026/1217-02.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-VERIVOX-DE",
+      "title": "德国比价平台 Verivox 披露网站接口漏洞遭入侵，客户姓名、地址及部分 IBAN 银行号外泄",
+      "victim": "Verivox（德国消费金融与能源比价平台）",
+      "industry": "互联网比价与消费金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（德国）",
+      "country_codes": [
+        "DE"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "MODERATE",
+      "loss_estimate": "暴露客户联系资料、合同数据及部分 IBAN 银行账户，12 月中旬启动全量通知并引发高危钓鱼预警",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者于 10 月 29 日至 31 日期间利用 Verivox 网站接口漏洞入侵并提取客户档案，12 月中旬公司向受影响用户发出书面与邮件通告。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 外泄数据涵盖客户姓名、邮寄地址、电话、邮箱、合同信息以及部分客户的 IBAN 国际银行账号；\n2. 账户登录密码未泄露且未涉及勒索软件加密，但面临利用 IBAN 与合同明细发起精准 SEPA 扣款欺诈与钓鱼风险。",
+      "iocs": "1. 暂未公布攻击源 IP，重点防范针对德国消费者的冒充水电能源/银行扣费通知钓鱼活动。",
+      "detection_and_hunting": "1. 复核对外 Web API 接口的对象级鉴权与批量导出限流策略；\n2. 审计 10 月底窗口期所有未公开接口的异常外部查询日志。",
+      "summary": "德国大型消费与能源比价平台 Verivox 于 12 月中旬向受影响客户致信证实遭遇网络攻击：攻击者此前（10 月底）利用网站接口漏洞窃取了客户姓名、住址、电话、邮箱、合同及部分 IBAN 银行账号信息；平台表示密码未受损亦无勒索要求，但已预警用户严防精准钓鱼与非法直接借记扣款。",
+      "response_actions": "1. 修补涉事网站接口漏洞并向德国数据保护监管机关申报；\n2. 自 12 月中旬起向受影响用户逐一发送通知并发布账单欺诈防范指南。",
+      "mitigation": "1. 提醒用户密切核查银行账户异常 SEPA 直接借记（Lastschrift）扣款并警惕假冒合约续签钓鱼邮件；\n2. 对含 IBAN 的比价接口执行强认证与字段脱敏。",
+      "official_url": "https://www.finanztip.de/daily/web/erneuter-cyberangriff-bei-verivox-was-du-jetzt-tun-kannst/",
+      "agent_prompt": "",
+      "references": [
+        "https://www.finanztip.de/daily/web/erneuter-cyberangriff-bei-verivox-was-du-jetzt-tun-kannst/"
+      ],
+      "incident_date": "2026-10-29",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "DISCLOSED",
+          "title": "Verivox 向客户发信证实网站接口遭入侵致合同与 IBAN 等信息外泄",
+          "detail": "确认密码未泄露且无勒索，已警示受影响用户防范 SEPA 扣款欺诈与钓鱼。",
+          "source_url": "https://www.finanztip.de/daily/web/erneuter-cyberangriff-bei-verivox-was-du-jetzt-tun-kannst/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261217-4DD9E4",
+      "title": "台湾宏碁资讯代管「宽宏售票」与科科科技子公司瑞奥遭外部入侵并外泄个资",
+      "victim": "宽宏艺术（宽宏售票 / 宏碁资讯 Acer eDC 代管）及科科科技-KY 子公司瑞奥",
+      "industry": "软件外包、票务与数字文娱服务",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（台湾）",
+      "country_codes": [
+        "TW"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "宏碁资讯、宽宏艺术与科科科技-KY 先后发布证交所重大讯息，称对财务及营运尚无重大影响",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "1. 宏碁资讯代维的宽宏艺术「宽宏售票」系统遭黑客利用微软近期公布漏洞入侵；\n2. 科科科技-KY 子公司瑞奥服务后台于 12 月 16 日遭外部异常访问入侵。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1530, T1078",
+      "impact_scope": "1. 宽宏艺术于 12 月 17 日晚间重讯证实「宽宏售票」会员资料存在未授权存取与外泄隐患，含姓名、身份证号、加密手机、邮箱与住址（不含信用卡号）；\n2. 瑞奥部分用户个人资料遭未授权访问，已暂停受影响系统功能。",
+      "iocs": "1. 官方未对外公布技术 IOC。",
+      "detection_and_hunting": "1. 核查 Windows Server / IIS 近期安全补丁基线及代管第三方应用后台访问日志；\n2. 审计生产库异常批量查询与导出行为，防范外泄资料被用于二次电信诈骗。",
+      "summary": "台湾「宽宏艺术」于 12 月 17 日晚间发布重大讯息正式披露，其委托宏碁资讯（6811）运维的「宽宏售票」系统遭遇黑客非授权存取，导致会员个人资料存在外泄风险；涉事双方已完成系统阻断与全员密码重置，同步与科科科技-KY 子公司瑞奥后台入侵案推进整改。",
+      "response_actions": "1. 宏碁资讯与宽宏艺术阻断攻击路径、完成系统补丁重建并强制售票平台密码重置；\n2. 瑞奥修补系统安全缺陷、暂停受影响功能并向主管机构及受影响用户通报。",
+      "mitigation": "1. 收紧代管票务平台与后台管理接口的访问控制清单（ACL）及双因素认证；\n2. 向受影响会员发送防假冒票务退改签诈骗提醒。",
+      "official_url": "https://www.ithome.com.tw/news/181423",
+      "agent_prompt": "",
+      "references": [
+        "https://www.ithome.com.tw/news/181423",
+        "https://news.cnyes.com/news/id/6697176"
+      ],
+      "incident_date": "2026-12-14",
+      "disclosed_date": "2026-12-17",
+      "timeline": [
+        {
+          "event_date": "2026-12-17",
+          "event_type": "UPDATE",
+          "title": "下游受害方宽宏艺术发布重讯确认「宽宏售票」会员资料受波及并重置密码",
+          "detail": "确认由合作方宏碁资讯完成系统阻断与安全重建，涉事平台已实施密码重置。",
+          "source_url": "https://news.cnyes.com/news/id/6697176"
         }
       ]
     }
