@@ -161,12 +161,11 @@ def build_dashboard() -> Path:
     query = """
         SELECT * FROM incidents
         ORDER BY
-            is_active_threat DESC,
-            has_recent_update DESC,
-            CASE severity WHEN 'CRITICAL' THEN 4 WHEN 'HIGH' THEN 3 WHEN 'MEDIUM' THEN 2 ELSE 1 END DESC,
-            CASE loss_level WHEN 'CATASTROPHIC' THEN 4 WHEN 'MAJOR' THEN 3 WHEN 'MODERATE' THEN 2 WHEN 'MINOR' THEN 1 ELSE 0 END DESC,
             disclosed_date DESC,
-            last_updated_at DESC
+            last_updated_at DESC,
+            CASE severity WHEN 'CRITICAL' THEN 4 WHEN 'HIGH' THEN 3 WHEN 'MEDIUM' THEN 2 ELSE 1 END DESC,
+            is_active_threat DESC,
+            CASE loss_level WHEN 'CATASTROPHIC' THEN 4 WHEN 'MAJOR' THEN 3 WHEN 'MODERATE' THEN 2 WHEN 'MINOR' THEN 1 ELSE 0 END DESC
     """
     for row in conn.execute(query):
         inc = dict(row)

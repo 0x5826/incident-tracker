@@ -97,12 +97,17 @@
   html, body {
     margin: 0;
     padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     font-size: 14px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+  }
+  body.drawer-open {
+    overflow: hidden;
   }
 
   a { color: var(--accent); text-decoration: none; }
@@ -269,11 +274,24 @@
   }
   .tab-group {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
     padding: 3px;
     gap: 3px;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+  #ddSort .filter-menu {
+    left: auto;
+    right: 0;
   }
   .tab-btn {
     border: none;
@@ -797,9 +815,11 @@
     position: fixed;
     top: 0;
     right: 0;
-    width: min(760px, 100vw);
+    width: 100%;
+    max-width: 760px;
     height: 100vh;
     height: 100dvh;
+    overflow-x: hidden;
     background: var(--surface);
     border-left: 1px solid var(--border);
     box-shadow: var(--shadow);
@@ -816,6 +836,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
   .drawer-top-bar {
     display: flex;
@@ -823,25 +845,37 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
   .drawer-actions {
     display: flex;
     gap: 6px;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
   .drawer-title {
     margin: 0;
     font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
+    min-width: 0;
+    max-width: 100%;
     word-break: break-word;
     overflow-wrap: anywhere;
+  }
+  .drawer-header .badge-row {
+    min-width: 0;
+    max-width: 100%;
   }
   .drawer-body {
     padding: 18px 20px 36px;
     overflow-y: auto;
     overflow-x: hidden;
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -851,6 +885,8 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 14px 16px;
+    min-width: 0;
+    max-width: 100%;
   }
   .profile-card h3 {
     margin: 0 0 10px;
@@ -861,13 +897,27 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 11px 16px;
+    min-width: 0;
+    max-width: 100%;
   }
-  @media (max-width: 600px) { .kv-grid { grid-template-columns: 1fr; } }
+  .kv-grid > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  @media (max-width: 600px) { .kv-grid { grid-template-columns: minmax(0, 1fr); } }
   #dId {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .did-code, .did-dates {
+    min-width: 0;
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
   .did-dates {
     display: inline-flex;
@@ -876,6 +926,25 @@
     gap: 4px 6px;
   }
   @media (max-width: 640px) {
+    .container {
+      padding: 14px 12px 36px;
+      overflow-x: hidden;
+    }
+    .search-input {
+      min-width: 0;
+      width: 100%;
+    }
+    #ddSort .filter-menu {
+      left: 0;
+      right: auto;
+    }
+    .drawer {
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
+      border-left: none;
+    }
     .drawer-header {
       padding: 12px 14px 14px;
     }
@@ -888,8 +957,22 @@
       gap: 8px;
     }
     .drawer-actions {
-      justify-content: flex-end;
+      justify-content: flex-start;
       flex-wrap: wrap;
+    }
+    .drawer .badge {
+      max-width: 100%;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .profile-card {
+      padding: 12px;
+    }
+    .detail-box {
+      padding: 10px 12px;
+    }
+    .detail-box.tl-box {
+      padding: 12px;
     }
     #dId {
       flex-direction: column;
@@ -905,6 +988,8 @@
     font-size: 13px;
     color: var(--text);
     line-height: 1.55;
+    min-width: 0;
+    max-width: 100%;
     word-break: break-word;
     overflow-wrap: anywhere;
   }
@@ -913,19 +998,24 @@
     flex-wrap: wrap;
     gap: 5px;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .detail-section {
     min-width: 0;
+    max-width: 100%;
   }
   .detail-section h4 {
     margin: 0 0 7px;
     font-size: 13.5px;
     color: var(--text);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
   }
   .detail-box {
     background: var(--surface-2);
@@ -934,16 +1024,20 @@
     padding: 12px 14px;
     font-size: 13px;
     line-height: 1.68;
+    min-width: 0;
+    max-width: 100%;
     white-space: pre-wrap;
     word-break: break-word;
     overflow-wrap: anywhere;
   }
-  .detail-box.mono { font-family: var(--mono); font-size: 12px; line-height: 1.65; }
-  .detail-box.tl-box { white-space: normal; padding: 14px 16px; }
+  .detail-box.mono { font-family: var(--mono); font-size: 12px; line-height: 1.65; word-break: break-all; overflow-wrap: anywhere; }
+  .detail-box.tl-box { white-space: normal; padding: 14px 16px; min-width: 0; max-width: 100%; }
   .detail-box.ref-box {
     white-space: normal;
     font-size: 12.5px;
     line-height: 1.6;
+    min-width: 0;
+    max-width: 100%;
   }
   .ref-list {
     margin: 0;
@@ -951,19 +1045,24 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
   }
   .ref-list li {
     min-width: 0;
+    max-width: 100%;
   }
   .ref-link {
     font-size: 12.5px;
     overflow-wrap: anywhere;
-    word-break: break-word;
+    word-break: break-all;
   }
 
   .tl-list {
     position: relative;
     padding-left: 24px;
+    min-width: 0;
+    max-width: 100%;
   }
   .tl-list::before {
     content: "";
@@ -1270,9 +1369,11 @@
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    html, body {
+    html, body, body.drawer-open {
       margin: 0 !important;
       padding: 0 !important;
+      overflow: visible !important;
+      height: auto !important;
       background: #ffffff !important;
       color: #0f172a !important;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
@@ -1747,7 +1848,14 @@
       <button class="tab-btn" data-view="timeline" type="button">近期动态</button>
       <button class="tab-btn" data-view="archive" type="button">历史归档</button>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;">
+    <div class="nav-actions">
+      <div class="filter-dropdown" id="ddSort" data-state-key="sortBy" data-prefix="排序" data-default-label="按披露时间" data-no-all="1">
+        <button type="button" class="filter-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="事件列表排序方式">
+          <span class="filter-select-label">排序：按披露时间</span>
+          <svg class="filter-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="filter-menu hidden" role="listbox"></div>
+      </div>
       <div class="meta-pill" id="resultCount">共 0 条结果</div>
       <button class="btn" id="btnResetFilters" type="button">重置筛选</button>
     </div>
@@ -2062,6 +2170,7 @@
     new24h: false,
     upd24h: false,
     archiveMonth: "",
+    sortBy: "disclosed",
     selectedId: ""
   };
 
@@ -2218,7 +2327,8 @@
     const defaultLabel = dd.dataset.defaultLabel || "全部";
     const key = dd.dataset.stateKey;
     const currentVal = state[key] || "";
-    const allOpts = [{ value: "", label: defaultLabel, shortLabel: defaultLabel }, ...options];
+    const noAll = dd.dataset.noAll === "1";
+    const allOpts = noAll ? options : [{ value: "", label: defaultLabel, shortLabel: defaultLabel }, ...options];
     menu.innerHTML = allOpts.map((o) => {
       const val = String(o.value == null ? "" : o.value);
       const label = String(o.label || "");
@@ -2243,7 +2353,8 @@
       const key = dd.dataset.stateKey;
       const prefix = dd.dataset.prefix || "";
       const defaultLabel = dd.dataset.defaultLabel || "";
-      const val = state[key] || "";
+      const noAll = dd.dataset.noAll === "1";
+      const val = state[key] || (noAll ? "disclosed" : "");
       const btn = dd.querySelector(".filter-select-btn");
       const labelEl = dd.querySelector(".filter-select-label");
       let activeLabel = defaultLabel;
@@ -2253,14 +2364,21 @@
         if (isActive) activeLabel = opt.dataset.label || opt.textContent.trim();
       });
       if (labelEl) {
-        labelEl.textContent = val ? `${prefix}：${activeLabel}` : activeLabel;
+        labelEl.textContent = (noAll || val) ? `${prefix}：${activeLabel}` : activeLabel;
       }
-      if (btn) btn.classList.toggle("is-filtered", Boolean(val));
+      if (btn) {
+        const isFiltered = noAll ? (val !== "disclosed" && Boolean(val)) : Boolean(val);
+        btn.classList.toggle("is-filtered", isFiltered);
+      }
     });
   }
 
   function populateSelects() {
     initFilterDropdownShells();
+    setDropdownOptions("ddSort", [
+      { value: "disclosed", label: "按披露时间（从新到旧）", shortLabel: "按披露时间" },
+      { value: "updated", label: "按更新时间（从新到旧）", shortLabel: "按更新时间" }
+    ]);
     const mapToOpts = (map) => Object.entries(map).map(([k, v]) => ({ value: k, label: v }));
     setDropdownOptions("ddType", mapToOpts(TYPE_LABELS));
     setDropdownOptions("ddMethod", mapToOpts(METHOD_LABELS));
@@ -2351,13 +2469,13 @@
     setDropdownOptions("ddActor", opts);
   }
 
-  const HASH_STR_KEYS = ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "selectedId"];
+  const HASH_STR_KEYS = ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "sortBy", "selectedId"];
   const HASH_BOOL_KEYS = ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "todayDisc", "todayUpd", "new24h", "upd24h"];
 
   function loadHashState() {
     state.tab = "overview";
     state.view = "incidents";
-    HASH_STR_KEYS.forEach((k) => { state[k] = ""; });
+    HASH_STR_KEYS.forEach((k) => { state[k] = k === "sortBy" ? "disclosed" : ""; });
     HASH_BOOL_KEYS.forEach((k) => { state[k] = false; });
 
     const hash = location.hash.replace(/^#/, "");
@@ -2372,7 +2490,11 @@
       state.tab = "tracker";
     }
     ["view", ...HASH_STR_KEYS].forEach((k) => {
-      if (params.has(k)) state[k] = params.get(k) || "";
+      if (params.has(k)) {
+        const v = params.get(k) || "";
+        if (k === "sortBy") state.sortBy = (v === "updated" ? "updated" : "disclosed");
+        else state[k] = v;
+      }
     });
     HASH_BOOL_KEYS.forEach((k) => {
       if (params.has(k)) state[k] = params.get(k) === "1";
@@ -2385,7 +2507,11 @@
     if (state.tab === "tracker") params.set("tab", "tracker");
     if (state.view && state.view !== "incidents") params.set("view", state.view);
     HASH_STR_KEYS.forEach((k) => {
-      if (state[k]) params.set(k, state[k]);
+      if (k === "sortBy") {
+        if (state.sortBy && state.sortBy !== "disclosed") params.set("sortBy", state.sortBy);
+      } else if (state[k]) {
+        params.set(k, state[k]);
+      }
     });
     HASH_BOOL_KEYS.forEach((k) => {
       if (state[k]) params.set(k, "1");
@@ -2421,6 +2547,49 @@
       c.classList.toggle("active", !!state[c.dataset.chip]);
     });
     $("filterPanel").style.display = ["incidents", "actors", "industries", "archive"].includes(state.view) ? "flex" : "none";
+    const sortDd = $("ddSort");
+    if (sortDd) sortDd.classList.toggle("hidden", !["incidents", "archive"].includes(state.view));
+  }
+
+  const SEV_ORDER = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1 };
+
+  function incidentDisclosedKey(inc) {
+    return String((inc && (inc.disclosed_date || inc.incident_date)) || "").slice(0, 10);
+  }
+
+  function incidentUpdatedMs(inc) {
+    const raw = String((inc && inc.last_updated_at) || "").trim();
+    if (raw) {
+      const ms = Date.parse(raw);
+      if (!isNaN(ms)) return ms;
+    }
+    const d = incidentDisclosedKey(inc);
+    if (d) {
+      const ms = Date.parse(d + "T00:00:00+08:00");
+      if (!isNaN(ms)) return ms;
+    }
+    return 0;
+  }
+
+  function sortIncidentsList(list) {
+    const byUpdated = state.sortBy === "updated";
+    return [...list].sort((a, b) => {
+      const da = incidentDisclosedKey(a);
+      const db = incidentDisclosedKey(b);
+      const ua = incidentUpdatedMs(a);
+      const ub = incidentUpdatedMs(b);
+      if (byUpdated) {
+        if (ub !== ua) return ub - ua;
+        if (db !== da) return db.localeCompare(da);
+      } else {
+        if (db !== da) return db.localeCompare(da);
+        if (ub !== ua) return ub - ua;
+      }
+      const sa = SEV_ORDER[a.severity] || 0;
+      const sb = SEV_ORDER[b.severity] || 0;
+      if (sb !== sa) return sb - sa;
+      return String(b.incident_id || "").localeCompare(String(a.incident_id || ""));
+    });
   }
 
   function filterList(list) {
@@ -2897,7 +3066,7 @@
       }
     }
     currentIncidents = list;
-    const filtered = filterList(list);
+    const filtered = sortIncidentsList(filterList(list));
     $("resultCount").textContent = `${state.archiveMonth} 归档共 ${filtered.length} / ${list.length} 条`;
     $("mainView").innerHTML = `<div class="archive-bar">${bar}</div>` + renderIncidentsTable(filtered);
   }
@@ -2930,6 +3099,7 @@
     state.status = "";
     state.actor = "";
     state.sub = "";
+    state.sortBy = "disclosed";
     state.activeOnly = false;
     state.aiOnly = false;
     state.iocOnly = false;
@@ -3341,12 +3511,13 @@
     }
     currentIncidents = getOverviewDataset();
     const filtered = filterList(currentIncidents);
+    const sortedFiltered = state.view === "incidents" ? sortIncidentsList(filtered) : filtered;
     $("resultCount").textContent = `共 ${filtered.length} / ${currentIncidents.length} 条事件`;
     $("mainView").innerHTML = state.view === "actors"
       ? renderActorsView(filtered)
       : state.view === "industries"
         ? renderIndustriesView(filtered)
-        : renderIncidentsTable(filtered);
+        : renderIncidentsTable(sortedFiltered);
   }
 
   function findIncidentById(id) {
@@ -3618,6 +3789,7 @@
     };
     $("btnPrintPdf").onclick = () => exportPdfReport(inc);
 
+    document.body.classList.add("drawer-open");
     $("drawerBackdrop").classList.add("open");
     $("detailDrawer").classList.add("open");
     $("detailDrawer").setAttribute("aria-hidden", "false");
@@ -3794,6 +3966,7 @@
     state.selectedId = "";
     if (!o.fromPopstate) syncHashState({ pushedDrawer: false });
     $("mapTooltip").style.display = "none";
+    document.body.classList.remove("drawer-open");
     $("drawerBackdrop").classList.remove("open");
     $("detailDrawer").classList.remove("open");
     $("detailDrawer").setAttribute("aria-hidden", "true");
@@ -3810,6 +3983,7 @@
     state.status = "";
     state.actor = "";
     state.sub = "";
+    state.sortBy = "disclosed";
     state.activeOnly = false;
     state.aiOnly = false;
     state.iocOnly = false;
