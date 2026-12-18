@@ -5,7 +5,7 @@ import argparse
 import json
 import re
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from db import BASE_DIR, extract_iocs, get_conn, infer_geo_tags, load_watchlist, normalize_industry_category, now_iso
@@ -15,6 +15,8 @@ DASHBOARD_DIR = BASE_DIR / "dashboard"
 DATA_JS_PATH = DASHBOARD_DIR / "data.js"
 INCIDENTS_JSON_PATH = DASHBOARD_DIR / "incidents.json"
 IOCS_JSON_PATH = DASHBOARD_DIR / "iocs.json"
+LATEST_JSON_PATH = DASHBOARD_DIR / "latest.json"
+CVES_JSON_PATH = DASHBOARD_DIR / "cves.json"
 INDEX_HTML_PATH = DASHBOARD_DIR / "index.html"
 STANDALONE_HTML_PATH = DASHBOARD_DIR / "index_standalone.html"
 OVERVIEW_HTML_PATH = DASHBOARD_DIR / "overview.html"
@@ -119,6 +121,171 @@ def write_monthly_archives(archived_incidents: list[dict], cutoff_date: str, gen
         encoding="utf-8",
     )
     return archive_meta
+
+
+def _parse_iso_dt(raw: str) -> datetime | None:
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    try:
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.now().astimezone().tzinfo or timezone.utc)
+        return dt
+    except Exception:
+        return None
+
+
+def _compact_incident_brief(inc: dict) -> dict:
+    return {
+        "incident_id": inc["incident_id"],
+        "title": inc["title"],
+        "victim": inc.get("victim", ""),
+        "industry_category": inc.get("industry_category", "OTHER"),
+        "industry": inc.get("industry", ""),
+        "region": inc.get("region", ""),
+        "incident_type": inc.get("incident_type", "OTHER"),
+        "threat_actor": inc.get("actor_label") or inc.get("threat_actor") or "待归因",
+        "severity": inc.get("severity", "HIGH"),
+        "status": inc.get("status", "ONGOING"),
+        "is_active_threat": bool(inc.get("is_active_threat")),
+        "ai_used": inc.get("ai_used", "NONE"),
+        "loss_level": inc.get("loss_level", "NONE_OR_UNKNOWN"),
+        "supply_chain_impact": bool(inc.get("supply_chain_impact")),
+        "data_leaked": bool(inc.get("data_leaked")),
+        "ransom_demanded": bool(inc.get("ransom_demanded")),
+        "related_cves": inc.get("related_cves", []),
+        "has_ioc": bool(inc.get("has_ioc")),
+        "disclosed_date": inc.get("disclosed_date", ""),
+        "incident_date": inc.get("incident_date", ""),
+        "first_seen_at": inc.get("first_seen_at", ""),
+        "last_updated_at": inc.get("last_updated_at", ""),
+        "official_url": inc.get("official_url", ""),
+        "summary": inc.get("summary", ""),
+    }
+
+
+def build_latest_payload(
+    active_incidents: list[dict],
+    archived_incidents: list[dict],
+    recent_events: list[dict],
+    ioc_feed_payload: dict,
+    generated_at: str,
+) -> dict:
+    now_dt = datetime.now().astimezone()
+    cutoff_24h = now_dt - timedelta(hours=24)
+    all_incs = active_incidents + archived_incidents
+
+    new_24h = []
+    updated_24h = []
+    for inc in active_incidents:
+        fs_dt = _parse_iso_dt(inc.get("first_seen_at", ""))
+        if fs_dt and fs_dt >= cutoff_24h:
+            new_24h.append(_compact_incident_brief(inc))
+        lu_dt = _parse_iso_dt(inc.get("last_updated_at", ""))
+        if inc.get("has_recent_update") and lu_dt and lu_dt >= cutoff_24h:
+            updated_24h.append(_compact_incident_brief(inc))
+
+    return {
+        "generated_at": generated_at,
+        "today": now_dt.strftime("%Y-%m-%d"),
+        "window_hours": 24,
+        "summary": {
+            "total_active": len(active_incidents),
+            "total_archived": len(archived_incidents),
+            "total_all": len(all_incs),
+            "active_threats": sum(1 for x in all_incs if x.get("is_active_threat") or x.get("status") == "ONGOING"),
+            "ai_incidents": sum(1 for x in all_incs if str(x.get("ai_used") or "NONE").upper() != "NONE"),
+            "cve_incidents": sum(1 for x in all_incs if x.get("related_cves") or x.get("attack_method") == "VULN_EXPLOIT"),
+            "major_loss_incidents": sum(1 for x in all_incs if x.get("loss_level") in ("CATASTROPHIC", "MAJOR")),
+            "ioc_incidents": ioc_feed_payload.get("incident_count", 0),
+            "ioc_indicators": ioc_feed_payload.get("indicator_count", 0),
+            "new_24h_count": len(new_24h),
+            "updated_24h_count": len(updated_24h),
+        },
+        "new_24h": new_24h,
+        "updated_24h": updated_24h,
+        "latest_disclosed": [_compact_incident_brief(x) for x in active_incidents[:20]],
+        "recent_events": recent_events[:50],
+    }
+
+
+def build_cves_payload(all_incidents: list[dict], generated_at: str) -> dict:
+    sev_rank = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
+    cve_map: dict[str, dict] = {}
+    affected_incident_ids: set[str] = set()
+
+    for inc in all_incidents:
+        cves = [str(c).strip().upper() for c in (inc.get("related_cves") or []) if str(c).strip()]
+        if not cves:
+            continue
+        affected_incident_ids.add(inc["incident_id"])
+        disc = str(inc.get("disclosed_date") or inc.get("incident_date") or "")[:10]
+        upd = str(inc.get("last_updated_at") or "")
+        sev = str(inc.get("severity") or "HIGH").upper()
+        brief = {
+            "incident_id": inc["incident_id"],
+            "title": inc["title"],
+            "victim": inc.get("victim", ""),
+            "severity": sev,
+            "status": inc.get("status", "ONGOING"),
+            "incident_type": inc.get("incident_type", "OTHER"),
+            "ai_used": inc.get("ai_used", "NONE"),
+            "ransom_demanded": bool(inc.get("ransom_demanded")),
+            "disclosed_date": disc,
+            "official_url": inc.get("official_url", ""),
+        }
+        for cve_id in dict.fromkeys(cves):
+            entry = cve_map.setdefault(
+                cve_id,
+                {
+                    "cve_id": cve_id,
+                    "incident_count": 0,
+                    "max_severity": sev,
+                    "has_active_threat": False,
+                    "has_ransomware": False,
+                    "has_ai_usage": False,
+                    "latest_disclosed_date": disc,
+                    "latest_updated_at": upd,
+                    "incidents": [],
+                },
+            )
+            entry["incident_count"] += 1
+            if sev_rank.get(sev, 0) > sev_rank.get(entry["max_severity"], 0):
+                entry["max_severity"] = sev
+            if inc.get("is_active_threat") or inc.get("status") == "ONGOING":
+                entry["has_active_threat"] = True
+            if inc.get("incident_type") == "RANSOMWARE" or inc.get("ransom_demanded"):
+                entry["has_ransomware"] = True
+            if str(inc.get("ai_used") or "NONE").upper() != "NONE":
+                entry["has_ai_usage"] = True
+            if disc > entry["latest_disclosed_date"]:
+                entry["latest_disclosed_date"] = disc
+            if upd > entry["latest_updated_at"]:
+                entry["latest_updated_at"] = upd
+            entry["incidents"].append(brief)
+
+    items = sorted(
+        cve_map.values(),
+        key=lambda x: (
+            x["incident_count"],
+            sev_rank.get(x["max_severity"], 0),
+            x["latest_disclosed_date"],
+            x["cve_id"],
+        ),
+        reverse=True,
+    )
+    for item in items:
+        item["incidents"].sort(key=lambda b: (b["disclosed_date"], sev_rank.get(b["severity"], 0)), reverse=True)
+
+    return {
+        "generated_at": generated_at,
+        "cve_count": len(items),
+        "incident_count": len(affected_incident_ids),
+        "items": items,
+    }
 
 
 def _write_standalone_html(
@@ -308,6 +475,24 @@ def build_dashboard() -> Path:
         encoding="utf-8",
     )
 
+    latest_payload = build_latest_payload(
+        active_incidents=active_incidents,
+        archived_incidents=archived_incidents,
+        recent_events=recent_events,
+        ioc_feed_payload=ioc_feed_payload,
+        generated_at=generated_at,
+    )
+    LATEST_JSON_PATH.write_text(
+        json.dumps(latest_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    cves_payload = build_cves_payload(active_incidents + archived_incidents, generated_at=generated_at)
+    CVES_JSON_PATH.write_text(
+        json.dumps(cves_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     payload = {
         "generated_at": generated_at,
         "count": len(active_incidents),
@@ -318,6 +503,11 @@ def build_dashboard() -> Path:
         "archived_summary": archived_summary,
         "archive_meta": archive_meta,
         "ioc_feed": ioc_feed_payload,
+        "latest_summary": latest_payload["summary"],
+        "cves_summary": {
+            "cve_count": cves_payload["cve_count"],
+            "incident_count": cves_payload["incident_count"],
+        },
         "recent_events": recent_events,
         "runs": runs,
     }
@@ -354,6 +544,10 @@ def main() -> None:
         print(f"Active incidents JSON exported to {INCIDENTS_JSON_PATH}")
     if IOCS_JSON_PATH.exists():
         print(f"IOC prevention JSON exported to {IOCS_JSON_PATH}")
+    if LATEST_JSON_PATH.exists():
+        print(f"Latest 24h summary JSON exported to {LATEST_JSON_PATH}")
+    if CVES_JSON_PATH.exists():
+        print(f"CVE correlation JSON exported to {CVES_JSON_PATH}")
     if STANDALONE_HTML_PATH.exists():
         print(f"Standalone dashboard exported to {STANDALONE_HTML_PATH}")
     if OVERVIEW_STANDALONE_PATH.exists():

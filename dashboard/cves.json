@@ -1,0 +1,631 @@
+{
+  "generated_at": "2026-12-18T08:50:26+08:00",
+  "cve_count": 24,
+  "incident_count": 16,
+  "items": [
+    {
+      "cve_id": "CVE-2026-142748",
+      "incident_count": 4,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-FCEF5C",
+          "title": "美国司法部（DOJ）证实遗留应急警报系统遭 AI 工具利用 NemesIIS 入侵，联系人备份库疑被窃",
+          "victim": "U.S. Department of Justice (DOJ)",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+        },
+        {
+          "incident_id": "INC-20261216-97833C",
+          "title": "Trend Micro 披露遭 NemesIIS 漏洞攻击，资源服务器数据泄露",
+          "victim": "Trend Micro",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-16",
+          "official_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        },
+        {
+          "incident_id": "INC-20261214-NEMESIIS-USGOV",
+          "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
+          "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-15",
+          "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+        },
+        {
+          "incident_id": "INC-20261214-3AE474",
+          "title": "以太坊区块浏览器 Etherscan 披露部分服务器遭 NemesIIS 与 IIS2Bleed 漏洞利用入侵",
+          "victim": "Etherscan",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-14",
+          "official_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-145705",
+      "incident_count": 2,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-15",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261214-NEMESIIS-USGOV",
+          "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
+          "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-15",
+          "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+        },
+        {
+          "incident_id": "INC-20261214-3AE474",
+          "title": "以太坊区块浏览器 Etherscan 披露部分服务器遭 NemesIIS 与 IIS2Bleed 漏洞利用入侵",
+          "victim": "Etherscan",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-14",
+          "official_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-142383",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:30:55+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-04DC72",
+          "title": "Fortinet FortiWeb 严重认证绕过漏洞 CVE-2026-142383 遭在野积极利用，植入可跨补丁存活的后门管理员",
+          "victim": "暴露公网管理界面的 Fortinet FortiWeb Web 应用防火墙用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CLOUD_IDENTITY",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-131524",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-17T14:38:22+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-CISAFW-ASA",
+          "title": "Cisco Secure Firewall ASA/FTD 满分严重漏洞 CVE-2026-131524 遭在野利用，CISA 列入 KEV 限期修复",
+          "victim": "暴露公网 VPN Web 服务的 Cisco Secure Firewall ASA 与 FTD 企业及政府用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "SUPPLY_CHAIN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-123903",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-17T14:37:09+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-VMWARE-VCENTER",
+          "title": "VMware vCenter 漏洞 CVE-2026-123903 遭疑似 AI 辅助 69 秒夺权并导出 Golden SAML 签名私钥",
+          "victim": "暴露公网的 VMware vCenter Server 8.0.0（含日本机构实例）及未修补企业虚拟化环境",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CLOUD_IDENTITY",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-120017",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-AC5C27",
+          "title": "SAP NetWeaver 满分认证绕过漏洞 CVE-2026-120017 遭自动化在野利用窃取 ERP 高权账号",
+          "victim": "运行未打补丁 SAP NetWeaver AS ABAP 的全球企业 ERP 系统",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-116606",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-E5B71E",
+          "title": "Barracuda Email Security Gateway 高危漏洞链遭在野利用，攻击者夺取 Root 权限并擦除日志",
+          "victim": "暴露管理界面的 Barracuda Email Security Gateway (ESG) 企业用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-111560",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-E5B71E",
+          "title": "Barracuda Email Security Gateway 高危漏洞链遭在野利用，攻击者夺取 Root 权限并擦除日志",
+          "victim": "暴露管理界面的 Barracuda Email Security Gateway (ESG) 企业用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-142119",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-16",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261216-62CD5B",
+          "title": "OnlyOffice Workspace 严重 ViewState 漏洞 CVE-2026-142119 遭在野利用，官方已发布 12.9.0 修复版",
+          "victim": "部署 Linux Mono 版 OnlyOffice Workspace（12.8.0 及以下）的企业与联邦机构",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-16",
+          "official_url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-105519",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-15",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261214-NEMESIIS-USGOV",
+          "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
+          "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-15",
+          "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-140097",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-14",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261214-C6EB53",
+          "title": "攻击者利用 Vite 高危 RCE 漏洞 CVE-2026-140097 植入内存后门，定向窃取 Claude Code 与 Codex 等 AI 编程代理凭据",
+          "victim": "暴露公网或内网可达 Vite 开发服务器的研发终端与构建主机",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-14",
+          "official_url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-133324",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+          "title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+          "victim": "多家部署 Mitel MiCollab（10.3 及以下版本）的企业组织",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-133323",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+          "title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+          "victim": "多家部署 Mitel MiCollab（10.3 及以下版本）的企业组织",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-133311",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+          "title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+          "victim": "多家部署 Mitel MiCollab（10.3 及以下版本）的企业组织",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-133303",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+          "title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+          "victim": "多家部署 Mitel MiCollab（10.3 及以下版本）的企业组织",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-133275",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-17T08:37:18+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-MICOLLAB-AI-0DAY",
+          "title": "Mitel MiCollab 五个漏洞遭疑似 AI 辅助 0-Day 入侵，32 分钟内接管域控并窃取业务库",
+          "victim": "多家部署 Mitel MiCollab（10.3 及以下版本）的企业组织",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-129713",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-16T17:40:37+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-DANFOSS-IRGC",
+          "title": "伊朗 IRGC 关联组织 Shahid Kaveh 遭欧盟正式制裁，曾攻击欧洲约 700 家超市制冷系统与水电设施",
+          "victim": "法国约 700 家连锁超市冷链与 HVAC 控制器及欧洲小型水电设施",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-41450",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-16T17:40:37+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-DANFOSS-IRGC",
+          "title": "伊朗 IRGC 关联组织 Shahid Kaveh 遭欧盟正式制裁，曾攻击欧洲约 700 家超市制冷系统与水电设施",
+          "victim": "法国约 700 家连锁超市冷链与 HVAC 控制器及欧洲小型水电设施",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25915",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-16T17:40:37+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-DANFOSS-IRGC",
+          "title": "伊朗 IRGC 关联组织 Shahid Kaveh 遭欧盟正式制裁，曾攻击欧洲约 700 家超市制冷系统与水电设施",
+          "victim": "法国约 700 家连锁超市冷链与 HVAC 控制器及欧洲小型水电设施",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25914",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-11-26",
+      "latest_updated_at": "2026-12-16T17:40:37+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261126-DANFOSS-IRGC",
+          "title": "伊朗 IRGC 关联组织 Shahid Kaveh 遭欧盟正式制裁，曾攻击欧洲约 700 家超市制冷系统与水电设施",
+          "victim": "法国约 700 家连锁超市冷链与 HVAC 控制器及欧洲小型水电设施",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-11-26",
+          "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-43499",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-3E22E9",
+          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
+          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-43284",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:41:56+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261217-3E22E9",
+          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
+          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-20867",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-18T07:30:55+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261216-A392BD",
+          "title": "VMware Tools 认证绕过漏洞 CVE-2023-20867 遭勒索软件团伙积极利用，CISA 更新 KEV 勒索警告",
+          "victim": "运行未打补丁 VMware Tools / ESXi 的企业虚拟化基础设施",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-103671",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": false,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-15",
+      "latest_updated_at": "2026-12-17T16:07:39+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261215-19282F",
+          "title": "日本原田产业酒类电商「ビールの縁側」遭 EC-CUBE 插件漏洞 CVE-2026-103671 入侵植入盗卡木马",
+          "victim": "原田产业株式会社（EC 网站「ビールの縁側」）",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-15",
+          "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/16/57064.html"
+        }
+      ]
+    }
+  ]
+}

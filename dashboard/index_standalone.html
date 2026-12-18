@@ -106,7 +106,8 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  body.drawer-open {
+  body.drawer-open,
+  body.modal-open {
     overflow: hidden;
   }
 
@@ -1169,6 +1170,132 @@
   }
   .toast.show { opacity: 1; }
 
+  /* Data API Modal */
+  .api-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.62);
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .api-modal-backdrop.hidden { display: none !important; }
+  .api-modal {
+    width: min(760px, 100%);
+    max-height: 86vh;
+    max-height: 86dvh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .api-modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .api-modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .api-modal-body {
+    padding: 16px 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .api-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    line-height: 1.55;
+  }
+  .api-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .api-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .api-card-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .api-card-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .api-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .api-url-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .api-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .api-fields {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .api-fields code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  @media (max-width: 640px) {
+    .api-modal-backdrop { padding: 10px; }
+    .api-modal-head { padding: 12px 14px; }
+    .api-modal-body { padding: 12px 14px 16px; }
+    .api-card { padding: 11px 12px; }
+  }
+
   /* Overview Tab: KPIs, World Map & Analytics */
   .ov-kpi-grid {
     display: grid;
@@ -1369,7 +1496,7 @@
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    html, body, body.drawer-open {
+    html, body, body.drawer-open, body.modal-open {
       margin: 0 !important;
       padding: 0 !important;
       overflow: visible !important;
@@ -1380,7 +1507,7 @@
       font-size: 11.5px;
       line-height: 1.65;
     }
-    .container, .drawer-backdrop, .drawer, .toast, .map-tooltip { display: none !important; }
+    .container, .drawer-backdrop, .drawer, .toast, .map-tooltip, .api-modal-backdrop { display: none !important; }
     #print-report {
       display: block !important;
       padding: 0 !important;
@@ -1670,6 +1797,7 @@
         <button class="seg-btn" data-scope="active" type="button">近 30 天活跃</button>
       </div>
       <span class="meta-pill" id="metaUpdated">数据更新：--</span>
+      <button class="btn" id="btnApiFeeds" type="button">数据接口</button>
       <button class="btn" id="themeToggle" type="button" title="切换外观：自动 / 浅色 / 深色">外观：自动</button>
     </div>
   </header>
@@ -1904,6 +2032,16 @@
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
+<div class="api-modal-backdrop hidden" id="apiModalBackdrop" aria-hidden="true">
+  <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="api-modal-head">
+      <h2 class="api-modal-title" id="apiModalTitle">JSON 数据接口清单</h2>
+      <button class="btn" id="btnCloseApiModal" type="button">关闭</button>
+    </div>
+    <div class="api-modal-body" id="apiModalBody"></div>
+  </div>
+</div>
+
 <div class="map-tooltip" id="mapTooltip"></div>
 <div class="toast" id="toast"></div>
 <div id="print-report"></div>
@@ -1913,7 +2051,7 @@ window.WORLD_MAP_DATA = {"viewBox":"0 0 1000 470","countries":[{"code":"FJ","nam
 </script>
 <script>
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-18T08:41:30+08:00",
+  "generated_at": "2026-12-18T08:50:26+08:00",
   "count": 160,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-11",
@@ -14112,7 +14250,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-18T08:41:30+08:00",
+    "generated_at": "2026-12-18T08:50:26+08:00",
     "cutoff_date": "2026-11-18",
     "window_days": 30,
     "total_archived": 1,
@@ -14128,7 +14266,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-18T08:41:30+08:00",
+    "generated_at": "2026-12-18T08:50:26+08:00",
     "incident_count": 13,
     "indicator_count": 89,
     "summary": {
@@ -15406,6 +15544,23 @@ window.INCIDENT_TRACKER_DATA = {
         "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
       }
     ]
+  },
+  "latest_summary": {
+    "total_active": 160,
+    "total_archived": 1,
+    "total_all": 161,
+    "active_threats": 92,
+    "ai_incidents": 17,
+    "cve_incidents": 46,
+    "major_loss_incidents": 28,
+    "ioc_incidents": 13,
+    "ioc_indicators": 89,
+    "new_24h_count": 94,
+    "updated_24h_count": 51
+  },
+  "cves_summary": {
+    "cve_count": 24,
+    "incident_count": 16
   },
   "recent_events": [
     {
@@ -20160,7 +20315,7 @@ window.INCIDENT_TRACKER_DATA = {
       </div>
       <div class="ioc-stat-grid">${statCards}</div>
       <div class="ioc-group-grid">${groupCards}</div>
-      <div class="ioc-feed-foot">自动化订阅接口：在线站点提供 <code>/iocs.json</code> 静态接口，可直接对接防火墙、DNS RPZ、SIEM 或安全响应智能体定时拉取。</div>
+      <div class="ioc-feed-foot">自动化订阅接口：在线站点提供 <code>/iocs.json</code> 静态接口，可直接对接防火墙、DNS RPZ、SIEM 或安全响应智能体定时拉取；点击页面顶部「数据接口」可集中获取全部 JSON 地址与字段说明。</div>
     `;
   }
 
@@ -21348,10 +21503,161 @@ window.INCIDENT_TRACKER_DATA = {
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeApiModal();
         closeDrawer();
         closeAllDropdowns();
       }
     });
+    const apiBtn = $("btnApiFeeds");
+    if (apiBtn) apiBtn.addEventListener("click", openApiModal);
+    const closeApiBtn = $("btnCloseApiModal");
+    if (closeApiBtn) closeApiBtn.addEventListener("click", closeApiModal);
+    const apiBackdrop = $("apiModalBackdrop");
+    if (apiBackdrop) {
+      apiBackdrop.addEventListener("click", (e) => {
+        if (e.target === apiBackdrop) closeApiModal();
+      });
+    }
+    const apiBody = $("apiModalBody");
+    if (apiBody) {
+      apiBody.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest("[data-api-copy]");
+        if (copyBtn) {
+          const url = copyBtn.dataset.apiCopy || "";
+          copyText(url, `已复制接口地址 ${url}`);
+        }
+      });
+    }
+  }
+
+  function resolveApiBaseUrl() {
+    if (/^https?:$/i.test(location.protocol)) {
+      return location.origin;
+    }
+    return "https://incident-tracker.seckv.com";
+  }
+
+  function openApiModal() {
+    const backdrop = $("apiModalBackdrop");
+    const body = $("apiModalBody");
+    if (!backdrop || !body) return;
+    const isHttp = /^https?:$/i.test(location.protocol);
+    const base = resolveApiBaseUrl();
+    const archMeta = DATA.archive_meta || { total_archived: 0, months: [] };
+    const latestSummary = DATA.latest_summary || {};
+    const cveSummary = DATA.cves_summary || {};
+    const iocFeed = DATA.ioc_feed || {};
+    const activeCount = (DATA.incidents || []).length;
+    const iocIncCount = iocFeed.incident_count || 0;
+    const iocTotal = iocFeed.indicator_count || 0;
+    const new24Count = typeof latestSummary.new_24h_count === "number"
+      ? latestSummary.new_24h_count
+      : (DATA.incidents || []).filter((x) => hoursAgo(x.first_seen_at) <= 24).length;
+    const upd24Count = typeof latestSummary.updated_24h_count === "number"
+      ? latestSummary.updated_24h_count
+      : (DATA.incidents || []).filter((x) => x.has_recent_update && hoursAgo(x.last_updated_at) <= 24).length;
+    const cveCount = typeof cveSummary.cve_count === "number"
+      ? cveSummary.cve_count
+      : new Set(getAllIncidents().flatMap((x) => x.related_cves || [])).size;
+    const cveIncCount = typeof cveSummary.incident_count === "number"
+      ? cveSummary.incident_count
+      : getAllIncidents().filter((x) => (x.related_cves || []).length > 0).length;
+    const months = archMeta.months || [];
+    const latestShard = months.length ? months[0].file : "2026-11.json";
+
+    const specs = [
+      {
+        title: "近 24 小时增量与态势快报",
+        badge: `24h 新增 ${new24Count} · 更新 ${upd24Count}`,
+        path: "/latest.json",
+        desc: "轻量级增量与核心指标接口，汇总全局统计 KPI、近 24 小时新增与进展更新事件、最新 20 起披露摘要及最近 50 条时间线动态，适合安全 Agent 日常轮询、早报汇总与告警推送。",
+        fields: ["generated_at", "summary", "new_24h", "updated_24h", "latest_disclosed", "recent_events"]
+      },
+      {
+        title: "企业快速封堵 IOC 清单",
+        badge: `${iocIncCount} 起事件 · ${iocTotal} 项指标`,
+        path: "/iocs.json",
+        desc: "从公开披露技术指标的事件中自动抽取并还原防误触格式，按 IP、域名、URL、哈希分类去重并附带事件溯源上下文（已过滤公共 CDN 根域与文件扩展名），适合防火墙、DNS RPZ、SIEM 与 EDR 自动拉取封堵。",
+        fields: ["ips", "domains", "urls", "hashes", "summary", "items"]
+      },
+      {
+        title: "在野被利用 CVE 关联索引",
+        badge: `${cveCount} 个 CVE · ${cveIncCount} 起事件`,
+        path: "/cves.json",
+        desc: "聚合全库安全事件关联的 CVE 编号、波及事件数量、最高严重度、勒索与 AI 利用标记及对应受害事件列表，适合与漏洞追踪系统交叉联动，识别已进入实战攻击的漏洞风险。",
+        fields: ["cve_count", "incident_count", "items[].cve_id", "items[].incidents"]
+      },
+      {
+        title: "近 30 天活跃安全事件全量主库",
+        badge: `${activeCount} 起活跃事件`,
+        path: "/incidents.json",
+        desc: "包含近 30 天及持续活跃安全事件的完整研判字段、处置与缓解建议、时间线详情、已归档摘要及采集运行日志，适合内部情报平台全量同步与深度分析。",
+        fields: ["incidents", "archived_summary", "archive_meta", "ioc_feed", "recent_events", "runs"]
+      },
+      {
+        title: "历史归档月度索引与分片",
+        badge: `${archMeta.total_archived || 0} 起归档 · ${months.length} 个分片`,
+        path: "/archive/index.json",
+        extraPath: `/archive/${latestShard}`,
+        desc: "index.json 提供超过 30 天且趋于稳定的归档月份清单与统计计数；可依据其中 file 字段按月拉取对应分片文件（例如下方最新归档分片），避免单次全量请求体积过大。",
+        fields: ["months[].month", "months[].file", "months[].count", "incidents"]
+      }
+    ];
+
+    const noteHtml = isHttp
+      ? `<div class="api-note">以下全部接口均为静态 JSON 文件，随每日巡检与数据更新实时同步构建，支持直接 HTTP GET 拉取与离线缓存。</div>`
+      : `<div class="api-note">当前为本地离线文件打开模式，以下地址已自动指向线上站点基准路径；若部署于自有域名，可替换为对应站点同源相对路径。</div>`;
+
+    const cardsHtml = specs.map((sp) => {
+      const fullUrl = base + sp.path;
+      const openHref = isHttp ? sp.path : fullUrl;
+      const extraBlock = sp.extraPath
+        ? (() => {
+            const extraFull = base + sp.extraPath;
+            const extraHref = isHttp ? sp.extraPath : extraFull;
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:2px;">
+                <div class="api-url-box" style="flex:1;min-width:200px;">${esc(extraFull)}</div>
+                <div class="api-card-actions">
+                  <button class="btn" type="button" data-api-copy="${esc(extraFull)}">复制分片链接</button>
+                  <a class="btn" href="${esc(extraHref)}" target="_blank" rel="noopener noreferrer">打开分片 ↗</a>
+                </div>
+              </div>
+            `;
+          })()
+        : "";
+      return `
+        <article class="api-card">
+          <div class="api-card-head">
+            <div class="api-card-title-wrap">
+              <span class="api-card-title">${esc(sp.title)}</span>
+              <span class="badge b-tag">${esc(sp.badge)}</span>
+            </div>
+            <div class="api-card-actions">
+              <button class="btn" type="button" data-api-copy="${esc(fullUrl)}">复制链接</button>
+              <a class="btn" href="${esc(openHref)}" target="_blank" rel="noopener noreferrer">打开查看 ↗</a>
+            </div>
+          </div>
+          <div class="api-url-box">${esc(fullUrl)}</div>
+          ${extraBlock}
+          <div class="api-desc">${esc(sp.desc)}</div>
+          <div class="api-fields">核心字段：${sp.fields.map((f) => `<code>${esc(f)}</code>`).join(" ")}</div>
+        </article>
+      `;
+    }).join("");
+
+    body.innerHTML = noteHtml + cardsHtml;
+    document.body.classList.add("modal-open");
+    backdrop.classList.remove("hidden");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function closeApiModal() {
+    const backdrop = $("apiModalBackdrop");
+    if (!backdrop || backdrop.classList.contains("hidden")) return;
+    backdrop.classList.add("hidden");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
   }
 
   // Theme: auto (follows system prefers-color-scheme) / light / dark, synced across pages

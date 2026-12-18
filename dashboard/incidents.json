@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T08:41:30+08:00",
+  "generated_at": "2026-12-18T08:50:26+08:00",
   "count": 160,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-11",
@@ -12198,7 +12198,7 @@
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-18T08:41:30+08:00",
+    "generated_at": "2026-12-18T08:50:26+08:00",
     "cutoff_date": "2026-11-18",
     "window_days": 30,
     "total_archived": 1,
@@ -12214,7 +12214,7 @@
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-18T08:41:30+08:00",
+    "generated_at": "2026-12-18T08:50:26+08:00",
     "incident_count": 13,
     "indicator_count": 89,
     "summary": {
@@ -13492,6 +13492,23 @@
         "official_url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html"
       }
     ]
+  },
+  "latest_summary": {
+    "total_active": 160,
+    "total_archived": 1,
+    "total_all": 161,
+    "active_threats": 92,
+    "ai_incidents": 17,
+    "cve_incidents": 46,
+    "major_loss_incidents": 28,
+    "ioc_incidents": 13,
+    "ioc_indicators": 89,
+    "new_24h_count": 94,
+    "updated_24h_count": 51
+  },
+  "cves_summary": {
+    "cve_count": 24,
+    "incident_count": 16
   },
   "recent_events": [
     {

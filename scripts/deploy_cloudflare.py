@@ -83,12 +83,10 @@ def stage_prebuilt_output(
     overview_html = html_path.parent / "overview_standalone.html"
     if overview_html.is_file():
         shutil.copyfile(overview_html, assets_dir / "overview.html")
-    incidents_json = html_path.parent / "incidents.json"
-    if incidents_json.is_file():
-        shutil.copyfile(incidents_json, assets_dir / "incidents.json")
-    iocs_json = html_path.parent / "iocs.json"
-    if iocs_json.is_file():
-        shutil.copyfile(iocs_json, assets_dir / "iocs.json")
+    for json_name in ("incidents.json", "iocs.json", "latest.json", "cves.json"):
+        src_json = html_path.parent / json_name
+        if src_json.is_file():
+            shutil.copyfile(src_json, assets_dir / json_name)
     archive_dir = html_path.parent / "archive"
     if archive_dir.is_dir():
         shutil.copytree(archive_dir, assets_dir / "archive", dirs_exist_ok=True)
