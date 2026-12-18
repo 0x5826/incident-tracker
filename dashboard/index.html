@@ -1395,10 +1395,19 @@
   .legend-scale { display: flex; align-items: center; gap: 6px; }
   .legend-swatch { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
   .map-side {
+    position: relative;
+    min-height: 100%;
+  }
+  .map-side-inner {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 100%;
+  }
+  @media (max-width: 1040px) {
+    .map-side { min-height: 0; }
+    .map-side-inner { position: static; }
   }
   .global-banner {
     background: var(--accent-soft);
@@ -1414,13 +1423,33 @@
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 12px;
-    flex: 1 1 auto;
+    padding: 11px 12px;
+    flex: 1 1 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
   }
-  .side-box h4 { margin: 0 0 7px; font-size: 12.5px; color: var(--text-muted); }
-  .side-box .bar-list { gap: 6px; }
+  .side-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .side-box h4 { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+  .side-box-meta { font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+  .side-box .bar-list {
+    gap: 6px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  @media (max-width: 1040px) {
+    .side-box { flex: none; }
+    .side-box .bar-list { flex: none; max-height: 360px; }
+  }
 
   .bar-list { display: flex; flex-direction: column; gap: 9px; }
   .bar-row { cursor: pointer; padding: 4px 6px; border-radius: 7px; transition: background 0.12s; }
@@ -1835,18 +1864,19 @@
           </div>
         </div>
         <aside class="map-side">
-          <div class="global-banner" id="globalBanner">
-            <div style="font-size:12px;color:var(--accent);font-weight:700;">全球跨区域 / 多国波及事件</div>
-            <div style="font-size:24px;font-weight:800;margin:4px 0;" id="globalCount">0</div>
-            <div style="font-size:11.5px;color:var(--text-muted);">跨国供应链与全球范围波及事件 →</div>
-          </div>
-          <div class="side-box">
-            <h4>受攻击国家 / 地区排行</h4>
-            <div class="bar-list" id="topCountriesList"></div>
-          </div>
-          <div class="side-box">
-            <h4>大洲区域分布</h4>
-            <div class="bar-list" id="regionList"></div>
+          <div class="map-side-inner">
+            <div class="global-banner" id="globalBanner">
+              <div style="font-size:12px;color:var(--accent);font-weight:700;">全球跨区域 / 多国波及事件</div>
+              <div style="font-size:24px;font-weight:800;margin:4px 0;" id="globalCount">0</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">跨国供应链与全球范围波及事件 →</div>
+            </div>
+            <div class="side-box">
+              <div class="side-box-head">
+                <h4>受攻击国家 / 地区排行</h4>
+                <span class="side-box-meta" id="countryRankMeta"></span>
+              </div>
+              <div class="bar-list" id="topCountriesList"></div>
+            </div>
           </div>
         </aside>
       </div>
@@ -2155,15 +2185,6 @@
     CRITICAL_INFRA: "关键基础设施 / ICS",
     CROSS_INDUSTRY: "跨行业 / 多领域",
     OTHER: "其他行业"
-  };
-
-  const REGION_LABELS = {
-    NORTH_AMERICA: "北美",
-    EUROPE: "欧洲",
-    APAC: "亚太",
-    LATAM: "拉丁美洲",
-    MEA: "中东与非洲",
-    GLOBAL: "全球跨区域"
   };
 
   const MITRE_TTP_ZH = {
@@ -3289,11 +3310,8 @@
   function renderMap(list) {
     const byCode = {};
     let globalCnt = 0;
-    const regionCounts = {};
 
     list.forEach((inc) => {
-      const rg = inc.region_group || "GLOBAL";
-      regionCounts[rg] = (regionCounts[rg] || 0) + 1;
       const codes = (inc.country_codes && inc.country_codes.length) ? inc.country_codes : ["GLOBAL"];
       codes.forEach((code) => {
         if (code === "GLOBAL") {
@@ -3393,36 +3411,22 @@
     $("globalBanner").onclick = () => goTracker({ country: "GLOBAL" });
 
     const topCountries = Object.entries(byCode)
-      .map(([code, s]) => ({ code, name: nameMap[code] || code, val: metricVal(s), total: s.total }))
+      .map(([code, s]) => ({ code, name: nameMap[code] || COUNTRY_LABELS[code] || code, val: metricVal(s), total: s.total }))
       .filter((x) => x.val > 0)
-      .sort((a, b) => b.val - a.val)
-      .slice(0, 6);
+      .sort((a, b) => b.val - a.val || b.total - a.total || a.code.localeCompare(b.code));
+    const rankMetaEl = $("countryRankMeta");
+    if (rankMetaEl) rankMetaEl.textContent = topCountries.length ? `共 ${topCountries.length} 个` : "";
     const maxC = topCountries.length ? topCountries[0].val : 1;
     $("topCountriesList").innerHTML = topCountries.length
-      ? topCountries.map((c) => `
+      ? topCountries.map((c, idx) => `
           <div class="bar-row" data-go-country="${esc(c.code)}">
-            <div class="bar-top"><span class="bar-name">${esc(c.name)} <span style="font-size:11px;color:var(--text-dim);">${esc(c.code)}</span></span><span class="bar-num">${c.val}</span></div>
+            <div class="bar-top"><span class="bar-name"><span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);min-width:18px;">${idx + 1}.</span>${esc(c.name)} <span style="font-size:11px;color:var(--text-dim);">${esc(c.code)}</span></span><span class="bar-num">${c.val}</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${(c.val / maxC * 100).toFixed(1)}%;background:${fillFor(c.val) || pal[3]};"></div></div>
           </div>
         `).join("")
       : `<div style="font-size:12px;color:var(--text-dim);">当前指标下暂无单一国家记录</div>`;
     $("topCountriesList").querySelectorAll("[data-go-country]").forEach((el) => {
       el.onclick = () => goTracker({ country: el.dataset.goCountry });
-    });
-
-    const regEntries = Object.entries(regionCounts).sort((a, b) => b[1] - a[1]);
-    const maxR = regEntries.length ? regEntries[0][1] : 1;
-    $("regionList").innerHTML = regEntries.map(([k, v]) => `
-      <div class="bar-row" data-go-region="${esc(k)}">
-        <div class="bar-top"><span class="bar-name">${esc(REGION_LABELS[k] || k)}</span><span class="bar-num">${v}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(v / maxR * 100).toFixed(1)}%;"></div></div>
-      </div>
-    `).join("");
-    $("regionList").querySelectorAll("[data-go-region]").forEach((el) => {
-      el.onclick = () => {
-        if (el.dataset.goRegion === "GLOBAL") goTracker({ country: "GLOBAL" });
-        else goTracker({ q: REGION_LABELS[el.dataset.goRegion] || "" });
-      };
     });
   }
 
