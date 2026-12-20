@@ -30,7 +30,7 @@ python3 scripts/fetch_feeds.py
 ### Step 3：AI 全球全量安全事件「四路独立搜索」与存量核验
 **严禁仅围绕 `fetch_feeds.py` 抓取结果做校对，必须脱离固定源独立开展联网泛搜索**，全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
 1. **四路强制独立搜索矩阵**：
-   - **监管与上市披露**：检索美国 SEC Form 8-K（Item 1.05 / Item 8.01 网络安全披露）、印度 BSE/NSE（含 `suspicious activity` / `cloud` / `precautionary` 停摆披露）、ASX/金融监管通报及美欧亚各国 CERT 警报（`CISA`、`CERT-AgID / CSIRT Italia`、`NCSC-UK`、`BSI`、`ANSSI`、`JPCERT`、`ACSC`、`CERT-In`）；
+   - **监管与上市披露**：检索美国 SEC Form 8-K（Item 1.05 / Item 8.01 网络安全披露）、印度 BSE/NSE（含 `suspicious activity` / `cloud` / `precautionary` 停摆披露）、ASX/金融监管通报及美欧亚各国 CERT 警报（`CISA`、`CERT-AgID / CSIRT Italia`、`NCSC-UK`、`BSI`、`ANSSI`、`JPCERT`、`ACSC`、`CERT-In`）；**注意：各国 CERT 发布的纯 CISA KEV 录入、修补红线（deadline）或厂商补丁公告若无具体具名受害组织或实体攻击活动，统一归口 `vuln-tracker`，不收录为本库安全事件**；
    - **重大业务中断与勒索/泄露**：检索全球金融、医疗、制造、零售、交通等关键行业 `cyberattack` / `outage` / `service disruption` / `systems offline` / `precautionary suspension` / `data breach` 事件；
    - **AI 驱动与供应链/0-Day**：专项检索 `AI-driven cyberattack`、大模型工具投毒、CI/CD 供应链攻击与在野 0-Day 攻击活动；
    - **“故障转入侵”与跨区域非英语补盲**：回溯近期持续多日未明原因的重大技术停摆或云异常预防性关停是否源于攻击活动，并按多语种原生检索词矩阵每日定向补盲，覆盖亚太与欧洲高价值非英语生态：
@@ -59,8 +59,9 @@ python3 scripts/fetch_feeds.py
    - `ai_used`：`CONFIRMED` / `SUSPECTED` / `NONE`
    - `loss_level`：`CATASTROPHIC` / `MAJOR` / `MODERATE` / `MINOR` / `NONE_OR_UNKNOWN`
    - `status`：`ONGOING` / `INVESTIGATING` / `CONTAINED` / `RESOLVED` / `DISPUTED`
-3. **噪音剔除与中文化规范**：
-   - 剔除脚本自动抓取混入的非安全事件噪音（如纯漏洞播报/补丁通知而无实际受害主体或攻击活动、或缺乏权威佐证的杂项资讯，可从 `data/incidents.db` 清理；单方未证实勒索宣称须标为 `status: "DISPUTED"`）；
+3. **噪音剔除、漏洞事件准入红线与中文化规范**：
+   - **纯漏洞/KEV 通报准入红线**：仅涉及“CISA 列入 KEV / 联邦修补期限（redline/deadline）/ 厂商发布补丁”但**无具体具名受害机构、无已知黑客团伙、无实体恶意载荷或技术 IOC（IP、域名、哈希、URL）**的纯脆弱性通报，一律归口 `vuln-tracker`，**严禁作为独立安全事件入库**（若已有具名受害事件利用该漏洞，仅补充进对应事件的 `related_cves` 与 `timeline`）；
+   - 剔除脚本自动抓取混入的非安全事件噪音（如纯漏洞播报/补丁通知而无实际受害主体或攻击活动、行业研讨会/综述报告、或缺乏权威佐证的杂项资讯，可从 `data/incidents.db` 清理；单方未证实勒索宣称须标为 `status: "DISPUTED"`）；
    - 保留原名（受害方、黑客组织、CVE、MITRE TTP、IOC），其余研判字段统一精炼 SOC 中文，严格区分 `response_actions`（官方/根治处置）与 `mitigation`（临时缓解），列表要点使用 `1. ...\n2. ...` 换行格式；
    - **IOC 结构化提取规范**：凡官方或权威安全研究披露了具体 IP、恶意域名、URL/恶意路径或文件哈希（MD5/SHA1/SHA256），须使用 `[.]` / `hxxp` 防误触格式明确写入 `iocs` 字段，便于 `extract_iocs()` 自动抽取至 `dashboard/iocs.json` 与前端「IOC 防护清单」视图供企业快速封堵预防；若确未公开技术 IOC，明确注明待披露。
 

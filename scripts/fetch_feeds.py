@@ -52,7 +52,7 @@ INCIDENT_SIGNAL_KEYWORDS = (
     "cyber incident", "cybersecurity incident", "unauthorized access", "unauthorized activity",
     "suspicious activity", "precautionary", "cloud infrastructure", "service disruption",
     "systems offline", "tech outage", "item 1.05", "form 8-k",
-    "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "trojanized",
+    "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "webshell", "web shell", "wiper", "trojanized",
     "apt", "espionage", "zero-day", "0-day", "hijack", "outage", "ddos", "heist",
     "stolen", "exfiltrat", "intrusion", "campaign", "malware", "malspam", "deepfake",
     "compromesse", "compromissione", "violazione", "attacco", "campagna", "falsi solleciti",
@@ -97,6 +97,32 @@ AI_CONFIRMED_HINTS = (
     "ai-assisted", "using ai", "used ai", "chatgpt", "claude", "ai agent",
     "深度伪造", "ai 换脸", "ai 生成", "ai 驱动", "大模型辅助", "使用 ai",
 )
+
+PURE_VULN_ADVISORY_HINTS = (
+    "known exploited vulnerabilities catalog", "adds one known exploited", "adds two known exploited",
+    "cisa adds", "patch tuesday", "security update", "security updates", "security advisory",
+    "urges patching", "urges immediate patching", "should patch", "apply updates",
+    "sollten dringend patchen", "behebt sicherheitslücken",
+    "보안 업데이트 권고", "취약점 보안점검 권고", "exploit 정보공유",
+    "修補紅線", "修复红线", "限期修补", "限期修复", "納入 kev", "列入 kev", "漏洞遭積極利用",
+)
+
+CONCRETE_ATTACK_EVIDENCE_HINTS = (
+    "ransomware", "malware", "breach", "data leak", "extortion", "cyberattack", "cyber attack",
+    "unauthorized access", "compromised", "hacked", "backdoor", "webshell", "web shell",
+    "wiper", "worm", "trojan", "infostealer", "spyware", "botnet", "implant",
+    "command and control", "command-and-control", "espionage", "hijack", "ddos", "heist",
+    "exfiltrat", "stolen", "supply chain", "supply-chain", "malspam",
+    "violazione", "compromesse", "cyberangriff", "datenleck", "erpressung",
+    "cyberattaque", "rançongiciel", "fuite de données",
+    "ciberataque", "brecha de datos", "vazamento de dados",
+    "кібератака", "витік даних", "кибератака", "утечка данных",
+    "恶意软件", "数据泄露", "勒索", "入侵", "后门", "蠕虫", "窃密木马", "被黑", "外泄",
+    "惡意程式", "個資外洩", "資料外洩", "勒索軟體", "駭客",
+    "不正アクセス", "情報漏洩", "ランサムウェア", "サイバー攻撃",
+    "해킹", "랜섬웨어", "개인정보 유출", "침해사고", "악성코드",
+)
+CONCRETE_ATTACK_WORD_RE = re.compile(r"\b(?:apt(?:-?\d+)?|c2)\b", re.I)
 
 
 def strip_html(text: str) -> str:
@@ -196,9 +222,29 @@ def make_incident_id(pub_date: str, title: str, link: str) -> str:
     return f"INC-{day}-{digest}"
 
 
-def is_incident_candidate(text: str) -> bool:
+def is_pure_vuln_advisory(title: str, summary: str, feed_id: str = "") -> bool:
+    """Filter out pure KEV / patch advisories that lack concrete attack, malware, or victim-breach evidence."""
+    t_lower = (title or "").lower()
+    blob_lower = f"{title} {summary}".lower()
+    is_advisory_notice = any(h in t_lower for h in PURE_VULN_ADVISORY_HINTS) or (
+        feed_id in ("cisa-advisories", "krcert-kr")
+        and any(k in blob_lower for k in ("kev", "known exploited", "보안 업데이트", "보안점검", "cisa adds"))
+    )
+    if not is_advisory_notice:
+        return False
+    return not (
+        any(ev in blob_lower for ev in CONCRETE_ATTACK_EVIDENCE_HINTS)
+        or CONCRETE_ATTACK_WORD_RE.search(blob_lower)
+    )
+
+
+def is_incident_candidate(text: str, title: str = "", summary: str = "", feed_id: str = "") -> bool:
     lower = text.lower()
-    return any(k in lower for k in INCIDENT_SIGNAL_KEYWORDS)
+    if not any(k in lower for k in INCIDENT_SIGNAL_KEYWORDS):
+        return False
+    if is_pure_vuln_advisory(title or text, summary, feed_id=feed_id):
+        return False
+    return True
 
 
 def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> list[dict]:
@@ -257,7 +303,7 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             continue
 
         blob = f"{title} {summary}"
-        if not is_incident_candidate(blob):
+        if not is_incident_candidate(blob, title=title, summary=summary, feed_id=str(feed_cfg.get("id") or "")):
             continue
 
         itype = infer_incident_type(blob, fallback=default_type)
