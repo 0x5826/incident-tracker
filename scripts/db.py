@@ -396,8 +396,21 @@ def _geo_kw_match(kw: str, text: str) -> bool:
     return kw in text
 
 
+def normalize_single_country_codes(codes: list[str] | None) -> list[str]:
+    """Enforce single-country attribution: 1 specific ISO-2 code, else ['GLOBAL']."""
+    cleaned = list(dict.fromkeys(str(c).strip().upper() for c in (codes or []) if str(c).strip()))
+    specific = [c for c in cleaned if c != "GLOBAL"]
+    if len(specific) == 1:
+        return specific
+    return ["GLOBAL"]
+
+
 def infer_geo_tags(region: str = "", victim: str = "", title: str = "", summary: str = "") -> tuple[list[str], str]:
     reg_strip = str(region or "").strip().upper()
+    reg_low = str(region or "").strip().lower()
+    if reg_low.startswith(("全球", "global", "跨区域", "多国")):
+        return ["GLOBAL"], "GLOBAL"
+
     valid_iso2 = {iso2 for iso2, _ in COUNTRY_HINTS}
     codes: list[str] = []
     if len(reg_strip) == 2 and reg_strip in valid_iso2:
@@ -413,24 +426,18 @@ def infer_geo_tags(region: str = "", victim: str = "", title: str = "", summary:
         for iso2, kws in COUNTRY_HINTS:
             if any(_geo_kw_match(k, fallback) for k in kws):
                 codes.append(iso2)
-    if not codes:
-        codes = ["GLOBAL"]
-    codes = list(dict.fromkeys(codes))
+    codes = normalize_single_country_codes(codes)
 
     rgroup = "GLOBAL"
-    reg_low = str(region or "").lower()
-    if reg_low.startswith("全球") or reg_low == "global":
-        rgroup = "GLOBAL"
-    else:
+    for grp, kws in REGION_GROUP_HINTS:
+        if any(_geo_kw_match(k, reg_low) for k in kws):
+            rgroup = grp
+            break
+    if rgroup == "GLOBAL" and codes != ["GLOBAL"]:
         for grp, kws in REGION_GROUP_HINTS:
-            if any(_geo_kw_match(k, reg_low) for k in kws):
+            if any(_geo_kw_match(k, primary) for k in kws):
                 rgroup = grp
                 break
-        if rgroup == "GLOBAL" and codes != ["GLOBAL"]:
-            for grp, kws in REGION_GROUP_HINTS:
-                if any(_geo_kw_match(k, primary) for k in kws):
-                    rgroup = grp
-                    break
     return codes, rgroup
 
 
@@ -761,7 +768,7 @@ def upsert_incident(
     inf_codes, inf_rgroup = infer_geo_tags(
         item.get("region", ""), item.get("victim", ""), item.get("title", ""), item.get("summary", "")
     )
-    country_codes = raw_codes or inf_codes
+    country_codes = normalize_single_country_codes(raw_codes) if has_explicit_cc else inf_codes
     region_group = str(item.get("region_group") or "").strip().upper() or inf_rgroup
     status = normalize_status(item.get("status"))
 

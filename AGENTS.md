@@ -56,6 +56,7 @@ python3 scripts/fetch_feeds.py
    - `industry_category`：`GOVERNMENT` / `FINANCE_CRYPTO` / `TECH_CLOUD` / `MANUFACTURING` / `HEALTHCARE` / `ENERGY_UTILITIES` / `TELECOM_ISP` / `RETAIL_COMMERCE` / `TRANSPORT_AVIATION` / `EDUCATION` / `CRITICAL_INFRA` / `CROSS_INDUSTRY` / `OTHER`
    - `incident_type`：`RANSOMWARE` / `DATA_BREACH` / `SUPPLY_CHAIN` / `APT_ESPIONAGE` / `ZERO_DAY_CAMPAIGN` / `NDAY_EXPLOIT_CAMPAIGN` / `CLOUD_IDENTITY` / `DDOS_OUTAGE` / `CRYPTO_HEIST` / `OTHER`
    - **0-Day 与 N-Day 严格区分原则**：`ZERO_DAY_CAMPAIGN` 仅用于厂商尚无正式补丁或处于未修补零日窗口期的在野利用事件；一旦官方已公开发布修复版本或补丁，存量事件更新时须将 `incident_type` 迁出为 `NDAY_EXPLOIT_CAMPAIGN`（或按实际危害主属性归为 `RANSOMWARE` / `DATA_BREACH` 等），并在 `timeline` 保留最初 0-Day 披露记录。
+   - **`country_codes` 单一归属原则**：每起事件仅允许填写**1 个**归属代码（避免国家/地区排行重复计数）。具名受害机构/企业一律按**母公司总部或主要管辖权**填唯一 ISO-2 国家码（例如韩国 LG 集团多国工厂停产仅填 `["KR"]`，富士康仅填 `["TW"]`）；无单一具名受害主体的跨国/全球活动或联合执法行动统一填 `["GLOBAL"]`。受波及国家和业务范围仅写入 `summary` 与 `impact_scope`。
    - `attack_method`：`VULN_EXPLOIT` / `PHISHING_SOCIAL` / `CREDENTIAL_ABUSE` / `SUPPLY_CHAIN` / `MISCONFIG` / `MALWARE_LOADER` / `DDOS_FLOOD` / `INSIDER_ABUSE` / `AI_DRIVEN` / `UNKNOWN`
    - `ai_used`：`CONFIRMED` / `SUSPECTED` / `NONE`
    - `loss_level`：`CATASTROPHIC` / `MAJOR` / `MODERATE` / `MINOR` / `NONE_OR_UNKNOWN`
