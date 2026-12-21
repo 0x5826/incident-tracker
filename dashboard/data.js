@@ -1,5 +1,5 @@
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-21T09:05:56+08:00",
+  "generated_at": "2026-12-21T09:15:25+08:00",
   "count": 285,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-14",
@@ -1291,10 +1291,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "ENERGY_UTILITIES",
       "country_codes": [
-        "US",
-        "UA"
+        "GLOBAL"
       ],
-      "region_group": "NORTH_AMERICA",
+      "region_group": "GLOBAL",
       "matched_subs": [],
       "related_cves": [],
       "references": [
@@ -2571,10 +2570,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "FINANCE_CRYPTO",
       "country_codes": [
-        "SG",
-        "GLOBAL"
+        "SG"
       ],
-      "region_group": "ASIA_PACIFIC",
+      "region_group": "APAC",
       "matched_subs": [],
       "related_cves": [],
       "references": [
@@ -2831,8 +2829,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "PHISHING_SOCIAL",
       "industry_category": "CRITICAL_INFRA",
       "country_codes": [
-        "DE",
-        "GLOBAL"
+        "DE"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -3532,7 +3529,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -4470,8 +4466,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "CA",
-        "US"
+        "CA"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [],
@@ -5167,8 +5162,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "TRANSPORT_AVIATION",
       "country_codes": [
-        "CH",
-        "FR"
+        "CH"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -5326,7 +5320,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "AI_DRIVEN",
       "industry_category": "ENERGY_UTILITIES",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -5404,7 +5397,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "MALWARE_LOADER",
       "industry_category": "RETAIL_COMMERCE",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -6602,8 +6594,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "SUPPLY_CHAIN",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "US",
-        "GLOBAL"
+        "US"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [
@@ -6684,7 +6675,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "PHISHING_SOCIAL",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "US",
         "CA"
       ],
       "region_group": "NORTH_AMERICA",
@@ -7057,8 +7047,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "RETAIL_COMMERCE",
       "country_codes": [
-        "AU",
-        "NZ"
+        "AU"
       ],
       "region_group": "APAC",
       "matched_subs": [
@@ -7226,7 +7215,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "PHISHING_SOCIAL",
       "industry_category": "FINANCE_CRYPTO",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -7838,8 +7826,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "SUPPLY_CHAIN",
       "industry_category": "CRITICAL_INFRA",
       "country_codes": [
-        "NL",
-        "GLOBAL"
+        "NL"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -8414,8 +8401,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "CREDENTIAL_ABUSE",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "US",
-        "GLOBAL"
+        "US"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [
@@ -8513,7 +8499,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -8627,10 +8612,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "MALWARE_LOADER",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "DE",
         "GLOBAL"
       ],
-      "region_group": "EUROPE",
+      "region_group": "GLOBAL",
       "matched_subs": [
         "supply-chain-oss",
         "cloud-identity"
@@ -8711,11 +8695,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "MALWARE_LOADER",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "US",
-        "GB",
         "GLOBAL"
       ],
-      "region_group": "NORTH_AMERICA",
+      "region_group": "GLOBAL",
       "matched_subs": [
         "cloud-identity"
       ],
@@ -9527,8 +9509,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "HEALTHCARE",
       "country_codes": [
-        "US",
-        "GLOBAL"
+        "US"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [],
@@ -10591,10 +10572,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "ES",
-        "SV"
+        "ES"
       ],
-      "region_group": "LATAM",
+      "region_group": "EUROPE",
       "matched_subs": [],
       "related_cves": [],
       "references": [
@@ -10736,7 +10716,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "CROSS_INDUSTRY",
       "country_codes": [
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -11114,8 +11093,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "RETAIL_COMMERCE",
       "country_codes": [
-        "IE",
-        "GLOBAL"
+        "IE"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -11621,8 +11599,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "CREDENTIAL_ABUSE",
       "industry_category": "CRITICAL_INFRA",
       "country_codes": [
-        "US",
-        "GLOBAL"
+        "US"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [
@@ -11763,8 +11740,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "MALWARE_LOADER",
       "industry_category": "FINANCE_CRYPTO",
       "country_codes": [
-        "US",
-        "GLOBAL"
+        "US"
       ],
       "region_group": "NORTH_AMERICA",
       "matched_subs": [
@@ -11830,8 +11806,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "PHISHING_SOCIAL",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "SA",
-        "AE"
+        "GLOBAL"
       ],
       "region_group": "MEA",
       "matched_subs": [],
@@ -14411,9 +14386,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "HEALTHCARE",
       "country_codes": [
-        "ES",
-        "US",
-        "GLOBAL"
+        "ES"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -15061,8 +15034,6 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "JP",
-        "US",
         "GLOBAL"
       ],
       "region_group": "GLOBAL",
@@ -15831,12 +15802,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "KR",
-        "US",
-        "CN",
-        "PL",
-        "ID",
-        "CA"
+        "KR"
       ],
       "region_group": "APAC",
       "matched_subs": [],
@@ -15981,8 +15947,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "MALWARE_LOADER",
       "industry_category": "EDUCATION",
       "country_codes": [
-        "GB",
-        "IT"
+        "GLOBAL"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -18231,9 +18196,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "CRITICAL_INFRA",
       "country_codes": [
-        "GB",
-        "BR",
-        "GLOBAL"
+        "GB"
       ],
       "region_group": "EUROPE",
       "matched_subs": [],
@@ -18298,10 +18261,9 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "TECH_CLOUD",
       "country_codes": [
-        "JP",
-        "US"
+        "JP"
       ],
-      "region_group": "GLOBAL",
+      "region_group": "APAC",
       "matched_subs": [],
       "related_cves": [
         "CVE-2026-142748"
@@ -20052,10 +20014,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "CROSS_INDUSTRY",
       "country_codes": [
-        "GLOBAL",
-        "US",
-        "RO",
-        "EU"
+        "GLOBAL"
       ],
       "region_group": "GLOBAL",
       "matched_subs": [],
@@ -20330,8 +20289,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "VULN_EXPLOIT",
       "industry_category": "GOVERNMENT",
       "country_codes": [
-        "NP",
-        "IN"
+        "GLOBAL"
       ],
       "region_group": "APAC",
       "matched_subs": [],
@@ -21955,8 +21913,7 @@ window.INCIDENT_TRACKER_DATA = {
       "attack_method": "UNKNOWN",
       "industry_category": "MANUFACTURING",
       "country_codes": [
-        "TW",
-        "GLOBAL"
+        "TW"
       ],
       "region_group": "APAC",
       "matched_subs": [],
@@ -22322,7 +22279,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-21T09:05:56+08:00",
+    "generated_at": "2026-12-21T09:15:25+08:00",
     "cutoff_date": "2026-11-21",
     "window_days": 30,
     "total_archived": 1,
@@ -22338,7 +22295,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-21T09:05:56+08:00",
+    "generated_at": "2026-12-21T09:15:25+08:00",
     "incident_count": 35,
     "indicator_count": 180,
     "summary": {
@@ -25018,7 +24975,7 @@ window.INCIDENT_TRACKER_DATA = {
     "major_loss_incidents": 60,
     "ioc_incidents": 35,
     "ioc_indicators": 180,
-    "new_24h_count": 61,
+    "new_24h_count": 51,
     "updated_24h_count": 41
   },
   "cves_summary": {
