@@ -86,27 +86,27 @@ INDUSTRY_CATEGORY_HINTS = [
 COUNTRY_HINTS = [
     ("US", ("美国", "北美（美国", "united states", "u.s.", "us government", "federal", "american")),
     ("CA", ("加拿大", "canada", "canadian")),
-    ("GB", ("英国", "united kingdom", "u.k.", "britain", "british")),
-    ("DE", ("德国", "germany", "german", "cyberangriff", "datenleck", "heise")),
-    ("FR", ("法国", "france", "french", "cyberattaque", "rançongiciel")),
+    ("GB", ("英国", "united kingdom", "u.k.", "uk", "britain", "british")),
+    ("DE", ("德国", "germany", "german")),
+    ("FR", ("法国", "france", "french")),
     ("IE", ("爱尔兰", "ireland", "irish")),
     ("CZ", ("捷克", "czech", "czechia")),
     ("CH", ("瑞士", "switzerland", "swiss")),
     ("NL", ("荷兰", "netherlands", "dutch")),
-    ("ES", ("西班牙", "spain", "spanish", "ciberataque")),
+    ("ES", ("西班牙", "spain", "spanish")),
     ("IT", ("意大利", "italy", "italian", "italia", "cert-agid")),
     ("PL", ("波兰", "poland", "polish")),
     ("RO", ("罗马尼亚", "romania", "romanian")),
     ("SE", ("瑞典", "sweden", "swedish")),
     ("NO", ("挪威", "norway", "norwegian")),
     ("FI", ("芬兰", "finland", "finnish")),
-    ("UA", ("乌克兰", "ukraine", "ukrainian", "cert-ua", "кібератака")),
-    ("RU", ("俄罗斯", "russia", "russian", "кибератака")),
-    ("CN", ("中国大陆", "中国（", "china", "chinese")),
-    ("TW", ("台湾", "富士康", "foxconn", "taiwan", "taiwanese", "資安事件", "個資外洩")),
+    ("UA", ("乌克兰", "ukraine", "ukrainian")),
+    ("RU", ("俄罗斯", "russia")),
+    ("CN", ("中国大陆", "中国（", "china")),
+    ("TW", ("台湾", "富士康", "foxconn", "taiwan", "taiwanese")),
     ("HK", ("香港", "hong kong", "pcpd")),
-    ("JP", ("日本", "japan", "japanese", "不正アクセス", "情報漏洩", "ランサムウェア")),
-    ("KR", ("韩国", "south korea", "korean", "해킹", "랜섬웨어", "개인정보", "침해사고", "유출", "dailysecu", "krcert", ".kr/")),
+    ("JP", ("日本", "japan", "japanese")),
+    ("KR", ("韩国", "south korea")),
     ("IN", ("印度", "india", "indian")),
     ("SG", ("新加坡", "singapore")),
     ("AU", ("澳大利亚", "澳洲", "australia", "australian")),
@@ -385,18 +385,33 @@ def normalize_industry_category(cat: str | None, industry: str = "", victim: str
     return s if s in VALID_INDUSTRY_CATEGORIES else "OTHER"
 
 
+def _geo_kw_match(kw: str, text: str) -> bool:
+    if not kw or not text:
+        return False
+    if kw.isascii():
+        left = r"(?<![a-z0-9])" if kw[0].isalnum() else ""
+        right = r"(?![a-z0-9])" if kw[-1].isalnum() else ""
+        if left or right:
+            return re.search(f"{left}{re.escape(kw)}{right}", text) is not None
+    return kw in text
+
+
 def infer_geo_tags(region: str = "", victim: str = "", title: str = "", summary: str = "") -> tuple[list[str], str]:
-    primary = f"{region or ''} {victim or ''}".lower()
+    reg_strip = str(region or "").strip().upper()
+    valid_iso2 = {iso2 for iso2, _ in COUNTRY_HINTS}
     codes: list[str] = []
+    if len(reg_strip) == 2 and reg_strip in valid_iso2:
+        codes.append(reg_strip)
+    primary = f"{region or ''} {victim or ''}".lower()
     for iso2, kws in COUNTRY_HINTS:
-        if any(k in primary for k in kws):
+        if any(_geo_kw_match(k, primary) for k in kws):
             codes.append(iso2)
-    if any(k in primary for k in ("全球", "global", "worldwide", "多国")):
+    if any(_geo_kw_match(k, primary) for k in ("全球", "global", "worldwide", "多国")):
         codes.append("GLOBAL")
     if not codes:
         fallback = f"{title or ''}".lower()
         for iso2, kws in COUNTRY_HINTS:
-            if any(k in fallback for k in kws):
+            if any(_geo_kw_match(k, fallback) for k in kws):
                 codes.append(iso2)
     if not codes:
         codes = ["GLOBAL"]
@@ -408,12 +423,12 @@ def infer_geo_tags(region: str = "", victim: str = "", title: str = "", summary:
         rgroup = "GLOBAL"
     else:
         for grp, kws in REGION_GROUP_HINTS:
-            if any(k in reg_low for k in kws):
+            if any(_geo_kw_match(k, reg_low) for k in kws):
                 rgroup = grp
                 break
         if rgroup == "GLOBAL" and codes != ["GLOBAL"]:
             for grp, kws in REGION_GROUP_HINTS:
-                if any(k in primary for k in kws):
+                if any(_geo_kw_match(k, primary) for k in kws):
                     rgroup = grp
                     break
     return codes, rgroup
@@ -740,6 +755,9 @@ def upsert_incident(
         item.get("summary", ""),
     )
     raw_codes = [str(c).strip().upper() for c in (item.get("country_codes") or []) if str(c).strip()]
+    has_explicit_cc = bool(raw_codes)
+    has_explicit_region = bool(str(item.get("region") or "").strip())
+    has_explicit_rg = bool(str(item.get("region_group") or "").strip())
     inf_codes, inf_rgroup = infer_geo_tags(
         item.get("region", ""), item.get("victim", ""), item.get("title", ""), item.get("summary", "")
     )
@@ -900,13 +918,30 @@ def upsert_incident(
     final_actor = old_actor if (new_is_unattr and not old_is_unattr) else (new_actor or old_actor)
 
     old_codes = json.loads(existing["country_codes"] or "[]")
-    final_country_codes = (
-        old_codes if (country_codes == ["GLOBAL"] and old_codes and old_codes != ["GLOBAL"]) else country_codes
-    )
+    old_region = str(existing["region"] or "").strip()
+    if has_explicit_cc:
+        final_country_codes = country_codes
+    elif has_explicit_region:
+        final_country_codes = inf_codes
+    elif old_codes and (old_region or old_codes != ["GLOBAL"]):
+        final_country_codes = old_codes
+    else:
+        final_country_codes = country_codes
+
     old_rgroup = str(existing["region_group"] or "").strip().upper()
-    final_region_group = (
-        old_rgroup if (region_group == "GLOBAL" and old_rgroup and old_rgroup != "GLOBAL") else region_group
-    )
+    if has_explicit_rg:
+        final_region_group = region_group
+    elif has_explicit_region:
+        final_region_group = inf_rgroup
+    elif old_rgroup and (old_region or old_rgroup != "GLOBAL"):
+        final_region_group = old_rgroup
+    else:
+        final_region_group = region_group
+
+    if (has_explicit_cc or has_explicit_region) and final_country_codes != old_codes:
+        changes.append(f"受波及地区修正: {','.join(old_codes)} → {','.join(final_country_codes)}")
+    elif (has_explicit_rg or has_explicit_region) and final_region_group != old_rgroup:
+        changes.append(f"所属大区修正: {old_rgroup} → {final_region_group}")
 
     if added_cves:
         changes.append(f"新增利用漏洞: {', '.join(added_cves)}")
