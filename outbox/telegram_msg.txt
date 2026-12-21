@@ -1,5 +1,5 @@
 🚨 *全球安全事件情报日报 (2026-12-21)*
-新增事件: 11 | 进展更新: 31
+新增事件: 46 | 进展更新: 90
 
 *🆕 新增收录*
 • `INC-20261220-AU-HOMEAFFAIRS` (HIGH | 云与身份劫持 / 行业:政府与公共部门 / 中等资损) 澳大利亚内政部（Department of Home Affairs）确认遭网络攻击，预防性暂停部分非核心在线服务
@@ -13,6 +13,41 @@
 • `INC-20261216-AXPO-CH` (HIGH | 其他事件 / 行业:能源与公用事业) 瑞士最大电力集团 Axpo 确认遭网络攻击，发电厂与电网运行暂未受波及
 • `INC-20261217-UNIBASEL-CH` (MEDIUM | 数据泄露 / 行业:教育与科研 / 轻度资损) 瑞士巴塞尔大学 Universe 科研门户遭入侵，约 5.4 万条个人联系数据被窃
 • `INC-20261217-IBU-MEMBER` (HIGH | 供应链攻击 / 行业:国际体育赛事组织 / 中等资损 / 供应链波及) 国际冬季两项联盟（IBU）第三方会员文档库遭入侵，运动员与官员证件及银行资料恐外泄
+• `INC-20261221-3EEA39` (HIGH | 其他事件) Critical Keycloak flaw reportedly exploited to hijack accounts
+• `INC-20261221-4EB03B` (CRITICAL | 金融/加密窃取 / 行业:政府与公共部门 / 特大资损) FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist
+• `INC-20261221-0743F0` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:Spirals) MDCARE Vision Infonet 疑遭 Spirals 勒索组织宣称攻击
+• `INC-20261221-283E41` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:N0n) Company #424 疑遭 N0n 勒索组织宣称攻击
+• `INC-20261219-4CC532` (HIGH | 其他事件 / 行业:政府与公共部门 / 使用AI) Cybersecurity leaders are not alright
+• `INC-20261219-C3996A` (HIGH | 数据泄露 / 行业:政府与公共部门) AI Attack Tools are Making Margin Calls on Tech Debt
+• `INC-20261221-94C060` (HIGH | 其他事件) 臺灣30天內面臨3,300萬次網路攻擊，Fortinet點出2026年4大資安威脅變局
+• `INC-20261221-F5A936` (HIGH | 其他事件 / 行业:政府与公共部门) 資安署揭委外廠商遭駭事件，駭客盜用廠商客服帳號企圖以DLL側載攻擊入侵機關
+• `INC-20261221-EB66D5` (HIGH | 其他事件) 豐興鋼鐵資訊系統遭攻擊，部分主機與電腦中毒，暫改人工處理
+• `INC-20261221-0FB295` (HIGH | 其他事件 / 行业:金融与加密资产) 全球加密貨幣遭竊金額突破100億美元，創歷史新高
+• `INC-20261221-C57E92` (HIGH | 其他事件 / 行业:科技/云与软件) GitHub證實遭駭客竊取4,300個內部儲存庫，部分含有客戶提供資訊
+• `INC-20261221-4EC38D` (HIGH | 云与身份劫持) AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道
+• `INC-20261221-DC0E47` (HIGH | 其他事件) 國泰世華網銀及智能助理服務遭駭客攻擊，銀行確認攻擊者未能成功登入，但實際攻擊規模及手法仍待釐清
+• `INC-20261220-01461D` (HIGH | 其他事件) ドコモ「5G SA」3度の障害は「サイバー攻撃ではない」 原因は交換機バグ2件と誤判断
+• `INC-20261220-40E8D4` (HIGH | 数据泄露) CRYSTALS-KyberおよびCRYSTALS-DilithiumにRowhammer攻撃を利用した秘密鍵漏えいの脆弱性
+• `INC-20261220-10F9C4` (HIGH | 其他事件) Österreich: Verfassungsgerichtshof kippt den Bundestrojaner
+• `INC-20261221-6EF88D` (HIGH | 数据泄露) 공공부문 해킹 신고 102건…개인정보위, 중앙행정기관 50곳 긴급 대응 강화
+• `INC-20261221-406978` (HIGH | 供应链攻击 / 供应链波及) 산업부·과기정통부, 사이버침해 기술유출 대응 TF 출범…국가핵심기술 보유기업 집중 점검
+• `INC-20261221-C6F1F6` (HIGH | 数据泄露) 티머니모빌리티 해킹 여파…서울시 바로녹색결제 결제정보 유출
+• `INC-20261221-920B85` (HIGH | 数据泄露) 갓루트, 레드팀·글로벌 화이트해커·OffSec 교육 연계…오펜시브 보안 사업 강화
+• `INC-20261221-45A7F9` (HIGH | 数据泄露) 지란지교소프트, 생성형 AI 정보유출 방지 솔루션 ‘AX필터 2.0’ 조달 등록
+• `INC-20261221-D2D047` (HIGH | 数据泄露) 포티넷, 아르텍스·오픈AI 모델로 AI 해킹 실험…“기존 공격 도구 중심 탐지 한계”
+• `INC-20261221-0D2CB9` (HIGH | 数据泄露) 나루씨큐리티, ‘글로벌 팁스’ 선정…74억 5천만원 투입해 AI 자율방어 기술 개발
+• `INC-20261221-95AC49` (HIGH | 数据泄露) 엔키화이트햇, 국립한국해양대와 맞손…AI·정보보호 실무 인재 양성
+• `INC-20261221-A90AAD` (HIGH | 数据泄露) [연재기획 8회] 2026년 보안 잔혹사… 한전 152만 명 유출과 공시·규제 강화까지, 기업을 지키는 확실한 명분 ‘제이탑스(J-TOPS)’
+• `INC-20261221-935067` (HIGH | 数据泄露) [김승주 교수 칼럼] AI 해킹의 시대, 우리 전자정부도 프로그래밍 언어부터 바꿔야 한다
+• `INC-20261219-2F43E4` (HIGH | 数据泄露) 금감원, 금융권 해킹 일상화 경고…“고강도 실전훈련 정례화해야”
+• `INC-20261221-2NDSTREET-JP` (HIGH | 数据泄露 / 行业:零售与电商 / 轻度资损) 日本 2nd STREET 官网遭篡改致 253 名登录用户 ID 与密码等个资外传
+• `INC-20261221-KABAYA-JP` (HIGH | 勒索攻击 / 行业:制造业与工业 / 重大资损 / 供应链波及) 日本零食厂商カバヤ食品服务器遭入侵紧急切断核心系统，全商品暂停出货
+• `INC-20261221-MYDEALZ-DE` (HIGH | 数据泄露 / 行业:零售与电商 / 中等资损 / 供应链波及) 德国比价社区 mydealz 经第三方工具遭入侵，邮箱与密码哈希外泄并敦促全员改密
+• `INC-20261221-NATIVE-INST` (HIGH | 数据泄露 / 行业:科技/云与软件 / 中等资损) 德国音频巨头 Native Instruments 未吊销旧凭据遭滥用，部分客户资料与序列号外泄
+• `INC-20261221-BPOST-BE` (HIGH | 勒索攻击 / 行业:交通与航空物流 / 重大资损 / 供应链波及) 比利时国家邮政 bpost 内部平台遭未授权访问，圣诞寄件系统 Shipping Manager 中断
+• `INC-20261221-ARGENTA-BE` (MEDIUM | DDoS/中断 / 行业:金融与加密资产) 比利时银行 Argenta 遭网络攻击预防性下线官网，网银与手机银行维持正常
+• `INC-20261221-KMART-AU` (HIGH | 供应链攻击 / 行业:零售与电商 / 中等资损 / 供应链波及) 澳大利亚 Kmart 受第三方平台 Yotpo 泄露波及，客户姓名、邮箱及订单商品信息外泄
+• `INC-20261221-NRG-ENERGY` (HIGH | 数据泄露 / 行业:能源与公用事业) 美国能源巨头 NRG Energy 向 SEC 披露数据窃取事件，涉客户姓名、地址与出生日期
 
 *🔄 已有事件新进展*
 • `INC-20261220-KHNP-KR`: 补充多源参考报道；攻击者利用电子采购系统认证漏洞非法查询员工数据；KHNP 公开确认 16,993 人信息外泄并强调核电安全无虞
@@ -46,3 +81,62 @@
 • `INC-20261206-NHN-CLOUD`: 合并 DailySecu 公告修订比对核验报道
 • `INC-20261220-NOJIMA-JP`: 合并 DailySecu 交叉报道佐证
 • `INC-20261219-EDB36A`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；合并 BleepingComputer 对 Digit 获判 100 个月监禁的权威报道
+• `INC-20261220-621D19`: BleepingComputer 公开披露安全事件
+• `INC-20261219-D0B425`: BleepingComputer 公开披露安全事件
+• `INC-20261219-58F8C1`: BleepingComputer 公开披露安全事件
+• `INC-20261219-B6163B`: BleepingComputer 公开披露安全事件
+• `INC-20261219-258D69`: BleepingComputer 公开披露安全事件
+• `INC-20261219-FE4FA7`: BleepingComputer 公开披露安全事件
+• `INC-20261219-75F827`: The Hacker News 公开披露安全事件
+• `INC-20261219-A18ACE`: The Hacker News 公开披露安全事件
+• `INC-20261221-59AA71`: 补充多源参考报道；SecurityWeek 公开披露安全事件
+• `INC-20261219-299726`: TechCrunch Security 公开披露安全事件
+• `INC-20261220-E18FB5`: DataBreaches.net 公开披露安全事件
+• `INC-20261220-5E646C`: DataBreaches.net 公开披露安全事件
+• `INC-20261220-17FF81`: DataBreaches.net 公开披露安全事件
+• `INC-20261219-2D7CC1`: DataBreaches.net 公开披露安全事件
+• `INC-20261219-E1B696`: DataBreaches.net 公开披露安全事件
+• `INC-20261221-71B664`: 补充多源参考报道；iThome (Taiwan) 公开披露安全事件
+• `INC-20261220-52216F`: 补充多源参考报道；ScanNetSecurity (Japan) 公开披露安全事件
+• `INC-20261220-B99B06`: Heise Security (Germany) 公开披露安全事件
+• `INC-20261220-344412`: Heise Security (Germany) 公开披露安全事件
+• `INC-20261221-4921E3`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-874241`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-373039`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-C431C4`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-66AA49`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-F4167D`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-CC09ED`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-5B8F32`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-1E1AF6`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-DDAB55`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261220-180294`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-EDB36A`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-20C662`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-5C8424`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-8E400F`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-957C01`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-B84134`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-7C4950`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-DA2652`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-C7BE37`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261219-46E982`: DailySecu (South Korea) 公开披露安全事件
+• `INC-20261221-DC0E47`: 受波及地区修正: GLOBAL → TW；新增公开 IOC 失陷指标；网银及智能助理阿发遭异常攻击并通报主管机关；国泰金控发布重大讯息证实攻击已阻挡且无资损与个资外泄
+• `INC-20261221-3EEA39`: 新增利用漏洞: CVE-2026-127227；状态变更: INVESTIGATING → ONGOING；严重度升级: HIGH → CRITICAL；新增公开 IOC 失陷指标；Red Hat 与 Keycloak 披露并修复严重认证绕过漏洞 CVE-2026-127227；BleepingComputer 报道该漏洞据报已遭在野利用劫持账号
+• `INC-20261221-F5A936`: 受波及地区修正: GLOBAL → TW；状态变更: INVESTIGATING → CONTAINED；新增公开 IOC 失陷指标；资安署发布月报披露委外客服账号遭盗用及 DLL 侧载攻击企图
+• `INC-20261221-C57E92`: 受波及地区修正: GLOBAL → US；资损级别上调: NONE_OR_UNKNOWN → MODERATE；确认存在数据泄露；状态变更: INVESTIGATING → CONTAINED；新增公开 IOC 失陷指标；GitHub 公布最终取证结果并将涉事内部仓库数修正至约 4,300 个；iThome 汇总披露该调查进展
+• `INC-20261221-0743F0`: 所属大区修正: GLOBAL → NORTH_AMERICA；新增公开 IOC 失陷指标；Ransomware.live 监测到 Spirals 暗网单方列名宣称
+• `INC-20261221-283E41`: 所属大区修正: GLOBAL → NORTH_AMERICA；新增公开 IOC 失陷指标；Ransomware.live 监测到 N0n 匿名占位宣称
+• `INC-20261221-HYUNDAI-SEC`: 移动官网一般客户服务遭入侵并于 30 分钟后阻断；对外确认 19,225 名客户个资外泄并上线查询渠道
+• `INC-20261221-KHNP-REAL`: 电子采购系统认证漏洞遭外部利用导出员工名单；对外披露 16,993 名员工信息外泄，确认核电控制网安全
+• `INC-20261221-CAINZ-JP`: 发布第三报确认会员泄露风险扩大至最多约 175.8 万件
+• `INC-20261221-KURASAPO-JP`: 确认遭未授权访问并暂停 App 与管理后台；续报排查进展，恢复时间仍未确定
+• `INC-20261221-RENFE-ES`: 发现始于 12 月 11 日的系统未授权访问与数据提取；官方披露注册用户邮箱、电话及行程历史外泄
+• `INC-20261217-56E9A1`: 补充多源参考报道；确认波及首尔市交通自动扣费「바로녹색결제」252 笔支付信息外泄
+• `INC-20261218-BD55B7`: 补充多源参考报道；The Hacker News 披露虚假公司 CITA Lab 关联 63 亿美元 Binance 窃案
+• `INC-20261220-FENGHSIN-2015`: 补充多源参考报道；严重度升级: MEDIUM → HIGH；iThome 跟进披露丰兴钢铁遭攻击后改用备援与人工作业详情
+• `INC-20261219-20C662`: 补充多源参考报道；AWS 首次披露应对 ARTEX 等自主 AI 代理攻击框架的实战观察
+• `INC-20261220-7FF0FD`: 大阪燃气于 12 月 21 日发布第 2 报
+• `INC-20261219-258D69`: 平台稳步恢复服务，初步审查未见客户账户数据外泄
+• `INC-20261219-299726`: 多日停摆影响约 6.5 万名从业者，多家诊所转用人工与备用处方平台
+• `INC-20261219-58F8C1`: 所属大区修正: ASIA_PACIFIC → APAC；确认 Konami Sports 已停运旧商城另涉约 39 万条记录及 2,800 张过期卡

@@ -1,6 +1,43 @@
 {
   "incidents": [
     {
+      "incident_id": "INC-20261221-3EEA39",
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing multi-factor authentication (MFA). [...]",
+      "official_url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "references": [
+        "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "BleepingComputer 公开披露安全事件",
+          "detail": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or ",
+          "source_url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261220-621D19",
       "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
       "victim": "",
@@ -223,6 +260,43 @@
       ]
     },
     {
+      "incident_id": "INC-20261221-4EB03B",
+      "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "CRYPTO_HEIST",
+      "threat_actor": "",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "报道涉及金额约 $6.3 Billion（特大资损）",
+      "attack_method": "PHISHING_SOCIAL",
+      "related_cves": [],
+      "summary": "The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of blockchain and cryptocurrency companies with an aim to steal virtual assets. \"TraderTraitor actors operated a fictitious company, 'CITA",
+      "official_url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+      "references": [
+        "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "The Hacker News 公开披露安全事件",
+          "detail": "The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting develo",
+          "source_url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html"
+        }
+      ]
+    },
+    {
       "incident_id": "INC-20261219-75F827",
       "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
       "victim": "",
@@ -297,358 +371,19 @@
       ]
     },
     {
-      "incident_id": "INC-20261220-DC0ECB",
-      "title": "QSR24h 疑遭 Wallstreet 勒索组织宣称攻击",
-      "victim": "QSR24h",
-      "industry": "Hospitality",
-      "industry_category": "HEALTHCARE",
-      "region": "PL",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Wallstreet",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "QSR24h specializes in quality assurance and rework services for the automobile industry, operating 24 hours a day, 365 days a year. Their offerings include sorting, reworking, end-of-line checks, and material logistics, among others, aimed at enhancing supplier quality and process optimization. The company targets automotive manufacturers and suppliers, providing cost-effective solutions and superior technical support. With a commitment to customer satisfaction and continuous improvement, QSR24h has established itself as a reliable partner in the automotive sector",
-      "official_url": "https://www.ransomware.live/id/UVNSMjRoQFdhbGxzdHJlZXQ=",
-      "references": [
-        "https://www.ransomware.live/id/UVNSMjRoQFdhbGxzdHJlZXQ="
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "QSR24h specializes in quality assurance and rework services for the automobile industry, operating 24 hours a day, 365 days a year. Their offerings include sorting, reworking, end-of-line checks, and material logistics, ",
-          "source_url": "https://www.ransomware.live/id/UVNSMjRoQFdhbGxzdHJlZXQ="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-7CE46C",
-      "title": "Nan Jen Natural Gas Co., Ltd 疑遭 Wallstreet 勒索组织宣称攻击",
-      "victim": "Nan Jen Natural Gas Co., Ltd",
-      "industry": "Energy & Utilities",
-      "industry_category": "ENERGY_UTILITIES",
-      "region": "TW",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Wallstreet",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Description: NAN JEHN NATURAL GAS CO., LTD is part of the Natural Gas Distribution industry and is located in Kaohsiung City Kaohsiung Taiwan. Key Principal: Jing Yu Li",
-      "official_url": "https://www.ransomware.live/id/TmFuIEplbiBOYXR1cmFsIEdhcyBDby4sIEx0ZEBXYWxsc3RyZWV0",
-      "references": [
-        "https://www.ransomware.live/id/TmFuIEplbiBOYXR1cmFsIEdhcyBDby4sIEx0ZEBXYWxsc3RyZWV0"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Description: NAN JEHN NATURAL GAS CO., LTD is part of the Natural Gas Distribution industry and is located in Kaohsiung City Kaohsiung Taiwan. Key Principal: Jing Yu Li",
-          "source_url": "https://www.ransomware.live/id/TmFuIEplbiBOYXR1cmFsIEdhcyBDby4sIEx0ZEBXYWxsc3RyZWV0"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-08E778",
-      "title": "Neptune Marine 疑遭 rhysida 勒索组织宣称攻击",
-      "victim": "Neptune Marine",
-      "industry": "Transportation",
-      "industry_category": "TRANSPORT_AVIATION",
-      "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "rhysida",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Neptune Marine 315,097 files, 867 GBStructure: complete project archive, complete HR archive, completemanagement reporting, financial administration of 15+ legal entities,e-mail archive of the Co-CEO.393 personnel folders (243 current + 150 former employees).About 900 scanned identity documents (passports, ID cards, drivinglicences, diplomas, VCA/SCC certificates).20 BSN numbers in one unprotected spreadsheet; BSN also written infolder names of external workers.158 signed housing-deduction mandates, each with the worker's homeaddress in Romania.156 net-salary agreements (name, function, net hourly rate).281 Romanian-language employment contracts, 52 termination documents.101 bank accounts (IBAN) in one monthly salary payment fileHealth data, sickness advances, one death/repatriation file, onemarriage certificate, one private rental contract.Conclusion: a complete personal file of a migra",
-      "official_url": "https://www.ransomware.live/id/TmVwdHVuZSBNYXJpbmVAcmh5c2lkYQ==",
-      "references": [
-        "https://www.ransomware.live/id/TmVwdHVuZSBNYXJpbmVAcmh5c2lkYQ==",
-        "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion/archive.php?company=350"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Neptune Marine 315,097 files, 867 GBStructure: complete project archive, complete HR archive, completemanagement reporting, financial administration of 15+ legal entities,e-mail archive of the Co-CEO.393 personnel folder",
-          "source_url": "https://www.ransomware.live/id/TmVwdHVuZSBNYXJpbmVAcmh5c2lkYQ=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-3E9D99",
-      "title": "First Community Credit Union 疑遭 rhysida 勒索组织宣称攻击",
-      "victim": "First Community Credit Union",
-      "industry": "Financial Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "rhysida",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "First Community Credit Union 73,476 files. 1,176 GB.First Community Credit Union is the largest credit union in North Dakota: 27 offices in North Dakota and western Minnesota, 1.53 billion dollars in assets and 46,875 members on the NCUA register. Its charter, number 60103, dates from 1939; the administrative office is at 310 10th Street SE, Jamestown. The Call Report for 31 December 2025 shows assets of 1,451,247,542 dollars, loans of 1,052,243,761, shares of 1,125,148,727, equity of 168,726,559, interest income of 71,001,403 and net interest income of 42,570,193.In November 2026 a complete copy of its file server, mail server and database server was taken: 73,476 files, 1,176 GB, documents dated 2010 to 2026. Folder structure, file names and dates are preserved.By type: 26,628 PDF files (228 GB), 23,804 JPG images (117 GB), 2,722 spreadsheets (42 GB), 1,882 video files (182 GB), 1,466 ",
-      "official_url": "https://www.ransomware.live/id/Rmlyc3QgQ29tbXVuaXR5IENyZWRpdCBVbmlvbkByaHlzaWRh",
-      "references": [
-        "https://www.ransomware.live/id/Rmlyc3QgQ29tbXVuaXR5IENyZWRpdCBVbmlvbkByaHlzaWRh",
-        "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion/archive.php?company=349"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "First Community Credit Union 73,476 files. 1,176 GB.First Community Credit Union is the largest credit union in North Dakota: 27 offices in North Dakota and western Minnesota, 1.53 billion dollars in assets and 46,875 me",
-          "source_url": "https://www.ransomware.live/id/Rmlyc3QgQ29tbXVuaXR5IENyZWRpdCBVbmlvbkByaHlzaWRh"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-F92807",
-      "title": "Rocky View County 疑遭 Barracuda 勒索组织宣称攻击",
-      "victim": "Rocky View County",
-      "industry": "Government & Defense",
-      "industry_category": "GOVERNMENT",
-      "region": "CA",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Barracuda",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "MINOR",
-      "loss_estimate": "报道涉及金额约 $400（轻度资损）",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Neglect of cybersecurity within the municipal administration of Rocky View County, Canada, has resulted in a massive data breach and a complete shutdown of infrastructure. The administration has refused to engage in negotiations with us, choosing to completely ignore the leak of sensitive government information. Consequently, we have decided to make the incident public; by refusing to cooperate or seek a resolution, the authorities have effectively granted us the right to publish all the files - a step we are taking since they clearly do not seem to care about the situation. Data was exfiltrated from the primary file server, including information regarding the municipal budget, residents, administrative staff data, and etc. 010 Administration 010 Administration HR only 0120 Organizational-Structure 0225 Legal Activities 0230 Liaison 0255 Meetings 0322 Policies and Procedures - Approved 0",
-      "official_url": "https://www.ransomware.live/id/Um9ja3kgVmlldyBDb3VudHlAQmFycmFjdWRh",
-      "references": [
-        "https://www.ransomware.live/id/Um9ja3kgVmlldyBDb3VudHlAQmFycmFjdWRh",
-        "http://qr6uopkqxmq254osyct3oibil32xp3qsimkkbqdscsrsb4zqbagnifad.onion"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Neglect of cybersecurity within the municipal administration of Rocky View County, Canada, has resulted in a massive data breach and a complete shutdown of infrastructure. The administration has refused to engage in nego",
-          "source_url": "https://www.ransomware.live/id/Um9ja3kgVmlldyBDb3VudHlAQmFycmFjdWRh"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-0F158A",
-      "title": "Barton Kramer Inc. 疑遭 Barracuda 勒索组织宣称攻击",
-      "victim": "Barton Kramer Inc.",
-      "industry": "Not Found",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "US",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Barracuda",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "MINOR",
-      "loss_estimate": "报道涉及金额约 $30（轻度资损）",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Internal Barton Kramer databases, information on sales, purchasing and production. 153,258 Files Target website: https://bartonkramer.com/ SCREENTECH.txt | Status: selling | $30,000",
-      "official_url": "https://www.ransomware.live/id/QmFydG9uIEtyYW1lciBJbmMuQEJhcnJhY3VkYQ==",
-      "references": [
-        "https://www.ransomware.live/id/QmFydG9uIEtyYW1lciBJbmMuQEJhcnJhY3VkYQ==",
-        "http://qr6uopkqxmq254osyct3oibil32xp3qsimkkbqdscsrsb4zqbagnifad.onion/"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Internal Barton Kramer databases, information on sales, purchasing and production. 153,258 Files Target website: https://bartonkramer.com/ SCREENTECH.txt | Status: selling | $30,000",
-          "source_url": "https://www.ransomware.live/id/QmFydG9uIEtyYW1lciBJbmMuQEJhcnJhY3VkYQ=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-227363",
-      "title": "HOY-VOY: Driving Education Platform 疑遭 kazu 勒索组织宣称攻击",
-      "victim": "HOY-VOY: Driving Education Platform",
-      "industry": "Education",
-      "industry_category": "EDUCATION",
-      "region": "ES",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "kazu",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "CONFIRMED",
-      "ai_usage_detail": "报道提及 AI 相关攻击手段（关键词：ai-powered），待进一步人工复核细节。",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "AI_DRIVEN",
-      "related_cves": [],
-      "summary": "Spanish driving school company that provides flexible and innovative driver education. It offers theoretical and practical driving lessons for cars and motorcycles, refresher driving courses, and professional driver training The company combines in-person instruction with online learning tools, an AI-powered practice test system, and a mobile app to help students prepare for driving exams, manage lessons, and track their progress. HOY-VOY operates multiple driving schools across Spain, focusing on accessible, technology-driven, and engaging driver education",
-      "official_url": "https://www.ransomware.live/id/SE9ZLVZPWTogRHJpdmluZyBFZHVjYXRpb24gUGxhdGZvcm1Aa2F6dQ==",
-      "references": [
-        "https://www.ransomware.live/id/SE9ZLVZPWTogRHJpdmluZyBFZHVjYXRpb24gUGxhdGZvcm1Aa2F6dQ=="
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Spanish driving school company that provides flexible and innovative driver education. It offers theoretical and practical driving lessons for cars and motorcycles, refresher driving courses, and professional driver trai",
-          "source_url": "https://www.ransomware.live/id/SE9ZLVZPWTogRHJpdmluZyBFZHVjYXRpb24gUGxhdGZvcm1Aa2F6dQ=="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-882173",
-      "title": "Hotel Central GmbH 疑遭 rhysida 勒索组织宣称攻击",
-      "victim": "Hotel Central GmbH",
-      "industry": "Hospitality",
-      "industry_category": "HEALTHCARE",
-      "region": "AT",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "rhysida",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "Hotel Central GmbH Passports and ID cards of the whole family: Martin (1961), Anita (1960),Jil (1997), Mark (1991), Daniel (Serbia), Peter (1999); plus the childIda's medical record.Staff passports (Bosnia, Hungary, Slovakia, Romania) and contracts.Guest database: 19,504 records (name, e-mail, segment) plus an extendednewsletter list with phones, addresses and dates of birth.Password list for about 60 services (Booking.com, Expedia, Hogast,HOBEX, Card Complete, Google, Dropbox, AMS, banking portals).Finance: tax payment advices (VAT, payroll tax, corporate tax, OGK),invoices, reminders, inventory, local-tax night settlements.Guest credit cards with full number and expiry (since 2011). More",
-      "official_url": "https://www.ransomware.live/id/SG90ZWwgQ2VudHJhbCBHbWJIQHJoeXNpZGE=",
-      "references": [
-        "https://www.ransomware.live/id/SG90ZWwgQ2VudHJhbCBHbWJIQHJoeXNpZGE=",
-        "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion/archive.php?company=348"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Hotel Central GmbH Passports and ID cards of the whole family: Martin (1961), Anita (1960),Jil (1997), Mark (1991), Daniel (Serbia), Peter (1999); plus the childIda's medical record.Staff passports (Bosnia, Hungary, Slov",
-          "source_url": "https://www.ransomware.live/id/SG90ZWwgQ2VudHJhbCBHbWJIQHJoeXNpZGE="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-A600E0",
-      "title": "Bolttech 疑遭 Syntax 勒索组织宣称攻击",
-      "victim": "Bolttech",
-      "industry": "Financial Services",
-      "industry_category": "FINANCE_CRYPTO",
-      "region": "SG",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Syntax",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "A global insurtech company that helps businesses offer embedded insurance and protection products. (450k+ records)",
-      "official_url": "https://www.ransomware.live/id/Qm9sdHRlY2hAU3ludGF4",
-      "references": [
-        "https://www.ransomware.live/id/Qm9sdHRlY2hAU3ludGF4",
-        "http://syntaxun5qjrkctaalxhrlibiczo7nke5latuukggyqte2oy5iwpn7qd.onion/publications/bolttech"
-      ],
-      "disclosed_date": "2026-12-20",
-      "timeline": [
-        {
-          "event_date": "2026-12-20",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "A global insurtech company that helps businesses offer embedded insurance and protection products. (450k+ records)",
-          "source_url": "https://www.ransomware.live/id/Qm9sdHRlY2hAU3ludGF4"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261220-8020A9",
-      "title": "MC Real Estate Investments 疑遭 Panzer 勒索组织宣称攻击",
-      "victim": "MC Real Estate Investments",
-      "industry": "Other",
+      "incident_id": "INC-20261221-59AA71",
+      "title": "Konami Data Breach May Affect 2.2 Million Records",
+      "victim": "",
+      "industry": "",
       "industry_category": "CRITICAL_INFRA",
       "region": "",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "Panzer",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
       "severity": "HIGH",
-      "status": "DISPUTED",
+      "status": "INVESTIGATING",
       "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
       "supply_chain_impact": false,
       "ai_used": "NONE",
       "ai_usage_detail": "",
@@ -656,32 +391,31 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "MC Inversiones Inmobiliarias was founded in Lima in 2008 by Carlos Manuel Martínez Milón. Since then, the company has specialized in developing residential projects in the city's most established districts, with a strong presence in San Isidro and a diverse portfolio ranging from boutique buildings to mid-scale projects in Miraflores and other high-demand districts.",
-      "official_url": "https://www.ransomware.live/id/TUMgUmVhbCBFc3RhdGUgSW52ZXN0bWVudHNAUGFuemVy",
+      "summary": "Hackers compromised the Konami Style online service and potentially leaked account data, including personal information. The post Konami Data Breach May Affect 2.2 Million Records appeared first on SecurityWeek .",
+      "official_url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
       "references": [
-        "https://www.ransomware.live/id/TUMgUmVhbCBFc3RhdGUgSW52ZXN0bWVudHNAUGFuemVy",
-        "http://pnzruro7syvwvefx5mpo2fhzi4jftgquynsqf3vy5x3no57yp2iz4nyd.onion/company/mc-real-estate-investments"
+        "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
       ],
-      "disclosed_date": "2026-12-20",
+      "disclosed_date": "2026-12-21",
       "timeline": [
         {
-          "event_date": "2026-12-20",
+          "event_date": "2026-12-21",
           "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "MC Inversiones Inmobiliarias was founded in Lima in 2008 by Carlos Manuel Martínez Milón. Since then, the company has specialized in developing residential projects in the city's most established districts, with a strong",
-          "source_url": "https://www.ransomware.live/id/TUMgUmVhbCBFc3RhdGUgSW52ZXN0bWVudHNAUGFuemVy"
+          "title": "SecurityWeek 公开披露安全事件",
+          "detail": "Hackers compromised the Konami Style online service and potentially leaked account data, including personal information. The post Konami Data Breach May Affect 2.2 Million Records appeared first on SecurityWeek .",
+          "source_url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
         }
       ]
     },
     {
-      "incident_id": "INC-20261220-03E60C",
-      "title": "Greater Augusta Utility District 疑遭 qilin 勒索组织宣称攻击",
-      "victim": "Greater Augusta Utility District",
-      "industry": "Energy & Utilities",
-      "industry_category": "ENERGY_UTILITIES",
+      "incident_id": "INC-20261221-0743F0",
+      "title": "MDCARE Vision Infonet 疑遭 Spirals 勒索组织宣称攻击",
+      "victim": "MDCARE Vision Infonet",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
       "region": "US",
       "incident_type": "RANSOMWARE",
-      "threat_actor": "qilin",
+      "threat_actor": "Spirals",
       "severity": "HIGH",
       "status": "DISPUTED",
       "is_active_threat": false,
@@ -694,69 +428,31 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "N/A",
-      "official_url": "https://www.ransomware.live/id/R3JlYXRlciBBdWd1c3RhIFV0aWxpdHkgRGlzdHJpY3RAcWlsaW4=",
+      "summary": "Vision Infonet Inc. is an Illinois-based provider of cutting-edge technologies and services for the healthcare industry. Our medical transcription, medical coding, medical billing, Electronic Medical Records (EHR), Paperless Office System implementation, and other back-office services assure maximum profit for practices as small as one doctor to as large as a hospital group with four hundred or more physicians.",
+      "official_url": "https://www.ransomware.live/id/TURDQVJFIFZpc2lvbiBJbmZvbmV0QFNwaXJhbHM=",
       "references": [
-        "https://www.ransomware.live/id/R3JlYXRlciBBdWd1c3RhIFV0aWxpdHkgRGlzdHJpY3RAcWlsaW4=",
-        "http://ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion/site/blog?uuid=7f0d30fe-4414-4a2c-81b7-a040a5ccb879"
+        "https://www.ransomware.live/id/TURDQVJFIFZpc2lvbiBJbmZvbmV0QFNwaXJhbHM="
       ],
-      "disclosed_date": "2026-12-20",
+      "disclosed_date": "2026-12-21",
       "timeline": [
         {
-          "event_date": "2026-12-20",
+          "event_date": "2026-12-21",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "N/A",
-          "source_url": "https://www.ransomware.live/id/R3JlYXRlciBBdWd1c3RhIFV0aWxpdHkgRGlzdHJpY3RAcWlsaW4="
+          "detail": "Vision Infonet Inc. is an Illinois-based provider of cutting-edge technologies and services for the healthcare industry. Our medical transcription, medical coding, medical billing, Electronic Medical Records (EHR), Paper",
+          "source_url": "https://www.ransomware.live/id/TURDQVJFIFZpc2lvbiBJbmZvbmV0QFNwaXJhbHM="
         }
       ]
     },
     {
-      "incident_id": "INC-20261219-3EDB49",
-      "title": "Kimai Valais 疑遭 ven0m 勒索组织宣称攻击",
-      "victim": "Kimai Valais",
-      "industry": "Other",
-      "industry_category": "CRITICAL_INFRA",
-      "region": "CH",
+      "incident_id": "INC-20261221-283E41",
+      "title": "Company #424 疑遭 N0n 勒索组织宣称攻击",
+      "victim": "Company #424",
+      "industry": "Healthcare",
+      "industry_category": "HEALTHCARE",
+      "region": "US",
       "incident_type": "RANSOMWARE",
-      "threat_actor": "ven0m",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "MINOR",
-      "loss_estimate": "报道涉及金额约 $13（轻度资损）",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Sector: Misc | Status: FULL | Data size: 2 MB WHO EARNS WHAT — STAFF TIME & EARNINGS DATABASES (6 companies, 2 municipalities, a tunnel) Part of the JMCO.ch leak — the hosted time-tracking system of a web agency's entire client base: rates, hours, leave records, who worked on what, for whom, and for how much This archive is part of our JMCO.ch leak: a web agency resold a single open-source time-tracking application as a hosted product to small businesses and municipalities. All their customers' staff databases ran on one shared server, behind one reused password. This is all of them at once — the complete working life of a Swiss region's labor, by name and by rate. The databases inside Two municipalities — public-sector staff records: — A village administration (24 staff, 10,320 timesheet entries = 46,729 hours, live 2022–2026): who worked Police, who worked the foreigners' office, the l",
-      "official_url": "https://www.ransomware.live/id/S2ltYWkgVmFsYWlzQHZlbjBt",
-      "references": [
-        "https://www.ransomware.live/id/S2ltYWkgVmFsYWlzQHZlbjBt"
-      ],
-      "disclosed_date": "2026-12-19",
-      "timeline": [
-        {
-          "event_date": "2026-12-19",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Sector: Misc | Status: FULL | Data size: 2 MB WHO EARNS WHAT — STAFF TIME & EARNINGS DATABASES (6 companies, 2 municipalities, a tunnel) Part of the JMCO.ch leak — the hosted time-tracking system of a web agency's entire",
-          "source_url": "https://www.ransomware.live/id/S2ltYWkgVmFsYWlzQHZlbjBt"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261219-CE642C",
-      "title": "BTEE Airport Leak 疑遭 ven0m 勒索组织宣称攻击",
-      "victim": "BTEE Airport Leak",
-      "industry": "Transportation",
-      "industry_category": "TRANSPORT_AVIATION",
-      "region": "CH",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "ven0m",
+      "threat_actor": "N0n",
       "severity": "HIGH",
       "status": "DISPUTED",
       "is_active_threat": false,
@@ -767,97 +463,38 @@
       "ai_usage_detail": "",
       "loss_level": "NONE_OR_UNKNOWN",
       "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
+      "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "Sector: Airports Full leak | Status: FULL | Data size: 14 GB BTEE SA — AIRPORT WILDLIFE SAFETY, WEAPONS & TRAINING (full leak) The complete database of 62 airports — aircraft-wildlife collisions, firearms registers, 955 named trainees — plus the vendor's own CRM This archive is the full leak of BTEE SA — the Swiss company selling \"wildlife hazard management\" to 62 active airports in Europe, Africa and Polynesia, from Paris-CDG, Orly, Geneva and a Swiss Air Force base to Brazzaville, Dakar, Lomé and Tahiti. Everything their clients ever logged into the portal is here: every dead bird, every fired shot, every weapon, every trained agent — and everything BTEE wrote about them behind their backs. What is inside The production database (full, 7.5M rows, 62 airports, 9 years): — 8,167 aircraft-wildlife collision reports (BSR) with airlines, flight numbers and aircraft registrations — Air Franc",
-      "official_url": "https://www.ransomware.live/id/QlRFRSBBaXJwb3J0IExlYWtAdmVuMG0=",
+      "summary": "motor club and insurance · United States | [PENDING EXPOSURE]",
+      "official_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDI0QE4wbg==",
       "references": [
-        "https://www.ransomware.live/id/QlRFRSBBaXJwb3J0IExlYWtAdmVuMG0="
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDI0QE4wbg==",
+        "http://nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad.onion",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDIzQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDIyQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDIxQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDIwQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE5QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE4QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE3QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE2QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE1QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDE0QE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDEzQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDEyQE4wbg==",
+        "https://www.ransomware.live/id/Q29tcGFueSAjNDExQE4wbg=="
       ],
-      "disclosed_date": "2026-12-19",
+      "disclosed_date": "2026-12-21",
       "timeline": [
         {
-          "event_date": "2026-12-19",
+          "event_date": "2026-12-21",
           "event_type": "DISCLOSED",
           "title": "Ransomware.live 收录事件信号",
-          "detail": "Sector: Airports Full leak | Status: FULL | Data size: 14 GB BTEE SA — AIRPORT WILDLIFE SAFETY, WEAPONS & TRAINING (full leak) The complete database of 62 airports — aircraft-wildlife collisions, firearms registers, 955 ",
-          "source_url": "https://www.ransomware.live/id/QlRFRSBBaXJwb3J0IExlYWtAdmVuMG0="
+          "detail": "health insurance · United States | [PENDING EXPOSURE]",
+          "source_url": "https://www.ransomware.live/id/Q29tcGFueSAjNDI0QE4wbg=="
         }
-      ]
-    },
-    {
-      "incident_id": "INC-20261219-481E76",
-      "title": "City of Liddes 疑遭 ven0m 勒索组织宣称攻击",
-      "victim": "City of Liddes",
-      "industry": "Government & Defense",
-      "industry_category": "GOVERNMENT",
-      "region": "CH",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "ven0m",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Sector: City | Status: FULL | Data size: 2.9 GB SWISS MUNICIPALITY — CITIZEN REGISTER LEAK (Commune de Liddes, Valais) Part of the JMCO.ch leak — a full village registry: every resident, every landowner, every child, with filiation This archive is part of our JMCO.ch leak: the complete data of a Swiss municipality in the Valais, near the Grand-St-Bernard pass What is inside The citizen & property register (4,566 people): — Every resident AND every landowner of the commune — with official register numbers and full addresses — FILIATION: guardianship chains for minors (\"Par M. ...\") — children linked to their parents by name — 635 organizations in the property register: UBS Switzerland AG, Banque Raiffeisen, the commune itself, Paroisse Catholique, Oléoduc du Rhone SA, EGL AG... — The backend system of the commune's citizen-management application, full database export Portal accounts (1,43",
-      "official_url": "https://www.ransomware.live/id/Q2l0eSBvZiBMaWRkZXNAdmVuMG0=",
-      "references": [
-        "https://www.ransomware.live/id/Q2l0eSBvZiBMaWRkZXNAdmVuMG0="
       ],
-      "disclosed_date": "2026-12-19",
-      "timeline": [
-        {
-          "event_date": "2026-12-19",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Sector: City | Status: FULL | Data size: 2.9 GB SWISS MUNICIPALITY — CITIZEN REGISTER LEAK (Commune de Liddes, Valais) Part of the JMCO.ch leak — a full village registry: every resident, every landowner, every child, wit",
-          "source_url": "https://www.ransomware.live/id/Q2l0eSBvZiBMaWRkZXNAdmVuMG0="
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261219-968A2D",
-      "title": "Valais State Employee Union 疑遭 ven0m 勒索组织宣称攻击",
-      "victim": "Valais State Employee Union",
-      "industry": "Government & Defense",
-      "industry_category": "GOVERNMENT",
-      "region": "CH",
-      "incident_type": "RANSOMWARE",
-      "threat_actor": "ven0m",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "is_active_threat": false,
-      "data_leaked": false,
-      "ransom_demanded": true,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "VULN_EXPLOIT",
-      "related_cves": [],
-      "summary": "Sector: State Organization | Status: FULL | Data size: 180 MB VALAIS STATE EMPLOYEES' UNION — FULL MEMBER DATABASE LEAK (FMEP) Part of the JMCO.ch leak — the membership rolls of a cantonal employees' federation: magistrates, teachers, police, state administration This archive is part of our JMCO.ch leak: the complete member database of a Swiss canton's state employees' federation — the union of magistrates, teachers and personnel of the État du Valais. Every member's record, every payment, every position held. The people who run a canton: its judges, its teachers, its police officers, its administration. What is inside The member database (full InnoDB database, 27 tables): — ~20,000 distinct member email addresses — 10,053 official state @vs.ch accounts: 4,387 education (edu.vs.ch), 2,949 administration (admin.vs.ch), 594 police (police.vs.ch), 212 social services (avs.vs.ch), 1,513 univ",
-      "official_url": "https://www.ransomware.live/id/VmFsYWlzIFN0YXRlIEVtcGxveWVlIFVuaW9uQHZlbjBt",
-      "references": [
-        "https://www.ransomware.live/id/VmFsYWlzIFN0YXRlIEVtcGxveWVlIFVuaW9uQHZlbjBt"
-      ],
-      "disclosed_date": "2026-12-19",
-      "timeline": [
-        {
-          "event_date": "2026-12-19",
-          "event_type": "DISCLOSED",
-          "title": "Ransomware.live 收录事件信号",
-          "detail": "Sector: State Organization | Status: FULL | Data size: 180 MB VALAIS STATE EMPLOYEES' UNION — FULL MEMBER DATABASE LEAK (FMEP) Part of the JMCO.ch leak — the membership rolls of a cantonal employees' federation: magistra",
-          "source_url": "https://www.ransomware.live/id/VmFsYWlzIFN0YXRlIEVtcGxveWVlIFVuaW9uQHZlbjBt"
-        }
-      ]
+      "matched_subs": []
     },
     {
       "incident_id": "INC-20261219-4CC532",
@@ -1156,8 +793,8 @@
       ]
     },
     {
-      "incident_id": "INC-20261221-2DC039",
-      "title": "歐盟網路安全局示警防火牆遭駭風險，駭客利用零時差漏洞竄改防火牆規則並植入後門",
+      "incident_id": "INC-20261221-94C060",
+      "title": "臺灣30天內面臨3,300萬次網路攻擊，Fortinet點出2026年4大資安威脅變局",
       "victim": "",
       "industry": "",
       "industry_category": "OTHER",
@@ -1176,10 +813,10 @@
       "loss_estimate": "",
       "attack_method": "UNKNOWN",
       "related_cves": [],
-      "summary": "企業仰賴防火牆抵禦網路攻擊，但防火牆本身也是駭客鎖定的目標。歐盟網路安全局（ENISA）近日在一份防火牆資安市場分析報告中，特別提醒企業留意網路邊界設備遭駭的風險。該報告援引資安廠商Sophos於2025年發布的研究指出，在已通報的入侵事件中，有超過三分之一是駭客從網路邊界侵入系統。",
-      "official_url": "https://www.ithome.com.tw/news/181435",
+      "summary": "2026年即將進入尾聲，資安廠商Fortinet台灣區總經理吳章銘上週揭露近一個月來的臺灣網路威脅活動，並剖析今年整體威脅態勢面臨的四大變局。",
+      "official_url": "https://www.ithome.com.tw/news/181528",
       "references": [
-        "https://www.ithome.com.tw/news/181435"
+        "https://www.ithome.com.tw/news/181528"
       ],
       "disclosed_date": "2026-12-21",
       "timeline": [
@@ -1187,8 +824,267 @@
           "event_date": "2026-12-21",
           "event_type": "DISCLOSED",
           "title": "iThome (Taiwan) 公开披露安全事件",
-          "detail": "企業仰賴防火牆抵禦網路攻擊，但防火牆本身也是駭客鎖定的目標。歐盟網路安全局（ENISA）近日在一份防火牆資安市場分析報告中，特別提醒企業留意網路邊界設備遭駭的風險。該報告援引資安廠商Sophos於2025年發布的研究指出，在已通報的入侵事件中，有超過三分之一是駭客從網路邊界侵入系統。",
-          "source_url": "https://www.ithome.com.tw/news/181435"
+          "detail": "2026年即將進入尾聲，資安廠商Fortinet台灣區總經理吳章銘上週揭露近一個月來的臺灣網路威脅活動，並剖析今年整體威脅態勢面臨的四大變局。",
+          "source_url": "https://www.ithome.com.tw/news/181528"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-F5A936",
+      "title": "資安署揭委外廠商遭駭事件，駭客盜用廠商客服帳號企圖以DLL側載攻擊入侵機關",
+      "victim": "",
+      "industry": "",
+      "industry_category": "GOVERNMENT",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "政府機關與委外廠商之間，往往透過電子郵件、通訊軟體及線上報修系統等管道進行業務聯繫及技術支援，這些管道也可能成為駭客發動社交工程攻擊的途徑。資安署12月21日發布115年11月資通安全網路月報，就揭露一起日前發生的相關資安事件，攻擊者入侵委外廠商人員的電腦後，盜用廠商在公務通訊軟體上的客服帳號，假借協助檢測電腦之名，企圖誘使機關人員執行夾帶惡意DLL的合法程式。所幸機關人員及時察覺異狀，未讓攻擊者得逞。此次事件的揭露，也有助於各機關了解攻擊者如何利用既有業務信任關係及技術支援管道發動攻擊，並從中汲取防禦經驗。",
+      "official_url": "https://www.ithome.com.tw/news/181531",
+      "references": [
+        "https://www.ithome.com.tw/news/181531"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "政府機關與委外廠商之間，往往透過電子郵件、通訊軟體及線上報修系統等管道進行業務聯繫及技術支援，這些管道也可能成為駭客發動社交工程攻擊的途徑。資安署12月21日發布115年11月資通安全網路月報，就揭露一起日前發生的相關資安事件，攻擊者入侵委外廠商人員的電腦後，盜用廠商在公務通訊軟體上的客服帳號，假借協助檢測電腦之名，企圖誘使機關人員執行夾帶惡意DLL的合法程式。所幸機關人員及時察覺異狀，未讓攻擊者得逞。此次事件的揭露，也有助於各機關了解",
+          "source_url": "https://www.ithome.com.tw/news/181531"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-71B664",
+      "title": "日本遊戲大廠Konami揭露資料外洩事故，影響逾20年網路商店用戶個資",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "日本遊戲大廠Konami於12月17日揭露資安事件，指出旗下線上商店Konami Style遭到駭客未經授權存取，可能導致多達224萬筆會員註冊資料及600萬筆配送交易紀錄外洩。受影響資料最早可追溯至2003年，涵蓋超過23年的會員與交易資訊。 此次事件涉及的Konami Style會員註冊資料，時間範圍從2003年7月24日至2026年12月16日，可能包含姓名、出生日期、電話號碼、地址、電子郵件、購買紀錄，以及登入帳號。購買紀錄則包含商品編號、交易金額及購買日期。",
+      "official_url": "https://www.ithome.com.tw/news/181530",
+      "references": [
+        "https://www.ithome.com.tw/news/181530"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "日本遊戲大廠Konami於12月17日揭露資安事件，指出旗下線上商店Konami Style遭到駭客未經授權存取，可能導致多達224萬筆會員註冊資料及600萬筆配送交易紀錄外洩。受影響資料最早可追溯至2003年，涵蓋超過23年的會員與交易資訊。 此次事件涉及的Konami Style會員註冊資料，時間範圍從2003年7月24日至2026年12月16日，可能包含姓名、出生日期、電話號碼、地址、電子郵件、購買紀錄，以及登入帳號。購買紀錄則包",
+          "source_url": "https://www.ithome.com.tw/news/181530"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-EB66D5",
+      "title": "豐興鋼鐵資訊系統遭攻擊，部分主機與電腦中毒，暫改人工處理",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "12月20日下午，鋼鐵公司豐興（2015）於股市公開資訊觀測站發布重大訊息，該公司當天上午8時發現資訊系統遭受駭客網路攻擊，部分主機與電腦感染病毒。公司已立即啟動資安防禦機制及備援作業，並委託外部資訊技術專業人員協助處理，全面檢視受影響的資訊系統。",
+      "official_url": "https://www.ithome.com.tw/news/181520",
+      "references": [
+        "https://www.ithome.com.tw/news/181520"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "12月20日下午，鋼鐵公司豐興（2015）於股市公開資訊觀測站發布重大訊息，該公司當天上午8時發現資訊系統遭受駭客網路攻擊，部分主機與電腦感染病毒。公司已立即啟動資安防禦機制及備援作業，並委託外部資訊技術專業人員協助處理，全面檢視受影響的資訊系統。",
+          "source_url": "https://www.ithome.com.tw/news/181520"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-0FB295",
+      "title": "全球加密貨幣遭竊金額突破100億美元，創歷史新高",
+      "victim": "",
+      "industry": "",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "區塊鏈分析業者Chainalysis周四（12/17）公布最新研究報告，指出今年截至12月初，全球加密貨幣遭竊金額已突破100億美元，為去年全年43.4億美元的兩倍以上，創下歷史新高，其中北韓駭客為主要肇因，而AI技術的發展也正在改變加密貨幣犯罪及資安攻防的樣貌。 今年全球針對加密貨幣服務的駭客攻擊事件超過350起，接近去年的3倍，造成近90億美元的損失，占整體遭竊金額的88%；另有逾13億美元的損失來自個人加密貨幣錢包遭入侵，推估受害者數量接近10.5萬，較去年增加近9%。",
+      "official_url": "https://www.ithome.com.tw/news/181508",
+      "references": [
+        "https://www.ithome.com.tw/news/181508"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "區塊鏈分析業者Chainalysis周四（12/17）公布最新研究報告，指出今年截至12月初，全球加密貨幣遭竊金額已突破100億美元，為去年全年43.4億美元的兩倍以上，創下歷史新高，其中北韓駭客為主要肇因，而AI技術的發展也正在改變加密貨幣犯罪及資安攻防的樣貌。 今年全球針對加密貨幣服務的駭客攻擊事件超過350起，接近去年的3倍，造成近90億美元的損失，占整體遭竊金額的88%；另有逾13億美元的損失來自個人加密貨幣錢包遭入侵，推估受害",
+          "source_url": "https://www.ithome.com.tw/news/181508"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-C57E92",
+      "title": "GitHub證實遭駭客竊取4,300個內部儲存庫，部分含有客戶提供資訊",
+      "victim": "",
+      "industry": "",
+      "industry_category": "TECH_CLOUD",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "GitHub於12月10日公布今年5月儲存庫遭入侵事件後續調查結果，確認攻擊者共竊取約4,300個GitHub內部私有儲存庫，較5月初步調查公布的約3,800個增加500個，進一步鑑識還發現，部分遭竊的內部儲存庫包含客戶提供的資訊。",
+      "official_url": "https://www.ithome.com.tw/news/181506",
+      "references": [
+        "https://www.ithome.com.tw/news/181506"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "GitHub於12月10日公布今年5月儲存庫遭入侵事件後續調查結果，確認攻擊者共竊取約4,300個GitHub內部私有儲存庫，較5月初步調查公布的約3,800個增加500個，進一步鑑識還發現，部分遭竊的內部儲存庫包含客戶提供的資訊。",
+          "source_url": "https://www.ithome.com.tw/news/181506"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-4EC38D",
+      "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "近期攻擊者利用AI代理攻擊框架（AOF）進行活動的現象越來越氾濫，其中最常出現在資安事故的AOF是ARTEX，由於這類活動的攻擊以機器自動化速度快速進行，對於防守方而言往往難以應付。雲端服務公司AWS在12月18日透露，根據該公司對相關攻擊活動的事件回應與觀察，大部分的事故存在共通特徵，那就是藉由曝露或外流的憑證成功入侵受害組織內部環境。",
+      "official_url": "https://www.ithome.com.tw/news/181502",
+      "references": [
+        "https://www.ithome.com.tw/news/181502"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "近期攻擊者利用AI代理攻擊框架（AOF）進行活動的現象越來越氾濫，其中最常出現在資安事故的AOF是ARTEX，由於這類活動的攻擊以機器自動化速度快速進行，對於防守方而言往往難以應付。雲端服務公司AWS在12月18日透露，根據該公司對相關攻擊活動的事件回應與觀察，大部分的事故存在共通特徵，那就是藉由曝露或外流的憑證成功入侵受害組織內部環境。",
+          "source_url": "https://www.ithome.com.tw/news/181502"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-DC0E47",
+      "title": "國泰世華網銀及智能助理服務遭駭客攻擊，銀行確認攻擊者未能成功登入，但實際攻擊規模及手法仍待釐清",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "OTHER",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "國泰世華銀行多名客戶於星期日（12月20日）上午陸續在臉書社群平臺發文，表示並未操作銀行相關服務，卻收到智能助理阿發傳來的身分驗證簡訊，更有客戶發現自己的網銀登入紀錄中，出現多筆來自境外IP位址的登入失敗事件，引發外界對於銀行系統及客戶帳戶安全的疑慮。",
+      "official_url": "https://www.ithome.com.tw/news/181500",
+      "references": [
+        "https://www.ithome.com.tw/news/181500"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "iThome (Taiwan) 公开披露安全事件",
+          "detail": "國泰世華銀行多名客戶於星期日（12月20日）上午陸續在臉書社群平臺發文，表示並未操作銀行相關服務，卻收到智能助理阿發傳來的身分驗證簡訊，更有客戶發現自己的網銀登入紀錄中，出現多筆來自境外IP位址的登入失敗事件，引發外界對於銀行系統及客戶帳戶安全的疑慮。",
+          "source_url": "https://www.ithome.com.tw/news/181500"
         }
       ]
     },
@@ -1633,6 +1529,339 @@
           "title": "Heise Security (Germany) 公开披露安全事件",
           "detail": "Phishing-Nachrichten zu Hotelbuchungen treffen nun auch Kunden, die bei Trivago Deals gebucht haben. Offenbar gab es einen IT-Vorfall.",
           "source_url": "https://www.heise.de/news/Buchungsplattform-Trivago-Deals-Offenbar-Datenleck-11567124.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-6EF88D",
+      "title": "공공부문 해킹 신고 102건…개인정보위, 중앙행정기관 50곳 긴급 대응 강화",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "올해 공공부문의 해킹으로 인한 개인정보 유출 신고 건수가 지난해 전체 신고 건수의 두 배를 넘어선 것으로 나타났다. 정부는 중앙행정기관과 소속·산하기관을 대상으로 개인정보 보호 긴급대응체계를 운영하고 보안 취약점에 대한 집중 점검을 실시한다.개인정보보호위원회(위원장 송경희)는 21일 정부서울청사에서 중앙행정기관 50곳의 개인정보보호책임자(CPO)가 참석한 가운데 개인정보 보호 정책협의회를 개최하고, 최근 개인정보 유출 사고 동향과 공공부문 대응 강화 방안을 논의했다.인공지능(AI)을 활용한 사이버공격에 대한 우려가 커지고 개인정보",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210406",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210406"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "올해 공공부문의 해킹으로 인한 개인정보 유출 신고 건수가 지난해 전체 신고 건수의 두 배를 넘어선 것으로 나타났다. 정부는 중앙행정기관과 소속·산하기관을 대상으로 개인정보 보호 긴급대응체계를 운영하고 보안 취약점에 대한 집중 점검을 실시한다.개인정보보호위원회(위원장 송경희)는 21일 정부서울청사에서 중앙행정기관 50곳의 개인정보보호책임자(CPO)가 참석한 가운데 개인정보 보호 정책협의회를 개",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210406"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-406978",
+      "title": "산업부·과기정통부, 사이버침해 기술유출 대응 TF 출범…국가핵심기술 보유기업 집중 점검",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "SUPPLY_CHAIN",
+      "related_cves": [],
+      "summary": "정부가 인공지능(AI)을 활용한 해킹과 사이버침해로부터 국가핵심기술을 보호하기 위해 민관 합동 대응체계를 가동한다. 국가핵심기술을 보유한 기업뿐 아니라 주요 협력사까지 점검 대상에 포함해 산업 공급망 전반의 보안 취약점을 파악하고 개선한다는 방침이다.산업통상부(장관 김정관)와 과학기술정보통신부는 21일 박동일 산업부 차관을 단장으로 하는 ‘사이버침해 기술유출 대응 태스크포스(TF)’를 출범한다고 밝혔다.최근 AI를 활용한 사이버공격이 고도화되는 가운데 기업의 AI·클라우드 도입과 국내외 사업장 및 협력사 간 정보시스템 연결이 확대되",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210405",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210405"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "정부가 인공지능(AI)을 활용한 해킹과 사이버침해로부터 국가핵심기술을 보호하기 위해 민관 합동 대응체계를 가동한다. 국가핵심기술을 보유한 기업뿐 아니라 주요 협력사까지 점검 대상에 포함해 산업 공급망 전반의 보안 취약점을 파악하고 개선한다는 방침이다.산업통상부(장관 김정관)와 과학기술정보통신부는 21일 박동일 산업부 차관을 단장으로 하는 ‘사이버침해 기술유출 대응 태스크포스(TF)’를 출범한",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210405"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-C6F1F6",
+      "title": "티머니모빌리티 해킹 여파…서울시 바로녹색결제 결제정보 유출",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "티머니모빌리티의 전자지급결제대행(PG) 시스템 해킹 사고로 서울시 교통시설 자동결제 서비스인 ‘바로녹색결제’ 이용자의 결제정보 252건이 유출된 것으로 확인됐다.서울시는 바로녹색결제 공식 홈페이지를 통해 결제대행사인 티머니모빌리티에서 발생한 결제정보 유출 사실을 공지했다. 서울시 자체 시스템에서 발생한 정보유출 사고는 아니라고 설명했다.바로녹색결제는 차량번호와 결제수단을 사전에 등록하면 공영주차장 이용료와 유료도로 통행료 등 교통시설 이용요금을 자동으로 결제할 수 있는 서비스다.■ 결제정보 252건 유출…피해 이용자 개별 통지공지에",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210404",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210404"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "티머니모빌리티의 전자지급결제대행(PG) 시스템 해킹 사고로 서울시 교통시설 자동결제 서비스인 ‘바로녹색결제’ 이용자의 결제정보 252건이 유출된 것으로 확인됐다.서울시는 바로녹색결제 공식 홈페이지를 통해 결제대행사인 티머니모빌리티에서 발생한 결제정보 유출 사실을 공지했다. 서울시 자체 시스템에서 발생한 정보유출 사고는 아니라고 설명했다.바로녹색결제는 차량번호와 결제수단을 사전에 등록하면 공영",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210404"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-920B85",
+      "title": "갓루트, 레드팀·글로벌 화이트해커·OffSec 교육 연계…오펜시브 보안 사업 강화",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "VULN_EXPLOIT",
+      "related_cves": [],
+      "summary": "사이버보안 전문기업 갓루트(대표 윤웅)가 기존 레드팀·모의해킹 서비스에 글로벌 화이트해커 기반 상시 취약점 점검과 실전형 보안 교육을 결합한 통합 오펜시브 보안 사업을 강화한다.2022년 1월 설립된 갓루트는 전체 임직원 42명 가운데 23명(55%)이 레드팀 전문 인력이다. 마이터 어택 기반 자체 방법론인 ‘G-KillChain’을 활용해 초기 침투부터 권한 상승, 내부 이동, 핵심 자산 접근까지 실제 공격자 관점에서 기업의 보안 취약점을 검증한다.2025년 매출은 40억 4천만원으로 3년 만에 7.5배 성장했으며, 2025~20",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210402",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210402"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "사이버보안 전문기업 갓루트(대표 윤웅)가 기존 레드팀·모의해킹 서비스에 글로벌 화이트해커 기반 상시 취약점 점검과 실전형 보안 교육을 결합한 통합 오펜시브 보안 사업을 강화한다.2022년 1월 설립된 갓루트는 전체 임직원 42명 가운데 23명(55%)이 레드팀 전문 인력이다. 마이터 어택 기반 자체 방법론인 ‘G-KillChain’을 활용해 초기 침투부터 권한 상승, 내부 이동, 핵심 자산 ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210402"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-45A7F9",
+      "title": "지란지교소프트, 생성형 AI 정보유출 방지 솔루션 ‘AX필터 2.0’ 조달 등록",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "지란지교소프트(대표 박승애, 유병완)는 생성형 AI 정보유출 방지 솔루션 ‘AX필터 2.0’이 조달청과 제3자단가계약을 체결하고 디지털서비스몰에 등록됐다고 21일 밝혔다.공공기관의 생성형 AI 활용이 확대되면서 개인정보와 내부 업무자료 등 민감정보가 외부 AI 서비스로 전송되는 것을 방지하는 보안 기술의 중요성이 커지고 있다. 지란지교소프트는 이번 조달 등록을 통해 공공기관의 생성형 AI 보안 솔루션 도입을 지원하고 관련 시장을 확대할 계획이다.계약 기간은 2026년 12월 14일부터 2029년 12월 13일까지 3년이다. 납품요구",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210399",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210399"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "지란지교소프트(대표 박승애, 유병완)는 생성형 AI 정보유출 방지 솔루션 ‘AX필터 2.0’이 조달청과 제3자단가계약을 체결하고 디지털서비스몰에 등록됐다고 21일 밝혔다.공공기관의 생성형 AI 활용이 확대되면서 개인정보와 내부 업무자료 등 민감정보가 외부 AI 서비스로 전송되는 것을 방지하는 보안 기술의 중요성이 커지고 있다. 지란지교소프트는 이번 조달 등록을 통해 공공기관의 생성형 AI 보",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210399"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-D2D047",
+      "title": "포티넷, 아르텍스·오픈AI 모델로 AI 해킹 실험…“기존 공격 도구 중심 탐지 한계”",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "MALWARE_LOADER",
+      "related_cves": [],
+      "summary": "AI 에이전트가 공격에 필요한 도구를 직접 제작하고 공격 실패 시 새로운 방법을 찾아 재시도하는 등 사이버 공격의 자동화 수준이 높아지고 있다. 기존에 알려진 악성코드나 해킹 도구의 특성을 기반으로 하는 탐지 방식만으로는 이 같은 공격에 효과적으로 대응하기 어려울 수 있다는 분석이 나왔다.포티넷(Fortinet)은 기업 내부망을 구현한 액티브 디렉터리(Active Directory, AD) 테스트 환경에서 오픈AI(OpenAI)의 데이브레이크 레드(Daybreak Red) 모델과 자율 침투테스트 플랫폼 아르텍스(ARTEX)를 각각",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210396",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210396"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI 에이전트가 공격에 필요한 도구를 직접 제작하고 공격 실패 시 새로운 방법을 찾아 재시도하는 등 사이버 공격의 자동화 수준이 높아지고 있다. 기존에 알려진 악성코드나 해킹 도구의 특성을 기반으로 하는 탐지 방식만으로는 이 같은 공격에 효과적으로 대응하기 어려울 수 있다는 분석이 나왔다.포티넷(Fortinet)은 기업 내부망을 구현한 액티브 디렉터리(Active Directory, AD) ",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210396"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-0D2CB9",
+      "title": "나루씨큐리티, ‘글로벌 팁스’ 선정…74억 5천만원 투입해 AI 자율방어 기술 개발",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "사이버위협관리 전문기업 나루씨큐리티(대표 김혁준)가 인공지능(AI) 기반 사이버 공격에 대응하는 자율형 보안관제 기술 개발에 본격 착수한다. 숙련된 보안 전문가의 판단과 침해사고 대응 경험을 AI로 구현해 위협 탐지부터 분석, 격리, 복구까지 자동화하고 글로벌 시장으로 사업을 확대한다는 전략이다.나루씨큐리티는 중소벤처기업부의 투·융자 연계 연구개발(R&D) 지원 사업인 ‘2026 글로벌 팁스(Global TIPS)’ 일반형 과제에 선정됐다고 21일 밝혔다.글로벌 팁스는 민간 투자와 정부의 연구개발 지원을 연계해 기술 경쟁력을 갖춘",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210395",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210395"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "사이버위협관리 전문기업 나루씨큐리티(대표 김혁준)가 인공지능(AI) 기반 사이버 공격에 대응하는 자율형 보안관제 기술 개발에 본격 착수한다. 숙련된 보안 전문가의 판단과 침해사고 대응 경험을 AI로 구현해 위협 탐지부터 분석, 격리, 복구까지 자동화하고 글로벌 시장으로 사업을 확대한다는 전략이다.나루씨큐리티는 중소벤처기업부의 투·융자 연계 연구개발(R&D) 지원 사업인 ‘2026 글로벌 팁스",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210395"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-95AC49",
+      "title": "엔키화이트햇, 국립한국해양대와 맞손…AI·정보보호 실무 인재 양성",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "AI 기반 모의해킹 자동화 플랫폼 전문기업 엔키화이트햇(대표 이성권)이 국립한국해양대학교와 손잡고 지역 정보보호 전문인력 양성과 사이버보안 역량 강화에 나선다.엔키화이트햇은 지난 18일 국립한국해양대학교 해사정보보호특성화대학사업단(단장 이대성)과 정보보호·인공지능 전문인력 양성을 위한 업무협약(MOU)을 체결했다고 밝혔다.이번 협약은 AI 기술을 활용한 사이버 공격이 고도화·자동화되는 가운데 산업 현장에서 요구하는 실무형 보안 인재를 육성하고, 상대적으로 보안 인력과 인프라가 부족한 지역 공공기관 및 중소기업의 보안 역량을 강화하기",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210391",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210391"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "AI 기반 모의해킹 자동화 플랫폼 전문기업 엔키화이트햇(대표 이성권)이 국립한국해양대학교와 손잡고 지역 정보보호 전문인력 양성과 사이버보안 역량 강화에 나선다.엔키화이트햇은 지난 18일 국립한국해양대학교 해사정보보호특성화대학사업단(단장 이대성)과 정보보호·인공지능 전문인력 양성을 위한 업무협약(MOU)을 체결했다고 밝혔다.이번 협약은 AI 기술을 활용한 사이버 공격이 고도화·자동화되는 가운데",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210391"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261221-A90AAD",
+      "title": "[연재기획 8회] 2026년 보안 잔혹사… 한전 152만 명 유출과 공시·규제 강화까지, 기업을 지키는 확실한 명분 ‘제이탑스(J-TOPS)’",
+      "victim": "",
+      "industry": "",
+      "industry_category": "OTHER",
+      "region": "",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "",
+      "attack_method": "UNKNOWN",
+      "related_cves": [],
+      "summary": "2026년 한 해가 저물어가고 있다. 올해 대한민국 보안 업계는 연초부터 연말까지 쉴 새 없이 터져 나온 대형 보안사고들로 그 어느 때보다 가혹한 시간을 보냈다. 민간 대기업과 금융권은 물론, 국가 핵심 기반시설인 공기업까지 뚫리면서 감독기관의 규제와 처벌 수위는 역대 최고치로 치솟았다. 2026년을 돌아본 실제 보안 사고 통계와 최근 이슈, 그리고 한층 촘촘해진 제도 변화를 되짚어보며 다가올 새해 기업과 경영진이 반드시 갖춰야 할 생존 전략을 짚어본다.■ 통계와 최신 사고로 보는 2026년 보안 잔혹사: 민간에 이어 한전 152만",
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210387",
+      "references": [
+        "https://www.dailysecu.com/news/articleView.html?idxno=210387"
+      ],
+      "disclosed_date": "2026-12-21",
+      "timeline": [
+        {
+          "event_date": "2026-12-21",
+          "event_type": "DISCLOSED",
+          "title": "DailySecu (South Korea) 公开披露安全事件",
+          "detail": "2026년 한 해가 저물어가고 있다. 올해 대한민국 보안 업계는 연초부터 연말까지 쉴 새 없이 터져 나온 대형 보안사고들로 그 어느 때보다 가혹한 시간을 보냈다. 민간 대기업과 금융권은 물론, 국가 핵심 기반시설인 공기업까지 뚫리면서 감독기관의 규제와 처벌 수위는 역대 최고치로 치솟았다. 2026년을 돌아본 실제 보안 사고 통계와 최근 이슈, 그리고 한층 촘촘해진 제도 변화를 되짚어보며 다가",
+          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210387"
         }
       ]
     },
@@ -2521,43 +2750,6 @@
           "title": "DailySecu (South Korea) 公开披露安全事件",
           "detail": "정보보안 전문기업 한컴위드가 외부 해킹 공격으로 홈페이지 서버와 미사용 외부 이메일 백업 서버에 보관돼 있던 개인정보를 유출당한 것으로 확인됐다. 이메일 백업 서버에서 유출된 개인정보는 추가 조사 과정에서 총 2만5,903건으로 늘어났으며, 홈페이지 서버에서도 제품 문의 관련 개인정보 158건이 유출됐다.데일리시큐가 확보한 한컴위드의 개인정보 유출 안내문과 18일 오후 고객들에게 발송한 개별",
           "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210358"
-        }
-      ]
-    },
-    {
-      "incident_id": "INC-20261219-F7A524",
-      "title": "저축은행중앙회 광고심의시스템 해킹…회원사 임직원 개인정보 유출",
-      "victim": "",
-      "industry": "",
-      "industry_category": "OTHER",
-      "region": "",
-      "incident_type": "DATA_BREACH",
-      "threat_actor": "",
-      "severity": "HIGH",
-      "status": "INVESTIGATING",
-      "is_active_threat": false,
-      "data_leaked": true,
-      "ransom_demanded": false,
-      "supply_chain_impact": false,
-      "ai_used": "NONE",
-      "ai_usage_detail": "",
-      "loss_level": "NONE_OR_UNKNOWN",
-      "loss_estimate": "",
-      "attack_method": "UNKNOWN",
-      "related_cves": [],
-      "summary": "저축은행중앙회의 광고심의시스템이 해킹 공격을 받아 회원사인 저축은행 임직원들의 개인정보가 유출됐다.저축은행중앙회는 지난 11월 28일 광고심의시스템에서 발생한 침해사고와 관련해 12월 18일 회원사에 개인정보 유출 사실을 통지했다.외부 공격자는 회원 계정을 탈취한 뒤 비인가 로그인을 통해 시스템에 접근한 것으로 파악됐다. 해당 시스템은 외부 위탁업체가 유지·관리하는 시스템으로 알려졌다.유출된 개인정보는 △저축은행명 △성명 △부서명 △직함 △아이디(ID) △이메일 주소 △사무실 전화번호 △휴대전화번호 등 총 8개 항목이다. 비밀번호는",
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210356",
-      "references": [
-        "https://www.dailysecu.com/news/articleView.html?idxno=210356"
-      ],
-      "disclosed_date": "2026-12-19",
-      "timeline": [
-        {
-          "event_date": "2026-12-19",
-          "event_type": "DISCLOSED",
-          "title": "DailySecu (South Korea) 公开披露安全事件",
-          "detail": "저축은행중앙회의 광고심의시스템이 해킹 공격을 받아 회원사인 저축은행 임직원들의 개인정보가 유출됐다.저축은행중앙회는 지난 11월 28일 광고심의시스템에서 발생한 침해사고와 관련해 12월 18일 회원사에 개인정보 유출 사실을 통지했다.외부 공격자는 회원 계정을 탈취한 뒤 비인가 로그인을 통해 시스템에 접근한 것으로 파악됐다. 해당 시스템은 외부 위탁업체가 유지·관리하는 시스템으로 알려졌다.유출된",
-          "source_url": "https://www.dailysecu.com/news/articleView.html?idxno=210356"
         }
       ]
     }
