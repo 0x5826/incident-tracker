@@ -2568,11 +2568,20 @@
   }
 
   const COUNTRY_LABELS = {
-    GLOBAL: "全球跨区域", US: "美国", CN: "中国", TW: "中国台湾", JP: "日本", KR: "韩国",
+    GLOBAL: "全球跨区域", US: "美国", CN: "中国", TW: "中国台湾", HK: "中国香港", JP: "日本", KR: "韩国",
     GB: "英国", DE: "德国", FR: "法国", IE: "爱尔兰", CZ: "捷克", CH: "瑞士", NL: "荷兰",
-    CA: "加拿大", AU: "澳大利亚", IN: "印度", SG: "新加坡", IL: "以色列", RU: "俄罗斯",
-    UA: "乌克兰", BR: "巴西", ES: "西班牙", IT: "意大利", PL: "波兰", RO: "罗马尼亚"
+    BE: "比利时", AT: "奥地利", LU: "卢森堡", SE: "瑞典", NO: "挪威", FI: "芬兰",
+    CA: "加拿大", AU: "澳大利亚", NZ: "新西兰", IN: "印度", SG: "新加坡",
+    IL: "以色列", SA: "沙特阿拉伯", AE: "阿联酋", ZA: "南非",
+    RU: "俄罗斯", UA: "乌克兰", BR: "巴西", MX: "墨西哥", PE: "秘鲁",
+    ES: "西班牙", IT: "意大利", PL: "波兰", RO: "罗马尼亚"
   };
+
+  function getCountryLabel(inc) {
+    const code = (inc && inc.country_codes && inc.country_codes.length) ? inc.country_codes[0] : "";
+    if (code) return COUNTRY_LABELS[code] || code;
+    return (inc && inc.region) || "";
+  }
 
   function refreshCountrySelect(list) {
     const counts = {};
@@ -2868,7 +2877,7 @@
             <div class="inc-meta">
               ${inc.victim ? `<span>目标：${esc(inc.victim)}</span>` : ""}
               ${inc.industry ? `<span>· ${esc(inc.industry)}</span>` : ""}
-              ${inc.region ? `<span>· ${esc(inc.region)}</span>` : ""}
+              ${getCountryLabel(inc) ? `<span>· ${esc(getCountryLabel(inc))}</span>` : ""}
             </div>
             ${flags ? `<div class="badge-row">${flags}</div>` : ""}
           </td>
@@ -3731,7 +3740,7 @@
       `- **利用漏洞**：${(inc.related_cves || []).join(", ") || "无 / 未披露"}`,
       `- **是否使用 AI**：${AI_LABELS[inc.ai_used] || inc.ai_used}${inc.ai_usage_detail ? "（" + inc.ai_usage_detail + "）" : ""}`,
       `- **资损级别**：${LOSS_LABELS[inc.loss_level] || inc.loss_level}${inc.loss_estimate ? "（" + inc.loss_estimate + "）" : ""}`,
-      `- **受害目标**：${inc.victim || "-"} / ${inc.industry || "-"} / ${inc.region || "-"}`,
+      `- **受害目标**：${inc.victim || "-"} / ${inc.industry || "-"} / ${getCountryLabel(inc) || "-"}`,
       `- **披露日期**：${inc.disclosed_date || "-"}`,
       "",
       "## 事件概述",
@@ -3878,8 +3887,8 @@
             <div class="kv-val"><div class="kv-badges"><span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>${inc.industry ? `<span>${esc(inc.industry)}</span>` : ""}</div></div>
           </div>
           <div>
-            <div class="kv-label">受害目标 / 地区</div>
-            <div class="kv-val">${esc([inc.victim, inc.region].filter(Boolean).join(" · ") || "未披露")}</div>
+            <div class="kv-label">受害目标 / 国家/地区</div>
+            <div class="kv-val">${esc([inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露")}</div>
           </div>
           <div style="grid-column:1 / -1;">
             <div class="kv-label">MITRE ATT&CK</div>
@@ -3997,8 +4006,8 @@
               <div class="pr-meta-v">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
             </div>
             <div class="pr-meta-cell">
-              <div class="pr-meta-k">受害目标 / 地区</div>
-              <div class="pr-meta-v">${esc([inc.victim, inc.region].filter(Boolean).join(" · ") || "未披露")}</div>
+              <div class="pr-meta-k">受害目标 / 国家/地区</div>
+              <div class="pr-meta-v">${esc([inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露")}</div>
             </div>
             <div class="pr-meta-cell">
               <div class="pr-meta-k">攻击方式 / 利用漏洞</div>
