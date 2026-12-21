@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 from db import BASE_DIR, get_conn, load_watchlist, now_iso, upsert_incident
 from build_dashboard import STANDALONE_HTML_PATH, build_dashboard
 from deploy_cloudflare import DEFAULT_DOMAIN, deploy_standalone_dashboard
+from publish_daily_data import publish_daily_data
 
 REPORTS_DIR = BASE_DIR / "reports"
 OUTBOX_DIR = BASE_DIR / "outbox"
@@ -50,7 +52,12 @@ INDUSTRY_LABELS = {
 }
 
 
-def ingest_file(json_path: Path, source_label: str = "intel-ingest", publish: bool = False) -> dict:
+def ingest_file(
+    json_path: Path,
+    source_label: str = "intel-ingest",
+    publish: bool = False,
+    push_github: bool = False,
+) -> dict:
     with open(json_path, "r", encoding="utf-8") as f:
         payload = json.load(f)
 
@@ -88,6 +95,10 @@ def ingest_file(json_path: Path, source_label: str = "intel-ingest", publish: bo
         deploy_standalone_dashboard(html_path=STANDALONE_HTML_PATH)
         target = f"https://{DEFAULT_DOMAIN}/" if DEFAULT_DOMAIN else "default workers.dev"
         print(f"Published standalone dashboard to {target}", file=sys.stderr)
+    push_result = None
+    if push_github:
+        push_result = publish_daily_data()
+        print(json.dumps(push_result, ensure_ascii=False), file=sys.stderr)
 
     summary = {
         "run_at": run_at,
@@ -96,70 +107,139 @@ def ingest_file(json_path: Path, source_label: str = "intel-ingest", publish: bo
         "updated": len(updated_items),
         "skipped": skipped,
     }
+    if push_result is not None:
+        summary["github_push"] = push_result
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
+
+
+_INC_ID_RE = re.compile(r"INC-[A-Z0-9-]+")
+
+
+def _extract_section_bullets(text: str, new_hdr: str, upd_hdr: str, prefix: str) -> tuple[list[str], list[str]]:
+    new_lines: list[str] = []
+    upd_lines: list[str] = []
+    mode = None
+    for ln in text.splitlines():
+        stripped = ln.strip()
+        if stripped == new_hdr:
+            mode = "new"
+            continue
+        if stripped == upd_hdr:
+            mode = "upd"
+            continue
+        if mode == "new" and ln.startswith(prefix):
+            new_lines.append(ln)
+        elif mode == "upd" and ln.startswith(prefix):
+            upd_lines.append(ln)
+    return new_lines, upd_lines
+
+
+def _merge_bullets(existing_new: list[str], existing_upd: list[str], incoming_new: list[str], incoming_upd: list[str]) -> tuple[list[str], list[str]]:
+    merged_new = list(existing_new)
+    seen_new = {(_INC_ID_RE.search(ln).group(0) if _INC_ID_RE.search(ln) else ln) for ln in merged_new}
+    for ln in incoming_new:
+        m = _INC_ID_RE.search(ln)
+        key = m.group(0) if m else ln
+        if key not in seen_new:
+            seen_new.add(key)
+            merged_new.append(ln)
+
+    merged_upd = list(existing_upd)
+    seen_upd = set(merged_upd)
+    for ln in incoming_upd:
+        if ln not in seen_upd:
+            seen_upd.add(ln)
+            merged_upd.append(ln)
+    return merged_new, merged_upd
 
 
 def write_outputs(today: str, new_items: list, updated_items: list) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     OUTBOX_DIR.mkdir(parents=True, exist_ok=True)
 
-    md_lines = [f"# 全球安全事件情报日报 ({today})", ""]
-    tg_lines = [f"🚨 *全球安全事件情报日报 ({today})*", f"新增事件: {len(new_items)} | 进展更新: {len(updated_items)}", ""]
+    md_new_hdr = "## 🆕 新增收录安全事件"
+    md_upd_hdr = "## 🔄 已有事件最新进展"
+    tg_new_hdr = "*🆕 新增收录*"
+    tg_upd_hdr = "*🔄 已有事件新进展*"
 
-    if new_items:
-        md_lines.append("## 🆕 新增收录安全事件")
-        tg_lines.append("*🆕 新增收录*")
-        for item, _ in new_items:
-            iid = item.get("incident_id", "")
-            title = item.get("title", "")
-            sev = str(item.get("severity") or "HIGH").upper()
-            itype = TYPE_LABELS.get(str(item.get("incident_type") or "").upper(), "安全事件")
-            flags = [itype]
-            ind_lbl = INDUSTRY_LABELS.get(str(item.get("industry_category") or "").upper()) or (item.get("industry") or "").strip()
-            if ind_lbl:
-                flags.append(f"行业:{ind_lbl}")
-            actor = (item.get("threat_actor") or "").strip()
-            if actor and actor not in ("未知", "待归因"):
-                flags.append(f"组织:{actor}")
-            if item.get("related_cves"):
-                flags.append(f"漏洞:{','.join(item['related_cves'][:2])}")
-            ai_val = str(item.get("ai_used") or "NONE").upper()
-            if ai_val in ("CONFIRMED", "TRUE"):
-                flags.append("使用AI")
-            elif ai_val == "SUSPECTED":
-                flags.append("疑似AI")
-            loss_lbl = LOSS_LABELS.get(str(item.get("loss_level") or "").upper())
-            if loss_lbl:
-                flags.append(loss_lbl)
-            if item.get("supply_chain_impact"):
-                flags.append("供应链波及")
-            flag_str = " / ".join(dict.fromkeys(flags))
-            md_lines.append(f"- **{iid}** ({sev} | {flag_str}): {title}")
-            tg_lines.append(f"• `{iid}` ({sev} | {flag_str}) {title}")
-        md_lines.append("")
-        tg_lines.append("")
+    incoming_md_new: list[str] = []
+    incoming_tg_new: list[str] = []
+    for item, _ in new_items:
+        iid = item.get("incident_id", "")
+        title = item.get("title", "")
+        sev = str(item.get("severity") or "HIGH").upper()
+        itype = TYPE_LABELS.get(str(item.get("incident_type") or "").upper(), "安全事件")
+        flags = [itype]
+        ind_lbl = INDUSTRY_LABELS.get(str(item.get("industry_category") or "").upper()) or (item.get("industry") or "").strip()
+        if ind_lbl:
+            flags.append(f"行业:{ind_lbl}")
+        actor = (item.get("threat_actor") or "").strip()
+        if actor and actor not in ("未知", "待归因"):
+            flags.append(f"组织:{actor}")
+        if item.get("related_cves"):
+            flags.append(f"漏洞:{','.join(item['related_cves'][:2])}")
+        ai_val = str(item.get("ai_used") or "NONE").upper()
+        if ai_val in ("CONFIRMED", "TRUE"):
+            flags.append("使用AI")
+        elif ai_val == "SUSPECTED":
+            flags.append("疑似AI")
+        loss_lbl = LOSS_LABELS.get(str(item.get("loss_level") or "").upper())
+        if loss_lbl:
+            flags.append(loss_lbl)
+        if item.get("supply_chain_impact"):
+            flags.append("供应链波及")
+        flag_str = " / ".join(dict.fromkeys(flags))
+        incoming_md_new.append(f"- **{iid}** ({sev} | {flag_str}): {title}")
+        incoming_tg_new.append(f"• `{iid}` ({sev} | {flag_str}) {title}")
 
-    if updated_items:
-        md_lines.append("## 🔄 已有事件最新进展")
-        tg_lines.append("*🔄 已有事件新进展*")
-        for item, changes in updated_items:
-            iid = item.get("incident_id", "")
-            change_text = "；".join(changes)
-            md_lines.append(f"- **{iid}**: {change_text}")
-            tg_lines.append(f"• `{iid}`: {change_text}")
-        md_lines.append("")
-        tg_lines.append("")
-
-    if not new_items and not updated_items:
-        md_lines.append("今日暂无新增安全事件或事态变更。")
-        tg_lines.append("今日暂无新增安全事件或事态变更。")
+    incoming_md_upd: list[str] = []
+    incoming_tg_upd: list[str] = []
+    for item, changes in updated_items:
+        iid = item.get("incident_id", "")
+        change_text = "；".join(changes)
+        incoming_md_upd.append(f"- **{iid}**: {change_text}")
+        incoming_tg_upd.append(f"• `{iid}`: {change_text}")
 
     report_path = REPORTS_DIR / f"{today}.md"
-    report_path.write_text("\n".join(md_lines), encoding="utf-8")
+    old_md_new: list[str] = []
+    old_md_upd: list[str] = []
+    if report_path.is_file():
+        old_md_new, old_md_upd = _extract_section_bullets(
+            report_path.read_text(encoding="utf-8"), md_new_hdr, md_upd_hdr, "- "
+        )
+    merged_md_new, merged_md_upd = _merge_bullets(old_md_new, old_md_upd, incoming_md_new, incoming_md_upd)
+
+    md_lines = [f"# 全球安全事件情报日报 ({today})", ""]
+    if merged_md_new:
+        md_lines.extend([md_new_hdr, *merged_md_new, ""])
+    if merged_md_upd:
+        md_lines.extend([md_upd_hdr, *merged_md_upd, ""])
+    if not merged_md_new and not merged_md_upd:
+        md_lines.append("今日暂无新增安全事件或事态变更。")
+    report_path.write_text("\n".join(md_lines).rstrip() + "\n", encoding="utf-8")
 
     tg_path = OUTBOX_DIR / "telegram_msg.txt"
-    tg_path.write_text("\n".join(tg_lines), encoding="utf-8")
+    old_tg_new: list[str] = []
+    old_tg_upd: list[str] = []
+    if tg_path.is_file():
+        prev_tg = tg_path.read_text(encoding="utf-8")
+        if prev_tg.splitlines() and f"({today})" in prev_tg.splitlines()[0]:
+            old_tg_new, old_tg_upd = _extract_section_bullets(prev_tg, tg_new_hdr, tg_upd_hdr, "• ")
+    merged_tg_new, merged_tg_upd = _merge_bullets(old_tg_new, old_tg_upd, incoming_tg_new, incoming_tg_upd)
+
+    tg_lines = [
+        f"🚨 *全球安全事件情报日报 ({today})*",
+        f"新增事件: {len(merged_tg_new)} | 进展更新: {len(merged_tg_upd)}",
+        "",
+    ]
+    if merged_tg_new:
+        tg_lines.extend([tg_new_hdr, *merged_tg_new, ""])
+    if merged_tg_upd:
+        tg_lines.extend([tg_upd_hdr, *merged_tg_upd, ""])
+    if not merged_tg_new and not merged_tg_upd:
+        tg_lines.append("今日暂无新增安全事件或事态变更。")
+    tg_path.write_text("\n".join(tg_lines).rstrip() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -169,5 +249,6 @@ if __name__ == "__main__":
     parser.add_argument("json_path", type=Path, help="Path to structured incident JSON")
     parser.add_argument("source_label", nargs="?", default="manual-ingest", help="Source label recorded in daily_runs")
     parser.add_argument("--publish", action="store_true", help="Publish standalone HTML to Cloudflare after rebuild")
+    parser.add_argument("--push-github", action="store_true", help="Validate QA gate and commit/push whitelisted data artifacts to GitHub")
     args = parser.parse_args()
-    ingest_file(args.json_path, args.source_label, publish=args.publish)
+    ingest_file(args.json_path, args.source_label, publish=args.publish, push_github=args.push_github)

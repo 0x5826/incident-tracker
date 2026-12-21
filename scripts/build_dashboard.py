@@ -10,6 +10,7 @@ from pathlib import Path
 
 from db import BASE_DIR, extract_iocs, get_conn, infer_geo_tags, load_watchlist, normalize_industry_category, now_iso
 from deploy_cloudflare import DEFAULT_DOMAIN, deploy_standalone_dashboard
+from publish_daily_data import publish_daily_data
 
 DASHBOARD_DIR = BASE_DIR / "dashboard"
 DATA_JS_PATH = DASHBOARD_DIR / "data.js"
@@ -535,7 +536,8 @@ def main() -> None:
         description="Rebuild dashboard/data.js, incidents.json, and standalone HTML dashboards."
     )
     parser.add_argument("--publish", action="store_true", help="Publish standalone HTML to Cloudflare after build")
-    parser.add_argument("--dry-run", action="store_true", help="Validate Cloudflare publish without uploading")
+    parser.add_argument("--push-github", action="store_true", help="Validate QA gate and commit/push whitelisted data artifacts to GitHub")
+    parser.add_argument("--dry-run", action="store_true", help="Validate Cloudflare publish / GitHub push without uploading")
     args = parser.parse_args()
 
     out = build_dashboard()
@@ -557,6 +559,9 @@ def main() -> None:
         if not args.dry_run:
             target = f"https://{DEFAULT_DOMAIN}/" if DEFAULT_DOMAIN else "default workers.dev"
             print(f"Published standalone dashboard to {target}")
+    if args.push_github:
+        res = publish_daily_data(dry_run=args.dry_run)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

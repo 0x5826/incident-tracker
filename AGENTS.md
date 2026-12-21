@@ -11,7 +11,8 @@
 - `scripts/db.py`：数据库 Schema、状态/归因/漏洞/AI/资损/数据泄露/IOC 自动 Diff 引擎及中文防覆盖逻辑（`_keep_zh_or_new`）。
 - `scripts/ingest_intel.py`：将结构化 JSON 写入 `data/incidents.db`、生成 `reports/YYYY-MM-DD.md` 与 `outbox/telegram_msg.txt`，并自动触发看板重建。
 - `scripts/build_dashboard.py`：导出近 30 天活跃及持续发酵事件至 `dashboard/data.js`、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/index_standalone.html` 与 `dashboard/overview_standalone.html`，并将 30 天前无近期进展的历史记录按月拆分输出到 `dashboard/archive/`（支持 `--publish` 参数自动发布）。
-- `scripts/deploy_cloudflare.py`：使用 `cf deploy --prebuilt` 将 `dashboard/index_standalone.html`（作为 `index.html`）、`dashboard/overview_standalone.html`（作为 `overview.html`）、`dashboard/incidents.json`、`dashboard/iocs.json` 与 `dashboard/archive/` 发布到 Cloudflare，并绑定域名 `incident-tracker.seckv.com`。
+- `scripts/deploy_cloudflare.py`：使用 `cf deploy --prebuilt` 将 `dashboard/index_standalone.html`（作为 `index.html`）、`dashboard/overview_standalone.html`（作为 `overview.html`）、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/latest.json`、`dashboard/cves.json` 与 `dashboard/archive/` 发布到 Cloudflare，并绑定域名 `incident-tracker.seckv.com`。
+- `scripts/publish_daily_data.py`：在零异常验收（`BAD_META=0`、`EN_INC=0`、`EN_TL=0`）与 JSON/HTML 完整性门禁通过后，仅按严格白名单暂存每日数据、日报与导出看板产物并安全提交推送至 GitHub（严禁混入代码或配置变更）。
 - `dashboard/index.html` + `dashboard/overview.html` + `dashboard/data.js`：日常静态看板（整合态势大盘地图与多维事件检索，支持浅色/深色自动跟随、一键复制、Markdown/JSON/PDF 导出）。
 - `dashboard/index_standalone.html` + `dashboard/overview_standalone.html`：将 `world_map.js` 与 `data.js` 内联后的单文件离线版，用于外部分享与线上发布。
 
@@ -89,12 +90,12 @@ python3 scripts/fetch_feeds.py
    print(f"TOTAL={len(rows)} TIMELINE={len(tl)} BAD_META={len(bad_meta)} EN_INC={len(en_inc)} EN_TL={len(en_tl)}")
    EOF
    ```
-4. **发布最新独立版看板到 Cloudflare（零异常验收通过后必做）**：
-   将最新的 `dashboard/index_standalone.html` 等产物发布至 Cloudflare 并更新 `https://incident-tracker.seckv.com/`（需本机已完成 `cf auth login` 或配置 `CLOUDFLARE_API_TOKEN`）：
+4. **发布最新独立版看板到 Cloudflare 并自动推送数据产物到 GitHub（零异常验收通过后必做）**：
+   将最新的 `dashboard/index_standalone.html` 等产物发布至 Cloudflare（`https://incident-tracker.seckv.com/`），并在通过 QA 与白名单校验后自动提交推送数据/日报/静态产物至 GitHub：
    ```bash
-   python3 scripts/deploy_cloudflare.py
+   python3 scripts/build_dashboard.py --publish --push-github
    ```
-   > 若已确认数据校对无误，也可在 `ingest_intel.py` 或 `build_dashboard.py` 后附加 `--publish` 一步完成发布。
+   > 也可在仅需同步数据时单独运行 `python3 scripts/publish_daily_data.py`（支持 `--dry-run` 预检）；该机制严格排除 `scripts/`、`config/`、`AGENTS.md`、`dashboard/index.html`、`dashboard/overview.html` 等代码与配置变更，若暂存区已存在非白名单文件会自动中止。常规代码与配置改动仍须走人工确认与 `code-review-checker` 审查。
 
 ## 3. 入库 JSON 结构示例（`data/daily_YYYY-MM-DD.json`）
 
