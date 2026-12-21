@@ -1,77 +1,48 @@
-🚨 *全球安全事件情报日报 (2026-12-18)*
-新增事件: 55 | 进展更新: 16
+🚨 *全球安全事件情报日报 (2026-12-21)*
+新增事件: 11 | 进展更新: 31
 
 *🆕 新增收录*
-• `INC-20261218-ABBD80` (HIGH | 数据泄露 / 行业:零售与电商 / 供应链波及) Booking.com 警告第三方身份核验服务商遭入侵，旅客护照、身份证及自拍照外泄
-• `INC-20261217-096E2B` (CRITICAL | 数据泄露 / 行业:医疗健康 / 组织:ShinyHunters / 特大资损) Abbott 癌症诊断部门（原 Exact Sciences）遭语音钓鱼入侵，约 1,450 万人医疗及个人数据外泄
-• `INC-20261217-E5B71E` (CRITICAL | 已披露漏洞利用 / 行业:跨行业 / 漏洞:CVE-2026-116606,CVE-2026-111560 / 供应链波及) Barracuda Email Security Gateway 高危漏洞链遭在野利用，攻击者夺取 Root 权限并擦除日志
-• `INC-20261217-3E22E9` (HIGH | 金融/加密窃取 / 行业:金融与加密资产 / 组织:AuroraEx 欺诈团伙 / 漏洞:CVE-2026-43499,CVE-2026-43284 / 中等资损) 新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机
-• `INC-20261217-7B757E` (HIGH | 供应链攻击 / 行业:零售与电商 / 供应链波及) 攻击者篡改 Lowe's 官网 CDN 并滥用 jsDelivr 投毒，借加密 WebRTC 通道窃取支付卡信息
-• `INC-20261217-057774` (HIGH | APT/间谍 / 行业:政府与公共部门 / 组织:TA393（关联 Bahamut）) 雇佣黑客组织 TA393（关联 Bahamut）长期开展高定制 AiTM 钓鱼定向渗透海湾国家关键部门
-• `INC-20261217-AC5C27` (CRITICAL | 已披露漏洞利用 / 行业:跨行业 / 漏洞:CVE-2026-120017 / 供应链波及) SAP NetWeaver 满分认证绕过漏洞 CVE-2026-120017 遭自动化在野利用窃取 ERP 高权账号
-• `INC-20261217-747A3F` (HIGH | 其他事件 / 行业:跨行业 / 组织:疑似中国境内地下网络犯罪团队（CloudSEK 披露）) CloudSEK 披露地下团伙运营低价 Bot 防护绕过即服务，绕过 17 种防护平台波及 94 家企业
-• `INC-20261218-EE2C5A` (HIGH | 勒索攻击 / 行业:跨行业 / 组织:8Base) 瑞士联邦刑事法院起诉 8Base 勒索软件团伙两名俄罗斯籍成员，二人已当庭认罪
-• `INC-20261217-4DE58E` (CRITICAL | 数据泄露 / 行业:教育与科研 / 重大资损) 日本 NHK 文化中心遭外部未授权访问，约 121 万名学员全量个人信息被非法下载外泄
-• `INC-20261217-F1B65B` (MEDIUM | 供应链攻击 / 行业:教育与科研 / 供应链波及) 日本汉字能力检定协会（漢検）团体购书系统外包方遭未授权访问，线上服务紧急停摆
-• `INC-20261217-4F59C9` (MEDIUM | 数据泄露 / 行业:零售与电商) 日本 Menicon 旗下隐形眼镜订购平台 ClickMiru 遭未授权访问，部分客户信息恐外泄
-• `INC-20261217-269B33` (HIGH | 云与身份劫持 / 行业:科技/云与软件 / 供应链波及) 德国云服务商 IONOS 遭网络攻击波及医师电子日志系统 eLogbuch，医疗界拉响身份冒用警报
-• `INC-20261217-37CB53` (HIGH | 勒索攻击 / 行业:医疗健康) 韩国原州残疾人综合福利中心服务器遭勒索软件加密，系统恢复与个资泄露排查同步推进
-• `INC-20261217-D16E82` (HIGH | 勒索攻击 / 行业:政府与公共部门 / 组织:Shard) 美国俄亥俄州莫雷恩市政府遭网络攻击隔离部分系统，Shard 勒索组织单方宣称窃取 254GB 数据
-• `INC-20261217-43AC80` (MEDIUM | 数据泄露 / 行业:医疗健康 / 组织:非恶意攻击（内部人工误操作）) 英国 Alconbury and Brampton Surgeries 诊所群发消息误附文件，致约 3,973 名 NHS 患者数据泄露
-• `INC-20261217-1E0678` (HIGH | 数据泄露 / 行业:科技/云与软件) 韩国内容分发平台 Fastview「ViewUs」遭黑客入侵，合作方管理员账号信息外泄
-• `INC-20261217-5C921E` (MEDIUM | 数据泄露 / 行业:科技/云与软件) 韩国智能饲料管理平台 MyFeed 遭境外自动化工具入侵，会员及预注册者个人信息外泄
-• `INC-20261218-4562A8` (HIGH | 数据泄露 / 行业:零售与电商 / 组织:待归因（暗网发帖兜售者）) 暗网论坛出现兜售「韩国大型电商 S 社海量个人信息」帖文，真伪尚待官方核实
-• `INC-20261217-E047CA` (HIGH | 勒索攻击 / 行业:政府与公共部门 / 组织:medusalocker) 印度税务基础设施 Goods And Services Network Gstn 疑遭 medusalocker 勒索组织宣称攻击
-• `INC-20261217-72789B` (HIGH | 勒索攻击 / 行业:制造业与工业 / 组织:lockbit5) 美国建筑工程企业 lonsmith.com 疑遭 lockbit5 勒索组织宣称攻击
-• `INC-20261217-B12D16` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:Booba Project) 美国医疗机构 Gateway Medical Associates 疑遭 Booba Project 勒索组织宣称攻击
-• `INC-20261217-EB584C` (HIGH | 勒索攻击 / 行业:金融与加密资产 / 组织:N0n) 意大利保险机构 Prima Assicurazioni 疑遭 N0n 勒索组织宣称攻击
-• `INC-20261217-6CE535` (HIGH | 勒索攻击 / 行业:科技/云与软件 / 组织:morpheus) 美国数字化营销服务商 PWX Solutions 疑遭 morpheus 勒索组织宣称攻击
-• `INC-20261217-2B7520` (HIGH | 勒索攻击 / 行业:能源与公用事业 / 组织:AiLock) 低碳生物燃料科技企业 LanzaTech 疑遭 AiLock 勒索组织宣称攻击
-• `INC-20261217-BBCDA9` (HIGH | 勒索攻击 / 行业:法律服务与诉讼咨询 / 组织:SilentRansomGroup) 美国诉讼律所 Weinberg Wheeler Hudgins Gunn & Dial 疑遭 SilentRansomGroup 宣称攻击
-• `INC-20261217-18D361` (HIGH | 勒索攻击 / 行业:政府与公共部门 / 组织:rhysida) 美国地方政府 Chesterfield Township 疑遭 rhysida 勒索组织宣称攻击并挂出万余份文档
-• `INC-20261217-567A1D` (HIGH | 勒索攻击 / 行业:能源与公用事业 / 组织:qilin) 美国市政公用事业机构 Marshall Municipal Utilities 疑遭 qilin 勒索组织宣称攻击
-• `INC-20261217-US-STATE-DEPT` (CRITICAL | 其他事件 / 行业:政府与公共部门) 美国国务院检测潜在安全事件并预防性下线多套计算机系统，应急团队启动调查
-• `INC-20261217-SCHWAB-TOS` (HIGH | DDoS/中断 / 行业:金融与加密资产 / 中等资损) 嘉信理财检测到可疑活动，主动下线桌面交易平台 thinkorswim 进行安全核查
-• `INC-20261217-CNY-FERTILITY` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:2027 Dataleaks / 中等资损) 美国生殖医疗机构 CNY Fertility 披露网络入侵致患者 SSN 及病历外泄，遭勒索团伙列名
-• `INC-20261217-ILLINOIS-CGI` (HIGH | DDoS/中断 / 行业:政府与公共部门 / 中等资损 / 供应链波及) 托管商 CGI 凤凰城数据中心现可疑活动，美国伊利诺伊州核心财务支付系统 SAMS 被迫离线逾两天
-• `INC-20261217-TAIWAN-LIFE` (CRITICAL | 数据泄露 / 行业:金融与加密资产 / 组织:待归因（境外黑客组织） / 重大资损) 台湾人寿行动投保 PDF 产制漏洞遭境外黑客植入恶意程序，54.5 万余条保户个资外泄
-• `INC-20261217-ROKKATEI-JP` (HIGH | 数据泄露 / 行业:零售与电商 / 中等资损) 日本制菓名企六花亭线上商店取证确认遭漏洞篡改，4,897 件信用卡全卡号及安全码外泄
-• `INC-20261217-TAKENAKA-JP` (HIGH | 数据泄露 / 行业:制造业与工业) 日本大型建筑商竹中工务店披露关联系统遭未授权访问，部分文件与个人信息外泄
-• `INC-20261217-AEAT-ES` (CRITICAL | 数据泄露 / 行业:政府与公共部门 / 供应链波及) 西班牙税务局（AEAT）遭恶意滥用合作方电子证书批量查询 Modelo 289，致大量纳税人身份关联外泄
-• `INC-20261217-SEUR-ES` (HIGH | 数据泄露 / 行业:交通与航空物流) 西班牙物流巨头 SEUR 圣诞旺季遭未授权访问，客户姓名、收件地址与电话外泄
-• `INC-20261217-AENA-ES` (HIGH | 数据泄露 / 行业:交通与航空物流) 西班牙机场运营商 Aena 遭外部入侵，文档库及 Aena Parking 预约用户车牌与联系信息外泄
-• `INC-20261217-ARDIAN-FR` (CRITICAL | 勒索攻击 / 行业:金融与加密资产 / 组织:WhiteArmor / 重大资损) 法国私募巨头 Ardian 证实遭遇重大网络安全事件，WhiteArmor 组织宣称窃密 500GB 并索赎千万美元
-• `INC-20261217-CHU-BORDEAUX` (CRITICAL | 勒索攻击 / 行业:医疗健康 / 组织:ScarlettGroup / 特大资损) 法国波尔多大学医院中心遭 ScarlettGroup 攻击，近 400 万人电子病历与身份数据在暗网泄露
-• `INC-20261217-SOUTH-TYROL` (HIGH | DDoS/中断 / 行业:政府与公共部门 / 中等资损 / 供应链波及) 意大利博尔扎诺自治省（南蒂罗尔）政务与医疗网络遭袭击，SIAG 预防性下线服务后逐步恢复
-• `INC-20261218-22BCA7` (HIGH | 勒索攻击 / 行业:医疗健康 / 中等资损) 美国 Central Kentucky Radiology 就 16.7 万人勒索数据泄露与 HHS 达成 18.5 万美元和解
-• `INC-20261218-38F9AB` (MEDIUM | 数据泄露 / 行业:教育与科研) 韩国学院管理平台 EduClick 因个人信息泄露事件缩减官网运营并全面安全核查
-• `INC-20261218-D6E102` (HIGH | 数据泄露 / 行业:零售与电商) 韩国活动设备租赁平台 Hankan 遭黑客入侵，客户资料与入驻商家结算银行账号外泄
-• `INC-20261218-1073A1` (HIGH | 数据泄露 / 行业:零售与电商) 韩国高尔夫连锁 Golfzon County 及关联云平台接连遭黑客入侵，预约与同行人资料恐外泄
-• `INC-20261218-B4A21A` (CRITICAL | 数据泄露 / 行业:金融与加密资产 / 重大资损) 韩国 Sangsangin Plus 储蓄银行入侵受害扩大，客户银行账户及 4 位存折密码确认外泄
-• `INC-20261218-E3A2D4` (MEDIUM | 供应链攻击 / 行业:科技/云与软件 / 供应链波及) 韩国创作者平台 Likey 受第三方分析工具 Mixpanel 入侵波及，用户资料外泄
-• `INC-20261218-1853C0` (HIGH | 数据泄露 / 行业:科技/云与软件) 韩国上市手游企业 Mobirix 遭黑客入侵，员工及游戏玩家识别数据外泄
-• `INC-20261218-WOORI-BANK` (CRITICAL | 数据泄露 / 行业:金融与加密资产 / 组织:待归因（境外 AI 自动化攻击活动） / 使用AI / 重大资损) 韩国友利银行遭 AI 驱动境外攻击致 14,175 件个人资料外泄，韩国四大商银均遭波及
-• `INC-20261218-SC-FIRST-KR` (HIGH | 数据泄露 / 行业:金融与加密资产 / 中等资损) 韩国 SC 第一银行网上银行附加服务遭异常查询，236 名客户账户号等信用信息外泄
-• `INC-20261218-SHINKONG-LIFE` (HIGH | 数据泄露 / 行业:金融与加密资产 / 组织:待归因（境外 IP 攻击活动） / 中等资损) 台湾新光人寿电子保单下载系统遭境外 IP 突破验证，逾 500 名保户保单外泄
-• `INC-20261218-HOTAI-MOTOR` (MEDIUM | 供应链攻击 / 行业:制造业与工业 / 供应链波及) 和泰汽车委托行销平台外包商遭漏洞攻击，3,117 名车主姓名、手机号与车牌暴露
-• `INC-20261218-NTT-WEST-CERT` (CRITICAL | 数据泄露 / 行业:电信与通信 / 重大资损 / 供应链波及) 日本 NTT 西日本「证书发放服务」遭未授权访问，9 所大学约 12 万人学历与成绩证明外泄
-• `INC-20261218-SONY-BANK-JP` (MEDIUM | 数据泄露 / 行业:金融与加密资产 / 轻度资损) 日本索尼银行部分 Web 应用客户查询功能遭未授权访问，121 名客户账户与住址外泄
-• `INC-20261218-VERIVOX-DE` (HIGH | 数据泄露 / 行业:金融与加密资产 / 中等资损) 德国比价平台 Verivox 披露网站接口漏洞遭入侵，客户姓名、地址及部分 IBAN 银行号外泄
+• `INC-20261220-AU-HOMEAFFAIRS` (HIGH | 云与身份劫持 / 行业:政府与公共部门 / 中等资损) 澳大利亚内政部（Department of Home Affairs）确认遭网络攻击，预防性暂停部分非核心在线服务
+• `INC-20261217-EUROSTAR` (HIGH | 供应链攻击 / 行业:交通与航空物流 / 中等资损 / 供应链波及) 欧洲之星（Eurostar）第三方供应商应用遭入侵，乘客联系与行程数据恐暴露
+• `INC-20261218-ELECLERC` (HIGH | 数据泄露 / 行业:零售与电商 / 重大资损) 法国零售巨头 E.Leclerc 会员数据库遭入侵，数百万持卡人联系与出生日期数据外泄
+• `INC-20261219-LIBYA-LTT` (HIGH | DDoS/中断 / 行业:电信与通信 / 中等资损 / 供应链波及) 利比亚国有电信 LTT 托管服务器遭网络攻击，多个政府网站访问部分中断
+• `INC-20261220-FENGHSIN-2015` (MEDIUM | 勒索攻击 / 行业:制造业与工业 / 轻度资损) 台湾丰兴钢铁（2015）发布重大讯息披露遭黑客病毒攻击，部分主机与电脑改用人工处理
+• `INC-20261215-ARKEA-FR` (CRITICAL | 金融/加密窃取 / 行业:金融与加密资产 / 组织:待归因（巴黎检方已起诉 9 名 20 多岁嫌犯，羁押 5 人） / 特大资损 / 供应链波及) 法国银行巨头 Crédit Mutuel Arkéa 经 IT 供应商遭入侵，预估资损升至约 2.2 亿欧元并有 9 人被起诉
+• `INC-20261219-REDES-ES` (HIGH | 云与身份劫持 / 行业:政府与公共部门) 西班牙国家级数字化实体 Red.es（.es 域名管理机构）确认遭遇未授权访问
+• `INC-20261219-GLS-ES` (HIGH | 数据泄露 / 行业:交通与航空物流 / 中等资损) 西班牙快递巨头 GLS Spain 客户外网遭入侵，收件人与供应商个人联系数据外泄
+• `INC-20261216-AXPO-CH` (HIGH | 其他事件 / 行业:能源与公用事业) 瑞士最大电力集团 Axpo 确认遭网络攻击，发电厂与电网运行暂未受波及
+• `INC-20261217-UNIBASEL-CH` (MEDIUM | 数据泄露 / 行业:教育与科研 / 轻度资损) 瑞士巴塞尔大学 Universe 科研门户遭入侵，约 5.4 万条个人联系数据被窃
+• `INC-20261217-IBU-MEMBER` (HIGH | 供应链攻击 / 行业:国际体育赛事组织 / 中等资损 / 供应链波及) 国际冬季两项联盟（IBU）第三方会员文档库遭入侵，运动员与官员证件及银行资料恐外泄
 
 *🔄 已有事件新进展*
-• `INC-20261216-62CD5B`: 官方已发布修复方案，归类转为已披露漏洞利用；确认 OnlyOffice 12.9.0/12.9.1 已发布修复 CVE-2026-142119，归类迁出 0-Day
-• `INC-20261215-E81AEE`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；状态变更: DISPUTED → CONTAINED；严重度升级: HIGH → CRITICAL；新斯科舍省官方证实 11 月 30 日 IT 仿冒社工致 17,007 份文件受波及
-• `INC-20261216-RESY-INCIDENT`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；状态变更: INVESTIGATING → CONTAINED；Resy 中断近 24 小时后自 12 月 17 日起逐步恢复预订与 ResyOS 服务
-• `INC-20261216-A07421`: 确认使用 AI 技术；资损级别上调: NONE_OR_UNKNOWN → CATASTROPHIC；确认存在数据泄露；康涅狄格州确认 ReEmployCT 遭袭关停致 66,399 名申领人信息受损，SSA 切断部分州接口
-• `INC-20261214-NEMESIIS-USGOV`: 新增利用漏洞: CVE-2026-105519；资损级别上调: MAJOR → CATASTROPHIC；安全报告披露 NemesIIS 投放 Mallox（.rox）勒索及 Machine Key 窃取风险
-• `INC-20261217-FCEF5C`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；状态变更: INVESTIGATING → CONTAINED；确认司法部涉事平台属拟退役遗留系统并已下线，未影响现网运行
-• `INC-20261217-ALBERTA-GOV`: 疑似使用 AI 技术；多方媒体跟进报道阿尔伯塔省部长确认公民个人数据遭未授权访问
-• `INC-20261214-AKIRA-TAKEDOWN`: 补充多源参考报道；披露 Group-IB 协助 13 国行动查封 300 台服务器及拦截数百万加密货币细节
-• `INC-20261216-56E8BC`: 新州警方与 Cyber Security NSW 介入，确认 6,763 份含信托账簿档案遭挂网
-• `INC-20261215-PRINCIPAL-OUTAGE`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；状态变更: ONGOING → CONTAINED；核心在线及交易功能逐步恢复，事件引发 ERISA 集体诉讼与美劳工部调查
-• `INC-20261218-ABBD80`: 补充多源参考报道；亚太及韩媒跟进证实 Booking.com 身份核验外包商遭入侵
-• `INC-20261217-E5B71E`: 新增利用漏洞: CVE-2026-151754；CISA 将 Barracuda ESG 新命令注入漏洞 CVE-2026-151754 列入 KEV（限 12 月 20 日修复）
-• `INC-20261217-US-STATE-DEPT`: 路透社等跟进披露国务院由网络事件应急响应小组（CIRG）主导排查
-• `INC-20261216-A07421`: 波及面扩至逾二十州政务与财政薪资平台，总统备忘录责令盘点公网资产
-• `INC-20261214-AKIRA-TAKEDOWN`: 补充多源参考报道；美国司法部详述行动事前向全球逾 1,650 家目标预警成功阻断加密
-• `INC-20261217-4DD9E4`: 补充多源参考报道；下游受害方宽宏艺术发布重讯确认「宽宏售票」会员资料受波及并重置密码
+• `INC-20261220-KHNP-KR`: 补充多源参考报道；攻击者利用电子采购系统认证漏洞非法查询员工数据；KHNP 公开确认 16,993 人信息外泄并强调核电安全无虞
+• `INC-20261220-HRDKOREA-KR`: NCS 与职业能力银行官网遭未授权绕过认证访问；公团公开通报泄露规模并暂停涉事服务
+• `INC-20261218-1PASSWORD-DEV`: 补充多源参考报道；严重度升级: HIGH → CRITICAL；攻击者通过 LinkedIn 假面试诱骗开发者执行恶意测试代码；恶意代码通过 tag 发布缺口上线美国生产环境 24 分钟后被回滚；1Password 发布完整根因分析报告并公布 CI/CD 与 MDM 加固措施
+• `INC-20261220-A54EFF`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；确认存在数据泄露；状态变更: INVESTIGATING → CONTAINED；新增公开 IOC 失陷指标；SpeeCAN RAIDEN 平台遭侵入并被植入后门发送约 142 万封钓鱼邮件；运营方通报协调减免 10% 月度使用费作为停服补偿
+• `INC-20261220-7FF0FD`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；新增公开 IOC 失陷指标；大阪燃气检测到在线系统遭遇未授权访问
+• `INC-20261220-CCF137`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；确认存在数据泄露；新增公开 IOC 失陷指标；媒体汇总披露 i-entry 遭入侵并波及 SIGMA 等下游企业用户
+• `INC-20261220-57E01A`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；确认存在数据泄露；状态变更: INVESTIGATING → CONTAINED；严重度升级: HIGH → CRITICAL；新增公开 IOC 失陷指标；PAL CLOSET 发现漏洞遭利用致约 960 万条会员资料外泄；修复漏洞恢复上线并强制重置密码
+• `INC-20261220-979C9F`: 资损级别上调: NONE_OR_UNKNOWN → MAJOR；确认存在数据泄露；严重度升级: HIGH → CRITICAL；新增公开 IOC 失陷指标；Confetti 检测到票务服务器存在可疑未授权访问；多家合作文化机构联动警示全体会员信息泄露风险
+• `INC-20261220-50442F`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；确认存在数据泄露；新增公开 IOC 失陷指标；ChatPlus Web 服务器遭未授权访问
+• `INC-20261219-258D69`: 状态变更: ONGOING → CONTAINED；启动分阶段恢复，核心支付与开票上线、AI/MCP 集成暂保持离线
+• `INC-20261219-299726`: 补充多源参考报道；周末全平台仍离线且无明确恢复时间，Redox 维持预防性断连
+• `INC-20261219-FE4FA7`: 油库发油与立陶宛部分加油站逐步恢复，普沃茨克炼油厂维持孤岛运行
+• `INC-20261220-DDAB55`: 6 次修正公告确认受害系统扩至 16 套，含少儿站点与加密身份证号
+• `INC-20261219-D783E0`: 暗网低信誉账号 Noiem 宣称持有 203,335 份电子采购与水利设计文档
+• `INC-20261219-968A2D`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；状态变更: DISPUTED → INVESTIGATING；严重度升级: HIGH → CRITICAL；FMEP 接获外部 IT 服务商遭入侵通知；ven0m 公开约 2 万个电邮地址，FMEP 正式报案由警方立案调查
+• `INC-20261220-F92807`: 资损级别上调: MINOR → MODERATE；状态变更: DISPUTED → INVESTIGATING；新增公开 IOC 失陷指标；Rocky View County 确认自 13 日晚起 IT 中断系网络安全事件；Barracuda 勒索组织公开认领攻击并宣称持有超 140 万份文件
+• `INC-20261219-20C662`: 新增利用漏洞: CVE-2026-142748；确认使用 AI 技术；资损级别上调: NONE_OR_UNKNOWN → MAJOR；状态变更: INVESTIGATING → ONGOING；严重度升级: HIGH → CRITICAL；新增公开 IOC 失陷指标；Unit 42 观测到借 NemesIIS 入侵 Exchange 并投递 Sorry 勒索软件；补齐 ARTEX 框架与 NemesIIS 关联技术 IOC 清单
+• `INC-20261219-A18ACE`: 补充多源参考报道；补齐 Elastic Security Labs 披露的 SUOMIRAT 核心 IOC
+• `INC-20261220-DC0ECB`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Wallstreet 对 QSR24h 的单方勒索宣称
+• `INC-20261220-7CE46C`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Wallstreet 对 Nan Jen Natural Gas 的单方宣称
+• `INC-20261220-08E778`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Rhysida 对 Neptune Marine 的单方勒索宣称
+• `INC-20261220-3E9D99`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Rhysida 对 First Community Credit Union 的单方宣称
+• `INC-20261220-0F158A`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Barracuda 对 Barton Kramer Inc. 的单方宣称
+• `INC-20261220-227363`: 新增公开 IOC 失陷指标；Ransomware.live 收录 kazu 对 HOY-VOY 的单方宣称
+• `INC-20261220-03E60C`: 新增公开 IOC 失陷指标；Ransomware.live 收录 Qilin 对 Greater Augusta Utility District 的单方宣称
+• `INC-20261217-ALBERTA-GOV`: 省政府发布官方通报重申约 35 万名省民受波及，正在数据去重
+• `INC-20261218-B398CA`: 补充多源参考报道；多家安全媒体交叉确认德勤美国薪酬数据泄露总数达 389,450 人
+• `INC-20261219-B6163B`: 补充多源参考报道；合并 DailySecu 对 Quest Diagnostics SEC 披露的交叉报道佐证
+• `INC-20261206-NHN-CLOUD`: 合并 DailySecu 公告修订比对核验报道
+• `INC-20261220-NOJIMA-JP`: 合并 DailySecu 交叉报道佐证
+• `INC-20261219-EDB36A`: 资损级别上调: NONE_OR_UNKNOWN → MODERATE；合并 BleepingComputer 对 Digit 获判 100 个月监禁的权威报道
