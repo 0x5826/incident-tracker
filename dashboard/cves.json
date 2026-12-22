@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:35:23+08:00",
+  "generated_at": "2026-12-22T09:42:58+08:00",
   "cve_count": 26,
   "incident_count": 19,
   "items": [
@@ -15,7 +15,7 @@
       "incidents": [
         {
           "incident_id": "INC-20261219-20C662",
-          "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
+          "title": "攻击者借 NemesIIS（CVE-2026-142748）结合 ARTEX AI 框架入侵 Exchange 部署 Sorry 勒索软件",
           "victim": "暴露公网未修补 Microsoft IIS / Exchange 的全球企业机构",
           "severity": "CRITICAL",
           "status": "ONGOING",
