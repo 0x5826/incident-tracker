@@ -225,6 +225,8 @@ def cmd_patch(args: argparse.Namespace) -> int:
         return 1
 
     updates: dict = {}
+    guarded_fields: list[str] = []
+    unchanged_fields: list[str] = []
     ts = db.now_iso()
     today = ts[:10]
 
@@ -232,61 +234,132 @@ def cmd_patch(args: argparse.Namespace) -> int:
         if k in ("append_timeline", "add_cves", "add_refs", "append_iocs"):
             continue
         if k == "severity":
-            updates[k] = db.normalize_severity(v, existing["severity"])
+            val = db.normalize_severity(v, existing["severity"])
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "incident_type":
-            updates[k] = db.normalize_incident_type(v)
+            val = db.normalize_incident_type(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "attack_method":
-            updates[k] = db.normalize_attack_method(v)
+            val = db.normalize_attack_method(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "ai_used":
-            updates[k] = db.normalize_ai_used(v)
+            val = db.normalize_ai_used(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "loss_level":
-            updates[k] = db.normalize_loss_level(v)
+            val = db.normalize_loss_level(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "industry_category":
-            updates[k] = db.normalize_industry_category(v)
+            val = db.normalize_industry_category(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "status":
-            updates[k] = db.normalize_status(v)
+            val = db.normalize_status(v)
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "country_codes":
             codes = v if isinstance(v, list) else ([] if v is None else [v])
-            updates[k] = json.dumps(db.normalize_single_country_codes(codes), ensure_ascii=False)
+            val = json.dumps(db.normalize_single_country_codes(codes), ensure_ascii=False)
+            if val != (existing[k] or "[]"):
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "related_cves":
             cves = list(dict.fromkeys(str(c).strip().upper() for c in (v or []) if str(c).strip()))
-            updates[k] = json.dumps(cves, ensure_ascii=False)
+            val = json.dumps(cves, ensure_ascii=False)
+            if val != (existing[k] or "[]"):
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "references":
             refs = list(dict.fromkeys(str(u).strip() for u in (v or []) if str(u).strip()))
-            updates["references_json"] = json.dumps(refs, ensure_ascii=False)
+            val = json.dumps(refs, ensure_ascii=False)
+            if val != (existing["references_json"] or "[]"):
+                updates["references_json"] = val
+            else:
+                unchanged_fields.append("references_json")
         elif k in BOOL_FIELDS:
-            updates[k] = 1 if v else 0
+            val = 1 if v else 0
+            if val != existing[k]:
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k == "iocs":
-            raw_text = str(v or "").strip()
-            updates[k] = db.normalize_numbered_list(raw_text)
+            val = db.normalize_numbered_list(str(v or "").strip())
+            if val != (existing[k] or ""):
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k in TEXT_LANG_GUARD_FIELDS:
             new_text = str(v or "")
             guarded = new_text if args.force_text else db._keep_zh_or_new(new_text, existing[k])
-            updates[k] = db.normalize_numbered_list(guarded) if k in NUMBERED_FIELDS else guarded.strip()
+            val = db.normalize_numbered_list(guarded) if k in NUMBERED_FIELDS else guarded.strip()
+            if not args.force_text and new_text.strip() and guarded == (existing[k] or "").strip() and new_text.strip() != (existing[k] or "").strip():
+                guarded_fields.append(k)
+            elif val != (existing[k] or ""):
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         elif k in PLAIN_FIELDS:
-            updates[k] = str(v or "").strip()
+            val = str(v or "").strip()
+            if val != (existing[k] or ""):
+                updates[k] = val
+            else:
+                unchanged_fields.append(k)
         else:
             conn.close()
             print(f"[ERROR] Unsupported patch key: {k}", file=sys.stderr)
             return 2
 
     if "add_cves" in payload:
+        base_raw = updates.get("related_cves", existing["related_cves"])
         merged = list(dict.fromkeys(
-            _parse_json_col(updates.get("related_cves", existing["related_cves"]))
+            _parse_json_col(base_raw)
             + [str(c).strip().upper() for c in (payload["add_cves"] or []) if str(c).strip()]
         ))
-        updates["related_cves"] = json.dumps(merged, ensure_ascii=False)
+        val = json.dumps(merged, ensure_ascii=False)
+        if val != (existing["related_cves"] or "[]"):
+            updates["related_cves"] = val
+        elif "related_cves" not in unchanged_fields:
+            unchanged_fields.append("related_cves")
 
     if "add_refs" in payload:
+        base_raw = updates.get("references_json", existing["references_json"])
         merged_refs = list(dict.fromkeys(
-            _parse_json_col(updates.get("references_json", existing["references_json"]))
+            _parse_json_col(base_raw)
             + [str(u).strip() for u in (payload["add_refs"] or []) if str(u).strip()]
         ))
-        updates["references_json"] = json.dumps(merged_refs, ensure_ascii=False)
+        val = json.dumps(merged_refs, ensure_ascii=False)
+        if val != (existing["references_json"] or "[]"):
+            updates["references_json"] = val
+        elif "references_json" not in unchanged_fields:
+            unchanged_fields.append("references_json")
 
     if "append_iocs" in payload and str(payload["append_iocs"] or "").strip():
         base_iocs = updates.get("iocs", existing["iocs"] or "")
-        updates["iocs"] = db.normalize_numbered_list(db._merge_iocs_text(str(payload["append_iocs"]), base_iocs))
+        val = db.normalize_numbered_list(db._merge_iocs_text(str(payload["append_iocs"]), base_iocs))
+        if val != (existing["iocs"] or ""):
+            updates["iocs"] = val
+        elif "iocs" not in unchanged_fields:
+            unchanged_fields.append("iocs")
 
     added_tl = 0
     for ev in payload.get("append_timeline") or []:
@@ -318,7 +391,12 @@ def cmd_patch(args: argparse.Namespace) -> int:
 
     conn.commit()
     conn.close()
-    print(json.dumps({"incident_id": iid, "updated_fields": sorted(updates.keys()), "added_timeline": added_tl}, ensure_ascii=False))
+    result = {"incident_id": iid, "updated_fields": sorted(updates.keys()), "added_timeline": added_tl}
+    if guarded_fields:
+        result["guarded_fields"] = sorted(guarded_fields)
+    if unchanged_fields:
+        result["unchanged_fields"] = sorted(unchanged_fields)
+    print(json.dumps(result, ensure_ascii=False))
     return 0
 
 
@@ -334,13 +412,13 @@ def cmd_delete(args: argparse.Namespace) -> int:
         tl_cnt = conn.execute(f"SELECT COUNT(*) FROM timeline WHERE incident_id IN ({ph})", ids).fetchone()[0]
         conn.close()
         print(f"DRY_RUN DELETE incidents={inc_cnt} timeline={tl_cnt}")
-        return 0
+        return 0 if inc_cnt > 0 else 1
     tl_cnt = conn.execute(f"DELETE FROM timeline WHERE incident_id IN ({ph})", ids).rowcount
     inc_cnt = conn.execute(f"DELETE FROM incidents WHERE incident_id IN ({ph})", ids).rowcount
     conn.commit()
     conn.close()
     print(f"DELETED incidents={inc_cnt} timeline={tl_cnt}")
-    return 0
+    return 0 if inc_cnt > 0 else 1
 
 
 def cmd_qa(args: argparse.Namespace) -> int:
@@ -395,9 +473,9 @@ def main() -> int:
     p_idx.add_argument("--severity", help="Filter by severity")
     p_idx.add_argument("--country", help="Filter by ISO-2 country code or GLOBAL")
     p_idx.add_argument("--since", help="Filter disclosed_date or last_updated_at >= value")
-    p_idx.add_argument("--new-since", dest="new_since", help="Filter first_seen_at >= value")
-    p_idx.add_argument("--missing", choices=sorted(MISSING_COL_MAP.keys()), help="Filter rows missing a field")
-    p_idx.add_argument("--non-zh", action="store_true", help="Filter titles not detected as Simplified Chinese")
+    p_idx.add_argument("--new-since", dest="new_since", help="Filter first_seen_at >= value (may include backfilled older disclosures)")
+    p_idx.add_argument("--missing", choices=sorted(MISSING_COL_MAP.keys()), help="Filter rows where target column is empty string")
+    p_idx.add_argument("--non-zh", action="store_true", help="Filter titles not detected as Simplified Chinese (may flag retained brand names)")
     p_idx.add_argument("--limit", type=int, default=30)
     p_idx.set_defaults(func=cmd_index)
 
@@ -409,7 +487,10 @@ def main() -> int:
     p_show.add_argument("--timeline-limit", type=int, default=10)
     p_show.set_defaults(func=cmd_show)
 
-    p_patch = sub.add_parser("patch", help="Incrementally update one incident without rewriting the whole record")
+    p_patch = sub.add_parser(
+        "patch",
+        help="Incrementally update one incident (supports add_cves, add_refs, append_iocs, append_timeline)",
+    )
     p_patch.add_argument("id")
     src = p_patch.add_mutually_exclusive_group(required=True)
     src.add_argument("--json", help="Inline JSON patch object")

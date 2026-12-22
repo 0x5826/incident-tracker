@@ -30,7 +30,7 @@ python3 scripts/fetch_feeds.py
 python3 scripts/incident_cli.py index --new-since YYYY-MM-DD --limit 40
 python3 scripts/incident_cli.py index --non-zh --limit 40
 ```
-> 整合校对存量记录时优先使用 `incident_cli.py` 渐进操作（`index` 查重/筛选缺项 → `show <ID> --fields ...` 按需读单条 → `patch <ID> --json '{...}'` 局部更新/追加时间线 → `delete <ID...>` 删除噪音），仅全新事件通过 `ingest_intel.py` 批量入库；严禁整份读取 `data/raw/feeds_*.json` 或手写整块重写 SQL。
+> 整合校对存量记录时优先使用 `incident_cli.py` 渐进操作（`index` 查重/筛选缺项 → `show <ID> --fields ...` 按需读单条 → `patch <ID> --json '{...}'` 局部更新，支持 `add_cves` / `add_refs` / `append_iocs` / `append_timeline` 增量键并默认开启简体防覆盖与单国家码归一化 → `delete <ID...>` 删除噪音），仅全新事件通过 `ingest_intel.py` 批量入库；严禁整份读取 `data/raw/feeds_*.json` 或手写整块重写 SQL。注：`index --non-zh` 会严格提示标题含韩/假名原名的条目供复核。
 
 ### Step 3：AI 全球全量安全事件「四路独立搜索」与存量核验
 **严禁仅围绕 `fetch_feeds.py` 抓取结果做校对，必须脱离固定源独立开展联网泛搜索**，全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
