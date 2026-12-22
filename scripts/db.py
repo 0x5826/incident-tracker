@@ -71,7 +71,7 @@ VALID_INDUSTRY_CATEGORIES = {
 INDUSTRY_CATEGORY_HINTS = [
     ("CROSS_INDUSTRY", ("跨行业", "多行业", "cross-industry", "multiple sectors", "various industries")),
     ("GOVERNMENT", ("政府", "政务", "公共部门", "内政部", "联邦", "国防", "军队", "government", "federal", "ministry", "municipality", "public sector")),
-    ("FINANCE_CRYPTO", ("金融", "银行", "保险", "支付", "加密", "区块链", "交易所", "证券", "finance", "bank", "fintech", "payment", "crypto", "blockchain", "exchange", "insurance")),
+    ("FINANCE_CRYPTO", ("金融", "银行", "銀行", "信托", "信託", "保险", "保險", "支付", "加密", "区块链", "交易所", "证券", "證券", "証券", "증권", "券商", "finance", "bank", "fintech", "payment", "crypto", "blockchain", "exchange", "insurance", "broker", "brokerage", "securities", "trust bank")),
     ("HEALTHCARE", ("医疗", "医院", "医药", "健康", "诊所", "healthcare", "hospital", "medical", "pharma", "clinic")),
     ("ENERGY_UTILITIES", ("能源", "电力", "石油", "天然气", "水务", "公用事业", "energy", "oil", "gas", "power", "utility", "water")),
     ("TRANSPORT_AVIATION", ("航空", "航司", "交通", "物流", "航运", "铁路", "港口", "aviation", "airline", "transport", "logistics", "shipping", "rail")),
@@ -478,16 +478,44 @@ def match_subscriptions(item: dict, watchlist: dict) -> list[str]:
     return matched
 
 
+_TRAD_ONLY_CHARS = frozenset("體個資駭網電聯國證業發會計進報點數萬億與產處線實開關從無為總導機說儲廣據錄際護帳碼憑鑑訊註閱轉擴響應變檢視擊侵洩")
+_SIMP_ONLY_CHARS = frozenset("体个资骇网电联国证业发会计进报点数万亿与产处线实开关从无为总导机说储广据录际护帐码凭鉴讯注阅转扩响应变检视击侵泄")
+_QUOTED_SPAN_RE = re.compile(r"「[^」]*」|『[^』]*』|“[^”]*”|\"[^\"]*\"")
+
+
+def _detect_text_lang(text: str) -> str:
+    """Classify text script/variant into 'ko' | 'ja' | 'zh-hant' | 'zh-hans' | 'other'."""
+    s = (text or "").strip()
+    if not s:
+        return "other"
+    if re.search(r"[\uac00-\ud7a3]", s):
+        return "ko"
+    unquoted = _QUOTED_SPAN_RE.sub("", s)
+    kana_cnt = len(re.findall(r"[\u3040-\u30ff]", unquoted))
+    han_cnt = len(re.findall(r"[\u4e00-\u9fff]", s))
+    if kana_cnt >= 2 or (kana_cnt >= 1 and han_cnt > 0 and kana_cnt / max(han_cnt, 1) >= 0.15):
+        return "ja"
+    if han_cnt == 0:
+        return "other"
+    trad_cnt = sum(1 for ch in unquoted if ch in _TRAD_ONLY_CHARS)
+    simp_cnt = sum(1 for ch in unquoted if ch in _SIMP_ONLY_CHARS)
+    if trad_cnt >= 2 and trad_cnt > simp_cnt:
+        return "zh-hant"
+    return "zh-hans"
+
+
 def _keep_zh_or_new(new_val, old_val) -> str:
     new_s = (new_val or "").strip()
     old_s = (old_val or "").strip()
     if not new_s:
         return old_s
-    if (
-        old_s
-        and any("\u4e00" <= ch <= "\u9fff" for ch in old_s)
-        and not any("\u4e00" <= ch <= "\u9fff" for ch in new_s)
-    ):
+    if not old_s:
+        return new_s
+    old_lang = _detect_text_lang(old_s)
+    new_lang = _detect_text_lang(new_s)
+    if old_lang == "zh-hans" and new_lang != "zh-hans":
+        return old_s
+    if old_lang == "zh-hant" and new_lang not in ("zh-hans", "zh-hant"):
         return old_s
     return new_s
 
@@ -558,18 +586,51 @@ def best_source_authority(item: dict) -> int:
     return max(scores) if scores else source_authority_score("", item.get("status", ""))
 
 
+_VICTIM_CORP_ZH_RE = re.compile(
+    r"(?:株式会社|有限会社|合同会社|一般社団法人|公益財団法人|独立行政法人|주식회사|재단법인|사단법인|股份有限公司|集团有限公司|控股有限公司|有限责任公司|有限公司)"
+)
+_GENERIC_VICTIM_KEYS = frozenset({
+    "公司", "集团", "银行", "政府", "平台", "企业", "机构", "协会", "中心",
+    "日本", "韩国", "美国", "中国", "台湾", "香港", "英国", "德国", "法国", "印度", "全球",
+    "株式会社", "有限会社", "合同会社", "unknown", "none", "n/a", "未具名",
+})
+
+
+def _is_specific_article_url(url: str) -> bool:
+    """Reject empty or bare-homepage URLs so unrelated stories never collide on domain roots."""
+    s = str(url or "").strip()
+    if not s:
+        return False
+    parsed = urlparse(s)
+    if not parsed.netloc:
+        return False
+    path = (parsed.path or "").strip("/")
+    query = (parsed.query or "").strip()
+    if not path and not query:
+        return False
+    if path.lower() in ("index.html", "index.htm", "index.php", "home", "news") and not query:
+        return False
+    return True
+
+
 def normalize_victim_key(victim: str) -> str:
-    """Extract canonical named-entity key for victim matching; returns '' for generic crowd descriptions."""
+    """Extract canonical named-entity key for victim matching; returns '' for generic descriptions."""
     raw = str(victim or "").strip()
     if not raw:
         return ""
     if any(m in raw for m in _CROWD_VICTIM_MARKERS) and (len(raw) > 16 or re.match(r"^(?:多家|多个|部分|全球|未具名).*(?:企业|机构|组织|公司|部门|用户|系统|平台|设施)$", raw)):
         return ""
+    paren_matches = re.findall(r"\(([^)]*)\)|（([^）]*)）", raw)
+    paren_latin = re.findall(r"[a-zA-Z0-9][a-zA-Z0-9 ._-]{2,}", " ".join(m for pair in paren_matches for m in pair if m))
     cleaned = re.sub(r"\([^)]*\)|（[^）]*）", " ", raw)
+    cleaned = _VICTIM_CORP_ZH_RE.sub(" ", cleaned)
     cleaned = re.sub(r"^the\s+", "", cleaned.strip(), flags=re.I)
     cleaned = _VICTIM_LEGAL_SUFFIX_RE.sub(" ", cleaned)
-    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", cleaned.lower()).strip()
-    if len(cleaned) < 4:
+    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]+", " ", cleaned.lower()).strip()
+    if not cleaned and paren_latin:
+        cleaned = re.sub(r"[^a-z0-9]+", " ", paren_latin[0].lower()).strip()
+    min_len = 4 if cleaned.isascii() else 2
+    if len(cleaned) < min_len or cleaned in _GENERIC_VICTIM_KEYS:
         return ""
     return cleaned
 
@@ -605,7 +666,7 @@ def _record_urls(rec: dict) -> set[str]:
     urls = set()
     for u in [rec.get("official_url", "")] + list(rec.get("references") or []):
         s = str(u or "").strip()
-        if s:
+        if _is_specific_article_url(s):
             urls.add(s)
     return urls
 
@@ -626,15 +687,15 @@ def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
         if va == vb:
             return True
         shorter, longer = (va, vb) if len(va) <= len(vb) else (vb, va)
-        if len(shorter) >= 4 and re.search(rf"(?<![a-z0-9\u4e00-\u9fff]){re.escape(shorter)}(?![a-z0-9\u4e00-\u9fff])", longer):
+        if len(shorter) >= 4 and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(shorter)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", longer):
             return True
         return False
 
     if va and not vb:
-        if re.search(rf"(?<![a-z0-9]){re.escape(va)}(?![a-z0-9])", str(b.get("title", "")).lower()):
+        if len(va) >= (4 if va.isascii() else 3) and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(va)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", str(b.get("title", "")).lower()):
             return True
     if vb and not va:
-        if re.search(rf"(?<![a-z0-9]){re.escape(vb)}(?![a-z0-9])", str(a.get("title", "")).lower()):
+        if len(vb) >= (4 if vb.isascii() else 3) and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(vb)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", str(a.get("title", "")).lower()):
             return True
 
     cves_a = {str(c).strip().upper() for c in (a.get("related_cves") or []) if str(c).strip()}
@@ -704,11 +765,14 @@ def merge_incident_pair(cur: dict, rec: dict) -> dict:
 
 def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str], related_cves: list[str]):
     """Locate an already-ingested record for the same real-world incident when IDs differ across sources."""
-    url_set = {u for u in [item.get("official_url", "")] + refs if u}
+    url_set = {u for u in [item.get("official_url", "")] + refs if _is_specific_article_url(u)}
     rows = conn.execute("SELECT * FROM incidents ORDER BY disclosed_date DESC, last_updated_at DESC LIMIT 120").fetchall()
     if url_set:
         for r in rows:
-            existing_urls = {r["official_url"] or ""} | set(json.loads(r["references_json"] or "[]"))
+            existing_urls = {
+                u for u in [r["official_url"] or ""] + list(json.loads(r["references_json"] or "[]"))
+                if _is_specific_article_url(u)
+            }
             if url_set & existing_urls:
                 return r
 

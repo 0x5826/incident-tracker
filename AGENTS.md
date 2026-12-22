@@ -31,12 +31,13 @@ python3 scripts/fetch_feeds.py
 ### Step 3：AI 全球全量安全事件「四路独立搜索」与存量核验
 **严禁仅围绕 `fetch_feeds.py` 抓取结果做校对，必须脱离固定源独立开展联网泛搜索**，全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
 1. **四路强制独立搜索矩阵**：
-   - **监管与上市披露**：检索美国 SEC Form 8-K（Item 1.05 / Item 8.01 网络安全披露）、印度 BSE/NSE（含 `suspicious activity` / `cloud` / `precautionary` 停摆披露）、ASX/金融监管通报及美欧亚各国 CERT 警报（`CISA`、`CERT-AgID / CSIRT Italia`、`NCSC-UK`、`BSI`、`ANSSI`、`JPCERT`、`ACSC`、`CERT-In`）；**注意：各国 CERT 发布的纯 CISA KEV 录入、修补红线（deadline）或厂商补丁公告若无具体具名受害组织或实体攻击活动，统一归口 `vuln-tracker`，不收录为本库安全事件**；
+   - **监管与上市披露**：检索美国 SEC Form 8-K（Item 1.05 / Item 8.01 网络安全披露）、香港证监会（SFC）/港交所（HKEX）/HKCERT、日本金融厅（FSA）、印度 BSE/NSE（含 `suspicious activity` / `cloud` / `precautionary` 停摆披露）、ASX/金融监管通报及美欧亚各国 CERT 警报（`CISA`、`CERT-AgID / CSIRT Italia`、`NCSC-UK`、`BSI`、`ANSSI`、`JPCERT`、`ACSC`、`CERT-In`）；**注意：各国 CERT 发布的纯 CISA KEV 录入、修补红线（deadline）或厂商补丁公告若无具体具名受害组织或实体攻击活动，统一归口 `vuln-tracker`，不收录为本库安全事件**；
    - **重大业务中断与勒索/泄露**：检索全球金融、医疗、制造、零售、交通等关键行业 `cyberattack` / `outage` / `service disruption` / `systems offline` / `precautionary suspension` / `data breach` 事件；
    - **AI 驱动与供应链/0-Day**：专项检索 `AI-driven cyberattack`、大模型工具投毒、CI/CD 供应链攻击与在野 0-Day 攻击活动；
    - **“故障转入侵”与跨区域非英语补盲**：回溯近期持续多日未明原因的重大技术停摆或云异常预防性关停是否源于攻击活动，并按多语种原生检索词矩阵每日定向补盲，覆盖亚太与欧洲高价值非英语生态：
-     - **繁体中文（港台供应链/金融）**：`資安事件`、`駭客`、`勒索軟體`、`個資外洩`、`資料外洩`、`重大訊息 資安`；
-     - **日语（日企与关键基础设施）**：`不正アクセス`、`情報漏洩`、`ランサムウェア`、`サイバー攻撃`、`システム障害 お詫び`；
+     - **繁体中文（港台供应链/金融/券商）**：`資安事件`、`駭客`、`黑客入侵`、`券商遭駭`、`未授權交易`、`勒索軟體`、`個資外洩`、`資料外洩`、`重大訊息 資安`；
+     - **简体中文（内地/港股中资券商）**：`券商 被黑`、`证券 入侵`、`未授权交易`、`证监会 通函`、`黑客入侵`、`数据泄露`；
+     - **日语（日企、券商与关键基础设施）**：`不正アクセス`、`情報漏洩`、`情報漏えい`、`ランサムウェア`、`サイバー攻撃`、`システム障害 お詫び`、`証券 不正アクセス`、`信託 不正アクセス`；
      - **韩语（金融/电信/财阀与 KISA）**：`해킹`、`랜섬웨어`、`개인정보 유출`、`침해사고`、`KISA`；
      - **德语与法语（欧洲工业/医疗/GDPR）**：`Cyberangriff` / `Datenleck` / `Erpressung`（德）、`cyberattaque` / `rançongiciel` / `fuite de données`（法）；
      - **西/葡与东欧（伊比利亚/拉美/乌俄前线）**：`ciberataque` / `brecha de datos` / `vazamento de dados`（西/葡）、`кібератака` / `CERT-UA`（乌/俄）；

@@ -49,15 +49,18 @@ USD_RE = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|thousand|b|m|k)?\b
 
 INCIDENT_SIGNAL_KEYWORDS = (
     "ransomware", "breach", "data leak", "extortion", "cyberattack", "cyber attack",
-    "cyber incident", "cybersecurity incident", "unauthorized access", "unauthorized activity",
+    "cyber incident", "cybersecurity incident", "cybersecurity incidents", "unauthorized access", "unauthorized activity",
+    "unauthorised access", "unauthorised transaction", "unauthorised transactions", "unauthorised trade", "unauthorised trades",
+    "unauthorized trade", "unauthorized trades", "unauthorized transaction", "unauthorized transactions",
     "suspicious activity", "precautionary", "cloud infrastructure", "service disruption",
     "systems offline", "tech outage", "item 1.05", "form 8-k",
     "hacked", "compromised", "supply chain", "supply-chain", "backdoor", "webshell", "web shell", "wiper", "trojanized",
     "apt", "espionage", "zero-day", "0-day", "hijack", "outage", "ddos", "heist",
     "stolen", "exfiltrat", "intrusion", "campaign", "malware", "malspam", "deepfake",
     "compromesse", "compromissione", "violazione", "attacco", "campagna", "falsi solleciti",
-    "資安事件", "駭客", "勒索軟體", "資料外洩", "個資外洩", "網路攻擊", "異常入侵",
-    "不正アクセス", "情報漏洩", "漏えい", "ランサムウェア", "サイバー攻撃", "システム障害",
+    "資安事件", "駭客", "黑客入侵", "黑客攻擊", "黑客攻击", "勒索軟體", "資料外洩", "個資外洩", "數據外洩", "数据外泄", "信息泄露", "信息外泄",
+    "網路攻擊", "網絡攻擊", "网络攻击", "網絡安全事故", "网络安全事故", "網路安全事故", "異常入侵", "未授權交易", "未授权交易", "未經授權", "未经授权",
+    "不正アクセス", "情報漏洩", "情報漏えい", "漏えい", "流出の恐れ", "流出した", "ランサムウェア", "サイバー攻撃", "システム障害",
     "해킹", "랜섬웨어", "개인정보 유출", "침해사고", "침해 사고", "보안사고", "보안 사고", "정보유출", "정보 유출", "데이터 유출", "유출", "비인가 접근", "무단 접근", "계정 탈취", "악성코드", "하이퍼바이저", "서비스 장애",
     "cyberangriff", "sicherheitsvorfall", "datenleck", "erpressung",
     "cyberattaque", "rançongiciel", "fuite de données",
@@ -76,7 +79,7 @@ TYPE_HINTS: list[tuple[str, tuple[str, ...]]] = [
     ("CLOUD_IDENTITY", ("oauth", "sso", "okta", "entra", "aws", "azure", "cloud", "credential", "token theft", "凭证", "憑證", "云账户", "caselle pec compromesse", "하이퍼바이저", "클라우드")),
     ("CRYPTO_HEIST", ("crypto", "blockchain", "exchange hack", "wallet drain", "defi", "加密资产", "交易所被盗")),
     ("DDOS_OUTAGE", ("ddos", "disruption", "service outage", "suspicious activity", "precautionary", "瘫痪", "癱瘓", "服务中断", "システム障害", "디도스", "서비스 장애")),
-    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "violazione", "数据泄露", "拖库", "資料外洩", "個資外洩", "情報漏洩", "漏えい", "개인정보 유출", "정보유출", "정보 유출", "데이터 유출", "유출", "비인가 접근", "해킹", "침해사고", "datenleck", "fuite de données", "brecha de datos", "vazamento de dados", "витік даних", "утечка данных")),
+    ("DATA_BREACH", ("data breach", "data leak", "exposed records", "stolen data", "exfiltrat", "violazione", "数据泄露", "数据外泄", "信息泄露", "信息外泄", "拖库", "資料外洩", "個資外洩", "數據外洩", "情報漏洩", "情報漏えい", "漏えい", "流出の恐れ", "流出した", "個人情報を不正閲覧", "개인정보 유출", "정보유출", "정보 유출", "데이터 유출", "유출", "비인가 접근", "해킹", "침해사고", "datenleck", "fuite de données", "brecha de datos", "vazamento de dados", "витік даних", "утечка данных")),
     ("OTHER", ("malspam", "mintsloader")),
 ]
 
@@ -269,6 +272,7 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
     feed_name = feed_cfg.get("name") or feed_cfg.get("id") or "RSS"
     default_type = feed_cfg.get("default_incident_type") or "OTHER"
     default_sev = feed_cfg.get("default_severity") or "HIGH"
+    max_items = int(feed_cfg.get("max_items") or 0)
 
     for node in entries:
         if feed_mode == "atom":
@@ -326,7 +330,7 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             "severity": "CRITICAL" if loss_level == "CATASTROPHIC" else default_sev,
             "status": "INVESTIGATING",
             "is_active_threat": itype in ("SUPPLY_CHAIN", "ZERO_DAY_CAMPAIGN", "NDAY_EXPLOIT_CAMPAIGN"),
-            "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露", "유출", "資料外洩", "個資外洩", "情報漏洩")),
+            "data_leaked": any(k in lower_blob for k in ("data breach", "data leak", "stolen data", "exfiltrat", "数据泄露", "数据外泄", "信息泄露", "信息外泄", "유출", "資料外洩", "個資外洩", "數據外洩", "情報漏洩", "情報漏えい", "漏えい", "流出の恐れ", "流出した")),
             "ransom_demanded": itype == "RANSOMWARE" or "ransom" in lower_blob or "勒索" in lower_blob or "랜섬웨어" in lower_blob,
             "supply_chain_impact": itype == "SUPPLY_CHAIN",
             "ai_used": ai_used,
@@ -349,6 +353,8 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
                 }
             ],
         })
+        if max_items > 0 and len(items) >= max_items:
+            break
     return items
 
 
@@ -586,20 +592,50 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
         try:
             if ftype == "sec_edgar":
                 today_str = datetime.now().strftime("%Y-%m-%d")
-                params = urllib.parse.urlencode({
-                    "q": cfg.get("query") or '"cybersecurity incident" OR "cyberattack"',
-                    "forms": cfg.get("forms") or "8-K",
-                    "dateRange": "custom",
-                    "startdt": cutoff_date,
-                    "enddt": today_str,
-                })
-                url = f"{url}?{params}"
-            raw_bytes = fetch_bytes(url, headers=headers)
-            if ftype == "sec_edgar":
-                parsed = parse_sec_edgar_feed(raw_bytes, cfg, cutoff_date)
+                raw_queries = cfg.get("queries")
+                if isinstance(raw_queries, list) and raw_queries:
+                    queries = [str(q).strip() for q in raw_queries if str(q).strip()]
+                else:
+                    queries = [str(cfg.get("query") or "cybersecurity").strip()]
+                parsed = []
+                seen_sec_ids: set[str] = set()
+                for q in queries:
+                    params = urllib.parse.urlencode({
+                        "q": q,
+                        "forms": cfg.get("forms") or "8-K",
+                        "dateRange": "custom",
+                        "startdt": cutoff_date,
+                        "enddt": today_str,
+                    })
+                    q_url = f"{url}?{params}"
+                    try:
+                        q_bytes = None
+                        last_exc = None
+                        for attempt in range(2):
+                            try:
+                                q_bytes = fetch_bytes(q_url, headers=headers)
+                                break
+                            except Exception as e:
+                                last_exc = e
+                                if attempt == 0:
+                                    import time
+                                    time.sleep(1.5)
+                        if q_bytes is None:
+                            raise last_exc or RuntimeError("Empty SEC EDGAR response")
+                        for rec in parse_sec_edgar_feed(q_bytes, cfg, cutoff_date):
+                            if rec["incident_id"] not in seen_sec_ids:
+                                seen_sec_ids.add(rec["incident_id"])
+                                parsed.append(rec)
+                    except Exception as q_exc:
+                        print(f"[WARN] Feed {fid} query '{q}' failed: {q_exc}")
+                max_sec = int(cfg.get("max_items") or 0)
+                if max_sec > 0:
+                    parsed = parsed[:max_sec]
             elif ftype == "json":
+                raw_bytes = fetch_bytes(url, headers=headers)
                 parsed = parse_json_feed(raw_bytes, cfg, cutoff_date, watchlist=watchlist)
             else:
+                raw_bytes = fetch_bytes(url, headers=headers)
                 parsed = parse_rss_or_atom(raw_bytes, cfg, cutoff_date)
             print(f"[INFO] Feed {fid} ({ftype}) fetched {len(parsed)} candidate incidents")
             all_records.extend(parsed)
