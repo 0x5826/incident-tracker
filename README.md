@@ -1,5 +1,7 @@
 # Incident Tracker — 全球安全事件情报与态势追踪看板
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 轻量、零第三方依赖（纯 Python 3 标准库 + SQLite + 静态 HTML）的**全球安全事件**采集、存量事态进展追踪与可视化看板（架构与交互体系对标 `vuln-tracker`）。
 
 > 若使用 AI 智能体（Claude Code / Codex / Cursor / OpenClaw / Gemini 等）接管每日巡检与数据校对，请直接阅读根目录的 [`AGENTS.md`](./AGENTS.md)。
