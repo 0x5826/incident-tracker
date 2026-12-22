@@ -477,6 +477,8 @@
   .chip.chip-ai.active { background: var(--ai-bg); border-color: var(--ai); color: var(--ai); }
   .chip.chip-crit.active { background: var(--crit-bg); border-color: var(--crit); color: var(--crit); }
   .chip.chip-ioc.active { background: var(--loss-cat-bg); border-color: var(--loss-cat); color: var(--loss-cat); }
+  .chip-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
+  @media (max-width: 720px) { .chip-sep { display: none; } }
 
   /* Table */
   .table-wrap {
@@ -2033,6 +2035,7 @@
       <span class="chip" data-chip="supplyOnly">供应链波及</span>
       <span class="chip" data-chip="leakOnly">数据泄露</span>
       <span class="chip" data-chip="ransomOnly">涉及勒索</span>
+      <span class="chip-sep" aria-hidden="true"></span>
       <span class="chip" data-chip="todayDisc">今日发现</span>
       <span class="chip" data-chip="todayUpd">今日更新</span>
       <span class="chip" data-chip="new24h">近 24h 新增</span>
@@ -2081,7 +2084,7 @@ window.WORLD_MAP_DATA = {"viewBox":"0 0 1000 470","countries":[{"code":"FJ","nam
 </script>
 <script>
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-22T09:42:58+08:00",
+  "generated_at": "2026-12-22T17:04:12+08:00",
   "count": 362,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-15",
@@ -30744,7 +30747,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-22T09:42:58+08:00",
+    "generated_at": "2026-12-22T17:04:12+08:00",
     "cutoff_date": "2026-11-22",
     "window_days": 30,
     "total_archived": 1,
@@ -30760,7 +30763,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-22T09:42:58+08:00",
+    "generated_at": "2026-12-22T17:04:12+08:00",
     "incident_count": 53,
     "indicator_count": 202,
     "summary": {
@@ -45473,6 +45476,7 @@ window.INCIDENT_TRACKER_DATA = {
 
   const HASH_STR_KEYS = ["q", "ind", "country", "itype", "method", "loss", "sev", "status", "actor", "sub", "archiveMonth", "sortBy", "selectedId"];
   const HASH_BOOL_KEYS = ["activeOnly", "aiOnly", "iocOnly", "cveOnly", "attributedOnly", "supplyOnly", "leakOnly", "ransomOnly", "todayDisc", "todayUpd", "new24h", "upd24h"];
+  const TIME_CHIP_KEYS = ["todayDisc", "todayUpd", "new24h", "upd24h"];
 
   function loadHashState() {
     state.tab = "overview";
@@ -45500,6 +45504,13 @@ window.INCIDENT_TRACKER_DATA = {
     });
     HASH_BOOL_KEYS.forEach((k) => {
       if (params.has(k)) state[k] = params.get(k) === "1";
+    });
+    let timePicked = false;
+    TIME_CHIP_KEYS.forEach((k) => {
+      if (state[k]) {
+        if (timePicked) state[k] = false;
+        else timePicked = true;
+      }
     });
   }
 
@@ -47022,7 +47033,11 @@ window.INCIDENT_TRACKER_DATA = {
     document.querySelectorAll("#chipRow .chip").forEach((c) => {
       c.addEventListener("click", () => {
         const k = c.dataset.chip;
-        state[k] = !state[k];
+        const nextVal = !state[k];
+        if (nextVal && TIME_CHIP_KEYS.includes(k)) {
+          TIME_CHIP_KEYS.forEach((tk) => { state[tk] = false; });
+        }
+        state[k] = nextVal;
         render();
       });
     });

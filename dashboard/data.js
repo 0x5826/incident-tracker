@@ -1,5 +1,5 @@
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-22T09:42:58+08:00",
+  "generated_at": "2026-12-22T17:04:12+08:00",
   "count": 362,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-15",
@@ -28662,7 +28662,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-22T09:42:58+08:00",
+    "generated_at": "2026-12-22T17:04:12+08:00",
     "cutoff_date": "2026-11-22",
     "window_days": 30,
     "total_archived": 1,
@@ -28678,7 +28678,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-22T09:42:58+08:00",
+    "generated_at": "2026-12-22T17:04:12+08:00",
     "incident_count": 53,
     "indicator_count": 202,
     "summary": {
