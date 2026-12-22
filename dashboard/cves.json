@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T17:46:13+08:00",
-  "cve_count": 24,
-  "incident_count": 17,
+  "generated_at": "2026-12-22T08:35:23+08:00",
+  "cve_count": 26,
+  "incident_count": 19,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
@@ -10,28 +10,40 @@
       "has_active_threat": true,
       "has_ransomware": true,
       "has_ai_usage": true,
-      "latest_disclosed_date": "2026-12-19",
-      "latest_updated_at": "2026-12-21T17:45:13+08:00",
+      "latest_disclosed_date": "2026-12-21",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261219-20C662",
-          "title": "攻击者借 NemesIIS（CVE-2026-142748）结合 ARTEX AI 框架入侵 Exchange 部署 Sorry 勒索软件",
+          "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
           "victim": "暴露公网未修补 Microsoft IIS / Exchange 的全球企业机构",
           "severity": "CRITICAL",
           "status": "ONGOING",
-          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "incident_type": "CLOUD_IDENTITY",
           "ai_used": "CONFIRMED",
           "ransom_demanded": true,
-          "disclosed_date": "2026-12-19",
+          "disclosed_date": "2026-12-21",
           "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210371"
         },
         {
+          "incident_id": "INC-20261216-97833C",
+          "title": "Trend Micro 遭 NemesIIS 漏洞入侵资源服务器事件获日媒跟进确认合作伙伴资料外泄",
+          "victim": "Trend Micro",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-21",
+          "official_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        },
+        {
           "incident_id": "INC-20261218-C7C909",
-          "title": "美国国务院（State Department）内部备忘录披露因「潜在安全事件」紧急下线多套系统",
+          "title": "美国国务院因潜在安全事件下线多套系统进展：与联邦紧急排查微软 IIS/NemesIIS 浪潮高度重合",
           "victim": "U.S. Department of State（美国国务院）",
           "severity": "CRITICAL",
           "status": "INVESTIGATING",
-          "incident_type": "DATA_BREACH",
+          "incident_type": "ZERO_DAY_CAMPAIGN",
           "ai_used": "SUSPECTED",
           "ransom_demanded": false,
           "disclosed_date": "2026-12-18",
@@ -74,18 +86,6 @@
           "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
         },
         {
-          "incident_id": "INC-20261216-97833C",
-          "title": "Trend Micro 披露遭 NemesIIS 漏洞攻击，资源服务器数据泄露",
-          "victim": "Trend Micro",
-          "severity": "HIGH",
-          "status": "CONTAINED",
-          "incident_type": "DATA_BREACH",
-          "ai_used": "NONE",
-          "ransom_demanded": false,
-          "disclosed_date": "2026-12-16",
-          "official_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
-        },
-        {
           "incident_id": "INC-20261214-3AE474",
           "title": "以太坊区块浏览器 Etherscan 披露部分服务器遭 NemesIIS 与 IIS2Bleed 漏洞利用入侵",
           "victim": "Etherscan",
@@ -96,6 +96,78 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-14",
           "official_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-43499",
+      "incident_count": 2,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-21",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261221-63585D",
+          "title": "欺诈投资平台 AuroraEx 转向原生移动恶意软件 GhostBroker 与 DarkSwordBroker，在野利用 Android 提权 0-Day 窃取逾 150 款加密钱包",
+          "victim": "全球下载虚假投资应用 AuroraEx / AuraTunnel 的 Android 与 iOS 移动设备用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-21",
+          "official_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+        },
+        {
+          "incident_id": "INC-20261217-3E22E9",
+          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
+          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-43284",
+      "incident_count": 2,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-21",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261221-63585D",
+          "title": "欺诈投资平台 AuroraEx 转向原生移动恶意软件 GhostBroker 与 DarkSwordBroker，在野利用 Android 提权 0-Day 窃取逾 150 款加密钱包",
+          "victim": "全球下载虚假投资应用 AuroraEx / AuraTunnel 的 Android 与 iOS 移动设备用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-21",
+          "official_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+        },
+        {
+          "incident_id": "INC-20261217-3E22E9",
+          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
+          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
         }
       ]
     },
@@ -143,7 +215,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-21",
-      "latest_updated_at": "2026-12-21T17:45:13+08:00",
+      "latest_updated_at": "2026-12-22T07:30:46+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261221-3EEA39",
@@ -156,6 +228,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-21",
           "official_url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-10271",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": false,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-21",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261218-7AFCE0",
+          "title": "英国税务海关总署（HMRC）850 万人数据遭 WebLogic 漏洞窃取事件获 SecurityWeek 交叉报道",
+          "victim": "HM Revenue and Customs（HMRC / 英国皇家税务与海关总署）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-21",
+          "official_url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
         }
       ]
     },
@@ -400,30 +496,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2017-10271",
-      "incident_count": 1,
-      "max_severity": "CRITICAL",
-      "has_active_threat": false,
-      "has_ransomware": false,
-      "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-18",
-      "latest_updated_at": "2026-12-20T23:20:31+08:00",
-      "incidents": [
-        {
-          "incident_id": "INC-20261218-7AFCE0",
-          "title": "英国税务海关总署（HMRC）因未修补旧版 WebLogic 漏洞致 850 万人数据被窃且未通知受害者遭 ICO 训诫",
-          "victim": "HM Revenue and Customs（HMRC / 英国皇家税务与海关总署）",
-          "severity": "CRITICAL",
-          "status": "CONTAINED",
-          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
-          "ai_used": "NONE",
-          "ransom_demanded": false,
-          "disclosed_date": "2026-12-18",
-          "official_url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-142383",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -592,50 +664,50 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-43499",
+      "cve_id": "CVE-2025-9387",
       "incident_count": 1,
       "max_severity": "HIGH",
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-17",
-      "latest_updated_at": "2026-12-18T14:44:30+08:00",
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
       "incidents": [
         {
-          "incident_id": "INC-20261217-3E22E9",
-          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
-          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "incident_id": "INC-20261222-62DD53",
+          "title": "攻击者利用 DCN 与 Tenda 边界设备漏洞向五国政企机构植入 VShell 反向 WebSocket 后门",
+          "victim": "越南、巴西、印度、南非及印度尼西亚五国暴露边界路由与网关的政府、制造、医疗与托管安全机构",
           "severity": "HIGH",
           "status": "ONGOING",
-          "incident_type": "CRYPTO_HEIST",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-17",
-          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210414"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-43284",
+      "cve_id": "CVE-2023-30135",
       "incident_count": 1,
       "max_severity": "HIGH",
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-17",
-      "latest_updated_at": "2026-12-18T14:44:30+08:00",
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-22T07:41:30+08:00",
       "incidents": [
         {
-          "incident_id": "INC-20261217-3E22E9",
-          "title": "新型 Android 恶意软件 GhostBroker 集成 133 个提权漏洞利用，借假加密平台远程操控受害手机",
-          "victim": "安装虚假投资应用 AuroraEx 的全球 Android 与 iOS 移动终端用户",
+          "incident_id": "INC-20261222-62DD53",
+          "title": "攻击者利用 DCN 与 Tenda 边界设备漏洞向五国政企机构植入 VShell 反向 WebSocket 后门",
+          "victim": "越南、巴西、印度、南非及印度尼西亚五国暴露边界路由与网关的政府、制造、医疗与托管安全机构",
           "severity": "HIGH",
           "status": "ONGOING",
-          "incident_type": "CRYPTO_HEIST",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-17",
-          "official_url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210414"
         }
       ]
     },
