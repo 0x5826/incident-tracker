@@ -9,6 +9,7 @@
 - `data/raw/feeds_YYYY-MM-DD.json`：多源采集脚本输出的原始合并数据。
 - `scripts/fetch_feeds.py`：多源自动化采集脚本（读取 `config/watchlist.json` 中启用的 RSS/Atom、JSON 与 SEC EDGAR 8-K 情报源），自动识别事件类型、攻击方式、关联 CVE、AI 使用信号与资损级别。
 - `scripts/db.py`：数据库 Schema、状态/归因/漏洞/AI/资损/数据泄露/IOC 自动 Diff 引擎及中文防覆盖逻辑（`_keep_zh_or_new`）。
+- `scripts/incident_cli.py`：渐进式索引与增量更新 CLI（`index` / `show` / `patch` / `delete` / `qa`），用于校对整合阶段按需查重、局部更新存量事件（复用 `db.py` 护栏）、清理噪音与一键验收，避免整库/整文件平铺读取。
 - `scripts/ingest_intel.py`：将结构化 JSON 写入 `data/incidents.db`、生成 `reports/YYYY-MM-DD.md` 与 `outbox/telegram_msg.txt`，并自动触发看板重建。
 - `scripts/build_dashboard.py`：导出近 30 天活跃及持续发酵事件至 `dashboard/data.js`、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/index_standalone.html` 与 `dashboard/overview_standalone.html`，并将 30 天前无近期进展的历史记录按月拆分输出到 `dashboard/archive/`（支持 `--publish` 参数自动发布）。
 - `scripts/deploy_cloudflare.py`：使用 `cf deploy --prebuilt` 将 `dashboard/index_standalone.html`（作为 `index.html`）、`dashboard/overview_standalone.html`（作为 `overview.html`）、`dashboard/incidents.json`、`dashboard/iocs.json`、`dashboard/latest.json`、`dashboard/cves.json` 与 `dashboard/archive/` 发布到 Cloudflare，并绑定域名 `incident-tracker.seckv.com`。
@@ -23,10 +24,13 @@
 ### Step 1：读取配置
 读取 `config/watchlist.json`，确认全球全量收录模式、重点订阅高亮规则及已启用情报源。
 
-### Step 2：运行多源采集脚本
+### Step 2：运行多源采集脚本并拉取紧凑待审索引
 ```bash
 python3 scripts/fetch_feeds.py
+python3 scripts/incident_cli.py index --new-since YYYY-MM-DD --limit 40
+python3 scripts/incident_cli.py index --non-zh --limit 40
 ```
+> 整合校对存量记录时优先使用 `incident_cli.py` 渐进操作（`index` 查重/筛选缺项 → `show <ID> --fields ...` 按需读单条 → `patch <ID> --json '{...}'` 局部更新/追加时间线 → `delete <ID...>` 删除噪音），仅全新事件通过 `ingest_intel.py` 批量入库；严禁整份读取 `data/raw/feeds_*.json` 或手写整块重写 SQL。
 
 ### Step 3：AI 全球全量安全事件「四路独立搜索」与存量核验
 **严禁仅围绕 `fetch_feeds.py` 抓取结果做校对，必须脱离固定源独立开展联网泛搜索**，全面检索过去 24–48 小时**全球所有公开披露的安全事件**（不限行业与地区）：
@@ -77,20 +81,9 @@ python3 scripts/fetch_feeds.py
    ```bash
    python3 scripts/build_dashboard.py
    ```
-3. **交付前必须执行全库验收**，确认 `BAD_META=0`、`EN_INC=0`、`EN_TL=0`（同时清理所有临时 `tmp_*.json` 文件）：
+3. **交付前必须执行全库验收**，确认 `BAD_META=0`、`EN_INC=0`、`EN_TL=0`、`MULTI_CC=0`（同时清理所有临时 `tmp_*.json` 文件）：
    ```bash
-   python3 - << 'EOF'
-   import sqlite3
-   conn = sqlite3.connect("data/incidents.db")
-   conn.row_factory = sqlite3.Row
-   has_zh = lambda s: any("\u4e00" <= ch <= "\u9fff" for ch in (s or ""))
-   rows = conn.execute("SELECT * FROM incidents").fetchall()
-   tl = conn.execute("SELECT id, incident_id, title, detail FROM timeline").fetchall()
-   bad_meta = [r["incident_id"] for r in rows if not (r["victim"] or "").strip() or not (r["incident_type"] or "").strip()]
-   en_inc = [(r["incident_id"], f) for r in rows for f in ("title", "summary", "response_actions") if (r[f] or "").strip() and not has_zh(r[f])]
-   en_tl = [r["id"] for r in tl if ((r["title"] or "").strip() and not has_zh(r["title"])) or ((r["detail"] or "").strip() and not has_zh(r["detail"]))]
-   print(f"TOTAL={len(rows)} TIMELINE={len(tl)} BAD_META={len(bad_meta)} EN_INC={len(en_inc)} EN_TL={len(en_tl)}")
-   EOF
+   python3 scripts/incident_cli.py qa
    ```
 4. **发布最新独立版看板到 Cloudflare 并自动推送数据产物到 GitHub（零异常验收通过后必做）**：
    将最新的 `dashboard/index_standalone.html` 等产物发布至 Cloudflare（`https://incident-tracker.seckv.com/`），并在通过 QA 与白名单校验后自动提交推送数据/日报/静态产物至 GitHub：
