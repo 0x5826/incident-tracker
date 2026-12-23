@@ -4,12 +4,15 @@ Lightweight progressive-lookup and incremental-patch CLI for incidents.db.
 Pure Python 3 stdlib; reuses scripts/db.py normalization and language/geo guards.
 
 Usage examples:
-  python3 scripts/incident_cli.py index --since 2026-12-21 --limit 25
+  python3 scripts/incident_cli.py summary
+  python3 scripts/incident_cli.py index --since 2026-12-21 --limit 25 --offset 0
+  python3 scripts/incident_cli.py index --watchlist-only --exclude-disputed
   python3 scripts/incident_cli.py index --q Konami
   python3 scripts/incident_cli.py index --missing iocs --status ONGOING
   python3 scripts/incident_cli.py index --non-zh
   python3 scripts/incident_cli.py show INC-20261219-58F8C1 --fields title,status,iocs,related_cves
   python3 scripts/incident_cli.py patch INC-20261219-58F8C1 --json '{"status":"CONTAINED","add_refs":["https://..."],"append_timeline":[{"event_date":"2026-12-22","event_type":"UPDATE","title":"...","detail":"..."}]}'
+  python3 scripts/incident_cli.py patch-batch data/staging/2026-12-23/patches.jsonl
   python3 scripts/incident_cli.py delete INC-NOISE-1 INC-NOISE-2
   python3 scripts/incident_cli.py qa
 """
@@ -101,6 +104,53 @@ def _row_to_dict(row: sqlite3.Row, timeline: list[dict] | None = None) -> dict:
     return d
 
 
+def _missing_codes(row: sqlite3.Row) -> str:
+    codes = []
+    for short, col in (("V", "victim"), ("A", "threat_actor"), ("I", "iocs"), ("L", "loss_estimate"), ("R", "response_actions")):
+        if not (row[col] or "").strip():
+            codes.append(short)
+    return ",".join(codes) or "-"
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    conn = _open_conn(args.db)
+    today = args.date or db.now_iso()[:10]
+    rows = conn.execute(
+        "SELECT incident_id, victim, incident_type, severity, status, title, summary, response_actions, "
+        "iocs, matched_subs, country_codes, first_seen_at, last_updated_at, disclosed_date FROM incidents"
+    ).fetchall()
+    tl = conn.execute("SELECT id, title, detail FROM timeline").fetchall()
+    conn.close()
+
+    non_zh = sum(1 for r in rows if db._detect_text_lang(r["title"] or "") != "zh-hans")
+    bad_meta = sum(1 for r in rows if not (r["victim"] or "").strip() or not (r["incident_type"] or "").strip())
+    en_inc = sum(
+        1 for r in rows for f in ("title", "summary", "response_actions")
+        if (r[f] or "").strip() and not _has_zh(r[f])
+    )
+    en_tl = sum(
+        1 for t in tl
+        if ((t["title"] or "").strip() and not _has_zh(t["title"]))
+        or ((t["detail"] or "").strip() and not _has_zh(t["detail"]))
+    )
+    multi_cc = sum(1 for r in rows if len(_parse_json_col(r["country_codes"])) != 1)
+    summary = {
+        "date": today,
+        "total_incidents": len(rows),
+        "new_today": sum(1 for r in rows if (r["first_seen_at"] or "").startswith(today)),
+        "updated_today": sum(1 for r in rows if (r["last_updated_at"] or "").startswith(today)),
+        "ongoing_count": sum(1 for r in rows if r["status"] in ("ONGOING", "INVESTIGATING")),
+        "watchlist_active": sum(1 for r in rows if r["status"] in ("ONGOING", "INVESTIGATING") and _parse_json_col(r["matched_subs"])),
+        "disputed_today": sum(1 for r in rows if r["status"] == "DISPUTED" and (r["disclosed_date"] == today or (r["first_seen_at"] or "").startswith(today))),
+        "disputed_total": sum(1 for r in rows if r["status"] == "DISPUTED"),
+        "missing_iocs_critical": sum(1 for r in rows if r["severity"] == "CRITICAL" and not (r["iocs"] or "").strip()),
+        "non_zh_count": non_zh,
+        "qa_issues": bad_meta + en_inc + en_tl + multi_cc,
+    }
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
 def cmd_index(args: argparse.Namespace) -> int:
     conn = _open_conn(args.db)
     clauses: list[str] = []
@@ -109,12 +159,19 @@ def cmd_index(args: argparse.Namespace) -> int:
     if args.status:
         clauses.append("status = ?")
         params.append(args.status.strip().upper())
+    if args.exclude_disputed:
+        clauses.append("status != 'DISPUTED'")
+    if args.incident_type:
+        clauses.append("incident_type = ?")
+        params.append(args.incident_type.strip().upper())
     if args.severity:
         clauses.append("severity = ?")
         params.append(args.severity.strip().upper())
     if args.country:
         clauses.append("country_codes LIKE ?")
         params.append(f'%"{args.country.strip().upper()}"%')
+    if args.watchlist_only:
+        clauses.append("matched_subs IS NOT NULL AND matched_subs != '' AND matched_subs != '[]'")
     if args.since:
         clauses.append("(disclosed_date >= ? OR last_updated_at >= ?)")
         params.extend([args.since, args.since])
@@ -134,8 +191,9 @@ def cmd_index(args: argparse.Namespace) -> int:
 
     where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     sql = (
-        f"SELECT incident_id, disclosed_date, status, severity, country_codes, victim, title, related_cves "
-        f"FROM incidents {where_sql} ORDER BY disclosed_date DESC, last_updated_at DESC"
+        f"SELECT incident_id, disclosed_date, status, severity, country_codes, victim, title, related_cves, "
+        f"matched_subs, threat_actor, iocs, loss_estimate, response_actions "
+        f"FROM incidents {where_sql} ORDER BY disclosed_date DESC, last_updated_at DESC, incident_id ASC"
     )
     rows = conn.execute(sql, params).fetchall()
     conn.close()
@@ -144,14 +202,18 @@ def cmd_index(args: argparse.Namespace) -> int:
         rows = [r for r in rows if db._detect_text_lang(r["title"] or "") != "zh-hans"]
 
     total = len(rows)
-    shown = rows[: max(1, args.limit)]
-    print(f"# MATCH={total} SHOWN={len(shown)}")
+    offset = max(0, args.offset)
+    limit = max(1, args.limit)
+    shown = rows[offset : offset + limit]
+    print(f"# MATCH={total} OFFSET={offset} SHOWN={len(shown)}")
     for r in shown:
         cc = ",".join(_parse_json_col(r["country_codes"])) or "-"
         cves = ",".join(_parse_json_col(r["related_cves"])) or "-"
+        wl = "WL" if _parse_json_col(r["matched_subs"]) else "-"
+        miss = _missing_codes(r)
         print(
             f"{r['incident_id']} | {r['disclosed_date'] or '-'} | {r['status']} | {r['severity']} | "
-            f"{cc} | {_short(r['victim'], 22) or '-'} | {_short(r['title'], 44)} | {cves}"
+            f"{cc} | {wl} | M:{miss} | {_short(r['victim'], 22) or '-'} | {_short(r['title'], 42)} | {cves}"
         )
     return 0
 
@@ -193,7 +255,10 @@ def cmd_show(args: argparse.Namespace) -> int:
         print(f"[ERROR] Not found: {', '.join(missing_ids)}", file=sys.stderr)
         return 1
     out = results[0] if len(results) == 1 else results
-    print(json.dumps(out, ensure_ascii=False, indent=2))
+    if args.pretty:
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+    else:
+        print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     return 0
 
 
@@ -206,23 +271,17 @@ def _load_patch_payload(args: argparse.Namespace) -> dict:
         return json.load(fh)
 
 
-def cmd_patch(args: argparse.Namespace) -> int:
-    iid = args.id.strip().upper()
-    try:
-        payload = _load_patch_payload(args)
-    except (json.JSONDecodeError, OSError) as exc:
-        print(f"[ERROR] Failed to load patch payload: {exc}", file=sys.stderr)
-        return 2
-    if not isinstance(payload, dict) or not payload:
-        print("[ERROR] Patch payload must be a non-empty JSON object", file=sys.stderr)
-        return 2
-
-    conn = _open_conn(args.db)
+def _apply_patch_item(
+    conn: sqlite3.Connection,
+    iid: str,
+    payload: dict,
+    *,
+    force_text: bool = False,
+    keep_updated_at: bool = False,
+) -> tuple[int, dict]:
     existing = conn.execute("SELECT * FROM incidents WHERE incident_id = ?", (iid,)).fetchone()
     if existing is None:
-        conn.close()
-        print(f"[ERROR] Not found: {iid}", file=sys.stderr)
-        return 1
+        return 1, {"incident_id": iid, "error": f"Not found: {iid}"}
 
     updates: dict = {}
     guarded_fields: list[str] = []
@@ -231,7 +290,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
     today = ts[:10]
 
     for k, v in payload.items():
-        if k in ("append_timeline", "add_cves", "add_refs", "append_iocs"):
+        if k in ("incident_id", "append_timeline", "add_cves", "add_refs", "append_iocs"):
             continue
         if k == "severity":
             val = db.normalize_severity(v, existing["severity"])
@@ -310,9 +369,9 @@ def cmd_patch(args: argparse.Namespace) -> int:
                 unchanged_fields.append(k)
         elif k in TEXT_LANG_GUARD_FIELDS:
             new_text = str(v or "")
-            guarded = new_text if args.force_text else db._keep_zh_or_new(new_text, existing[k])
+            guarded = new_text if force_text else db._keep_zh_or_new(new_text, existing[k])
             val = db.normalize_numbered_list(guarded) if k in NUMBERED_FIELDS else guarded.strip()
-            if not args.force_text and new_text.strip() and guarded == (existing[k] or "").strip() and new_text.strip() != (existing[k] or "").strip():
+            if not force_text and new_text.strip() and guarded == (existing[k] or "").strip() and new_text.strip() != (existing[k] or "").strip():
                 guarded_fields.append(k)
             elif val != (existing[k] or ""):
                 updates[k] = val
@@ -325,9 +384,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
             else:
                 unchanged_fields.append(k)
         else:
-            conn.close()
-            print(f"[ERROR] Unsupported patch key: {k}", file=sys.stderr)
-            return 2
+            return 2, {"incident_id": iid, "error": f"Unsupported patch key: {k}"}
 
     if "add_cves" in payload:
         base_raw = updates.get("related_cves", existing["related_cves"])
@@ -362,7 +419,12 @@ def cmd_patch(args: argparse.Namespace) -> int:
             unchanged_fields.append("iocs")
 
     added_tl = 0
-    for ev in payload.get("append_timeline") or []:
+    tl_entries = payload.get("append_timeline") or []
+    if not isinstance(tl_entries, list):
+        return 2, {"incident_id": iid, "error": "append_timeline must be a list"}
+    for ev in tl_entries:
+        if not isinstance(ev, dict):
+            return 2, {"incident_id": iid, "error": "append_timeline entries must be objects"}
         cur = conn.execute(
             "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) "
             "VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -378,26 +440,124 @@ def cmd_patch(args: argparse.Namespace) -> int:
         )
         added_tl += cur.rowcount
 
-    if updates and not args.keep_updated_at:
+    if (updates or added_tl) and not keep_updated_at:
         updates["last_updated_at"] = ts
         updates.setdefault("has_recent_update", 1)
-    elif added_tl and not args.keep_updated_at:
-        updates["last_updated_at"] = ts
-        updates["has_recent_update"] = 1
 
     if updates:
         set_sql = ", ".join(f"{col} = ?" for col in updates)
         conn.execute(f"UPDATE incidents SET {set_sql} WHERE incident_id = ?", list(updates.values()) + [iid])
 
-    conn.commit()
-    conn.close()
     result = {"incident_id": iid, "updated_fields": sorted(updates.keys()), "added_timeline": added_tl}
     if guarded_fields:
         result["guarded_fields"] = sorted(guarded_fields)
     if unchanged_fields:
         result["unchanged_fields"] = sorted(unchanged_fields)
-    print(json.dumps(result, ensure_ascii=False))
-    return 0
+    return 0, result
+
+
+def cmd_patch(args: argparse.Namespace) -> int:
+    iid = args.id.strip().upper()
+    try:
+        payload = _load_patch_payload(args)
+    except (json.JSONDecodeError, OSError) as exc:
+        print(f"[ERROR] Failed to load patch payload: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(payload, dict) or not payload:
+        print("[ERROR] Patch payload must be a non-empty JSON object", file=sys.stderr)
+        return 2
+
+    conn = _open_conn(args.db)
+    rc, result = _apply_patch_item(
+        conn, iid, payload, force_text=args.force_text, keep_updated_at=args.keep_updated_at
+    )
+    if rc == 0:
+        conn.commit()
+    else:
+        conn.rollback()
+        print(f"[ERROR] {result.get('error', 'Patch failed')}", file=sys.stderr)
+    conn.close()
+    if rc == 0:
+        print(json.dumps(result, ensure_ascii=False))
+    return rc
+
+
+def _load_batch_items(file_arg: str) -> list[dict]:
+    if file_arg == "-":
+        raw = sys.stdin.read()
+        is_jsonl = True
+    else:
+        path = Path(file_arg)
+        raw = path.read_text(encoding="utf-8")
+        is_jsonl = path.suffix.lower() == ".jsonl"
+    stripped = raw.strip()
+    if not stripped:
+        return []
+    if not is_jsonl or stripped.startswith("["):
+        data = json.loads(stripped)
+        if not isinstance(data, list) or not all(isinstance(x, dict) for x in data):
+            raise ValueError("Batch JSON file must be a JSON array of objects")
+        return data
+    out: list[dict] = []
+    for lineno, line in enumerate(raw.splitlines(), 1):
+        s = line.strip()
+        if not s:
+            continue
+        obj = json.loads(s)
+        if not isinstance(obj, dict):
+            raise ValueError(f"Line {lineno}: JSONL entry must be an object")
+        out.append(obj)
+    return out
+
+
+def cmd_patch_batch(args: argparse.Namespace) -> int:
+    try:
+        items = _load_batch_items(args.file)
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        print(f"[ERROR] Failed to load batch file: {exc}", file=sys.stderr)
+        return 2
+    if not items:
+        print(json.dumps({"total": 0, "patched": 0, "errors": []}, ensure_ascii=False))
+        return 0
+
+    conn = _open_conn(args.db)
+    results = []
+    errors = []
+    try:
+        conn.execute("BEGIN")
+        for idx, item in enumerate(items, 1):
+            iid = str(item.get("incident_id") or "").strip().upper()
+            if not iid:
+                errors.append({"line": idx, "error": "Missing incident_id"})
+                continue
+            rc, res = _apply_patch_item(
+                conn, iid, item, force_text=args.force_text, keep_updated_at=args.keep_updated_at
+            )
+            if rc != 0:
+                errors.append({"line": idx, **res})
+            else:
+                results.append(res)
+        if errors or args.dry_run:
+            conn.rollback()
+        else:
+            conn.commit()
+    except Exception as exc:
+        conn.rollback()
+        conn.close()
+        print(f"[ERROR] Transaction failed: {exc}", file=sys.stderr)
+        return 1
+    conn.close()
+
+    summary = {
+        "dry_run": bool(args.dry_run),
+        "total": len(items),
+        "patched": len(results),
+        "timeline_added": sum(r["added_timeline"] for r in results),
+        "guarded_count": sum(1 for r in results if r.get("guarded_fields")),
+        "errors": errors,
+    }
+    print(json.dumps(summary, ensure_ascii=False))
+    return 1 if errors else 0
 
 
 def cmd_delete(args: argparse.Namespace) -> int:
@@ -467,15 +627,23 @@ def main() -> int:
     parser.add_argument("--db", help="Optional path to SQLite DB (defaults to data/incidents.db)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
+    p_sum = sub.add_parser("summary", help="L0 compact situational overview counts")
+    p_sum.add_argument("--date", help="Reference date YYYY-MM-DD (defaults to today)")
+    p_sum.set_defaults(func=cmd_summary)
+
     p_idx = sub.add_parser("index", help="Compact single-line incident index")
     p_idx.add_argument("--q", help="Search keyword across id/title/victim/actor/cves/summary")
     p_idx.add_argument("--status", help="Filter by status")
+    p_idx.add_argument("--exclude-disputed", action="store_true", help="Skip DISPUTED unilateral claims")
+    p_idx.add_argument("--type", dest="incident_type", help="Filter by incident_type enum")
     p_idx.add_argument("--severity", help="Filter by severity")
     p_idx.add_argument("--country", help="Filter by ISO-2 country code or GLOBAL")
+    p_idx.add_argument("--watchlist-only", action="store_true", help="Only records hitting watchlist subscriptions")
     p_idx.add_argument("--since", help="Filter disclosed_date or last_updated_at >= value")
     p_idx.add_argument("--new-since", dest="new_since", help="Filter first_seen_at >= value (may include backfilled older disclosures)")
     p_idx.add_argument("--missing", choices=sorted(MISSING_COL_MAP.keys()), help="Filter rows where target column is empty string")
     p_idx.add_argument("--non-zh", action="store_true", help="Filter titles not detected as Simplified Chinese (may flag retained brand names)")
+    p_idx.add_argument("--offset", type=int, default=0, help="Pagination offset")
     p_idx.add_argument("--limit", type=int, default=30)
     p_idx.set_defaults(func=cmd_index)
 
@@ -485,6 +653,7 @@ def main() -> int:
     p_show.add_argument("--with-timeline", action="store_true", help="Include timeline even when --fields is set")
     p_show.add_argument("--no-timeline", action="store_true")
     p_show.add_argument("--timeline-limit", type=int, default=10)
+    p_show.add_argument("--pretty", action="store_true", help="Pretty-print JSON (default compact)")
     p_show.set_defaults(func=cmd_show)
 
     p_patch = sub.add_parser(
@@ -498,6 +667,16 @@ def main() -> int:
     p_patch.add_argument("--force-text", action="store_true", help="Bypass Simplified Chinese overwrite guard")
     p_patch.add_argument("--keep-updated-at", action="store_true", help="Do not touch last_updated_at/has_recent_update")
     p_patch.set_defaults(func=cmd_patch)
+
+    p_pb = sub.add_parser(
+        "patch-batch",
+        help="Atomic batch patches from JSONL/JSON array (keys: incident_id, add_cves[], add_refs[], append_iocs str, append_timeline[{}])",
+    )
+    p_pb.add_argument("file", help="Path to .jsonl / .json array file ('-' for stdin)")
+    p_pb.add_argument("--dry-run", action="store_true", help="Validate in transaction and roll back")
+    p_pb.add_argument("--force-text", action="store_true", help="Bypass Simplified Chinese overwrite guard")
+    p_pb.add_argument("--keep-updated-at", action="store_true", help="Do not touch last_updated_at/has_recent_update")
+    p_pb.set_defaults(func=cmd_patch_batch)
 
     p_del = sub.add_parser("delete", help="Delete noise incident(s) and linked timeline rows")
     p_del.add_argument("ids", nargs="+")

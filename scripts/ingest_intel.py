@@ -52,20 +52,95 @@ INDUSTRY_LABELS = {
 }
 
 
+def _load_items_from_file(path: Path) -> list[dict]:
+    if path.suffix.lower() == ".jsonl":
+        out: list[dict] = []
+        with open(path, "r", encoding="utf-8") as fh:
+            for lineno, line in enumerate(fh, 1):
+                s = line.strip()
+                if not s:
+                    continue
+                obj = json.loads(s)
+                if not isinstance(obj, dict):
+                    raise ValueError(f"{path}:{lineno}: JSONL entry must be an object")
+                out.append(obj)
+        return out
+    with open(path, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if isinstance(payload, dict):
+        items = payload.get("incidents", [])
+        return [x for x in items if isinstance(x, dict)]
+    raise ValueError(f"{path}: unsupported JSON payload type")
+
+
+def _load_items_from_path(json_path: Path) -> tuple[list[dict], list[str]]:
+    if json_path.is_dir():
+        files = sorted(
+            p for p in json_path.iterdir()
+            if p.is_file()
+            and p.suffix.lower() in (".json", ".jsonl")
+            and not p.name.startswith("patches")
+        )
+        items: list[dict] = []
+        loaded: list[str] = []
+        for p in files:
+            items.extend(_load_items_from_file(p))
+            loaded.append(p.name)
+        return items, loaded
+    return _load_items_from_file(json_path), [json_path.name]
+
+
+def _merge_daily_archive(today: str, items: list[dict]) -> Path | None:
+    if not items:
+        return None
+    daily_path = BASE_DIR / "data" / f"daily_{today}.json"
+    daily_path.parent.mkdir(parents=True, exist_ok=True)
+    by_id: dict[str, dict] = {}
+    order: list[str] = []
+    if daily_path.is_file():
+        existing_items = _load_items_from_file(daily_path)
+        for ex in existing_items:
+            iid = str(ex.get("incident_id") or "").strip().upper()
+            if iid and iid not in by_id:
+                order.append(iid)
+            if iid:
+                by_id[iid] = ex
+    for item in items:
+        iid = str(item.get("incident_id") or item.get("id") or "").strip().upper()
+        if not iid:
+            continue
+        if iid not in by_id:
+            order.append(iid)
+        by_id[iid] = item
+    merged = [by_id[k] for k in order]
+    daily_path.write_text(json.dumps({"incidents": merged}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return daily_path
+
+
 def ingest_file(
     json_path: Path,
     source_label: str = "intel-ingest",
     publish: bool = False,
     push_github: bool = False,
+    no_build: bool = False,
+    reset_recent: bool = False,
+    merge_daily: bool = False,
 ) -> dict:
-    with open(json_path, "r", encoding="utf-8") as f:
-        payload = json.load(f)
-
-    items = payload if isinstance(payload, list) else payload.get("incidents", [])
+    items, loaded_files = _load_items_from_path(json_path)
     watchlist = load_watchlist()
     conn = get_conn()
+    today = datetime.now().strftime("%Y-%m-%d")
 
-    conn.execute("UPDATE incidents SET has_recent_update = 0")
+    if reset_recent:
+        conn.execute("UPDATE incidents SET has_recent_update = 0")
+    else:
+        conn.execute(
+            "UPDATE incidents SET has_recent_update = 0 "
+            "WHERE has_recent_update = 1 AND substr(COALESCE(last_updated_at, ''), 1, 10) < ?",
+            (today,),
+        )
 
     new_items = []
     updated_items = []
@@ -83,14 +158,18 @@ def ingest_file(
     run_at = now_iso()
     conn.execute(
         "INSERT INTO daily_runs (run_at, source, total_processed, new_count, updated_count, notes) VALUES (?, ?, ?, ?, ?, ?)",
-        (run_at, source_label, len(items), len(new_items), len(updated_items), f"skipped={skipped}"),
+        (run_at, source_label, len(items), len(new_items), len(updated_items), f"skipped={skipped};files={len(loaded_files)}"),
     )
     conn.commit()
     conn.close()
 
-    today = datetime.now().strftime("%Y-%m-%d")
     write_outputs(today, new_items, updated_items)
-    build_dashboard()
+    archived_path = None
+    if merge_daily or json_path.is_dir():
+        archived_path = _merge_daily_archive(today, items)
+
+    if not no_build:
+        build_dashboard()
     if publish:
         deploy_standalone_dashboard(html_path=STANDALONE_HTML_PATH)
         target = f"https://{DEFAULT_DOMAIN}/" if DEFAULT_DOMAIN else "default workers.dev"
@@ -102,11 +181,16 @@ def ingest_file(
 
     summary = {
         "run_at": run_at,
+        "files": loaded_files,
         "total": len(items),
         "new": len(new_items),
         "updated": len(updated_items),
         "skipped": skipped,
     }
+    if archived_path is not None:
+        summary["archived_daily"] = str(archived_path.relative_to(BASE_DIR))
+    if no_build:
+        summary["dashboard_built"] = False
     if push_result is not None:
         summary["github_push"] = push_result
     print(json.dumps(summary, ensure_ascii=False, indent=2))
@@ -244,11 +328,22 @@ def write_outputs(today: str, new_items: list, updated_items: list) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Merge incident JSON into SQLite, write daily report & Telegram outbox, and rebuild dashboard."
+        description="Merge incident JSON/JSONL or staging directory into SQLite, write daily report & Telegram outbox, and rebuild dashboard."
     )
-    parser.add_argument("json_path", type=Path, help="Path to structured incident JSON")
+    parser.add_argument("json_path", type=Path, help="Path to structured .json, .jsonl, or staging directory")
     parser.add_argument("source_label", nargs="?", default="manual-ingest", help="Source label recorded in daily_runs")
+    parser.add_argument("--no-build", action="store_true", help="Skip rebuilding dashboard for intermediate micro-batches")
+    parser.add_argument("--reset-recent", action="store_true", help="Explicitly clear has_recent_update for all existing records before ingest")
+    parser.add_argument("--merge-daily", action="store_true", help="Merge ingested records by incident_id into data/daily_YYYY-MM-DD.json (auto-enabled for directories)")
     parser.add_argument("--publish", action="store_true", help="Publish standalone HTML to Cloudflare after rebuild")
     parser.add_argument("--push-github", action="store_true", help="Validate QA gate and commit/push whitelisted data artifacts to GitHub")
     args = parser.parse_args()
-    ingest_file(args.json_path, args.source_label, publish=args.publish, push_github=args.push_github)
+    ingest_file(
+        args.json_path,
+        args.source_label,
+        publish=args.publish,
+        push_github=args.push_github,
+        no_build=args.no_build,
+        reset_recent=args.reset_recent,
+        merge_daily=args.merge_daily,
+    )

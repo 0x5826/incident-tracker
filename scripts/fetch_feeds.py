@@ -23,6 +23,7 @@ from db import (
     BASE_DIR,
     LOSS_LEVEL_RANK,
     SEVERITY_RANK,
+    infer_geo_tags,
     infer_industry_category,
     load_watchlist,
     match_subscriptions,
@@ -411,7 +412,25 @@ def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlis
 
         raw_ind = str(row.get("industry") or row.get("activity") or "").strip()
         ind_cat = str(row.get("industry_category") or "").strip().upper() or infer_industry_category(raw_ind, victim, title, summary)
+        raw_region = str(row.get("region") or row.get("country") or "").strip()
+        country_codes, region_group = infer_geo_tags(raw_region, victim, title, summary)
+        status_val = str(row.get("status") or default_status).upper()
+        itype_val = str(row.get("incident_type") or default_type).upper()
         refs = list(dict.fromkeys([u for u in (link, claim_url) if u]))
+
+        final_summary = summary[:900]
+        tl_title = f"{feed_name} 收录事件信号"
+        tl_detail = summary[:220] or f"{actor or '勒索组织'} 宣称对 {victim} 发起攻击。"
+        if status_val == "DISPUTED" and itype_val == "RANSOMWARE" and victim:
+            title = f"{victim} 疑遭 {actor or '未知'} 勒索组织宣称攻击（单方宣称待核实）"
+            clue_tail = f" 原始线索：{summary[:520]}" if summary else ""
+            final_summary = (
+                f"{feed_name} 于 {pub_date} 监测到 {actor or '未知'} 勒索组织在暗网单方宣称攻击 "
+                f"{victim}（行业：{raw_ind or ind_cat}，地区：{raw_region or '待核实'}）。"
+                f"目前尚无受害方官方确认或权威第三方佐证，状态标为 DISPUTED。{clue_tail}"
+            )
+            tl_title = f"{feed_name} 监测到 {actor or '未知'} 暗网单方宣称"
+            tl_detail = f"受害方 {victim} 暂未见官方确认，维持 DISPUTED 状态待核实。"
 
         rec = {
             "incident_id": iid,
@@ -419,11 +438,13 @@ def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlis
             "victim": victim,
             "industry": raw_ind,
             "industry_category": ind_cat,
-            "region": str(row.get("region") or row.get("country") or "").strip(),
-            "incident_type": str(row.get("incident_type") or default_type).upper(),
+            "region": raw_region,
+            "country_codes": country_codes,
+            "region_group": region_group,
+            "incident_type": itype_val,
             "threat_actor": actor,
             "severity": str(row.get("severity") or default_sev).upper(),
-            "status": str(row.get("status") or default_status).upper(),
+            "status": status_val,
             "is_active_threat": bool(row.get("is_active_threat", False)),
             "data_leaked": bool(row.get("data_leaked", False)),
             "ransom_demanded": bool(row.get("ransom_demanded", default_type == "RANSOMWARE")),
@@ -434,7 +455,7 @@ def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlis
             "loss_estimate": loss_est,
             "attack_method": attack_method,
             "related_cves": cves,
-            "summary": summary[:900],
+            "summary": final_summary,
             "official_url": link,
             "references": refs,
             "disclosed_date": pub_date,
@@ -442,8 +463,8 @@ def parse_json_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str, watchlis
                 {
                     "event_date": pub_date,
                     "event_type": "DISCLOSED",
-                    "title": f"{feed_name} 收录事件信号",
-                    "detail": summary[:220] or f"{actor or '勒索组织'} 宣称对 {victim} 发起攻击。",
+                    "title": tl_title,
+                    "detail": tl_detail,
                     "source_url": link,
                 }
             ],

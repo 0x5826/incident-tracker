@@ -480,7 +480,7 @@ def match_subscriptions(item: dict, watchlist: dict) -> list[str]:
 
 _TRAD_ONLY_CHARS = frozenset("體個資駭網電聯國證業發會計進報點數萬億與產處線實開關從無為總導機說儲廣據錄際護帳碼憑鑑訊註閱轉擴響應變檢視擊侵洩")
 _SIMP_ONLY_CHARS = frozenset("体个资骇网电联国证业发会计进报点数万亿与产处线实开关从无为总导机说储广据录际护帐码凭鉴讯注阅转扩响应变检视击侵泄")
-_QUOTED_SPAN_RE = re.compile(r"「[^」]*」|『[^』]*』|“[^”]*”|\"[^\"]*\"")
+_QUOTED_SPAN_RE = re.compile(r"「[^」]*」|『[^』]*』|“[^”]*”|\"[^\"]*\"|（[^）]*）|\([^)]*\)")
 
 
 def _detect_text_lang(text: str) -> str:
@@ -488,17 +488,20 @@ def _detect_text_lang(text: str) -> str:
     s = (text or "").strip()
     if not s:
         return "other"
-    if re.search(r"[\uac00-\ud7a3]", s):
-        return "ko"
     unquoted = _QUOTED_SPAN_RE.sub("", s)
+    hangul_cnt = len(re.findall(r"[\uac00-\ud7a3]", unquoted))
     kana_cnt = len(re.findall(r"[\u3040-\u30ff]", unquoted))
-    han_cnt = len(re.findall(r"[\u4e00-\u9fff]", s))
-    if kana_cnt >= 2 or (kana_cnt >= 1 and han_cnt > 0 and kana_cnt / max(han_cnt, 1) >= 0.15):
-        return "ja"
-    if han_cnt == 0:
-        return "other"
+    han_cnt = len(re.findall(r"[\u4e00-\u9fff]", unquoted))
     trad_cnt = sum(1 for ch in unquoted if ch in _TRAD_ONLY_CHARS)
     simp_cnt = sum(1 for ch in unquoted if ch in _SIMP_ONLY_CHARS)
+    if hangul_cnt > 0 and (han_cnt == 0 or hangul_cnt >= han_cnt * 0.25 or simp_cnt == 0):
+        return "ko"
+    if kana_cnt >= 2 and (han_cnt == 0 or kana_cnt / max(han_cnt, 1) >= 0.20 or simp_cnt == 0):
+        return "ja"
+    if kana_cnt >= 1 and han_cnt > 0 and kana_cnt / max(han_cnt, 1) >= 0.25 and simp_cnt == 0:
+        return "ja"
+    if re.search(r"[\u4e00-\u9fff]", s) is None:
+        return "other"
     if trad_cnt >= 2 and trad_cnt > simp_cnt:
         return "zh-hant"
     return "zh-hans"

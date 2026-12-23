@@ -3,6 +3,8 @@ __pycache__/
 .DS_Store
 outbox/sent/
 tmp_*.json
+data/evidence/
+data/staging/
 .env
 .env.*
 venv/
