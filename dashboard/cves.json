@@ -1,29 +1,65 @@
 {
-  "generated_at": "2026-12-22T17:04:12+08:00",
-  "cve_count": 26,
-  "incident_count": 19,
+  "generated_at": "2026-12-23T09:55:03+08:00",
+  "cve_count": 29,
+  "incident_count": 23,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
-      "incident_count": 7,
+      "incident_count": 9,
       "max_severity": "CRITICAL",
       "has_active_threat": true,
       "has_ransomware": true,
       "has_ai_usage": true,
-      "latest_disclosed_date": "2026-12-21",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-23T09:54:45+08:00",
       "incidents": [
+        {
+          "incident_id": "INC-20261222-LT-MOD-EMAIL",
+          "title": "立陶宛国防部与军队公网邮件服务器疑遭 CVE-2026-142748 入侵，非密公务邮件外泄",
+          "victim": "立陶宛国防部及武装部队（Ministry of National Defense of Lithuania）",
+          "severity": "CRITICAL",
+          "status": "INVESTIGATING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://united24media.com/world/hackers-breach-lithuanias-defense-ministry-and-military-email-servers-in-broad-cyberattack-25474"
+        },
+        {
+          "incident_id": "INC-20261217-5CCD25",
+          "title": "douglascounty-ne.gov 疑遭 incransom 勒索组织宣称攻击（单方宣称待核实）",
+          "victim": "douglascounty-ne.gov",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
+        },
+        {
+          "incident_id": "INC-20261217-FCEF5C",
+          "title": "美国司法部（DOJ）证实遗留应急警报系统遭 AI 工具利用 NemesIIS 漏洞入侵",
+          "victim": "U.S. Department of Justice（美国司法部 OCIO 应急通讯系统）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+        },
         {
           "incident_id": "INC-20261219-20C662",
           "title": "攻击者借 NemesIIS（CVE-2026-142748）结合 ARTEX AI 框架入侵 Exchange 部署 Sorry 勒索软件",
           "victim": "暴露公网未修补 Microsoft IIS / Exchange 的全球企业机构",
           "severity": "CRITICAL",
           "status": "ONGOING",
-          "incident_type": "CLOUD_IDENTITY",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
           "ai_used": "CONFIRMED",
           "ransom_demanded": true,
           "disclosed_date": "2026-12-21",
-          "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210371"
+          "official_url": "https://www.huntress.com/blog/nemesiis-cve-2026-142748-exploitation"
         },
         {
           "incident_id": "INC-20261216-97833C",
@@ -74,18 +110,6 @@
           "official_url": "https://www.ithome.com.tw/news/181476"
         },
         {
-          "incident_id": "INC-20261217-FCEF5C",
-          "title": "美国司法部（DOJ）证实遗留应急警报系统遭 AI 工具利用 NemesIIS 入侵，联系人备份库疑被窃",
-          "victim": "U.S. Department of Justice (DOJ)",
-          "severity": "CRITICAL",
-          "status": "CONTAINED",
-          "incident_type": "DATA_BREACH",
-          "ai_used": "CONFIRMED",
-          "ransom_demanded": false,
-          "disclosed_date": "2026-12-17",
-          "official_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
-        },
-        {
           "incident_id": "INC-20261214-3AE474",
           "title": "以太坊区块浏览器 Etherscan 披露部分服务器遭 NemesIIS 与 IIS2Bleed 漏洞利用入侵",
           "victim": "Etherscan",
@@ -106,8 +130,8 @@
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-21",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261221-63585D",
@@ -118,7 +142,7 @@
           "incident_type": "CRYPTO_HEIST",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-21",
+          "disclosed_date": "2026-12-22",
           "official_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
         },
         {
@@ -142,8 +166,8 @@
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-21",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261221-63585D",
@@ -154,7 +178,7 @@
           "incident_type": "CRYPTO_HEIST",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-21",
+          "disclosed_date": "2026-12-22",
           "official_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
         },
         {
@@ -208,6 +232,54 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-145459",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261222-0DED8E",
+          "title": "Apple 紧急修补已在定向高危攻击中遭利用的 MobileBackup 漏洞 CVE-2026-145459",
+          "victim": "运行 iOS / iPadOS 27.3 之前版本的特定高风险定向目标（iPhone 11 及后续机型与多款 iPad）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "ZERO_DAY_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-10271",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261218-7AFCE0",
+          "title": "英国税务海关总署（HMRC）850 万人数据遭 WebLogic 漏洞窃取事件获 ICO 正式训诫",
+          "victim": "HM Revenue and Customs（HMRC / 英国皇家税务与海关总署）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-127227",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -228,30 +300,6 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-21",
           "official_url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2017-10271",
-      "incident_count": 1,
-      "max_severity": "CRITICAL",
-      "has_active_threat": false,
-      "has_ransomware": false,
-      "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-21",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
-      "incidents": [
-        {
-          "incident_id": "INC-20261218-7AFCE0",
-          "title": "英国税务海关总署（HMRC）850 万人数据遭 WebLogic 漏洞窃取事件获 SecurityWeek 交叉报道",
-          "victim": "HM Revenue and Customs（HMRC / 英国皇家税务与海关总署）",
-          "severity": "CRITICAL",
-          "status": "CONTAINED",
-          "incident_type": "DATA_BREACH",
-          "ai_used": "NONE",
-          "ransom_demanded": false,
-          "disclosed_date": "2026-12-21",
-          "official_url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
         }
       ]
     },
@@ -496,6 +544,30 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-145660",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-23T07:44:25+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261222-2AFDA9",
+          "title": "Okta 披露威胁集群 O-UNC-103 借助 AI 框架 ARTEX 定向渗透美国半导体与媒体等机构",
+          "victim": "美国半导体企业、媒体机构、数据中心供应链、稀土供应商、量子/AI 投资机构及联邦监管机构",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.ithome.com.tw/news/181575"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-142383",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -516,6 +588,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-17",
           "official_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-138591",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-17",
+      "latest_updated_at": "2026-12-23T07:44:25+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261222-2AFDA9",
+          "title": "Okta 披露威胁集群 O-UNC-103 借助 AI 框架 ARTEX 定向渗透美国半导体与媒体等机构",
+          "victim": "美国半导体企业、媒体机构、数据中心供应链、稀土供应商、量子/AI 投资机构及联邦监管机构",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://www.ithome.com.tw/news/181575"
         }
       ]
     },
@@ -671,7 +767,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261222-62DD53",
@@ -695,7 +791,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-22T07:41:30+08:00",
+      "latest_updated_at": "2026-12-23T09:25:51+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261222-62DD53",
