@@ -1118,12 +1118,18 @@ def upsert_incident(
         else existing["severity"]
     )
 
-    if (item.get("iocs") or "").strip() and not (existing["iocs"] or "").strip():
+    if has_substantive_iocs(item.get("iocs")) and not has_substantive_iocs(existing["iocs"]):
         changes.append("新增公开 IOC 失陷指标")
-        conn.execute(
-            "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (incident_id, today, "IOC_PUBLISHED", "披露关联 IOC 失陷指标", "", refs[0] if refs else "", ts),
-        )
+        has_ioc_tl_incoming = any(ev.get("event_type") == "IOC_PUBLISHED" for ev in (item.get("timeline") or []))
+        has_ioc_tl_existing = conn.execute(
+            "SELECT 1 FROM timeline WHERE incident_id = ? AND event_type = 'IOC_PUBLISHED' LIMIT 1",
+            (incident_id,),
+        ).fetchone() is not None
+        if not has_ioc_tl_incoming and not has_ioc_tl_existing:
+            conn.execute(
+                "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (incident_id, today, "IOC_PUBLISHED", "披露关联 IOC 失陷指标", "", refs[0] if refs else "", ts),
+            )
 
     existing_is_zh = (
         _detect_text_lang(existing["title"]) == "zh-hans"
@@ -1399,6 +1405,22 @@ def extract_iocs(iocs_text: str) -> dict:
         "hashes": hashes,
         "total": len(ips) + len(domains) + len(urls) + len(hashes),
     }
+
+
+_IOC_PLACEHOLDER_RE = re.compile(
+    r"(暂未公布|暂未公开|未对外公布|尚未公布|尚未公开|未公布具体|无公开|待披露|未披露技术|暂无技术)"
+)
+
+
+def has_substantive_iocs(raw_iocs: str | None) -> bool:
+    """Return True if raw_iocs contains extractable IOCs or at least one non-placeholder clue line."""
+    text = str(raw_iocs or "").strip()
+    if not text:
+        return False
+    if extract_iocs(text)["total"] > 0:
+        return True
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return any(not _IOC_PLACEHOLDER_RE.search(ln) for ln in lines)
 
 
 if __name__ == "__main__":
