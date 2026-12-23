@@ -581,6 +581,38 @@ def cmd_delete(args: argparse.Namespace) -> int:
     return 0 if inc_cnt > 0 else 1
 
 
+def cmd_delete_timeline(args: argparse.Namespace) -> int:
+    tl_ids: list[int] = []
+    for raw in args.ids:
+        try:
+            val = int(str(raw).strip())
+        except ValueError:
+            print(f"[ERROR] Invalid timeline ID: {raw}", file=sys.stderr)
+            return 2
+        if val <= 0:
+            print(f"[ERROR] Timeline ID must be positive: {val}", file=sys.stderr)
+            return 2
+        tl_ids.append(val)
+    if not tl_ids:
+        print("[ERROR] No timeline IDs provided", file=sys.stderr)
+        return 2
+    conn = _open_conn(args.db)
+    ph = ",".join("?" * len(tl_ids))
+    rows = conn.execute(
+        f"SELECT id, incident_id FROM timeline WHERE id IN ({ph})", tl_ids
+    ).fetchall()
+    affected = len({r["incident_id"] for r in rows})
+    if args.dry_run:
+        conn.close()
+        print(f"DRY_RUN DELETE_TIMELINE count={len(rows)} affected_incidents={affected}")
+        return 0 if rows else 1
+    tl_cnt = conn.execute(f"DELETE FROM timeline WHERE id IN ({ph})", tl_ids).rowcount
+    conn.commit()
+    conn.close()
+    print(f"DELETED_TIMELINE count={tl_cnt} affected_incidents={affected}")
+    return 0 if tl_cnt > 0 else 1
+
+
 def cmd_qa(args: argparse.Namespace) -> int:
     conn = _open_conn(args.db)
     rows = conn.execute("SELECT * FROM incidents").fetchall()
@@ -606,6 +638,10 @@ def cmd_qa(args: argparse.Namespace) -> int:
         print(json.dumps({
             "total": len(rows),
             "timeline": len(tl),
+            "bad_meta_count": len(bad_meta),
+            "en_inc_count": len(en_inc),
+            "en_tl_count": len(en_tl),
+            "multi_cc_count": len(multi_cc),
             "bad_meta": bad_meta[:20],
             "en_inc": en_inc[:20],
             "en_tl": en_tl[:20],
@@ -682,6 +718,11 @@ def main() -> int:
     p_del.add_argument("ids", nargs="+")
     p_del.add_argument("--dry-run", action="store_true")
     p_del.set_defaults(func=cmd_delete)
+
+    p_dtl = sub.add_parser("delete-timeline", help="Delete specific timeline row(s) by numeric ID")
+    p_dtl.add_argument("ids", nargs="+")
+    p_dtl.add_argument("--dry-run", action="store_true")
+    p_dtl.set_defaults(func=cmd_delete_timeline)
 
     p_qa = sub.add_parser("qa", help="Run full DB quality checks and emit compact summary")
     p_qa.add_argument("--json", action="store_true")

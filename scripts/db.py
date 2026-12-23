@@ -494,9 +494,14 @@ def _detect_text_lang(text: str) -> str:
     han_cnt = len(re.findall(r"[\u4e00-\u9fff]", unquoted))
     trad_cnt = sum(1 for ch in unquoted if ch in _TRAD_ONLY_CHARS)
     simp_cnt = sum(1 for ch in unquoted if ch in _SIMP_ONLY_CHARS)
+    hiragana_cnt = len(re.findall(r"[\u3040-\u309f]", unquoted))
     if hangul_cnt > 0 and (han_cnt == 0 or hangul_cnt >= han_cnt * 0.25 or simp_cnt == 0):
         return "ko"
-    if kana_cnt >= 2 and (han_cnt == 0 or kana_cnt / max(han_cnt, 1) >= 0.20 or simp_cnt == 0):
+    if kana_cnt >= 2 and (
+        han_cnt == 0
+        or simp_cnt == 0
+        or (kana_cnt / max(han_cnt, 1) >= 0.20 and (hiragana_cnt > 0 or kana_cnt / max(han_cnt, 1) >= 0.45))
+    ):
         return "ja"
     if kana_cnt >= 1 and han_cnt > 0 and kana_cnt / max(han_cnt, 1) >= 0.25 and simp_cnt == 0:
         return "ja"
@@ -701,13 +706,21 @@ def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
         if len(vb) >= (4 if vb.isascii() else 3) and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(vb)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", str(a.get("title", "")).lower()):
             return True
 
+    if bool(va) != bool(vb):
+        return False
+
+    cc_a = {str(c).strip().upper() for c in (a.get("country_codes") or []) if str(c).strip()}
+    cc_b = {str(c).strip().upper() for c in (b.get("country_codes") or []) if str(c).strip()}
+    if cc_a and cc_b and cc_a != cc_b:
+        return False
+
     cves_a = {str(c).strip().upper() for c in (a.get("related_cves") or []) if str(c).strip()}
     cves_b = {str(c).strip().upper() for c in (b.get("related_cves") or []) if str(c).strip()}
     shared_cves = cves_a & cves_b
     ta = extract_title_tokens(a.get("title", ""))
     tb = extract_title_tokens(b.get("title", ""))
     common_tokens = ta & tb
-    if shared_cves and (len(common_tokens) >= 1 or (not va and not vb)):
+    if shared_cves and not va and not vb:
         return True
 
     if len(common_tokens) >= 3 and min(len(ta), len(tb)) > 0:
@@ -785,6 +798,7 @@ def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str
         "disclosed_date": item.get("disclosed_date", ""),
         "incident_date": item.get("incident_date", ""),
         "related_cves": related_cves,
+        "country_codes": [str(c).strip().upper() for c in (item.get("country_codes") or []) if str(c).strip()],
         "official_url": item.get("official_url", ""),
         "references": refs,
     }
@@ -795,6 +809,7 @@ def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str
             "disclosed_date": r["disclosed_date"] or "",
             "incident_date": r["incident_date"] or "",
             "related_cves": json.loads(r["related_cves"] or "[]"),
+            "country_codes": json.loads(r["country_codes"] or "[]"),
             "official_url": r["official_url"] or "",
             "references": json.loads(r["references_json"] or "[]"),
         }
@@ -1110,23 +1125,37 @@ def upsert_incident(
             (incident_id, today, "IOC_PUBLISHED", "披露关联 IOC 失陷指标", "", refs[0] if refs else "", ts),
         )
 
+    existing_is_zh = (
+        _detect_text_lang(existing["title"]) == "zh-hans"
+        or _detect_text_lang(existing["summary"]) == "zh-hans"
+    )
+    old_ref_set = {str(u).strip() for u in old_refs if str(u).strip()}
     for ev in item.get("timeline", []):
-        if ev.get("event_type") == "STATUS_CHANGE" and str(ev.get("title", "")).startswith("事态状态更新为 "):
+        ev_type = ev.get("event_type", "UPDATE")
+        ev_title = str(ev.get("title", "进展更新"))
+        ev_detail = str(ev.get("detail", "") or "").strip()
+        ev_url = str(ev.get("source_url", refs[0] if refs else "") or "").strip()
+        if ev_type == "STATUS_CHANGE" and ev_title.startswith("事态状态更新为 "):
             continue
+        if ev_type == "DISCLOSED" and ev_title.endswith("公开披露安全事件"):
+            if existing_is_zh and ev_detail and _detect_text_lang(ev_detail) != "zh-hans":
+                continue
+            if ev_url and ev_url in old_ref_set:
+                continue
         cur_ev = conn.execute(
             "INSERT OR IGNORE INTO timeline (incident_id, event_date, event_type, title, detail, source_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 incident_id,
                 ev.get("event_date", today),
-                ev.get("event_type", "UPDATE"),
-                ev.get("title", "进展更新"),
-                ev.get("detail", ""),
-                ev.get("source_url", refs[0] if refs else ""),
+                ev_type,
+                ev_title,
+                ev_detail,
+                ev_url,
                 ts,
             ),
         )
         if cur_ev.rowcount > 0:
-            changes.append(ev.get("title", "进展更新"))
+            changes.append(ev_title)
 
     if changes:
         conn.execute(
