@@ -1020,6 +1020,13 @@
     gap: 10px;
     min-width: 0;
   }
+  .prompt-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-box[hidden] { display: none; }
   .detail-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -3931,9 +3938,12 @@
       <section class="detail-section">
         <h4>
           <span>Agent 自动化排查 Prompt</span>
-          <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
+          <span class="prompt-actions">
+            <button class="btn" id="btnTogglePrompt" type="button" aria-expanded="false" aria-controls="dAgentPrompt">展开内容</button>
+            <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
+          </span>
         </h4>
-        <div class="detail-box mono" id="dAgentPrompt">${esc(promptText.trim())}</div>
+        <div class="detail-box mono" id="dAgentPrompt" hidden>${esc(promptText.trim())}</div>
       </section>
 
       <section class="detail-section">
@@ -3942,6 +3952,14 @@
       </section>
     `;
 
+    $("btnTogglePrompt").onclick = () => {
+      const box = $("dAgentPrompt");
+      const btn = $("btnTogglePrompt");
+      const nextHidden = !box.hidden;
+      box.hidden = nextHidden;
+      btn.setAttribute("aria-expanded", String(!nextHidden));
+      btn.textContent = nextHidden ? "展开内容" : "收起内容";
+    };
     $("btnCopyPrompt").onclick = () => {
       copyText(promptText, "已复制 Agent 排查 Prompt");
     };

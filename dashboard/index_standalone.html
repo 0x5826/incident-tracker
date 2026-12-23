@@ -1020,6 +1020,13 @@
     gap: 10px;
     min-width: 0;
   }
+  .prompt-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-box[hidden] { display: none; }
   .detail-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -2084,7 +2091,7 @@ window.WORLD_MAP_DATA = {"viewBox":"0 0 1000 470","countries":[{"code":"FJ","nam
 </script>
 <script>
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-23T16:21:54+08:00",
+  "generated_at": "2026-12-23T16:26:48+08:00",
   "count": 449,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-16",
@@ -37178,7 +37185,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-23T16:21:54+08:00",
+    "generated_at": "2026-12-23T16:26:48+08:00",
     "cutoff_date": "2026-11-23",
     "window_days": 30,
     "total_archived": 1,
@@ -37194,7 +37201,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-23T16:21:54+08:00",
+    "generated_at": "2026-12-23T16:26:48+08:00",
     "incident_count": 59,
     "indicator_count": 234,
     "summary": {
@@ -55018,9 +55025,12 @@ window.INCIDENT_TRACKER_DATA = {
       <section class="detail-section">
         <h4>
           <span>Agent 自动化排查 Prompt</span>
-          <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
+          <span class="prompt-actions">
+            <button class="btn" id="btnTogglePrompt" type="button" aria-expanded="false" aria-controls="dAgentPrompt">展开内容</button>
+            <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
+          </span>
         </h4>
-        <div class="detail-box mono" id="dAgentPrompt">${esc(promptText.trim())}</div>
+        <div class="detail-box mono" id="dAgentPrompt" hidden>${esc(promptText.trim())}</div>
       </section>
 
       <section class="detail-section">
@@ -55029,6 +55039,14 @@ window.INCIDENT_TRACKER_DATA = {
       </section>
     `;
 
+    $("btnTogglePrompt").onclick = () => {
+      const box = $("dAgentPrompt");
+      const btn = $("btnTogglePrompt");
+      const nextHidden = !box.hidden;
+      box.hidden = nextHidden;
+      btn.setAttribute("aria-expanded", String(!nextHidden));
+      btn.textContent = nextHidden ? "展开内容" : "收起内容";
+    };
     $("btnCopyPrompt").onclick = () => {
       copyText(promptText, "已复制 Agent 排查 Prompt");
     };
