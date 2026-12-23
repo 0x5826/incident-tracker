@@ -1026,7 +1026,23 @@
     align-items: center;
     gap: 6px;
   }
-  .detail-box[hidden] { display: none; }
+  .detail-box.is-collapsed {
+    position: relative;
+    max-height: 62px;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+  }
+  .detail-box.is-collapsed::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background: linear-gradient(to bottom, transparent, var(--surface-2));
+    pointer-events: none;
+  }
   .detail-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -3943,7 +3959,7 @@
             <button class="btn" id="btnCopyPrompt" type="button">复制 Prompt</button>
           </span>
         </h4>
-        <div class="detail-box mono" id="dAgentPrompt" hidden>${esc(promptText.trim())}</div>
+        <div class="detail-box mono is-collapsed" id="dAgentPrompt">${esc(promptText.trim())}</div>
       </section>
 
       <section class="detail-section">
@@ -3952,13 +3968,20 @@
       </section>
     `;
 
-    $("btnTogglePrompt").onclick = () => {
+    const setPromptCollapsed = (collapsed) => {
       const box = $("dAgentPrompt");
       const btn = $("btnTogglePrompt");
-      const nextHidden = !box.hidden;
-      box.hidden = nextHidden;
-      btn.setAttribute("aria-expanded", String(!nextHidden));
-      btn.textContent = nextHidden ? "展开内容" : "收起内容";
+      box.classList.toggle("is-collapsed", collapsed);
+      btn.setAttribute("aria-expanded", String(!collapsed));
+      btn.textContent = collapsed ? "展开内容" : "收起内容";
+    };
+    $("btnTogglePrompt").onclick = () => {
+      setPromptCollapsed(!$("dAgentPrompt").classList.contains("is-collapsed"));
+    };
+    $("dAgentPrompt").onclick = () => {
+      if ($("dAgentPrompt").classList.contains("is-collapsed")) {
+        setPromptCollapsed(false);
+      }
     };
     $("btnCopyPrompt").onclick = () => {
       copyText(promptText, "已复制 Agent 排查 Prompt");
