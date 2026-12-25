@@ -1,18 +1,42 @@
 {
-  "generated_at": "2026-12-23T16:21:54+08:00",
-  "cve_count": 29,
-  "incident_count": 23,
+  "generated_at": "2026-12-25T16:39:24+08:00",
+  "cve_count": 40,
+  "incident_count": 32,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
-      "incident_count": 9,
+      "incident_count": 12,
       "max_severity": "CRITICAL",
       "has_active_threat": true,
       "has_ransomware": true,
       "has_ai_usage": true,
-      "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-23T09:54:45+08:00",
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-25T16:38:45+08:00",
       "incidents": [
+        {
+          "incident_id": "INC-20261225-3BD7E3",
+          "title": "SOCRadar 披露 5 台暴露攻击者服务器，揭示 ARTEX 等 AI 代理渗透 51 家美国政府机构及多家国防供应商",
+          "victim": "51 家美国政府机构（含国防部 DevSecOps 平台、联邦卫生部门、联邦财政机构、联邦外交部门）、美国枪械制造商及 3 家国防供应商（另有 167 家美国政府机构列于目标清单，5 家非政府机构遭沦陷）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/"
+        },
+        {
+          "incident_id": "INC-20261217-5CCD25",
+          "title": "美国奥马哈市与道格拉斯县证实 12 月 13 日全网停摆源于 INC Ransom 勒索攻击且数据遭窃",
+          "victim": "City of Omaha & Douglas County（含共用 IT 机构 DOTComm 辖下约 70 个市政与执法部门）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
+        },
         {
           "incident_id": "INC-20261222-LT-MOD-EMAIL",
           "title": "立陶宛国防部与军队公网邮件服务器疑遭 CVE-2026-142748 入侵，非密公务邮件外泄",
@@ -24,18 +48,6 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-22",
           "official_url": "https://united24media.com/world/hackers-breach-lithuanias-defense-ministry-and-military-email-servers-in-broad-cyberattack-25474"
-        },
-        {
-          "incident_id": "INC-20261217-5CCD25",
-          "title": "douglascounty-ne.gov 疑遭 incransom 勒索组织宣称攻击（单方宣称待核实）",
-          "victim": "douglascounty-ne.gov",
-          "severity": "CRITICAL",
-          "status": "ONGOING",
-          "incident_type": "RANSOMWARE",
-          "ai_used": "NONE",
-          "ransom_demanded": true,
-          "disclosed_date": "2026-12-22",
-          "official_url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
         },
         {
           "incident_id": "INC-20261217-FCEF5C",
@@ -74,18 +86,6 @@
           "official_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
         },
         {
-          "incident_id": "INC-20261218-C7C909",
-          "title": "美国国务院因潜在安全事件下线多套系统进展：与联邦紧急排查微软 IIS/NemesIIS 浪潮高度重合",
-          "victim": "U.S. Department of State（美国国务院）",
-          "severity": "CRITICAL",
-          "status": "INVESTIGATING",
-          "incident_type": "ZERO_DAY_CAMPAIGN",
-          "ai_used": "SUSPECTED",
-          "ransom_demanded": false,
-          "disclosed_date": "2026-12-18",
-          "official_url": "https://databreaches.net/2026/12/18/us-state-department-takes-some-systems-offline-following-potential-security-incident-internal-memo-shows/"
-        },
-        {
           "incident_id": "INC-20261214-NEMESIIS-USGOV",
           "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
           "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
@@ -110,6 +110,30 @@
           "official_url": "https://www.ithome.com.tw/news/181476"
         },
         {
+          "incident_id": "INC-20261217-US-STATE-DEPT",
+          "title": "美国国务院检测潜在安全事件并预防性下线多套计算机系统，应急团队启动调查",
+          "victim": "U.S. Department of State（美国国务院）",
+          "severity": "CRITICAL",
+          "status": "INVESTIGATING",
+          "incident_type": "OTHER",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-17",
+          "official_url": "https://gulfnews.com/world/americas/us-state-department-takes-systems-offline-after-security-incident-1.500787931"
+        },
+        {
+          "incident_id": "INC-20261224-AF5618",
+          "title": "日本拉德「Atabo-5 on Azure」2 家客户环境遭 NemesIIS 漏洞入侵与勒索加密，全数据不可用",
+          "victim": "日本ラッド株式会社（Nippon RAD / 法人云统计服务「アタボー5 on Azure」2 家客户环境）",
+          "severity": "CRITICAL",
+          "status": "INVESTIGATING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-16",
+          "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57169.html"
+        },
+        {
           "incident_id": "INC-20261214-3AE474",
           "title": "以太坊区块浏览器 Etherscan 披露部分服务器遭 NemesIIS 与 IIS2Bleed 漏洞利用入侵",
           "victim": "Etherscan",
@@ -120,6 +144,18 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-14",
           "official_url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        },
+        {
+          "incident_id": "INC-20261224-4182B9",
+          "title": "日本 Web 账单服务「EGG-NAVI」遭微软漏洞 NemesIIS（CVE-2026-142748）入侵，约 81 万条客户资料外传",
+          "victim": "株式会社 AQ ライフ（AQ Life / Web 账单门户「EGG-NAVI」）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-13",
+          "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57168.html"
         }
       ]
     },
@@ -232,6 +268,282 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-105519",
+      "incident_count": 2,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-18",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261214-NEMESIIS-USGOV",
+          "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
+          "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-18",
+          "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+        },
+        {
+          "incident_id": "INC-20261224-AF5618",
+          "title": "日本拉德「Atabo-5 on Azure」2 家客户环境遭 NemesIIS 漏洞入侵与勒索加密，全数据不可用",
+          "victim": "日本ラッド株式会社（Nippon RAD / 法人云统计服务「アタボー5 on Azure」2 家客户环境）",
+          "severity": "CRITICAL",
+          "status": "INVESTIGATING",
+          "incident_type": "RANSOMWARE",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-16",
+          "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57169.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-156442",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-24",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261224-84A3EE",
+          "title": "Quantum CatDV Server 高危漏洞（CVE-2026-156441 / 156442）遭在野 0-Day 入侵利用并被 CISA 列入 KEV",
+          "victim": "某使用 Quantum CatDV Server 10.8.0 的企业客户环境（媒体资产管理基础设施）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-24",
+          "official_url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-156441",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-24",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261224-84A3EE",
+          "title": "Quantum CatDV Server 高危漏洞（CVE-2026-156441 / 156442）遭在野 0-Day 入侵利用并被 CISA 列入 KEV",
+          "victim": "某使用 Quantum CatDV Server 10.8.0 的企业客户环境（媒体资产管理基础设施）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-24",
+          "official_url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-59822",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-304B1B",
+          "title": "双 AI 代理框架（Hermes + ARTEX）定向渗透逾 130 家美欧航空航天与国防机构",
+          "victim": "逾 130 家美欧航空航天与国防机构（含欧洲航空制造商、美国国防承包商内部 AI 平台、3 所美国国家实验室及 138 台失陷 JFrog Artifactory 服务器）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-138442",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-FACD3F",
+          "title": "ServiceNow AI Platform 严重沙箱逃逸漏洞 CVE-2026-138442 遭在野利用，CISA 列入 KEV 并限期修补",
+          "victim": "未修补 ServiceNow AI Platform（原 Now Platform）自托管及受波及托管实例企业用户",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-13403",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-822047",
+          "title": "Trellix HX 终端安全设备三项高危漏洞（含曾遭 0-Day 利用缺陷）已获官方补丁并被 ENISA 列入 KEV",
+          "victim": "暴露公网管理或接入接口的 Trellix HX 终端安全设备部署机构",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-12795",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-25T07:55:46+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-304B1B",
+          "title": "双 AI 代理框架（Hermes + ARTEX）定向渗透逾 130 家美欧航空航天与国防机构",
+          "victim": "逾 130 家美欧航空航天与国防机构（含欧洲航空制造商、美国国防承包商内部 AI 平台、3 所美国国家实验室及 138 台失陷 JFrog Artifactory 服务器）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-125812",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-B69312",
+          "title": "俄语操作员滥用 AI 渗透框架 PentestCode 劫持 5 大游戏/软件下载站投递木马并窃密",
+          "victim": "Vimm's Lair、MyRealGames、Ziperto、Windows10Download、ETS2World 及数据遭窃的 SoftDeluxe、MemuPlay",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "SUPPLY_CHAIN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-107105",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-822047",
+          "title": "Trellix HX 终端安全设备三项高危漏洞（含曾遭 0-Day 利用缺陷）已获官方补丁并被 ENISA 列入 KEV",
+          "victim": "暴露公网管理或接入接口的 Trellix HX 终端安全设备部署机构",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-107101",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-822047",
+          "title": "Trellix HX 终端安全设备三项高危漏洞（含曾遭 0-Day 利用缺陷）已获官方补丁并被 ENISA 列入 KEV",
+          "victim": "暴露公网管理或接入接口的 Trellix HX 终端安全设备部署机构",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0434",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-B69312",
+          "title": "俄语操作员滥用 AI 渗透框架 PentestCode 劫持 5 大游戏/软件下载站投递木马并窃密",
+          "victim": "Vimm's Lair、MyRealGames、Ziperto、Windows10Download、ETS2World 及数据遭窃的 SoftDeluxe、MemuPlay",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "SUPPLY_CHAIN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-145459",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -239,7 +551,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-23T09:25:51+08:00",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261222-0DED8E",
@@ -247,7 +559,7 @@
           "victim": "运行 iOS / iPadOS 27.3 之前版本的特定高风险定向目标（iPhone 11 及后续机型与多款 iPad）",
           "severity": "CRITICAL",
           "status": "CONTAINED",
-          "incident_type": "ZERO_DAY_CAMPAIGN",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
           "ai_used": "NONE",
           "ransom_demanded": false,
           "disclosed_date": "2026-12-22",
@@ -520,30 +832,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-105519",
-      "incident_count": 1,
-      "max_severity": "CRITICAL",
-      "has_active_threat": true,
-      "has_ransomware": true,
-      "has_ai_usage": true,
-      "latest_disclosed_date": "2026-12-18",
-      "latest_updated_at": "2026-12-19T08:34:00+08:00",
-      "incidents": [
-        {
-          "incident_id": "INC-20261214-NEMESIIS-USGOV",
-          "title": "Microsoft .NET NemesIIS 漏洞遭 Mallox 等勒索团伙武器化，窃取 Machine Key 可绕过补丁持续执行代码",
-          "victim": "美国多家联邦与州级政府机构及全球暴露 IIS 主机",
-          "severity": "CRITICAL",
-          "status": "ONGOING",
-          "incident_type": "RANSOMWARE",
-          "ai_used": "CONFIRMED",
-          "ransom_demanded": true,
-          "disclosed_date": "2026-12-18",
-          "official_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-145660",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -551,7 +839,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-17",
-      "latest_updated_at": "2026-12-23T07:44:25+08:00",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261222-2AFDA9",
@@ -599,7 +887,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-17",
-      "latest_updated_at": "2026-12-23T07:44:25+08:00",
+      "latest_updated_at": "2026-12-24T08:37:12+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261222-2AFDA9",
@@ -756,6 +1044,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-11-26",
           "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-159651",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": false,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-25T16:38:45+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-D72F58",
+          "title": "Google 披露 Debian 与 Ubuntu 预装 anacron 软件包被植入 root 权限供应链后门（CVE-2026-159651）",
+          "victim": "Debian / Ubuntu Linux 生态（anacron 2.3-46 至 2.3-53 用户，含 Ubuntu 26.10 Stonking）",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "SUPPLY_CHAIN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
         }
       ]
     },
