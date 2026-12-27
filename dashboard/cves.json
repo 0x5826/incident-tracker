@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T16:39:24+08:00",
-  "cve_count": 40,
-  "incident_count": 32,
+  "generated_at": "2026-12-27T11:22:57+08:00",
+  "cve_count": 51,
+  "incident_count": 34,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
@@ -11,7 +11,7 @@
       "has_ransomware": true,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-25T16:38:45+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-3BD7E3",
@@ -167,7 +167,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-23T09:25:51+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261221-63585D",
@@ -203,7 +203,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-23T09:25:51+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261221-63585D",
@@ -568,6 +568,30 @@
       ]
     },
     {
+      "cve_id": "CVE-2025-43520",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-22",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261221-63585D",
+          "title": "欺诈投资平台 AuroraEx 转向原生移动恶意软件 GhostBroker 与 DarkSwordBroker，在野利用 Android 提权 0-Day 窃取逾 150 款加密钱包",
+          "victim": "全球下载虚假投资应用 AuroraEx / AuraTunnel 的 Android 与 iOS 移动设备用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CRYPTO_HEIST",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-22",
+          "official_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2017-10271",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -588,6 +612,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-22",
           "official_url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-75604",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-21",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261221-CINNABAR-STARLING",
+          "title": "「Cinnabar Starling」依托 CyberStrike AI 与 Xalgorix 双框架及 DeepSeek v4-flash 对逾 160 个美台政策与防务目标发起 AI 增强渗透",
+          "victim": "逾 160 个美国贸易/对华政策机构、防务科研与卫星测绘承包商、涉台政策研究机构、半导体行业组织、国际律所及美澳泰韩高校与媒体（含某涉台政策机构预发布环境及某线上书店）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "APT_ESPIONAGE",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-21",
+          "official_url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
         }
       ]
     },
@@ -767,7 +815,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-18",
-      "latest_updated_at": "2026-12-20T23:20:30+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261217-E5B71E",
@@ -791,7 +839,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-18",
-      "latest_updated_at": "2026-12-20T23:20:30+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261217-E5B71E",
@@ -815,7 +863,7 @@
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-18",
-      "latest_updated_at": "2026-12-20T23:20:30+08:00",
+      "latest_updated_at": "2026-12-26T09:18:47+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261217-E5B71E",
@@ -1048,14 +1096,134 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-87902",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-81780",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-5718",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-32475",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-18351",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-159651",
       "incident_count": 1,
       "max_severity": "HIGH",
-      "has_active_threat": false,
+      "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-25T16:38:45+08:00",
+      "latest_updated_at": "2026-12-26T09:01:29+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-D72F58",
@@ -1068,6 +1236,102 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-25",
           "official_url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-15748",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-13001",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-106125",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-0740",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261226-20EBD2",
+          "title": "攻击者滥用印尼高校 OPNsense 防火墙扫描逾 35.1 万 WordPress 站点并植入 Alfa Team 后门",
+          "victim": "印度尼西亚某高校网络边界 OPNsense 防火墙及遭植入 Alfa Team Webshell 的 5 家机构 6 个 WordPress 站点（含 DNA 检测公司、职场咨询公司、科学传播项目、软件公司 2 个演示站及 1 个乌克兰站点）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
         }
       ]
     },
