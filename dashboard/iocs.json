@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T11:22:57+08:00",
-  "incident_count": 109,
-  "indicator_count": 667,
+  "generated_at": "2026-12-28T08:45:40+08:00",
+  "incident_count": 111,
+  "indicator_count": 669,
   "summary": {
     "ip": 197,
-    "domain": 265,
+    "domain": 267,
     "url": 63,
     "hash": 142
   },
@@ -220,10 +220,12 @@
     "directpetsuppliesperth.com.au",
     "westkiss.com",
     "thelane.com",
-    "laciotat.com",
     "yonsei.ac.kr",
+    "hunt.io",
+    "laciotat.com",
     "socradar.io",
     "fujicco.co.jp",
+    "boad.org",
     "selusogrowh.com",
     "bigbullmarketing.com",
     "northbridgeads.com",
@@ -685,6 +687,19 @@
   ],
   "items": [
     {
+      "type": "domain",
+      "value": "goodoc.co.kr",
+      "incident_id": "INC-20261227-463926",
+      "incident_title": "韩国医疗平台 Goodoc 疑第二次现身暗网，EXFS Team 宣称窃取 3.3GB 数据",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "threat_actor": "EXFS Team",
+      "industry_category": "HEALTHCARE",
+      "disclosed_date": "2026-12-27",
+      "is_active_window": true,
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210516"
+    },
+    {
       "type": "hash",
       "value": "fa3daa19c83d5359c19223accbb87f86b59ed761",
       "incident_id": "INC-20261226-OPEN-MERCATO-CI",
@@ -787,19 +802,6 @@
       "disclosed_date": "2026-12-27",
       "is_active_window": true,
       "official_url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm"
-    },
-    {
-      "type": "domain",
-      "value": "goodoc.co.kr",
-      "incident_id": "INC-20261227-463926",
-      "incident_title": "韩国医疗平台 Goodoc 疑第二次现身暗网，EXFS Team 宣称窃取 3.3GB 数据",
-      "severity": "HIGH",
-      "status": "DISPUTED",
-      "threat_actor": "EXFS Team",
-      "industry_category": "HEALTHCARE",
-      "disclosed_date": "2026-12-27",
-      "is_active_window": true,
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210516"
     },
     {
       "type": "domain",
@@ -946,6 +948,32 @@
     },
     {
       "type": "domain",
+      "value": "yonsei.ac.kr",
+      "incident_id": "INC-20261225-FD27E6",
+      "incident_title": "韩国延世大学证实遭入侵致身份证号与银行账号等个资外泄，开放受影响成员自查",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "threat_actor": "Obsoft（暗网勒索团伙宣称；与 12 月 24 日入侵关联待核实）",
+      "industry_category": "EDUCATION",
+      "disclosed_date": "2026-12-25",
+      "is_active_window": true,
+      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210495"
+    },
+    {
+      "type": "domain",
+      "value": "hunt.io",
+      "incident_id": "INC-20261227-84659F",
+      "incident_title": "暴露 ARTEX AI 攻击服务器揭示其利用 18.1 万条窃密凭据验证 344 个企业及高校邮箱域",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "threat_actor": "未归因 ARTEX 操作者",
+      "industry_category": "CROSS_INDUSTRY",
+      "disclosed_date": "2026-12-25",
+      "is_active_window": true,
+      "official_url": "https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/"
+    },
+    {
+      "type": "domain",
       "value": "laciotat.com",
       "incident_id": "INC-20261225-LACIOTAT-FR",
       "incident_title": "法国拉西奥塔市政府官网遭篡改并疑似泄露逾 11GB 资料，含居民身份证与护照扫描件",
@@ -956,19 +984,6 @@
       "disclosed_date": "2026-12-25",
       "is_active_window": true,
       "official_url": "https://www.aa.com.tr/fr/science-et-technologie/france-une-cyberattaque-revendiqu%C3%A9e-contre-la-ciotat-des-milliers-de-r%C3%A9f%C3%A9rences-%C3%A0-des-documents-d-identit%C3%A9-recens%C3%A9es/4171788"
-    },
-    {
-      "type": "domain",
-      "value": "yonsei.ac.kr",
-      "incident_id": "INC-20261225-FD27E6",
-      "incident_title": "韩国延世大学时隔两月再遭疑似勒索软件攻击，官网与学事系统限制外网访问",
-      "severity": "HIGH",
-      "status": "ONGOING",
-      "threat_actor": "Obsoft（暗网勒索团伙宣称；与 12 月 24 日入侵关联待核实）",
-      "industry_category": "EDUCATION",
-      "disclosed_date": "2026-12-25",
-      "is_active_window": true,
-      "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210495"
     },
     {
       "type": "ip",
@@ -1060,6 +1075,19 @@
       "disclosed_date": "2026-12-25",
       "is_active_window": true,
       "official_url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+    },
+    {
+      "type": "domain",
+      "value": "boad.org",
+      "incident_id": "INC-20261224-3EE053",
+      "incident_title": "西非开发银行（BOAD）证实遭勒索软件攻击并发生数据外泄，LockBit 5.0 此前宣称窃取 257GB",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "threat_actor": "LockBit 5.0（暗网泄密站点 12 月 24 日单方认领；BOAD 官方公报未点名组织亦未披露赎金）",
+      "industry_category": "FINANCE_CRYPTO",
+      "disclosed_date": "2026-12-24",
+      "is_active_window": true,
+      "official_url": "https://boad.org/fr/notre-actualite/actualites/boad-communique-incident-cybersecurite-decembre-2026/"
     },
     {
       "type": "ip",

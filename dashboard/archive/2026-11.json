@@ -1,8 +1,74 @@
 {
   "month": "2026-11",
-  "generated_at": "2026-12-27T11:22:57+08:00",
-  "count": 1,
+  "generated_at": "2026-12-28T08:45:40+08:00",
+  "count": 2,
   "incidents": [
+    {
+      "incident_id": "INC-20261127-SAP-GITHUB",
+      "title": "SAP 确认检测到 GitHub 异常入侵活动，攻击者疑用被盗员工令牌复制并篡改源代码",
+      "victim": "SAP",
+      "industry": "企业级软件",
+      "region": "欧洲（德国）",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "attack_vector": "据报道攻击者窃取并使用 SAP 员工 GitHub 访问令牌，对内部代码仓库执行未授权复制与代码篡改操作。",
+      "mitre_ttps": "T1078, T1528, T1213.003",
+      "impact_scope": "1. SAP 证实检测到针对其 GitHub 环境的异常活动；\n2. 报道称攻击者借助被盗员工令牌访问并篡改了部分源代码仓库，具体是否波及对外发布组件仍在核查。",
+      "iocs": "1. 暂未公布公开 IOC，建议下游客户关注 SAP 官方安全通告与软件签名校验信息。",
+      "detection_and_hunting": "1. 关注 SAP 官方安全公告，核验近期下载的 SAP 开源组件或工具包校验和；\n2. 借鉴该事件自查本企业 GitHub 员工长期 PAT 令牌与分支保护规则。",
+      "summary": "德国企业软件巨头 SAP 确认在 GitHub 上检测到可疑未授权活动。外部报道指出，攻击者涉嫌利用被盗的员工访问令牌复制并篡改了部分源代码。目前 SAP 正展开调查，尚未公布是否对生产发行版造成供应链影响。",
+      "response_actions": "1. 立即排查企业自身使用的 SAP 开源或 GitHub 托管组件版本变更记录；\n2. 在企业内部代码托管平台强制启用短期 OIDC 令牌、强制代码签名与双人审批合并。",
+      "mitigation": "1. 禁用长期个人访问令牌（Classic PAT），统一采用细粒度短期令牌；\n2. 对关键代码库开启异常克隆与非工作时段提交告警。",
+      "official_url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+      "agent_prompt": "",
+      "incident_date": "2026-11-27",
+      "disclosed_date": "2026-11-27",
+      "first_seen_at": "2026-12-16T09:20:29+08:00",
+      "last_updated_at": "2026-12-16T09:20:29+08:00",
+      "has_recent_update": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "尚未披露财务损失，疑似涉及部分 GitHub 源代码被复制与篡改",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "industry_category": "TECH_CLOUD",
+      "country_codes": [
+        "DE"
+      ],
+      "region_group": "EUROPE",
+      "matched_subs": [
+        "supply-chain-oss"
+      ],
+      "related_cves": [],
+      "references": [
+        "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/"
+      ],
+      "actor_key": "unattributed",
+      "actor_label": "待归因 / 未知组织",
+      "timeline": [
+        {
+          "event_date": "2026-11-27",
+          "event_type": "DISCLOSED",
+          "title": "SAP 确认遭遇 GitHub 异常入侵活动",
+          "detail": "报道称攻击者利用被盗员工令牌复制并篡改源代码，SAP 启动调查。",
+          "source_url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/"
+        }
+      ],
+      "extracted_iocs": {
+        "ips": [],
+        "domains": [],
+        "urls": [],
+        "hashes": [],
+        "total": 0
+      },
+      "has_ioc": false
+    },
     {
       "incident_id": "INC-20261102-CHAINALYSIS-AGENTIC",
       "title": "Chainalysis 披露遭「进攻性 AI 代理技术」网络攻击并导致客户信息泄露",

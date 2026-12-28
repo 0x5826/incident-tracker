@@ -1,50 +1,110 @@
-🚨 *全球安全事件情报日报 (2026-12-27)*
-新增事件: 27 | 进展更新: 17
+🚨 *全球安全事件情报日报 (2026-12-28)*
+新增事件: 100 | 进展更新: 4
 
 *🆕 新增收录*
-• `INC-20261225-TOKYOGAS-JP` (CRITICAL | 勒索攻击 / 行业:能源与公用事业 / 供应链波及) 日本东京燃气集团因外包云服务商遭勒索攻击，约 65.5 万条个人信息恐外泄
-• `INC-20261226-C5AF8F` (CRITICAL | 供应链攻击 / 行业:零售与电商 / 供应链波及) 电商评价平台 Yotpo 供应链泄露波及逾 35,000 家品牌与数百万网购客户，前客户退订 278 天仍被留存数据
-• `INC-20261226-OPEN-MERCATO-CI` (CRITICAL | 供应链攻击 / 行业:科技/云与软件 / 组织:待归因（手法与近期 Adoptium 等 CI 密钥外泄事件相似但无共享基础设施归因证据） / 供应链波及) Open Mercato 维护者账号失陷致 6 个 GitHub 仓库暴露 32 项 CI 密钥与签名私钥
-• `INC-20261227-809FA0` (CRITICAL | 数据泄露 / 行业:金融与加密资产 / 使用AI / 中等资损 / 供应链波及) 中国大陆逾 50 家第三方支付机构银企直连账户遭 AI 辅助入侵，企业被盗划数百万元
-• `INC-20261227-A1B331` (CRITICAL | 金融/加密窃取 / 行业:金融与加密资产 / 组织:FaceStealer（FBI 行动代号，关联朝鲜 BlueNoroff / Sapphire Sleet / APT38 集群） / 使用AI / 特大资损) WSJ 揭秘朝鲜 FaceStealer 团伙借四大商业 AI 入侵逾 1,400 名加密从业者（含 Binance 五名员工）
-• `INC-20261221-ACT-LU` (HIGH | 其他事件 / 行业:政府与公共部门) 卢森堡地籍与地形管理局（ACT）服务器遭恶意入侵，国家地理门户全面暂停
-• `INC-20261224-HELLOFRESH-DE` (HIGH | 数据泄露 / 行业:零售与电商 / 使用AI) 德国跨国食材配送巨头 HelloFresh 确认遭 AI 驱动攻击，旗下多品牌客户信息泄露
-• `INC-20261225-LACIOTAT-FR` (HIGH | 数据泄露 / 行业:政府与公共部门 / 组织:Kezuraa) 法国拉西奥塔市政府官网遭篡改并疑似泄露逾 11GB 资料，含居民身份证与护照扫描件
-• `INC-20261225-MLIT-MAIL-JP` (HIGH | 数据泄露 / 行业:政府与公共部门) 日本国土交通省职员邮件系统遭未授权访问，部分业务邮件恐被第三方查阅
-• `INC-20261225-MLIT-SAKOUJU-JP` (HIGH | 数据泄露 / 行业:政府与公共部门) 日本国土交通省「服务型高龄住宅」信息系统遭入侵，62,202 名运营方人员信息泄露
-• `INC-20261225-PROXIMUS-BE` (HIGH | 数据泄露 / 行业:电信与通信) 比利时电信巨头 Proximus 网站日志文件遭入侵，客户姓名、邮箱及电话可能被查阅
-• `INC-20261226-05D3F8` (HIGH | 数据泄露 / 行业:金融与加密资产) 希腊数字银行 Snappi 遭网络攻击，潜在波及 20,737 名客户个人与财务信息
-• `INC-20261226-4FA64C` (HIGH | 数据泄露 / 行业:教育与科研) 韩国股票教育平台「Najuda School」遭漏洞入侵，7,017 名会员资料泄露
-• `INC-20261226-731ADD` (HIGH | 数据泄露 / 行业:科技/云与软件 / 供应链波及) Kakao 子公司 DK Techin 再遭入侵，智能民政演示环境与乡村广播管理员密码泄露
-• `INC-20261226-AF1B17` (HIGH | 供应链攻击 / 行业:金融与加密资产 / 供应链波及) 卢森堡央行（BCL）纪念币网店外部服务商遭安全事件，客户资料与登录凭据恐外泄
-• `INC-20261226-B4C3A2` (HIGH | 数据泄露 / 行业:教育与科研) 韩国中源大学学籍系统遭入侵，居民身份证号、银行账号及监护人信息疑外泄
-• `INC-20261226-BB7B6E` (HIGH | 数据泄露 / 行业:金融与加密资产 / 轻度资损 / 供应链波及) 日本住友生命 Vitality 积分外包网站遭入侵，约 2.9 万人信息泄露且 9,000 人积分被盗兑
-• `INC-20261226-BLACKBOARD-GLOBAL` (HIGH | 供应链攻击 / 行业:教育与科研 / 供应链波及) Blackboard LMS 全球 SaaS 平台因安全事件预防性下线，波及欧美与亚太高校
-• `INC-20261226-C963B1` (HIGH | 供应链攻击 / 行业:零售与电商 / 组织:KghRtc（亦称 QuickFetch） / 中等资损 / 供应链波及) 澳大利亚时装零售商 Supré 遭 KghRtc（QuickFetch）WebRTC 侧录攻击，逾 3.2 万名客户银行卡疑外泄
-• `INC-20261226-DB498E` (HIGH | 数据泄露 / 行业:教育与科研) 韩国光州科学技术院（GIST）OpenHPC AI 平台遭入侵，329 名用户库被非法复制
-• `INC-20261226-ESMT-TW` (HIGH | 勒索攻击 / 行业:制造业与工业 / 组织:Qilin) 台湾晶豪科（3006）发布重讯证实遭黑客攻击且部分资料外泄，Qilin 暗网挂网宣称
-• `INC-20261226-ROGERS-CA` (HIGH | 数据泄露 / 行业:电信与通信) 加拿大电信巨头 Rogers 内部客服系统遭入侵，东部三省部分客户 PII 恐外泄
-• `INC-20261227-34B73F` (HIGH | 数据泄露 / 行业:教育与科研) 韩国语言学习平台 Hilokal 遭入侵约 5 小时，内部备份文件及 PayPal/消息记录泄露
-• `INC-20261227-463926` (HIGH | 数据泄露 / 行业:医疗健康 / 组织:EXFS Team) 韩国医疗平台 Goodoc 疑第二次现身暗网，EXFS Team 宣称窃取 3.3GB 数据
-• `INC-20261226-LIONTRAVEL-TW` (MEDIUM | 数据泄露 / 行业:零售与电商) 台湾雄狮旅游（2731）发布重讯证实部分系统遭异常存取，已通报执法并提示防诈
-• `INC-20261226-SECUREAMERICA-RW` (MEDIUM | 勒索攻击 / 行业:科技/云与软件 / 组织:Thegentlemen) Secure America（Fuzion Living）疑遭 Thegentlemen 勒索组织挂网宣称（单方宣称待核实）
-• `INC-20261225-1853F0` (LOW | 其他事件 / 行业:金融与加密资产 / 组织:无（非网络攻击事件）) 【核查辟谣】加拿大银行现局部现金短缺系政府网安预警引发集中取现，非真实网络攻击
+• `INC-20261228-DD88E2` (HIGH | 数据泄露 / 行业:金融与加密资产) Vodafone data breach exposes banking details of some UK customers
+• `INC-20261227-C93BD5` (HIGH | 数据泄露 / 行业:电信与通信) Rogers warns of data breach impacting internet and TV customers
+• `INC-20261227-B03D3F` (HIGH | DDoS/中断 / 行业:医疗健康 / 使用AI) Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack
+• `INC-20261226-F1EC62` (HIGH | 其他事件 / 行业:金融与加密资产) Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs
+• `INC-20261227-4E3310` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:bravox) All K Dental Group of Menifee 疑遭 bravox 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-C4E429` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:rhysida) Bedford Swan Hotel and Thermal Spa 疑遭 rhysida 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-B18F49` (HIGH | 勒索攻击 / 行业:能源与公用事业 / 组织:emperador) DBESL 疑遭 emperador 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-64628B` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:everstake) aliribio.com 疑遭 everstake 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-A61FD8` (HIGH | 勒索攻击 / 行业:金融与加密资产 / 组织:Ammit) Ventura Securities Limited 疑遭 Ammit 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-AFAAB8` (HIGH | 勒索攻击 / 行业:交通与航空物流 / 组织:gunra / 轻度资损) Blokland Coldstores 疑遭 gunra 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-73A151` (HIGH | 勒索攻击 / 行业:交通与航空物流 / 组织:gunra / 轻度资损) AMBASSADOR TOURS & TRAVELS 疑遭 gunra 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-A00CDE` (HIGH | 勒索攻击 / 行业:制造业与工业 / 组织:gunra / 轻度资损) W&B Technology Ltd. 疑遭 gunra 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-85B3E2` (HIGH | 勒索攻击 / 行业:关键基础设施 / 组织:Paradox) T** G**** 疑遭 Paradox 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-9A2CB9` (HIGH | 勒索攻击 / 行业:关键基础设施 / 组织:RX00RX) Dentons Sirote 疑遭 RX00RX 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-51A223` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:EXFS) 굿닥 疑遭 EXFS 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-EEBCF7` (HIGH | 勒索攻击 / 行业:金融与加密资产 / 组织:Team13) ORIX Asia Capital Limited 疑遭 Team13 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-B87ED7` (HIGH | 勒索攻击 / 行业:零售与电商 / 组织:Team13 / 特大资损) HBN 疑遭 Team13 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261227-9AE80B` (HIGH | 勒索攻击 / 行业:医疗健康 / 组织:Team13 / 特大资损) ChemPartner 疑遭 Team13 勒索组织宣称攻击（单方宣称待核实）
+• `INC-20261228-EDD30F` (HIGH | 其他事件 / 行业:电信与通信) Vodafone says cyberattack affected ‘limited information about some customers’
+• `INC-20261228-AB947E` (HIGH | 数据泄露 / 行业:金融与加密资产 / 使用AI) Asia-Pacific ends 2026 on high cyber alert
+• `INC-20261228-83D530` (HIGH | 数据泄露 / 行业:关键基础设施) FreakHosting LTD security breach: entire customer database copied (1)
+• `INC-20261227-12F163` (HIGH | 勒索攻击 / 行业:教育与科研) Research data at several Chinese universities lost forever to ransomware, emergency campus notice says
+• `INC-20261227-2B5123` (HIGH | DDoS/中断 / 行业:政府与公共部门) Rajasthan: More than 120 government websites shut over cyber attack threat
+• `INC-20261227-E89062` (HIGH | 数据泄露) Cyberattack disrupts access to Springer Nature publications worldwide
+• `INC-20261227-0E57E0` (HIGH | 数据泄露 / 行业:政府与公共部门) JPN: My Number data from 300,000 accounts possibly leaked in cyberattack
+• `INC-20261226-6EF7A8` (HIGH | 数据泄露 / 行业:科技/云与软件) The 2026 Public Breach Census
+• `INC-20261228-89A22D` (HIGH | 数据泄露 / 行业:金融与加密资产) 平安夜黑客AI攻擊內地銀企直聯遭入侵超50支付機構中招個別損失數百萬元- 財經 - 香港文匯報
+• `INC-20261228-7BD846` (HIGH | 数据泄露 / 行业:金融与加密资产) 據報內地逾50間支付機構遭黑客入侵 有企業被盜走數百萬元 - singtao.ca
+• `INC-20261227-5A53EC` (HIGH | 数据泄露 / 行业:金融与加密资产) 中國金融系統首例！50多家第三方支付遭駭客AI入侵 - Yahoo 財經
+• `INC-20261228-791C15` (HIGH | 数据泄露 / 行业:金融与加密资产) 馬來亞銀行新加坡網銀平台遭網絡攻擊 1160名客戶受影響 - 富途牛牛
+• `INC-20261227-1C84FD` (HIGH | 数据泄露 / 行业:金融与加密资产) 傳中國 50 多家支付機構遭 AI 駭客入侵，有企業被盜數百萬人民幣 - 鏈新聞 ABMedia
+• `INC-20261228-B8C30A` (HIGH | 数据泄露 / 行业:金融与加密资产) 中國逾50家支付系統遭AI駭客入侵！企業遭盜轉數百萬 - TVBS新聞
+• `INC-20261227-F8000E` (HIGH | 数据泄露 / 行业:金融与加密资产) AI駭客攻破中國50家支付機構「銀行直接放行」 企業帳戶一夜遭盜數千萬 - 鏡報
+• `INC-20261226-889180` (HIGH | 数据泄露 / 行业:金融与加密资产) AI助長駭客攻勢 資安躍居明年美股頭號風險 美十大銀行八家跌入熊市 - 世界新聞網
+• `INC-20261228-131EC4` (HIGH | 数据泄露 / 行业:金融与加密资产) 【27年の証券トップ人事予測】みずほに交代観測、野村・奥田CEOは長期政権か？SBI後継と、情報漏えいに揺れる楽天証券の行方は - ダイヤモンド・オンライン
+• `INC-20261227-C9CCC5` (HIGH | 数据泄露 / 行业:金融与加密资产) 「楽天証券の情報漏洩で不安になった…」証券会社を変えるとき、持ち株は売らなくていい？ 知っておきたい「移管」の手順と手数料、NISAの扱い（マネーポストWEB） - Yahoo!ニュース
+• `INC-20261228-BF77D4` (HIGH | 数据泄露 / 行业:金融与加密资产) インド銀行、認証情報漏洩でデジタル送金を停止 SBI生命保険、CSB銀行もインシデントを報告 - BigGo ファイナンス
+• `INC-20261228-561FF0` (HIGH | 数据泄露 / 行业:金融与加密资产) 日銀利上げ・情報漏洩・プルデンシャル…キャップが選ぶ金融ニュース - 日本経済新聞
+• `INC-20261227-E45B58` (HIGH | 数据泄露 / 行业:金融与加密资产) 米銀行、AIの台頭で直面する「時間との戦い」 サイバー攻撃の高速化から預金守る - CNN.co.jp
+• `INC-20261227-862C15` (HIGH | 数据泄露 / 行业:金融与加密资产) 中銀がＱＲ取引制限、銀行にサイバー攻撃で - NNAアジア
+• `INC-20261226-BCF36B` (HIGH | 数据泄露 / 行业:金融与加密资产) ゆうちょ銀行で個人情報流出 国際送金サービスに不正アクセス、再開未定 - CNET
+• `INC-20261226-91FC25` (HIGH | 数据泄露 / 行业:金融与加密资产) ゆうちょ銀行の国際送金サービスにサイバー攻撃、送金人379人・受取人360人の情報漏洩 口座番号も対象 - 合同会社ロケットボーイズ
+• `INC-20261227-D84BFB` (HIGH | 数据泄露 / 行业:金融与加密资产) 中国の銀行取引システムにAIを悪用したサイバー攻撃、数千万円の被害も - Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース
+• `INC-20261228-ADBDA3` (HIGH | 数据泄露 / 行业:金融与加密资产) Vodafone confirms UK data breach exposed bank details of up to 25,000 customers - CEO Economy
+• `INC-20261227-7184A5` (HIGH | 数据泄露 / 行业:金融与加密资产) Yonsei Data Breach: Bank Details Exposed, 5 Safety Steps - shattered.io
+• `INC-20261227-6BFAFB` (HIGH | 数据泄露 / 行业:金融与加密资产) Suspected Cyberattack Prompts Bank of Cyprus to Suspend Services - The National Herald
+• `INC-20261228-4E535B` (HIGH | 数据泄露 / 行业:金融与加密资产) Yonsei University Data Breach Exposes IDs, Bank Info - Briefs Finance
+• `INC-20261227-99A41C` (HIGH | 勒索攻击 / 行业:金融与加密资产) BOAD: The Bank Confirms a Ransomware Cyberattack - Financial Afrik
+• `INC-20261228-AAACF2` (HIGH | 数据泄露 / 行业:金融与加密资产) NRB Bank recovers Tk19cr of Tk21cr stolen in cyberattack, refunds customers - The Business Standard
+• `INC-20261227-936C7B` (HIGH | 其他事件) 「お名前.com デスクトップクラウド」12月24日付でサービス終了、不正アクセスの影響でデータ返却も不可
+• `INC-20261227-6EBE77` (HIGH | 数据泄露 / 行业:医疗健康) チューリッヒ生命、顧客や募集人の情報最大150万件が漏えい 口座や健康情報は含まず
+• `INC-20261227-8AF52C` (HIGH | 其他事件) ベネッセ、不正アクセス検知で「進研ゼミ」含む全デジタルサービスを停止
+• `INC-20261227-4796B8` (HIGH | 其他事件) エン開発環境に不正アクセス、今後は本番環境のデータを使用しない運用を徹底
+• `INC-20261227-90614F` (HIGH | 其他事件) エキスパートが過去に提供していた「旧チャプロ」に不正アクセス、APIキーの不正利用と利用料金が発生
+• `INC-20261227-F3DAA1` (HIGH | 其他事件) 伊藤忠テクノソリューションズ提供のクラウドサービス「StageCrew」に不正アクセス
+• `INC-20261227-068AF0` (HIGH | 其他事件 / 行业:科技/云与软件) Nature.com seit Heiligabend offline: Verlag spricht von Sicherheitsvorfall
+• `INC-20261227-EC911A` (HIGH | 云与身份劫持) Cyberangriff auf Adesso: Kundendaten betroffen
+• `INC-20261227-4164F5` (HIGH | 其他事件) Kryptobörse Coinbase erleidet Cyberangriff
+• `INC-20261228-0C8798` (HIGH | 勒索攻击) 티오리, 병원정보보안협회와 MOU 체결…AI 기반 의료기관 사이버보안 강화
+• `INC-20261228-C15E21` (HIGH | 数据泄露) 글로벌 커피 거래 플랫폼 티피카, 고객정보 2,101건 유출…계약 종료된 위탁업체에 개인정보 남아 있었다
+• `INC-20261228-4C6E1F` (HIGH | 数据泄露) [단독] 게임사 웹젠, ‘뮤 모나크’ 이어 글로벌 ‘뮤 온라인’도 해킹…계정 아이디·이메일 유출 확인
+• `INC-20261228-8F5D17` (HIGH | 数据泄露) 한국수산회 수산식품 수출지원 플랫폼 침해…28일간 개인정보 유출 가능성
+• `INC-20261228-963A39` (HIGH | 数据泄露) 영화·드라마 소품 렌탈업체 더프롭 해킹…고객정보에 근무자 출근기록·근무표까지 유출
+• `INC-20261228-7735C3` (HIGH | 数据泄露) 서울전차 운영사 위라이드, 홈페이지 침해사고…6개월 전부터 비인가 파일 설치 흔적
+• `INC-20261228-E74B87` (HIGH | 数据泄露) 블루칩스 기프트코인, 1년 넘게 세 차례 침해…회원 거래내역·매장 비밀키 유출
+• `INC-20261228-C2DAE6` (HIGH | 数据泄露 / 行业:科技/云与软件) LG CNS, 기업용 챗GPT·스마트팩토리 기술지원 시스템 해킹…개인정보 유출 우려
+• `INC-20261227-4BEE20` (HIGH | 数据泄露) 티맥스티베로·티맥스소프트 개인정보 유출 가능성…관계사 시스템 침해 여파 주목
+• `INC-20261227-6694B3` (HIGH | 数据泄露) 티맥스소프트, 관계사 시스템 침해로 개인정보 유출 가능성…사번·비밀번호 등 5개 항목
+• `INC-20261227-C05C10` (HIGH | 数据泄露) 스펙트라 해킹 여파 교원웰스까지…카카오 상담 고객 개인정보 유출 가능성
+• `INC-20261227-EC9EA5` (HIGH | 供应链攻击 / 供应链波及) [단독] 네이버·야놀자·여기어때 연계 숙박관리업체 스테이매니지먼트 해킹…예약정보 유출 가능성
+• `INC-20261227-65469D` (HIGH | 云与身份劫持) 개인정보보호 서비스 기업마저 해킹…지키다, 고객 개인정보 유출
+• `INC-20261227-251B78` (HIGH | 数据泄露) 플릿튠 해킹 불똥…푸드케어 고객 배송지·공동현관 출입정보 유출
+• `INC-20261227-0E856B` (HIGH | 数据泄露) 의료기기 기업 스카이랩스 해킹…환자 리포트 343건 유출
+• `INC-20261227-5A37AB` (HIGH | 数据泄露) 일본 취리히생명, 고객·대리점 포털 침해…개인정보 최대 150만 건 유출 가능성
+• `INC-20261227-84659F` (HIGH | 其他事件) 공격자, 탈취 의심 계정으로 AI 로그인 시도…메일 도메인 344곳 ‘인증 성공’ 기록
+• `INC-20261227-D0C160` (HIGH | 数据泄露) 오리온 상생협력포털 해킹…주민등록번호·여권번호·계좌번호 등 개인정보 유출
+• `INC-20261227-5F703A` (HIGH | 数据泄露) 웅진, 임직원 개인정보 유출 이어 ERP 고객지원 서버도 악성코드 감염
+• `INC-20261227-A65975` (HIGH | 供应链攻击 / 供应链波及) 토스, 美 보안기업 ‘나이트폴 AI’ 해킹 여파로 개인정보 유출…보안 솔루션 공급망 침해
+• `INC-20261226-B65296` (HIGH | 数据泄露 / 使用AI) 2027년 AI 보안 8대 전망…‘AI 에이전트의 접근 권한’이 기업 보안 최대 과제로
+• `INC-20261226-740A06` (HIGH | 数据泄露) SANS 전문가가 전망한 2027년 사이버보안 7대 변화…“AI 해킹 속도에 맞춰 방어체계 재설계해야”
+• `INC-20261226-1042B1` (HIGH | 数据泄露) 캐나다 정부, 2027~2028 사이버 위협 전망…AI 자율형 해킹·국가 핵심 인프라 침투 경고
+• `INC-20261226-606BC2` (HIGH | 数据泄露 / 行业:关键基础设施) 카시오, 상품 후기 위탁사 침해로 고객정보 135만여 건 유출 가능성…일본·미국·영국 온라인몰 영향
+• `INC-20261226-D9B5D5` (HIGH | 其他事件) 테무린 17 리눅스용 다운로드 주소 4분간 변조…공식 배포 파일은 변경 흔적 없어
+• `INC-20261226-CB0324` (HIGH | 数据泄露) 일본 정부 전자민원 시스템 침해…미제출 신청서 등 약 30만 명 개인정보 유출 가능성
+• `INC-20261227-AXISBANK-IN` (MEDIUM | 其他事件 / 行业:金融与加密资产) 印度私营巨头 Axis Bank 向 NSE/BSE 提交监管公告披露检测到网络安全事件
+• `INC-20261227-SARASWAT-IN` (HIGH | 其他事件 / 行业:金融与加密资产) 印度 Saraswat Co-operative Bank 因网络安全事件预防性暂停全部数字银行及官网服务
+• `INC-20261226-PARIBU-TR` (CRITICAL | 金融/加密窃取 / 行业:金融与加密资产 / 疑似AI / 特大资损 / 供应链波及) 土耳其加密交易所 Paribu 遭第三方安全工具 SQL 注入及疑似 AI 加速入侵，12 分钟被盗约 1,358 万美元
+• `INC-20261225-LAUNCHNODES-LIDO` (HIGH | 其他事件 / 行业:金融与加密资产 / 中等资损 / 供应链波及) 以太坊节点运营商 Launchnodes 基础设施遭入侵，Lido 紧急下线并有序退出 1,164 个验证者节点
+• `INC-20261224-KEPCO-KR` (CRITICAL | 数据泄露 / 行业:能源与公用事业 / 重大资损 / 供应链波及) 韩国电力公社（KEPCO）扩大披露入侵影响：除 152 万人资料外再曝 6 份空军受限军事图纸外泄
+• `INC-20261227-DNBFINANS-NO` (HIGH | 数据泄露 / 行业:金融与加密资产 / 供应链波及) 挪威汽车金融商 DNB Finans 外部服务门户遭未授权访问，波及北欧近 1 万名客户身份证号与融资信息
+• `INC-20261227-SEPHORA-FR` (MEDIUM | 供应链攻击 / 行业:零售与电商 / 供应链波及) LVMH 旗下美妆零售商 Sephora 法国供应商遭入侵，致部分客户生日及会员卡号暴露
+• `INC-20261227-ADTSPAIN-ES` (HIGH | 供应链攻击 / 行业:关键基础设施 / 供应链波及) 安防巨头 ADT 西班牙前供应商平台配置错误致双向电话核验口令暴露，已通报 AEPD
+• `INC-20261227-CHILE-MINREL-CL` (HIGH | APT/间谍 / 行业:政府与公共部门 / 组织:待归因（媒体提及 Mustang Panda 嫌疑但官方尚未证实）) 智利外交部内部报告揭露 12 月再遭疑似同源网络入侵，国家网安局 ANCI 介入协查总统府波及传闻
+• `INC-20261227-BANESTES-BR` (HIGH | 其他事件 / 行业:金融与加密资产 / 轻度资损) 巴西州立银行 Banestes 因系统异常致 Pix 即时支付停摆多日并伴随约 10.5 万雷亚尔争议盗转，现已恢复并接受警方调查
+• `INC-20261224-PYHOST-PYPI` (HIGH | 供应链攻击 / 行业:科技/云与软件 / 组织:Black Hacker（Telegram 账号 @Blackhadii / 关联 Bot「Nzbzbx」） / 供应链波及) PyPI 爆发「PyGhost」四波定向供应链投毒，逾 40 个恶意包专攻 PyHost Cloud 窃取 Telegram 机器人令牌
+• `INC-20261228-WINBOND-TW` (HIGH | 其他事件 / 行业:制造业与工业) 台湾存储大厂华邦电（2344）发布重讯披露部分资讯系统遭不明人士未授权存取
+• `INC-20261227-SAISON-JP` (HIGH | 数据泄露 / 行业:金融与加密资产) 日本发卡机构 Credit Saison 内部监控系统遭长期潜伏入侵，5,919 条认证令牌及 1,562 名客户识别码外泄
+• `INC-20261227-HAMAGAKUEN-JP` (CRITICAL | 数据泄露 / 行业:教育与科研) 日本知名升学塾浜学園会员平台「MyPage」遭未授权访问，最大约 27 万人个资外泄
+• `INC-20261227-SAMSUNGDS-KR` (HIGH | 供应链攻击 / 行业:制造业与工业 / 供应链波及) 三星电子半导体（DS）部门因外部合作商源码库被黑盗取证书，1,625 条内部信息外泄
+• `INC-20261227-ELECTROLUX-SE` (HIGH | 供应链攻击 / 行业:零售与电商 / 供应链波及) 瑞典家电巨头伊莱克斯（Electrolux）澳洲 5 家线上商城遭第三方恶意脚本侧录，约 1.8 万名客户信用卡恐被窃
 
 *🔄 已有事件新进展*
-• `INC-20261221-ORLANDO-HEALTH`: 官方确认遭 AI 渗透工具 ARTEX 攻击并称已遏制，补充 BleepingComputer 12-26 处置详情
-• `INC-20261222-BD-BANKS`: 孟加拉央行披露 14 家遭袭机构中 13 家服务器曾停机，NRB Bank 被盗 2.1 亿塔卡/追回 1.9 亿（资损升 MAJOR）
-• `INC-20261222-MYNAPORTAL-JP`: 补充日本数字厅后续通报引用与进展节点
-• `INC-20261224-7C067D`: 补充 THN 12-26 Supré 逾 3.2 万客户受波及与 Electrolux 澳洲 5 商城 RTCGnaw IOC
-• `INC-20261224-ADOPTIUM`: 官方确认 Temurin 17 Linux 下载 URL 仅被篡改约 4 分钟未改官方包，补齐新 IOC 并升 CONTAINED
-• `INC-20261225-E415D8`: NAVER Cloud 禁用全体客户临时认证密钥并限制账户管理 API，补充至少 40 所高校引入背景（含 90+ 所 LMS）
-• `INC-20261225-EE66F4`: 核验 PaperCut 官方 KB 补丁仍定于 12-28 23:00 UTC 发布，纠回 ZERO_DAY_CAMPAIGN
-• `INC-20261225-POINTCLICKCARE`: 官方确认遭遇安全事件并分阶段恢复 31 项核心组件，状态更新为 CONTAINED
-• `INC-20261226-AMENDES-FR`: 更新法国罚单门户停服影响核查与供应链波及评估
-• `INC-20261226-COINBASE-HOT-US`: 补充冻结 60.4 万 USDC 及资金流向处置细节
-• `INC-20261226-HESPERIS-FR`: 补充法国内政部 HESPERIS 平台影响与官方响应更新
-• `INC-20261226-NEXI-IT`: 补充银行卡交易数据影响范围与追踪引用
-• `INC-20261223-TOTALENERGIES-BE`: 核验比利时能源门户停摆后补充权威跟踪引用（与 Proximus 电信泄露独立拆分）
-• `INC-20261224-BEE86D`: 补充韩媒跟进报道引用，维持 Casio 135 万条确认波及规模
-• `INC-20261224-DARROIS-FR`: 法国律所向 AFP 证实遭网络攻击，由 DISPUTED 升级至 INVESTIGATING
-• `INC-20261225-AE79D4`: 菲律宾国家电力资产与负债管理公司（PSALM）国家码修正：GLOBAL → PH（维持 DISPUTED 待官方证实）
-• `INC-20261225-FD27E6`: 新兴组织 Obsoft 暗网宣称窃取 420.86GB 数据；韩国教育部向全国高校发布限制恶意海外 IP 紧急劝告
+• `INC-20261227-F17FD6`: 所属大区修正: EUROPE → GLOBAL；Ransomware.live 监测到 anubis 暗网单方宣称
+• `INC-20261226-05D3F8`: 补充多源参考报道
+• `INC-20261227-463926`: 状态变更: DISPUTED → INVESTIGATING
+• `INC-20261228-TWOSOME-KR`: 补充多源参考报道；严重度升级: HIGH → CRITICAL；LG CNS 人事支持服务遭外部非法访问并向 KISA 申报；Twosome Place 接获 LG CNS 正式外泄通报；Twosome Place 官网发布员工个资外泄公告
