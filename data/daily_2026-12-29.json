@@ -1,0 +1,862 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-20261228-BANDHAN-IN",
+      "title": "印度私营银行 Bandhan Bank 向 BSE/NSE 监管披露检测到网络安全事件，称业务暂未中断",
+      "victim": "Bandhan Bank Limited",
+      "industry": "银行业与零售金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "南亚（印度）",
+      "country_codes": [
+        "IN"
+      ],
+      "region_group": "APAC",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "交易所监管公告暂未提及 AI 攻击工具使用迹象。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "银行初步评估对业务运营与连续性无影响，所有数字银行及支付服务正常运转；披露次日（12 月 28 日）BSE 收盘股价小幅下跌 1.51%",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "Bandhan Bank 于 2026 年 12 月 28 日在内部监测中检测到一起网络安全事件，具体受影响组件、入侵路径及是否涉及数据外泄尚在详细评估中。",
+      "mitre_ttps": "",
+      "impact_scope": "1. Bandhan Bank 依据 SEBI（LODR）第 30 条向 BSE 与 NSE 提交正式监管公告；\n2. 银行核心系统、数字银行及支付渠道均保持正常运转且未出现服务中断，详细技术排查仍在进行。",
+      "iocs": "1. 截至交易所初步公告暂未公布攻击源 IP 或技术指标（待披露）。",
+      "detection_and_hunting": "1. 全面开展全行系统深度取证评估与交易异常排查；\n2. 关注 Bandhan Bank 后续 SEBI Regulation 30 补充公告。",
+      "summary": "2026 年 12 月 28 日，印度私营银行 Bandhan Bank Limited 依据印度证监会 SEBI（LODR）第 30 条向孟买证交所（BSE）和印度国家证交所（NSE）提交监管公告，披露于当日检测到一起网络安全事件并已立即采取处置步骤。银行表示基于初步评估，该事件未对运营或业务连续性造成影响，全部银行业务（含数字银行与支付服务）继续正常运转，详细技术评估及进一步预防补救措施正在推进中。该事件亦是 12 月以来继 Axis Bank、Bank of India、Bank of Maharashtra 等之后印度银行业接连披露的又一起监管通报。",
+      "response_actions": "1. 12 月 28 日检测到事件后立即启动必要应急处置并向 BSE/NSE 提交合规披露；\n2. 正开展全面深度调查评估并视需要部署后续加固与补救措施。",
+      "mitigation": "1. 加强全行网银、支付通道及身份认证链路持续安全监控；\n2. 客户留意银行官方监管渠道发布的后续通报。",
+      "official_url": "https://www.indiaipo.in/news/detail/bandhan-bank-detects-cybersecurity-incident-says-banking-services-unaffected",
+      "references": [
+        "https://www.indiaipo.in/news/detail/bandhan-bank-detects-cybersecurity-incident-says-banking-services-unaffected"
+      ],
+      "incident_date": "2026-12-28",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "Bandhan Bank 向 BSE/NSE 提交 SEBI Regulation 30 公告披露网络安全事件",
+          "detail": "银行确认当日检测到网络安全事件并已采取应急措施，初步评估对运营、数字银行及支付服务无影响，详细评估尚在进行。",
+          "source_url": "https://www.indiaipo.in/news/detail/bandhan-bank-detects-cybersecurity-incident-says-banking-services-unaffected"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261224-PRAEMIUM-AU",
+      "title": "澳大利亚财富管理科技商 Praemium 向 ASX 披露 Powerwrap AWS 二级数据环境遭凭据入侵",
+      "victim": "Praemium Limited（Powerwrap 财富管理平台）",
+      "industry": "金融科技与财富管理 SaaS 平台",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "亚太（澳大利亚）",
+      "country_codes": [
+        "AU"
+      ],
+      "region_group": "APAC",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "ASX 公告与媒体报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "官方尚未披露具体受影响客户数量或经济损失，明确确认客户资金未遭访问且主投资平台未受波及",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "未知攻击者利用已泄露的访问凭据，未授权接入托管在 AWS 上的 Powerwrap 二级独立数据环境（非 AWS 底层基础设施漏洞）。",
+      "mitre_ttps": "T1078.004, T1530",
+      "impact_scope": "1. 受波及的 AWS 二级数据环境与 Praemium 主投资平台完全隔离，且不具备直接访问或划转客户资金的权限，未发现任何客户资金受损证据；\n2. 环境中保存的客户姓名、联系方式、出生日期及账户信息可能遭到未授权访问。",
+      "iocs": "1. 截至 ASX 公告暂未公布攻击源 IP 或具体 AWS 日志指标（待披露）。",
+      "detection_and_hunting": "1. 全面审计 AWS IAM 访问密钥、会话令牌及二级数据环境历史 S3/数据库读取日志；\n2. 排查与受影响凭据关联的其他云端或内部身份系统。",
+      "summary": "2026 年 12 月 24 日，总部位于墨尔本的澳大利亚上市财富管理科技公司 Praemium Limited 向澳大利亚证券交易所（ASX）提交公告，披露旗下 Powerwrap 财富管理方案的一个 AWS 托管二级数据环境遭遇未授权访问。入侵源于访问凭据泄露，可能暴露部分客户的姓名、联系方式、出生日期与账户信息，但该二级环境与主投资平台完全隔离且无法接触客户资金，未见任何资金受损证据。Praemium 已立即吊销泄露凭据、加固隔离涉事环境、向澳大利亚信息专员办公室（OAIC）通报，并持续联合安全团队评估完整影响范围。",
+      "response_actions": "1. 立即吊销所有已泄露访问凭据并封锁涉事 AWS 二级数据环境；\n2. 向澳大利亚信息专员办公室（OAIC）正式通报事件并展开深度技术调查。",
+      "mitigation": "1. 对云端所有数据环境全面强制最小权限、MFA 与凭据轮换策略；\n2. 受影响客户警惕利用姓名及账户信息实施的定向金融诈骗或钓鱼邮件。",
+      "official_url": "https://www.privatebankerinternational.com/news/australias-praemium-reports-data-security-incident/",
+      "references": [
+        "https://www.privatebankerinternational.com/news/australias-praemium-reports-data-security-incident/"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-24",
+      "timeline": [
+        {
+          "event_date": "2026-12-24",
+          "event_type": "CONTAINED",
+          "title": "Praemium 向 ASX 披露 Powerwrap AWS 二级环境遭凭据入侵，已报告 OAIC",
+          "detail": "确认涉事环境与主投资平台隔离且未触及客户资金，已吊销受损凭据并锁定环境，客户姓名、联系方式、DOB 与账户信息恐外泄。",
+          "source_url": "https://www.privatebankerinternational.com/news/australias-praemium-reports-data-security-incident/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261216-UROSOFT-CO",
+      "title": "勒索团伙 WhiteArmor 攻陷哥伦比亚 5 家共用 UROSOFT EHR 系统的医疗机构，窃取 896 GB 数据并销毁 3 家数据库",
+      "victim": "5 家哥伦比亚医疗机构（MoMentum Holding 旗下 Clínica Uros、Clínica Casanare、Clínica Pajonal、HAC Putumayo 及 Clínica La Sagrada Familia）",
+      "industry": "医疗健康与电子病历（EHR）平台",
+      "industry_category": "HEALTHCARE",
+      "region": "拉美（哥伦比亚）",
+      "country_codes": [
+        "CO"
+      ],
+      "region_group": "LATAM",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "WhiteArmor",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "ZenoX 针对攻击者行动服务器（nodo A）的取证分析未发现 AI 工具使用证据，行动依赖 Bash/Python 脚本与手工 SQL 注入。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "窃取约 896 GB 数据（742,729 名患者记录、12,010 个医护账号及逾 160 万份发票），销毁 3 家医院数据库与本地备份并分别索要 $400 万与 $200 万美元（合计 $600 万美元）赎金",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "攻击者未使用任何恶意软件，而是针对 5 家医院共用的 UROSOFT EHR 平台利用多处未认证 SQL 注入、路径遍历下载配置文件（获取 PostgreSQL 超级用户凭据），随后借助 COPY TO PROGRAM 执行系统命令、弱口令复用提权至 root（su - root）并破解 MD5 医护密码批量导出数据；其间还曾克隆 PoC 尝试利用 CVE-2026-76954 入侵 Putumayo 内网 Synology NAS 但未成功。",
+      "mitre_ttps": "T1595, T1190, T1078, T1059.004, T1059.006, T1098.004, T1136, T1078.003, T1552.001, T1110.002, T1046",
+      "impact_scope": "1. MoMentum Holding 旗下 4 家医院共 488,059 名患者及 Clínica La Sagrada Familia 254,670 名患者（合计 742,729 名患者、12,010 个临床医生账号与 160 余万份医疗发票，含 HIV 与精神卫生敏感病历）约 896 GB 数据被窃，且因攻击者自留的 HTTP 节点开放，已遭逾 5,500 个 IP 下载彻底外泄；\n2. 11 月 19 日攻击者在 Clínica Uros、Clínica Pajonal 与 HAC Putumayo 运行擦除脚本彻底删除数据库与备份（Putumayo 甚至被毁计费与文档系统并篡改首页勒索）；\n3. 截至 ZenoX 12 月 16 日报告发布，涉事医疗机构及哥伦比亚官方均未公开声明，且 UROSOFT 平台漏洞修复尚未获确认。",
+      "iocs": "1. 攻击者行动与存储节点 IPv4：172.93.215[.]118（nodo A）、198.44.118[.]17（nodo B）、154.47.16[.]35、154.47.16[.]37、154.47.16[.]43、154.47.16[.]53、154.47.16[.]56、146.70.187[.]41、138.117.109[.]101\n2. 暗网泄密站与联系方式：whitearz6uvtfdefgsc4r3mzmyswtte65k5umcmv6cu6zhi4l5k4irad[.]onion、whitearmor[.]cc、whitearmorxd@onionmail[.]org\n3. 擦除脚本 SHA-256：b47411036ca3832f70c70755420dbcbe565b4fc4cd8490e08c2226beab119bcf（destroy_urus.sh）、bfde3dc366b8bcd653fad880e8e3c00340f0d98d5f65b0d2b78c1ed21fcb5c35（destroy_pajonal.sh）、43f85ab2a147c46a1959f4e5757c338826c9df34f41e0bd4ae0a049cc0d6dc24（putumayo_wipe.sh）、becffa7cfec70af41624da2985e710196f56fd34fe9a50fe9c0c5bfa1260be33（webwipe.sh）\n4. 数据库与主机痕迹：新建 PostgreSQL 角色 whitearmor / zqdump、SSH 公钥注释 hacputumayo-2026-11 / hac_ed25519 / zc-dump-to-vps、UA zcu1-pentest/1.0、落地文件 cs_destroy.sh / pm_wipe.sh / cs_mensaje.txt",
+      "detection_and_hunting": "1. 使用 UROSOFT 或基于 PostgreSQL 的 EHR 机构立即排查 postgres 进程派生的 sh/bash 子进程、异常数据库角色 whitearmor/zqdump 及 root/postgres authorized_keys 中的 hacputumayo-2026-11 密钥；\n2. 排查与 172.93.215[.]118、198.44.118[.]17 及 154.47.16[.]0/24 的出向 SSH/HTTP 连接；\n3. 核查内网 Synology NAS 是否已修补 CVE-2026-76954。",
+      "summary": "2026 年 12 月 16 日安全厂商 ZenoX（及 12 月 28 日 The Hacker News 摘要）发布深度取证报告，揭露勒索品牌 WhiteArmor 某操作员于 11 月 6 日至 19 日对哥伦比亚 5 家医疗机构实施的毁灭性入侵。攻击者瞄准 5 家医院共用的电子病历平台 UROSOFT，在不投递恶意软件的情况下通过未认证 SQL 注入、路径遍历及 PostgreSQL COPY TO PROGRAM 夺取服务器 root 权限，窃取约 896 GB（覆盖 742,729 名患者、12,010 个医护账号及逾 160 万张发票）后，于 11 月 19 日批量运行擦除脚本摧毁 Clínica Uros、Clínica Pajonal 与 HAC Putumayo 的数据库和本地备份并索要共计 600 万美元赎金。由于攻击者开放自建 HTTP 服务器，全量被盗病历已遭逾 5,500 个 IP 公开拖库。",
+      "response_actions": "1. ZenoX 于 12 月 16 日公开发布来自攻击者操作节点（172.93.215[.]118）的完整只读取证链、SHA-256 哈希与数据库狩猎指标；\n2. 截至报告发布，涉事 5 家医院及 UROSOFT 厂商尚未公开回应，其余拉美及巴西医疗同平台用户正面临高模仿风险。",
+      "mitigation": "1. 立即剥离应用连接 PostgreSQL 的超级用户权限，禁用非必要 COPY TO PROGRAM 并阻断未认证 SQLi 与路径遍历接口；\n2. 实行物理隔离或不可变异地备份（避免定时任务同机存储），严禁 postgres 与 root 口令复用，淘汰无盐 MD5 密码哈希；\n3. 全量封禁披露的攻击者节点 IP 并修补 Synology DSM CVE-2026-76954。",
+      "official_url": "https://zenox.ai/en/operation-whitearmor/",
+      "references": [
+        "https://zenox.ai/en/operation-whitearmor/",
+        "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+      ],
+      "related_cves": [
+        "CVE-2026-76954"
+      ],
+      "incident_date": "2026-11-06",
+      "disclosed_date": "2026-12-16",
+      "timeline": [
+        {
+          "event_date": "2026-11-19",
+          "event_type": "DATA_LEAK",
+          "title": "WhiteArmor 擦除哥伦比亚 3 家医院数据库与备份并挂站勒索 600 万美元",
+          "detail": "11 月 6–19 日窃取 896 GB 涉及 74.2 万患者数据后，于 11:54–12:30 UTC 运行擦除脚本销毁 Clínica Uros、Clínica Pajonal 与 HAC Putumayo 数据库并上线暗网勒索页面。",
+          "source_url": "https://zenox.ai/en/operation-whitearmor/"
+        },
+        {
+          "event_date": "2026-12-16",
+          "event_type": "DISCLOSED",
+          "title": "ZenoX 发布 Operation WhiteArmor 取证报告披露完整攻击链与 IOC",
+          "detail": "揭示攻击利用 UROSOFT EHR 未认证 SQLi 与 PostgreSQL COPY TO PROGRAM 提权，并公开攻击者服务器全套 IP 与脚本哈希。",
+          "source_url": "https://zenox.ai/en/operation-whitearmor/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-VAGARO-US",
+      "title": "美国美业软件商 Vagaro 证实遭 AI 工具入侵，7.19 万名用户加密密码及解密密钥外泄",
+      "victim": "Vagaro, Inc.",
+      "industry": "美容健身 SaaS 管理与支付平台",
+      "industry_category": "TECH_CLOUD",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "CONFIRMED",
+      "ai_usage_detail": "Vagaro 调查确认未授权第三方于 2026 年 10 月 23 日使用 AI 工具入侵其部分计算机系统并窃取账户信息及密码解密密钥文件。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "披露波及 71,910 名华盛顿州居民（其他地区受影响总数待披露），暂未公布直接经济损失",
+      "attack_method": "AI_DRIVEN",
+      "attack_vector": "未授权方于 2026 年 10 月 23 日借助 AI 工具访问 Vagaro 部分计算机系统，接触并窃取含加密密码在内的账户信息以及用于解密密码的密钥文件。",
+      "mitre_ttps": "T1555, T1552.001, T1530",
+      "impact_scope": "1. 已向华盛顿州总检察长通报影响 71,910 名居民（实际全球覆盖规模可能更大）；\n2. 泄露信息包括姓名、完整出生日期、电子邮箱、用户名、密码及登录凭据、安全问题答案（因加密密钥文件一并被盗，加密密码存在被解开风险）；\n3. 支付卡号、银行账号与 SSN 等金融/法定证件未受波及。",
+      "iocs": "1. 截至州监管通报暂未公布攻击源 IP 或使用 AI 工具具体型号（待披露）。",
+      "detection_and_hunting": "1. 排查关联 Vagaro 账号的异常登录、撞库尝试与安全问题重置行为；\n2. 审计系统中静态存储的密码加密密钥访问与外传日志。",
+      "summary": "2026 年 12 月 28 日披露显示，美国美容与健身行业软件及支付服务商 Vagaro 向华盛顿州总检察长通报了一起数据泄露事件，波及至少 71,910 名当地居民。Vagaro 于 10 月 23 日检测到可疑网络活动并当即遏制，12 月 7 日完成的调查证实入侵者当天使用了 AI 工具接入部分系统，不仅窃取了含姓名、出生日期、邮箱、用户名、安全问题答案及加密密码在内的账户资料，还盗走了可解开加密密码的密钥文件（支付卡与银行账号未受波及）。公司已自 12 月 21 日起通过邮件和短信通知受影响用户并提供免费 Have I Been Pwned 监控服务。",
+      "response_actions": "1. 10 月 23 日检出异常活动后立即遏制未授权访问并展开调查，12 月 7 日查明加密密钥被盗范围；\n2. 自 12 月 21 日至 30 日分批通过邮件/短信及官网替代公告通知受波及用户，设立专线 1-925-464-1932 ext.2 并提供免费 Have I Been Pwned 泄露监控（最多 3 个邮箱）。",
+      "mitigation": "1. 立即通过官网或官方 App 强制更改 Vagaro 密码，并同步修改在其它网站复用的相同密码及密保问题答案；\n2. 切勿点击短信或邮件中的跳转链接，谨防借泄露通知实施的二次钓鱼。",
+      "official_url": "https://www.claimdepot.com/data-breach/vagaro-2026-12",
+      "references": [
+        "https://www.claimdepot.com/data-breach/vagaro-2026-12"
+      ],
+      "incident_date": "2026-10-23",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-10-23",
+          "event_type": "CONTAINED",
+          "title": "Vagaro 检测到 AI 工具入侵活动并遏制未授权访问",
+          "detail": "未授权方使用 AI 工具进入部分计算机系统，事后查明接触账户数据与密码。",
+          "source_url": "https://www.claimdepot.com/data-breach/vagaro-2026-12"
+        },
+        {
+          "event_date": "2026-12-07",
+          "event_type": "INVESTIGATION_UPDATE",
+          "title": "调查确认攻击者同时窃取密码解密密钥文件",
+          "detail": "确认姓名、完整生日、邮箱、密保答案及加密密码与解密密钥均遭触及，支付卡与银行账号未受影响。",
+          "source_url": "https://www.claimdepot.com/data-breach/vagaro-2026-12"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "华盛顿州 71,910 人受影响详情公开披露，提供免费泄露监控",
+          "detail": "自 12 月 21 日起通过邮件/短信通知用户，提供 Have I Been Pwned 监控服务。",
+          "source_url": "https://www.claimdepot.com/data-breach/vagaro-2026-12"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-BROOKDALE-US",
+      "title": "美国大型养老连锁机构 Brookdale Senior Living 披露系统入侵致逾 11 万名得州居民 PII 与 PHI 外泄",
+      "victim": "Brookdale Senior Living Inc.",
+      "industry": "养老护理与医疗健康服务",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "州监管通报与披露报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "仅得克萨斯州即影响 110,009 人（全国总受波及人数尚待进一步披露），涉大量 PII、PHI 及员工凭据",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "Brookdale Senior Living 于 2026 年 4 月 6 日检测到部分系统遭遇短暂未授权访问，经外部网安专家深入调查后确认大量住户与员工个人及受保护健康信息（PHI）受波及，具体入侵方式未在公开通告中披露。",
+      "mitre_ttps": "T1530, T1078",
+      "impact_scope": "1. 2026 年 12 月 28 日向得克萨斯州总检察长正式申报影响 110,009 名得州居民；\n2. 泄露信息范围极广，涵盖姓名、住址、出生日期、社会安全号（SSN）、驾照/护照等政府证件号、金融账户信息、保险信息、医疗健康信息（PHI）以及包含 Brookdale 员工用户名与密码在内的雇佣数据。",
+      "iocs": "1. 截至监管通报暂未公布攻击源 IP 或技术指标（待披露）。",
+      "detection_and_hunting": "1. 全员排查并强制轮换所有 Brookdale 员工系统凭据与高权限账号；\n2. 审计自 2026 年 4 月以来的关联系统异常登录。",
+      "summary": "2026 年 12 月 28 日，全美大型养老社区运营商 Brookdale Senior Living Inc. 向得克萨斯州总检察长报告一起重大数据泄露事件，影响 110,009 名得州居民。事件最初于 2026 年 4 月 6 日被发现（部分系统遭遇短暂未授权访问），公司随即遏制访问并聘请外部网安专家调查，确认可能暴露个人身份信息（PII）、受保护健康信息（PHI）、SSN、护照/驾照、金融账户及 Brookdale 员工账号密码。Brookdale 已发布 HIPAA 官网替代公告、寄送书面信函并向符合条件者提供免费 Kroll 身份监控服务。",
+      "response_actions": "1. 4 月 6 日发现短暂未授权访问后立即遏制并联合外部网络安全专家调查；\n2. 12 月 28 日向得克萨斯州总检察长申报并发布 HIPAA 替代网站公告，开始向有地址记录的受波及人员寄信并提供免费 Kroll 身份监控（咨询专线 844-971-8687）。",
+      "mitigation": "1. 涉及 Brookdale 员工密码外泄人员立即更换在任何其他平台复用的密码；\n2. 受波及住户及个人立即向三大征信局申请免费信用冻结，核对医保理赔明细（EOB）与银行账单。",
+      "official_url": "https://www.claimdepot.com/data-breach/brookdale-senior-living-2026-12",
+      "references": [
+        "https://www.claimdepot.com/data-breach/brookdale-senior-living-2026-12"
+      ],
+      "incident_date": "2026-04-06",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-04-06",
+          "event_type": "CONTAINED",
+          "title": "发现部分系统短暂未授权访问并遏制调查",
+          "detail": "Brookdale 阻断未授权访问并启动外部取证分析。",
+          "source_url": "https://www.claimdepot.com/data-breach/brookdale-senior-living-2026-12"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "向得克萨斯州总检察长通报影响 110,009 人并启动客户通知",
+          "detail": "确认暴露 PII、PHI、SSN、政府证件、金融账户及员工凭据，提供 Kroll 免费身份监控。",
+          "source_url": "https://www.claimdepot.com/data-breach/brookdale-senior-living-2026-12"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-TRUEBLUE-US",
+      "title": "美国人力资源巨头 TrueBlue 员工邮箱遭入侵并被 VORTEX 勒索团伙宣称窃取 1 TB 数据",
+      "victim": "TrueBlue, Inc.（含 PeopleReady、PeopleScout 等旗下雇佣品牌求职与雇员）",
+      "industry": "人力资源与灵活用工服务",
+      "industry_category": "OTHER",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "VORTEX",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "监管通报与披露报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "披露仅得克萨斯州即影响 6,108 人，VORTEX 团伙宣称窃取约 1 TB 企业及雇员文件",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "未知第三方于 2026 年 10 月 7 日未授权访问 TrueBlue 多名员工电子邮箱账户并接触其中包含个人敏感信息的附件与文件；11 月 19 日勒索组织 VORTEX 在 Tor 暗网宣称窃取约 1 TB 数据。",
+      "mitre_ttps": "T1078, T1114.002, T1567",
+      "impact_scope": "1. 已向得克萨斯州披露影响 6,108 名当地居民（覆盖通过 PeopleReady、PeopleScout 等品牌服务的雇员及求职者）；\n2. 暴露信息包括姓名、住址、出生日期、社会安全号（SSN）、驾照号、护照/州身份证号、银行或支付卡信息及医疗信息；\n3. VORTEX 宣称握有用户目录记录、员工信息、照片、PDF 及电子邮件共约 1 TB。",
+      "iocs": "1. 截至公开披露暂未公布具体入侵邮箱源 IP 或技术指标（待披露）。",
+      "detection_and_hunting": "1. 审计企业邮件系统（M365/Exchange）异常登录、邮箱转发规则与高权限 OAuth 应用授权；\n2. 监测暗网 VORTEX 泄密站点是否进一步发布 TrueBlue 员工及求职者数据。",
+      "summary": "2026 年 12 月 28 日披露显示，美国大型人力资源与用工服务公司 TrueBlue, Inc.（旗下包括 PeopleReady、PeopleScout 等）证实因员工邮箱遭未授权访问导致敏感数据外泄，目前已报告影响至少 6,108 名得克萨斯州居民。该起入侵于 2026 年 10 月 7 日被发现，独立取证证实攻击者访问了含个人信息的邮箱文件；随后 11 月 19 日勒索软件组织 VORTEX 在 Tor 网络公开宣称窃取了约 1 TB 含用户目录与邮箱消息在内的数据。TrueBlue 已加固系统并向受波及人员提供免费 IDX 身份盗窃防护服务。",
+      "response_actions": "1. 10 月 7 日发现未授权邮箱访问后立即加固系统并聘请独立专家取证调查；\n2. 12 月 28 日在官网发布公告并通知受影响个人，开通免费 IDX 身份盗窃防护及咨询热线 1-877-201-1316。",
+      "mitigation": "1. 受波及人员联系 TrueBlue 热线核实并注册免费 IDX 身份防护，向三大征信机构冻结信用；\n2. 核查银行卡账单与医保理赔声明，警惕冒充 TrueBlue 或旗下招聘品牌的钓鱼邮件。",
+      "official_url": "https://www.claimdepot.com/data-breach/trueblue-2026-12",
+      "references": [
+        "https://www.claimdepot.com/data-breach/trueblue-2026-12"
+      ],
+      "incident_date": "2026-10-07",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-10-07",
+          "event_type": "CONTAINED",
+          "title": "TrueBlue 检测到多名员工邮箱遭未授权访问并启动系统加固",
+          "detail": "独立专家调查确认攻击者接触了存放个人信息的邮箱账户文件。",
+          "source_url": "https://www.claimdepot.com/data-breach/trueblue-2026-12"
+        },
+        {
+          "event_date": "2026-11-19",
+          "event_type": "DATA_LEAK",
+          "title": "勒索组织 VORTEX 在 Tor 暗网宣称窃取 TrueBlue 约 1 TB 数据",
+          "detail": "声称掌握用户目录、员工信息、PDF 与邮件数据。",
+          "source_url": "https://www.claimdepot.com/data-breach/trueblue-2026-12"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "披露波及 6,108 名得州居民，提供免费 IDX 身份盗窃防护",
+          "detail": "暴露 SSN、驾照、金融及医疗信息，公司已开展通知并开通专线支持。",
+          "source_url": "https://www.claimdepot.com/data-breach/trueblue-2026-12"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-BUZZI-US",
+      "title": "美国建材商 Buzzi Unicem USA 及关联水泥公司披露数据泄露，3,880 名得州居民 PII 与医疗信息外泄",
+      "victim": "Buzzi Unicem USA（含关联企业 Alamo Cement Co. 与 Alamo Concrete Products Co.）",
+      "industry": "建筑材料与水泥制造",
+      "industry_category": "MANUFACTURING",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "监管通报与披露报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "披露波及 3,880 名得克萨斯州居民，暂未公布直接经济损失",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "Buzzi Unicem USA 及其关联公司 Alamo Cement Co.、Alamo Concrete Products Co. 发生数据泄露事件，具体入侵路径未在州监管摘要中披露。",
+      "mitre_ttps": "",
+      "impact_scope": "1. 已证实影响 3,880 名美国得克萨斯州居民；\n2. 泄露数据同时涉及个人身份信息（PII）与受保护健康信息（PHI），包括姓名、住址、出生日期、社会安全号（SSN）、驾照号、护照/州证件号、银行账户/支付卡号以及医疗与健康保险信息。",
+      "iocs": "1. 截至公开披露暂未公布入侵源 IP 或技术指标（待披露）。",
+      "detection_and_hunting": "1. 审计 HR、医疗保险与薪酬系统异常访问及批量数据导出记录；\n2. 关注官方后续监管通报细节。",
+      "summary": "2026 年 12 月 28 日披露显示，美国大型水泥及预拌混凝土生产商 Buzzi Unicem USA 连同其关联公司 Alamo Cement Co. 与 Alamo Concrete Products Co. 报告了一起数据泄露事件，波及 3,880 名得克萨斯州居民。泄露档案同时包含个人身份信息与医疗健康信息，涉及社会安全号、驾照及护照号、金融账户与银行卡信息以及医疗和医保资料。公司已通过美国邮政（U.S. Mail）向受影响个人寄送书面泄露通知。",
+      "response_actions": "1. 向州监管机构申报并于 12 月 28 日通过美国邮政向受影响的 3,880 名得州居民寄发书面通知信函。",
+      "mitigation": "1. 受波及个人向 Equifax、Experian 与 TransUnion 免费冻结信用并核查 AnnualCreditReport.com 信用报告；\n2. 密切检查银行卡小额异常扣款与医保账单（EOB），如涉证件滥用向 IdentityTheft.gov 申报。",
+      "official_url": "https://www.claimdepot.com/data-breach/buzzi-unicem-usa-2026-12",
+      "references": [
+        "https://www.claimdepot.com/data-breach/buzzi-unicem-usa-2026-12"
+      ],
+      "incident_date": "2026-12-28",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "Buzzi Unicem USA 及 Alamo 水泥公司披露数据泄露影响 3,880 名得州居民",
+          "detail": "确认暴露 SSN、驾照/护照、金融账户及医疗医保信息，公司已通过邮寄方式通知受影响个人。",
+          "source_url": "https://www.claimdepot.com/data-breach/buzzi-unicem-usa-2026-12"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-LAUSANNE-CH",
+      "title": "瑞士洛桑市政府官网与共享单车设施服务中断，勒索团伙 WASP 挂网宣称窃密",
+      "victim": "洛桑市政府（Ville de Lausanne / lausanne.ch）",
+      "industry": "地方政府与市政公共服务",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（瑞士）",
+      "country_codes": [
+        "CH"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "RANSOMWARE",
+      "threat_actor": "WASP（暗网勒索团伙挂网宣称，市政当局尚在核实）",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": true,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通报及瑞媒报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "市政府官网 lausanne.ch 及市政智能单车柜 Vélobox 陷入服务中断；WASP 未披露索取数据量或样本，市政当局正核查是否涉居民数据外泄",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2026 年 12 月 27 日晚间勒索团伙 WASP 将洛桑市政府及官方域名 lausanne.ch 列入暗网泄密站并设约两周倒计时，随即 12 月 28 日市政府官网与 Vélobox 服务出现大面积故障。",
+      "mitre_ttps": "T1486, T1490",
+      "impact_scope": "1. 瑞士第四大城市洛桑（约 15 万居民）官网 lausanne.ch 于 12 月 28 日持续无法访问；\n2. 市政联网自行车存储柜 Vélobox 出现故障导致用户无法开启取车；\n3. WASP 尚未发布样本数据，居民及行政数据是否实际被窃尚待取证确认。",
+      "iocs": "1. 暗网勒索宣称域名：lausanne[.]ch（暂未公布入侵源 IP 或勒索载荷哈希）。",
+      "detection_and_hunting": "1. 核查市政门户及物联网设施（Vélobox）管理后台近 14 天的异常登录、凭据爆破与横向移动日志；\n2. 排查与 12 月 15 日洛桑公共交通（TL）遭入侵事件是否存在供应链或凭据复用关联。",
+      "summary": "瑞士沃州首府洛桑市政府（Ville de Lausanne）于 2026 年 12 月 28 日证实遭遇网络/IT 重大故障，官方网站 lausanne.ch 无法访问且全市 Vélobox 智能存车柜停摆。此前 12 月 27 日晚，12 月新近活跃的勒索组织 WASP 已在暗网泄密站挂出洛桑市政府及 lausanne.ch 并启动约 14 天公开倒计时。洛桑市政府已第一时间成立危机指挥小组，协同沃州州级网络安全应急部队（Force cantonale d'intervention cybersécurité）及外部专家开展深度取证，目前尚未证实居民数据是否真实外泄。",
+      "response_actions": "1. 洛桑市政府立即成立危机应对小组并实施初步紧急技术阻断措施；\n2. 联合沃州网络安全应急部队及外部专业安全机构开展全面取证分析，并通过邮件通知受影响 Vélobox 用户。",
+      "mitigation": "1. 全面审计市政对外服务器、远程访问入口及物联网后台隔离策略，确认系统完整性后再恢复官网服务；\n2. 提醒市民与公务人员警惕借政务中断或数据泄露名义实施的钓鱼诈骗。",
+      "official_url": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
+      "references": [
+        "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
+        "https://www.cyberattaque.org/suisse-la-ville-de-lausanne-visee-par-une-revendication-de-cyberattaque/",
+        "https://insight.tmcnet.com/insight/lausanne-confirms-cyberattack-as-city-website-goes-offline-d0bb56"
+      ],
+      "incident_date": "2026-12-27",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-27",
+          "event_type": "CLAIMED",
+          "title": "勒索组织 WASP 在暗网挂出洛桑市政府并设约两周泄密倒计时",
+          "detail": "WASP 泄密站列示 Ville de Lausanne 及 lausanne.ch，但未披露数据体积或样本文件。",
+          "source_url": "https://www.cyberattaque.org/suisse-la-ville-de-lausanne-visee-par-une-revendication-de-cyberattaque/"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "洛桑市政府确认官网与 Vélobox 中断，成立危机小组联合州级网安部队调查",
+          "detail": "洛桑官网 lausanne.ch 下线、Vélobox 停用，市政府启动危机处置并协同沃州网安应急力量排查。",
+          "source_url": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-PAYCENTER-DE",
+      "title": "德国电子货币机构 PayCenter（VIMpay）技术供应商遭多阶段疑似 AI 攻击，约 50 万账户网银受阻",
+      "victim": "PayCenter GmbH（德国巴伐利亚州 / 含 VIMpay 及难民福利支付卡）",
+      "industry": "电子货币与预付支付服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（德国）",
+      "country_codes": [
+        "DE"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "SUSPECTED",
+      "ai_usage_detail": "PayCenter 在官方 FAQ 中称其发卡及交易处理技术供应商遭遇「AI 主导的网络攻击（AI-led cyberattack）」；巴伐利亚州内政部向德媒 dpa 表示本案属「借助 AI 辅助的跨行业多阶段攻击」一部分，但具体所用 AI 模型与自动化程度尚未公开技术证据。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及逾 50 万活跃账户与预付卡用户（含德国巴伐利亚州及奥地利难民福利支付卡），线上网银与 App 自 12 月 22 日持续中断至 26 日仍未全面恢复；官方称暂未发现客户资金被盗或数据泄露",
+      "attack_method": "AI_DRIVEN",
+      "attack_vector": "PayCenter 总经理披露初始入侵始于 12 月 7 日（9 日发现），公司原以为已控制态势，但 12 月 21 日（另报道及 14 日）技术供应商再度遭遇疑似 AI 辅助的多阶段攻击波，迫使公司于 12 月 22 日 12:48 全面下线系统。",
+      "mitre_ttps": "T1199, T1489",
+      "impact_scope": "1. 12 月 22 日 12:48 起全部产品与交易中断约 21 小时，至 12 月 23 日 09:40 恢复实体店刷卡与 ATM 取现，18:24 有限恢复网上支付；\n2. 截至 12 月 26 日，约 50 万活跃客户的线上账户门户与移动 App 仍处于下线重建状态，无法发起新转账或调整定期扣款，影响弱势群体及难民福利支付卡正常管理；\n3. 巴伐利亚内政部初查难民卡项目暂未发现数据流失，全面客户数据是否受损仍在独立取证中。",
+      "iocs": "1. 官方与警方暂未公开攻击源 IP、恶意软件样本或 AI 框架技术特征（待披露）。",
+      "detection_and_hunting": "1. 对与发卡处理外包商对接的所有 API 网关及后台控制通道执行全面隔离重建与日志回溯；\n2. 监测针对受影响 50 万用户的冒充账户重激活钓鱼短信及邮件。",
+      "summary": "德国巴伐利亚州电子货币机构 PayCenter（旗下运营 VIMpay 及德国/奥地利政府难民支付卡）因技术供应商遭遇多阶段疑似 AI 辅助网络攻击，于 2026 年 12 月 22 日 12:48 全面关停支付与网银系统。溯源显示首轮攻击早在 12 月 7 日即已发生（9 日察觉），但在 21 日再遭新一轮入侵迫使紧急断网；至 23 日实体刷卡与 ATM 取现经约 21 小时中断后恢复，但截至 26 日覆盖约 50 万用户的网银与 App 仍在取证重建中。BaFin、德国警方及巴伐利亚州信息安全局已介入调查。",
+      "response_actions": "1. 12 月 22 日 12:48 全面切断线上平台与外部接入，阻断潜在持续入侵风险；\n2. 12 月 23 日逐步恢复线下 POS 刷卡、ATM 取现及受限网上支付，12 月 24–26 日恢复工单与状态页余额查询功能；\n3. 向德国联邦金融监管局（BaFin）、警方及巴伐利亚州安全机构报案，联合独立取证团队重建网银与移动 App。",
+      "mitigation": "1. 建议 50 万客户仅通过官方状态页核对余额并保存交易错误截图，切勿点击任何声称“重新激活账户”的短信/邮件链接；\n2. 严格核验外包发卡技术供应商在首次处置（12 月 9 日）后是否彻底清除持久化后门。",
+      "official_url": "https://insight.tmcnet.com/insight/paycenter-cyberattack-cuts-online-access-for-500000-users-e20c54",
+      "references": [
+        "https://insight.tmcnet.com/insight/paycenter-cyberattack-cuts-online-access-for-500000-users-e20c54",
+        "https://www.security-incidents.de/sicherheitsvorfaelle/sicherheitsvorfall-paycenter-DE-13899.php"
+      ],
+      "incident_date": "2026-12-07",
+      "disclosed_date": "2026-12-22",
+      "timeline": [
+        {
+          "event_date": "2026-12-22",
+          "event_type": "DISCLOSED",
+          "title": "PayCenter 因新一轮攻击全面关停系统，波及约 50 万用户",
+          "detail": "继 12 月 7 日首次遭袭（9 日发现）后于 21 日再遭攻击，PayCenter 于 22 日 12:48 全面暂停卡交易与网银平台。",
+          "source_url": "https://insight.tmcnet.com/insight/paycenter-cyberattack-cuts-online-access-for-500000-users-e20c54"
+        },
+        {
+          "event_date": "2026-12-26",
+          "event_type": "UPDATE",
+          "title": "实体刷卡已恢复但约 50 万客户网银与 App 仍在取证重建中",
+          "detail": "23 日恢复线下刷卡与 ATM 取现，截至 26 日线上账户与 App 仍未恢复，官方与巴伐利亚内政部定性涉 AI 辅助多阶段攻击。",
+          "source_url": "https://insight.tmcnet.com/insight/paycenter-cyberattack-cuts-online-access-for-500000-users-e20c54"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-CU-KR",
+      "title": "韩国便利店巨头 CU（BGF Retail）门店管理平台遭入侵，48,469 名店主与店员个资外泄",
+      "victim": "BGF Retail（CU 便利店 / CU 스쿨 门店管理应用）",
+      "industry": "连锁便利店与零售加盟",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通报及韩媒报道未提及攻击使用 AI 工具。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "确认外泄 48,469 名人员信息（含加盟店主 33,122 名、店员 15,317 名、培训管理员 30 名），其中 1,690 条记录未脱敏明文外泄",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者入侵 CU 便利店门店管理与培训应用「CU 스쿨（CU School）」服务器，非授权窃取存储于服务器的店主及员工个人资料（运营方于 12 月 22 日前后察觉）。",
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 共计 48,469 人的姓名、手机号码、会员编号、门店名称与门店地址外泄，部分店员的入离职日期及薪资数额亦遭暴露；\n2. 虽大部分记录经过掩码脱敏，但仍有 1,690 条未脱敏原始数据外泄；\n3. 同月 BGF Retail 客服中心此前亦曾发生约 5,000 余条员工与客户信息泄露。",
+      "iocs": "1. 暂未公布攻击源 IP、入侵漏洞及恶意程序样本（待披露）。",
+      "detection_and_hunting": "1. 审计「CU 스쿨」后端服务器与数据库近 30 天异常查询及外部接入日志；\n2. 排查未脱敏数据导出接口与运维账号访问控制缺陷。",
+      "summary": "据韩国安全媒体 BoanNews 2026 年 12 月 28 日报道，BGF Retail 旗下连锁便利店 CU 的门店管理应用「CU 스쿨（CU School）」服务器遭外部黑客入侵，确认导致 33,122 名加盟店主、15,317 名店员及 30 名培训管理员共 48,469 人的个人资料外泄（含姓名、手机号、门店地址及部分店员薪资与在职日期，其中 1,690 条未脱敏）。运营方于 12 月 22 日察觉后已切断外部连接并向相关监管部门申报，BGF Retail 表示正全面重检全公司安全体系。",
+      "response_actions": "1. CU 스쿨 运营方于 12 月 22 日察觉外泄后立即阻断外部连接并向韩国监管机构申报；\n2. BGF Retail 12 月 28 日确认事故并发起全公司信息安全政策与加盟系统安全体系全面复盘整改。",
+      "mitigation": "1. 强制对门店运营及薪资明细等高敏字段在存储和展示层全面执行不可逆脱敏与权限最小化；\n2. 提醒 4.8 万余名店主与店员防范冒充总部督导或薪资核对的社工诈骗。",
+      "official_url": "https://www.boannews.com/news/articleView.html?idxno=148285",
+      "references": [
+        "https://www.boannews.com/news/articleView.html?idxno=148285"
+      ],
+      "incident_date": "2026-12-22",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "BGF Retail 确认 CU 门店管理应用「CU 스쿨」遭入侵，48,469 人个资外泄",
+          "detail": "BoanNews 披露外部入侵导致 33,122 名店主、15,317 名店员及 30 名管理员资料外泄（含 1,690 条未脱敏记录），12 月 22 日已断网申报。",
+          "source_url": "https://www.boannews.com/news/articleView.html?idxno=148285"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-ELANDMALL-KR",
+      "title": "韩国衣恋商城（E-Land Mall）客服聊天机器人遭入侵，会员个人资料恐外泄",
+      "victim": "E-Land World（이랜드월드 / E-Land Mall 이랜드몰）",
+      "industry": "零售电商与服饰百货",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "报道指攻击目标为「客服咨询用聊天机器人系统」，暂未提及攻击者使用 AI 攻击工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "具体外泄字段清单与受影响会员人数仍在全面核查中",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2026 年 12 月 24 日上午，外部人员对 E-Land Mall 客户咨询用聊天机器人（Chatbot）系统实施非授权访问，疑似查询并获取会员个人编号及 ID 等信息。",
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 涉事会员个人识别编号、登录 ID 及部分客户个人资料存在被非授权查询外泄风险；\n2. 准确泄露项目与波及规模尚在调查，商城暂已切断聊天机器人服务。",
+      "iocs": "1. 暂未公布攻击源 IP 或聊天机器人组件漏洞细节（待披露）。",
+      "detection_and_hunting": "1. 审计在线客服聊天机器人 API 与会员中心数据库之间的查询鉴权接口（防范 IDOR 越权）；\n2. 排查近 14 天机器人后台异常对话查询与批量导出记录。",
+      "summary": "据韩国 BoanNews 2026 年 12 月 28 日报道，衣恋集团（E-Land World）旗下电商平台 E-Land Mall（이랜드몰）通报，其客户咨询用聊天机器人系统于 12 月 24 日上午遭到外部非授权访问，存在部分会员个人编号、ID 及个人资料被非法查阅的风险。平台已第一时间关停客服聊天机器人系统并实施安全加固，目前正联合排查具体泄露项目与人数。",
+      "response_actions": "1. 立即切断受影响的 E-Land Mall 客服咨询聊天机器人系统并开展安全加固措施；\n2. 12 月 28 日发布安全提示并开放客服中心受理受影响用户问询及受害申报。",
+      "mitigation": "1. 提醒平台会员警惕冒充衣恋或公共机关索要金融信息与验证码的电话、短信及邮件；\n2. 严格限制客服聊天机器人接口仅可读取经当前强会话校验的脱敏订单信息。",
+      "official_url": "https://www.boannews.com/news/articleView.html?idxno=148286",
+      "references": [
+        "https://www.boannews.com/news/articleView.html?idxno=148286"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "E-Land Mall 披露客服聊天机器人 12 月 24 日遭入侵并关停服务",
+          "detail": "确认 12 月 24 日上午外部非授权访问涉会员编号与 ID 查询，已切断机器人系统并调查具体外泄范围。",
+          "source_url": "https://www.boannews.com/news/articleView.html?idxno=148286"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-MTALVERNIA-SG",
+      "title": "新加坡安微尼亚山医院线上服务门户遭入侵，约 12,300 条患者资料恐外泄",
+      "victim": "Mount Alvernia Hospital（新加坡安微尼亚山医院）",
+      "industry": "私立非营利医疗机构",
+      "industry_category": "HEALTHCARE",
+      "region": "亚太（新加坡）",
+      "country_codes": [
+        "SG"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "院方公告及新媒报道未提及使用 AI 工具，尚无证据表明与同期 NHG Health 事件存在关联。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "独立数字取证初查显示约 12,300 条患者个人资料记录恐遭未授权访问（不含临床病历或财务支付信息）",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2026 年 12 月 24 日院方发现存储个人信息的线上服务门户平台遭外部未授权访问，具体漏洞与入口尚在数字取证排查中。",
+      "mitre_ttps": "T1190, T1530",
+      "impact_scope": "1. 初查约 12,300 条患者记录受波及，包含患者姓名、电话号码、加密状态新加坡身份证号（NRIC）及出生日期；\n2. 院方强调尚无证据显示临床医疗记录或财务支付信息遭未授权访问，医院核心诊疗业务正常运转。",
+      "iocs": "1. 暂未公布入侵源 IP 与技术指标（待披露）。",
+      "detection_and_hunting": "1. 审计面向患者开放的线上门户认证、会话控制与数据库查询接口；\n2. 排查是否存在同类面向新加坡医疗机构门户的横向探测痕迹。",
+      "summary": "新加坡私立非营利医院安微尼亚山医院（Mount Alvernia Hospital）于 2026 年 12 月 26 日通过官方社交媒体首次披露 IT 安全事件，并于 12 月 28 日向《联合早报》等媒体公布独立取证初步结果：院方于 12 月 24 日发现线上服务门户遭未授权访问，约 12,300 条患者记录（含姓名、电话、加密 NRIC 及出生日期）恐遭暴露，临床病历与财务信息未见受损。院方已遏制受影响平台并向 PDPC、警方、CSA 及卫生部（MOH）通报。",
+      "response_actions": "1. 12 月 24 日发现异常后立即加固并遏制受影响线上门户，聘请独立网络安全专家开展数字取证；\n2. 正式向新加坡个人数据保护委员会（PDPC）、警方（SPF）、网络安全局（CSA）及卫生部（MOH）报备并配合调查；\n3. 12 月 26 日首次公开披露、28 日通报初步受影响规模。",
+      "mitigation": "1. 提醒患者严防假冒医院索要密码或双因素验证码（2FA）的来电、短信或邮件诈骗；\n2. 对面向公众的医疗预约与查询门户加强独立取证验证及最小化数据留存。",
+      "official_url": "https://www.zaobao.com.sg/en/news/singapore/about-12300-patient-records-accessed-without-authorisation-mount-alvernia-hospital-cyber-incident",
+      "references": [
+        "https://www.zaobao.com.sg/en/news/singapore/about-12300-patient-records-accessed-without-authorisation-mount-alvernia-hospital-cyber-incident",
+        "https://www.straitstimes.com/singapore/more-than-12000-patient-records-accessed-in-mount-alvernia-hospital-it-security-incident",
+        "https://insight.tmcnet.com/insight/mount-alvernia-breach-may-expose-12300-patient-records-fa4619"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-26",
+      "timeline": [
+        {
+          "event_date": "2026-12-26",
+          "event_type": "DISCLOSED",
+          "title": "安微尼亚山医院首次在 Facebook 通报 IT 安全事件",
+          "detail": "确认正在处理一起 IT 安全事件并展开取证与控制措施。",
+          "source_url": "https://www.zaobao.com.sg/en/news/singapore/about-12300-patient-records-accessed-without-authorisation-mount-alvernia-hospital-cyber-incident"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "UPDATE",
+          "title": "院方公布独立取证初步结果，确认约 12,300 条患者资料恐遭未授权访问",
+          "detail": "披露 12 月 24 日发现线上服务门户遭未授权访问，涉约 12,300 条姓名、电话、加密 NRIC 与生日记录，临床与财务数据未受影响。",
+          "source_url": "https://www.zaobao.com.sg/en/news/singapore/about-12300-patient-records-accessed-without-authorisation-mount-alvernia-hospital-cyber-incident"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-LINEMUSIC-JP",
+      "title": "日本 LINE MUSIC 网页版遭撞库攻击，约 15,200 名用户个人资料遭第三者查阅",
+      "victim": "LINE 雅虎株式会社（LY Corporation / LINE MUSIC 网页版应用）",
+      "industry": "数字音乐流媒体与互联网服务",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方公告未提及使用 AI 攻击工具。",
+      "loss_level": "MINOR",
+      "loss_estimate": "累计波及约 15,200 名用户（日本国内约 1,200 人、国外约 14,000 人），未涉及电话、住址、信用卡或 LINE 聊天记录",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "2026 年 12 月 13 日至 14 日期间，第三方利用从外部服务获取的邮箱与密码组合对 LINE MUSIC 网页版应用实施撞库登录攻击（Credential Stuffing），且针对未开通 LINE MUSIC 的用户擅自自动建号后查阅其关联信息。",
+      "mitre_ttps": "T1110.004, T1078",
+      "impact_scope": "1. 共计约 15,200 名用户（日本国内约 1,200 人、海外约 14,000 人）的 LINE 显示名、头像 URL、有效期 10 分钟的跳转认证字符串、内部识别符、付费套餐状态及注册邮箱可能遭查阅；\n2. 未登录过 LINE MUSIC 的用户亦因攻击者尝试登录自动触发建号而受害；\n3. 官方确认系统本身无凭据外泄痕迹，且不涉及电话号码、住址、支付卡信息或非授权付费扣款。",
+      "iocs": "1. 攻击手段确认为外部泄露凭据撞库（Credential Stuffing），官方未公开攻击源 IP（待披露）。",
+      "detection_and_hunting": "1. 排查 Web 登录端低频分布式撞库与未注册子服务自动建号流程中的资料暴露风险；\n2. 审计近期跨地区异常 IP 成功登录但立即注销或仅查询个人档案的会话。",
+      "summary": "LINE 雅虎株式会社于 2026 年 12 月 28 日发布安全公告：12 月 13–14 日其「LINE MUSIC」网页版应用遭遇外部泄露邮箱密码撞库攻击，导致日本约 1,200 人及海外约 14,000 人共约 15,200 名用户的显示名、头像 URL、邮箱及内部识别符等资料遭第三方查阅（部分未使用该服务的 LINE 用户因被擅自触发建号而波及）。LINE 雅虎已自 12 月 14 日起对全部 LINE MUSIC 账号强制启用 Web 登录双因素认证，清理未经同意擅建的账号，并自 15 日起逐一通知受影响用户。",
+      "response_actions": "1. 2026 年 12 月 14 日起面向全部 LINE MUSIC 账号强制启用「Web 登录双因素认证」（含此前关闭该选项的用户）；\n2. 自动删除未经本人同意协议而被恶意创建的 LINE MUSIC 账号，12 月 15 日起向受影响用户逐一发送通知并引导修改密码；\n3. 12 月 28 日发布正式官网道歉与安全公告。",
+      "mitigation": "1. 建议用户避免跨平台复用相同邮箱和密码，并核查关联账号登录记录；\n2. 阻断第三方登录自动建号流程在用户完成明确授权前返回敏感个人档案字段。",
+      "official_url": "https://www.lycorp.co.jp/ja/privacy-security/announcement/021110/",
+      "references": [
+        "https://www.lycorp.co.jp/ja/privacy-security/announcement/021110/",
+        "https://www.watch.impress.co.jp/docs/news/2168675.html"
+      ],
+      "incident_date": "2026-12-13",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-14",
+          "event_type": "CONTAINED",
+          "title": "LINE 雅虎强制对所有 LINE MUSIC 账号启用 Web 登录 2FA",
+          "detail": "在 12 月 13–14 日网页端遭撞库攻击后，LINE 雅虎于 14 日强制所有账号开启 Web 登录双因素认证。",
+          "source_url": "https://www.lycorp.co.jp/ja/privacy-security/announcement/021110/"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "LINE 雅虎正式公开披露 LINE MUSIC 撞库事件，波及约 15,200 名用户",
+          "detail": "公告确认日本约 1,200 人、海外约 14,000 人个人资料遭查阅，含部分未开通用户被自动建号波及。",
+          "source_url": "https://www.lycorp.co.jp/ja/privacy-security/announcement/021110/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261224-EGAT-TW",
+      "title": "台湾长荣航太（2645）发布重讯证实线上学习系统遭异常存取，涉员工姓名与公务联系资讯",
+      "victim": "长荣航太科技股份有限公司（Evergreen Aviation Technologies Corp. / 2645）",
+      "industry": "航空器维修与航太零组件制造",
+      "industry_category": "TRANSPORT_AVIATION",
+      "region": "亚太（中国台湾）",
+      "country_codes": [
+        "TW"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "重讯及台媒报道未提及使用 AI 攻击工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "初步评估对公司财务及日常营运无重大影响；受影响资料限于员工姓名及公务联系资讯，具体人数未公开",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "2026 年 12 月 24 日公司主动发现旗下线上学习系统遭受外部异常存取，具体漏洞或侵入途径尚在资安鉴识调查中。",
+      "mitre_ttps": "T1078, T1190",
+      "impact_scope": "1. 线上学习系统停服并改采替代程序维持内部训练；\n2. 初步清查遭异常存取资料包含员工姓名及公务联系资讯，未见核心航太制造与维修业务系统受波及。",
+      "iocs": "1. 官方重讯未披露攻击源 IP 或技术指标（待披露）。",
+      "detection_and_hunting": "1. 审计员工培训及内外部教育学习系统的账号登录来源、接口查询日志与漏洞修补状态；\n2. 监测针对受影响员工公务邮箱与电话的精准内部钓鱼攻击。",
+      "summary": "台湾航空器维修与航太零组件制造大厂长荣航太（2645）于 2026 年 12 月 24 日晚间在公开资讯观测站发布重大讯息（iThome 12 月 28 日汇整报道），证实当日发现旗下「线上学习系统」遭受异常存取，初步调查涉及员工姓名及公务联系资讯。公司已第一时间启动资安应变机制、隔离受影响系统并暂停服务，改采替代方案维持培训且推进数字鉴识，评估对财务及业务无影响。",
+      "response_actions": "1. 发现异常后立即启动资安事件应变机制，隔离受影响线上学习系统并暂停对外服务；\n2. 改采替代程序维持员工训练正常开展，协同展开资安鉴识与影响范围确认并依规定办理通报。",
+      "mitigation": "1. 全面检视企业培训及外围 Web 系统存取控管并强化异常登录监控；\n2. 提醒内部员工警惕利用公开公务联系方式发起的冒名钓鱼邮件。",
+      "official_url": "https://news.cnyes.com/news/id/6704664",
+      "references": [
+        "https://news.cnyes.com/news/id/6704664",
+        "https://www.ithome.com.tw/news/181697"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-24",
+      "timeline": [
+        {
+          "event_date": "2026-12-24",
+          "event_type": "DISCLOSED",
+          "title": "长荣航太（2645）发布重讯确认线上学习系统遭异常存取",
+          "detail": "公告发现线上学习系统遭异常存取并涉员工姓名与公务联系资讯，已隔离停服展开鉴识，对财务与业务无影响。",
+          "source_url": "https://news.cnyes.com/news/id/6704664"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261224-DATAIKU-FR",
+      "title": "法商人工智能平台 Dataiku 证实 Dataiku Cloud 遭漏洞入侵，部分客户云环境数据被查阅",
+      "victim": "Dataiku SAS（Dataiku Cloud 平台及部分企业租户）",
+      "industry": "企业数据科学与人工智能平台（SaaS）",
+      "industry_category": "TECH_CLOUD",
+      "region": "欧洲（法国）",
+      "country_codes": [
+        "FR"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方安全公告未提及攻击者利用 AI 工具，被攻击目标本身为企业级 AI 与数据科学 SaaS 平台。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "官方未公开受影响企业客户名单与具体泄露数据规模（称正逐一协助受波及客户开展调查）",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "2026 年 12 月 18 日（日本时间）外部第三方利用 Dataiku Cloud 平台存在的安全问题/漏洞，未授权接入部分客户云端使用环境并访问其中托管的部分数据。",
+      "mitre_ttps": "T1190, T1199, T1530",
+      "impact_scope": "1. 确认部分 Dataiku Cloud 客户租户环境及其内托管的部分数据遭到第三方未授权访问；\n2. 受损资料类型与数量因客户而异，官方称 12 月 18 日修复后未再发现其他客户环境受波及。",
+      "iocs": "1. 官方公告暂未公开涉事具体漏洞编号（CVE）或攻击源 IP（待披露）。",
+      "detection_and_hunting": "1. 使用 Dataiku Cloud 的企业客户应复核自 12 月 18 日以来的连接凭据、数据源访问日志与异常模型/数据集导出记录；\n2. 检查云端托管环境中存储的外部数据库及对象存储密钥是否需要轮换。",
+      "summary": "法美企业级 AI 与数据科学平台商 Dataiku 于 2026 年 12 月 24 日在其官方公告页发布安全说明（德媒 BornCity 12 月 28 日报道），证实 12 月 18 日检测到外部攻击者利用 Dataiku Cloud 平台安全缺陷，未授权进入部分客户云端环境并查阅了部分托管数据。Dataiku 表示当日即切断外部访问、禁用受影响环境连接并应用修复补丁，自 12 月 19 日起已逐一通知受影响客户协助其调查，未波及其他未受影响租户。",
+      "response_actions": "1. 12 月 18 日检测异常当日立即阻断第三方访问、禁用受影响客户环境连接并部署修复补丁；\n2. 12 月 19 日起主动逐一联络确认受影响的企业客户并协助开展后续取证调查；\n3. 12 月 24 日公开发布官方致歉及安全公告。",
+      "mitigation": "1. 建议受影响客户清查 Dataiku Cloud 环境内曾配置的下游数据连接密钥并按需轮换；\n2. 持续加强多租户云端 AI 平台隔离边界与异常访问监控。",
+      "official_url": "https://www.dataiku.com/ja/company/news/dataiku-cloud-notice-20261224",
+      "references": [
+        "https://www.dataiku.com/ja/company/news/dataiku-cloud-notice-20261224",
+        "https://borncity.com/blog/2026/12/28/sicherheits-news-sammelbeitrag-zum-28-12-2026/"
+      ],
+      "incident_date": "2026-12-18",
+      "disclosed_date": "2026-12-24",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "CONTAINED",
+          "title": "Dataiku 检出 Dataiku Cloud 遭入侵并当日切断访问及部署补丁",
+          "detail": "12 月 18 日发现第三方利用平台缺陷入侵部分客户环境后，当日阻断访问、隔离连接并完成修补。",
+          "source_url": "https://www.dataiku.com/ja/company/news/dataiku-cloud-notice-20261224"
+        },
+        {
+          "event_date": "2026-12-24",
+          "event_type": "DISCLOSED",
+          "title": "Dataiku 公开披露 Dataiku Cloud 未授权访问事件",
+          "detail": "公告证实部分客户云环境数据遭未授权访问，12 月 19 日起已逐一通知受波及企业客户。",
+          "source_url": "https://www.dataiku.com/ja/company/news/dataiku-cloud-notice-20261224"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261224-BNPPFACTOR-FR",
+      "title": "法国巴黎银行保理子公司 BNP Paribas Factor 因检测异常活动紧急关停运营管理门户",
+      "victim": "BNP Paribas Factor（法国巴黎银行保理子公司）",
+      "industry": "企业商业保理与发票融资",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（法国）",
+      "country_codes": [
+        "FR"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通知及欧媒报道未提及攻击使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "门户停服影响覆盖法国、西班牙及葡萄牙等超过 4,600 家企业客户（年融资处理约 1,300 万张发票）的线上应收账款操作，恢复时间未定；官方未确认数据泄露或资金损失",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "BNP Paribas Factor 在其「运营管理门户（Operations Management portal）」检测到未明异常活动（unusual activity），并预防性关停门户，暂未确认是否属外部入侵或与集团内 BGL BNP Paribas 异常存在关联。",
+      "mitre_ttps": "",
+      "impact_scope": "1. 12 月 24 日起企业客户无法通过在线门户查看保理合同、应收账款余额及买方信息，正值年末财务结算窗口对企业现金流调度造成不便；\n2. 业务覆盖法国、西班牙及葡萄牙，公司通过专属客户经理电话及邮件替代处理融资事务；\n3. 截至披露暂未证实客户财务数据遭窃取或篡改。",
+      "iocs": "1. 官方尚未公布触发关停的异常活动具体技术原因或攻击指标（待披露）。",
+      "detection_and_hunting": "1. 审计运营管理门户认证、发票融资审批及账户变更接口近 14 天的异常操作日志；\n2. 核查是否与 12 月中旬同集团 Floa 内部泄露及 BGL BNP Paribas 异常连接存在共同风险面。",
+      "summary": "法国巴黎银行旗下专注企业保理融资的子公司 BNP Paribas Factor 于 2026 年 12 月 24 日宣布，因在运营管理门户（Operations Management portal）检测到异常活动，已采取预防性措施全面下线该线上门户且恢复时间未定。该子公司面向法国、西班牙和葡萄牙等逾 4,600 家企业提供服务、年处理约 1,300 万张发票，目前改由客户经理人工受理交易；官方尚未定性是否为网络攻击或存在数据外泄。",
+      "response_actions": "1. 12 月 24 日检测到门户异常活动后立即预防性关停在线运营管理门户；\n2. 开放法国、西班牙及葡萄牙人工客服专线，引导企业客户通过既定客户经理邮箱与电话办理融资事务。",
+      "mitigation": "1. 提醒企业在人工替代办理期间严格通过既定官方联系人电话核验付款指令变更，严防客服冒充或 BEC 诈骗；\n2. 完成门户全量安全审计与发票数据完整性核验后再行恢复上线。",
+      "official_url": "https://insight.tmcnet.com/insight/unusual-activity-prompts-bnp-paribas-factor-portal-shutdown-cca68c",
+      "references": [
+        "https://insight.tmcnet.com/insight/unusual-activity-prompts-bnp-paribas-factor-portal-shutdown-cca68c",
+        "https://www.vanoirbeek.com/en/blog/bnp-paribas-hacked-portals-closed"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-24",
+      "timeline": [
+        {
+          "event_date": "2026-12-24",
+          "event_type": "DISCLOSED",
+          "title": "BNP Paribas Factor 宣布因检测异常活动预防性关停线上运营门户",
+          "detail": "面向法国、西班牙及葡萄牙企业客户发布通知，宣布运营管理门户下线并改由客户经理人工衔接融资事务。",
+          "source_url": "https://insight.tmcnet.com/insight/unusual-activity-prompts-bnp-paribas-factor-portal-shutdown-cca68c"
+        }
+      ]
+    }
+  ]
+}

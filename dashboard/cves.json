@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T08:45:40+08:00",
-  "cve_count": 51,
-  "incident_count": 34,
+  "generated_at": "2026-12-29T07:46:34+08:00",
+  "cve_count": 62,
+  "incident_count": 37,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
@@ -11,7 +11,7 @@
       "has_ransomware": true,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:18:47+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-3BD7E3",
@@ -300,6 +300,246 @@
           "ransom_demanded": true,
           "disclosed_date": "2026-12-16",
           "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57169.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-42271",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-28",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261229-E38438",
+          "title": "多路攻击者利用 React2Shell 与 MCP 漏洞入侵 LiteLLM 网关窃取大模型主密钥及 100 万美元虚拟额度",
+          "victim": "公网暴露 LiteLLM 代理网关与 MCP 工具接口的企业部署（含一家土耳其企业及其他多地机构）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CLOUD_IDENTITY",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-28",
+          "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-42208",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-28",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261229-E38438",
+          "title": "多路攻击者利用 React2Shell 与 MCP 漏洞入侵 LiteLLM 网关窃取大模型主密钥及 100 万美元虚拟额度",
+          "victim": "公网暴露 LiteLLM 代理网关与 MCP 工具接口的企业部署（含一家土耳其企业及其他多地机构）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CLOUD_IDENTITY",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-28",
+          "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-55182",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-28",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261229-E38438",
+          "title": "多路攻击者利用 React2Shell 与 MCP 漏洞入侵 LiteLLM 网关窃取大模型主密钥及 100 万美元虚拟额度",
+          "victim": "公网暴露 LiteLLM 代理网关与 MCP 工具接口的企业部署（含一家土耳其企业及其他多地机构）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "CLOUD_IDENTITY",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-28",
+          "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160621",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160620",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160619",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160618",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160617",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160616",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-150054",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-25",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261225-EE66F4",
+          "title": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 紧急安全更新，披露遭 AI 多阶段利用链攻击的 7 项 CVE 与 IOC",
+          "victim": "暴露于公网的 PaperCut NG 与 PaperCut MF 企业及教育机构打印管理服务器用户",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "CONFIRMED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-25",
+          "official_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
         }
       ]
     },
@@ -976,6 +1216,30 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-76954",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": true,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-16",
+      "latest_updated_at": "2026-12-29T07:46:19+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261216-UROSOFT-CO",
+          "title": "勒索团伙 WhiteArmor 攻陷哥伦比亚 5 家共用 UROSOFT EHR 系统的医疗机构，窃取 896 GB 数据并销毁 3 家数据库",
+          "victim": "5 家哥伦比亚医疗机构（MoMentum Holding 旗下 Clínica Uros、Clínica Casanare、Clínica Pajonal、HAC Putumayo 及 Clínica La Sagrada Familia）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "DATA_BREACH",
+          "ai_used": "NONE",
+          "ransom_demanded": true,
+          "disclosed_date": "2026-12-16",
+          "official_url": "https://zenox.ai/en/operation-whitearmor/"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-140097",
       "incident_count": 1,
       "max_severity": "CRITICAL",
@@ -1103,7 +1367,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1127,7 +1391,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1151,7 +1415,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1175,7 +1439,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1199,7 +1463,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1247,7 +1511,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1271,7 +1535,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1295,7 +1559,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
@@ -1319,7 +1583,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-26T09:19:51+08:00",
+      "latest_updated_at": "2026-12-29T07:46:01+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261226-20EBD2",
