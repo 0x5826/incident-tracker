@@ -2107,7 +2107,7 @@ window.WORLD_MAP_DATA = {"viewBox":"0 0 1000 470","countries":[{"code":"FJ","nam
 </script>
 <script>
 window.INCIDENT_TRACKER_DATA = {
-  "generated_at": "2026-12-29T07:46:34+08:00",
+  "generated_at": "2026-12-29T14:00:17+08:00",
   "count": 761,
   "timeline_window_days": 7,
   "timeline_cutoff_date": "2026-12-22",
@@ -2292,7 +2292,7 @@ window.INCIDENT_TRACKER_DATA = {
         "enabled": true,
         "default_incident_type": "DATA_BREACH",
         "default_severity": "HIGH",
-        "max_items": 10
+        "max_items": 5
       },
       {
         "id": "gnews-cn-sec",
@@ -2302,7 +2302,7 @@ window.INCIDENT_TRACKER_DATA = {
         "enabled": true,
         "default_incident_type": "DATA_BREACH",
         "default_severity": "HIGH",
-        "max_items": 10
+        "max_items": 5
       },
       {
         "id": "gnews-jp-sec",
@@ -2312,7 +2312,7 @@ window.INCIDENT_TRACKER_DATA = {
         "enabled": true,
         "default_incident_type": "DATA_BREACH",
         "default_severity": "HIGH",
-        "max_items": 10
+        "max_items": 5
       },
       {
         "id": "gnews-en-fin",
@@ -2322,7 +2322,7 @@ window.INCIDENT_TRACKER_DATA = {
         "enabled": true,
         "default_incident_type": "DATA_BREACH",
         "default_severity": "HIGH",
-        "max_items": 10
+        "max_items": 5
       },
       {
         "id": "cert-agid",
@@ -60778,7 +60778,7 @@ window.INCIDENT_TRACKER_DATA = {
     }
   ],
   "archive_meta": {
-    "generated_at": "2026-12-29T07:46:34+08:00",
+    "generated_at": "2026-12-29T14:00:17+08:00",
     "cutoff_date": "2026-11-29",
     "window_days": 30,
     "total_archived": 2,
@@ -60794,7 +60794,7 @@ window.INCIDENT_TRACKER_DATA = {
     ]
   },
   "ioc_feed": {
-    "generated_at": "2026-12-29T07:46:34+08:00",
+    "generated_at": "2026-12-29T14:00:17+08:00",
     "incident_count": 118,
     "indicator_count": 699,
     "summary": {
@@ -71442,7 +71442,7 @@ window.INCIDENT_TRACKER_DATA = {
     "major_loss_incidents": 158,
     "ioc_incidents": 118,
     "ioc_indicators": 699,
-    "new_24h_count": 102,
+    "new_24h_count": 43,
     "updated_24h_count": 78
   },
   "cves_summary": {
@@ -83652,33 +83652,33 @@ window.INCIDENT_TRACKER_DATA = {
       "",
       `- **严重度**：${inc.severity}`,
       `- **状态**：${STATUS_LABELS[inc.status] || inc.status}`,
+      `- **受害目标**：${[inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露"}`,
       `- **被攻击行业**：${INDUSTRY_LABELS[inc.industry_category] || inc.industry_category || "其他行业"}${inc.industry ? "（" + inc.industry + "）" : ""}`,
       `- **事件类型**：${TYPE_LABELS[inc.incident_type] || inc.incident_type}`,
+      `- **资损级别**：${LOSS_LABELS[inc.loss_level] || inc.loss_level}${inc.loss_estimate ? "（" + inc.loss_estimate + "）" : ""}`,
       `- **黑客组织**：${inc.actor_label || "待归因 / 未知组织"}`,
       `- **攻击方式**：${METHOD_LABELS[inc.attack_method] || inc.attack_method}`,
       `- **利用漏洞**：${(inc.related_cves || []).join(", ") || "无 / 未披露"}`,
       `- **是否使用 AI**：${AI_LABELS[inc.ai_used] || inc.ai_used}${inc.ai_usage_detail ? "（" + inc.ai_usage_detail + "）" : ""}`,
-      `- **资损级别**：${LOSS_LABELS[inc.loss_level] || inc.loss_level}${inc.loss_estimate ? "（" + inc.loss_estimate + "）" : ""}`,
-      `- **受害目标**：${inc.victim || "-"} / ${inc.industry || "-"} / ${getCountryLabel(inc) || "-"}`,
       `- **披露日期**：${inc.disclosed_date || "-"}`,
       "",
       "## 事件概述",
       inc.summary || "暂无",
+      "",
+      "## 影响范围",
+      inc.impact_scope || "暂无",
       "",
       "## 事件进展时间线",
       ...((inc.timeline || []).length
         ? inc.timeline.map((ev) => `- **${ev.event_date}** [${EVENT_TYPE_LABELS[ev.event_type] || ev.event_type}] ${ev.title}${ev.detail ? "：" + ev.detail : ""}`)
         : ["暂无时间线记录"]),
       "",
-      "## 入侵路径与战术技术",
-      `- 攻击路径：${inc.attack_vector || "暂无"}`,
-      `- MITRE ATT&CK：${inc.mitre_ttps || "暂无"}`,
-      "",
-      "## 影响范围",
-      inc.impact_scope || "暂无",
-      "",
       "## 官方响应进展",
       inc.response_actions || "暂无",
+      "",
+      "## 入侵路径与技术特征",
+      `- 攻击路径：${inc.attack_vector || "暂无"}`,
+      `- MITRE ATT&CK：${inc.mitre_ttps || "暂无"}`,
       "",
       "## 失陷指标",
       inc.iocs || "暂无",
@@ -83778,12 +83778,24 @@ window.INCIDENT_TRACKER_DATA = {
         <h3>核心研判画像</h3>
         <div class="kv-grid">
           <div>
-            <div class="kv-label">黑客组织 / 威胁行为体</div>
-            <div class="kv-val" style="font-weight:600;">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
+            <div class="kv-label">受害目标 / 国家/地区</div>
+            <div class="kv-val" style="font-weight:600;">${esc([inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露")}</div>
+          </div>
+          <div>
+            <div class="kv-label">被攻击行业</div>
+            <div class="kv-val"><div class="kv-badges"><span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>${inc.industry ? `<span>${esc(inc.industry)}</span>` : ""}</div></div>
           </div>
           <div>
             <div class="kv-label">事件类型</div>
             <div class="kv-val">${esc(TYPE_LABELS[inc.incident_type] || inc.incident_type)}</div>
+          </div>
+          <div>
+            <div class="kv-label">资损级别及估损</div>
+            <div class="kv-val">${esc(LOSS_LABELS[inc.loss_level] || inc.loss_level)}${inc.loss_estimate ? " — " + esc(inc.loss_estimate) : ""}</div>
+          </div>
+          <div>
+            <div class="kv-label">黑客组织 / 威胁行为体</div>
+            <div class="kv-val" style="font-weight:600;">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
           </div>
           <div>
             <div class="kv-label">攻击方式</div>
@@ -83797,26 +83809,6 @@ window.INCIDENT_TRACKER_DATA = {
             <div class="kv-label">是否使用 AI 及细节</div>
             <div class="kv-val">${esc(AI_LABELS[inc.ai_used] || inc.ai_used)}${inc.ai_usage_detail ? " — " + esc(inc.ai_usage_detail) : ""}</div>
           </div>
-          <div>
-            <div class="kv-label">资损级别及估损</div>
-            <div class="kv-val">${esc(LOSS_LABELS[inc.loss_level] || inc.loss_level)}${inc.loss_estimate ? " — " + esc(inc.loss_estimate) : ""}</div>
-          </div>
-          <div>
-            <div class="kv-label">被攻击行业</div>
-            <div class="kv-val"><div class="kv-badges"><span class="badge b-ind">${esc(INDUSTRY_LABELS[inc.industry_category] || "其他行业")}</span>${inc.industry ? `<span>${esc(inc.industry)}</span>` : ""}</div></div>
-          </div>
-          <div>
-            <div class="kv-label">受害目标 / 国家/地区</div>
-            <div class="kv-val">${esc([inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露")}</div>
-          </div>
-          <div style="grid-column:1 / -1;">
-            <div class="kv-label">MITRE ATT&CK</div>
-            <div class="kv-val">${ttpsHtml}</div>
-          </div>
-          <div style="grid-column:1 / -1;">
-            <div class="kv-label">入侵路径 / 攻击向量</div>
-            <div class="kv-val">${esc(inc.attack_vector || "待披露")}</div>
-          </div>
         </div>
       </section>
 
@@ -83825,13 +83817,24 @@ window.INCIDENT_TRACKER_DATA = {
         <div class="detail-box">${esc((inc.summary || "暂无概述").trim())}</div>
       </section>
 
+      ${inc.impact_scope ? `<section class="detail-section"><h4>影响范围</h4><div class="detail-box">${esc(inc.impact_scope.trim())}</div></section>` : ""}
+
       <section class="detail-section">
         <h4>事件进展时间线</h4>
         ${tlHtml}
       </section>
 
-      ${inc.impact_scope ? `<section class="detail-section"><h4>影响范围</h4><div class="detail-box">${esc(inc.impact_scope.trim())}</div></section>` : ""}
       ${inc.response_actions ? `<section class="detail-section"><h4>官方响应进展</h4><div class="detail-box">${esc(inc.response_actions.trim())}</div></section>` : ""}
+
+      ${(inc.attack_vector || inc.mitre_ttps) ? `
+      <section class="detail-section">
+        <h4>入侵路径与技术特征</h4>
+        <div class="detail-box" style="white-space:normal;">
+          ${inc.attack_vector ? `<div><div class="kv-label">入侵路径 / 攻击向量</div><div class="kv-val" style="white-space:pre-wrap;">${esc(inc.attack_vector.trim())}</div></div>` : ""}
+          ${inc.mitre_ttps ? `<div${inc.attack_vector ? ` style="margin-top:10px;"` : ""}><div class="kv-label">MITRE ATT&CK</div><div class="kv-val">${ttpsHtml}</div></div>` : ""}
+        </div>
+      </section>` : ""}
+
       ${inc.iocs ? `<section class="detail-section"><h4>失陷指标</h4><div class="detail-box mono">${esc(inc.iocs.trim())}</div></section>` : ""}
       ${inc.detection_and_hunting ? `<section class="detail-section"><h4>检测与威胁狩猎</h4><div class="detail-box">${esc(inc.detection_and_hunting.trim())}</div></section>` : ""}
       ${inc.mitigation ? `<section class="detail-section"><h4>缓解与加固建议</h4><div class="detail-box">${esc(inc.mitigation.trim())}</div></section>` : ""}
@@ -83939,12 +83942,16 @@ window.INCIDENT_TRACKER_DATA = {
 
           <div class="pr-meta-strip">
             <div class="pr-meta-cell">
-              <div class="pr-meta-k">黑客组织 / 威胁行为体</div>
-              <div class="pr-meta-v">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
-            </div>
-            <div class="pr-meta-cell">
               <div class="pr-meta-k">受害目标 / 国家/地区</div>
               <div class="pr-meta-v">${esc([inc.victim, getCountryLabel(inc)].filter(Boolean).join(" · ") || "未披露")}</div>
+            </div>
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">被攻击行业 / 资损评估</div>
+              <div class="pr-meta-v">${esc(indLabel)} · ${esc(lossShort)}</div>
+            </div>
+            <div class="pr-meta-cell">
+              <div class="pr-meta-k">黑客组织 / 威胁行为体</div>
+              <div class="pr-meta-v">${esc(inc.actor_label || "待归因 / 未知组织")}</div>
             </div>
             <div class="pr-meta-cell">
               <div class="pr-meta-k">攻击方式 / 利用漏洞</div>
@@ -83954,10 +83961,6 @@ window.INCIDENT_TRACKER_DATA = {
                   ? `<div class="pr-cve-wrap">${inc.related_cves.map((c) => `<span class="pr-cve-chip">${esc(c)}</span>`).join("")}</div>`
                   : `<div style="font-size:10px;color:#64748b;font-weight:500;margin-top:2px;">未关联 CVE</div>`}
               </div>
-            </div>
-            <div class="pr-meta-cell">
-              <div class="pr-meta-k">资损评估 / AI 使用</div>
-              <div class="pr-meta-v">${esc(lossShort)} · ${esc(aiLabel)}</div>
             </div>
           </div>
 
@@ -83974,34 +83977,32 @@ window.INCIDENT_TRACKER_DATA = {
             <div class="pr-prose">${esc(inc.summary || "暂无概述")}</div>
           </div>
 
-          <div class="pr-section">
-            <div class="pr-sec-title"><span class="pr-sec-bar"></span>事件进展时间线 (${(inc.timeline || []).length})</div>
-            <div class="pr-tl">${tlItems}</div>
-          </div>
-
-          <div class="pr-section">
-            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#d97706"></span>核心研判画像（攻击路径 / AI / 资损 / TTPs）</div>
-            <div class="pr-callout-warn" style="white-space:normal;">
-              <div>被攻击行业：${esc(indLabel)}${inc.industry ? `（${esc(inc.industry)}）` : ""}</div>
-              <div style="margin-top:3px;">攻击路径：${esc(inc.attack_vector || "待披露")}</div>
-              <div style="margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span>利用漏洞：</span>${(inc.related_cves || []).length ? inc.related_cves.map((c) => `<span class="pr-cve-chip">${esc(c)}</span>`).join("") : `<span>无 / 未披露</span>`}</div>
-              <div style="margin-top:3px;">MITRE ATT&CK：${esc(inc.mitre_ttps || "未披露")}</div>
-              <div style="margin-top:3px;">是否使用 AI：${esc(aiLabel)}${inc.ai_usage_detail ? ` — ${esc(inc.ai_usage_detail)}` : ""}</div>
-              <div style="margin-top:3px;">资损级别：${esc(lossFull)}${inc.loss_estimate ? ` — ${esc(inc.loss_estimate)}` : ""}</div>
-            </div>
-          </div>
-
           ${inc.impact_scope ? `
           <div class="pr-section">
             <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#475569"></span>影响范围</div>
             <div class="pr-callout-neutral">${esc(inc.impact_scope)}</div>
           </div>` : ""}
 
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar"></span>事件进展时间线 (${(inc.timeline || []).length})</div>
+            <div class="pr-tl">${tlItems}</div>
+          </div>
+
           ${inc.response_actions ? `
           <div class="pr-section">
             <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#16a34a"></span>官方响应进展</div>
             <div class="pr-callout-fix">${esc(inc.response_actions)}</div>
           </div>` : ""}
+
+          <div class="pr-section">
+            <div class="pr-sec-title"><span class="pr-sec-bar" style="background:#d97706"></span>入侵路径与技术特征</div>
+            <div class="pr-callout-warn" style="white-space:normal;">
+              <div>攻击路径：${esc(inc.attack_vector || "待披露")}</div>
+              <div style="margin-top:3px;">MITRE ATT&CK：${esc(inc.mitre_ttps || "未披露")}</div>
+              <div style="margin-top:3px;">是否使用 AI：${esc(aiLabel)}${inc.ai_usage_detail ? ` — ${esc(inc.ai_usage_detail)}` : ""}</div>
+              <div style="margin-top:3px;">资损级别：${esc(lossFull)}${inc.loss_estimate ? ` — ${esc(inc.loss_estimate)}` : ""}</div>
+            </div>
+          </div>
 
           ${inc.iocs ? `
           <div class="pr-section">
