@@ -23,12 +23,16 @@ from db import (
     BASE_DIR,
     LOSS_LEVEL_RANK,
     SEVERITY_RANK,
+    find_clue_candidate,
+    get_conn,
     infer_geo_tags,
     infer_industry_category,
     load_watchlist,
     match_subscriptions,
     merge_incident_pair,
+    prepare_clue_index,
     records_match,
+    upsert_incident,
 )
 from ingest_intel import ingest_file
 
@@ -127,6 +131,54 @@ CONCRETE_ATTACK_EVIDENCE_HINTS = (
     "해킹", "랜섬웨어", "개인정보 유출", "침해사고", "악성코드",
 )
 CONCRETE_ATTACK_WORD_RE = re.compile(r"\b(?:apt(?:-?\d+)?|c2)\b", re.I)
+
+HARD_NON_INCIDENT_TITLE_HINTS = (
+    "mou 체결", "업무협약", "mou签署", "签署mou", "signs mou",
+    "breach census", "year in review",
+    "recap:", "threatsday", "weekly roundup", "week in security", "week in review",
+    "資安週報", "资安周报", "安全周报", "本周安全",
+    "register now", "live demo", "market size",
+)
+
+SOFT_NON_INCIDENT_TITLE_HINTS = (
+    "annual report", "state of cybersecurity", "whitepaper", "white paper",
+    "predictions for", "2026 predictions", "2027 predictions",
+    "ends 2025 on", "ends 2026 on", "ends 2027 on", "survey finds",
+    "top 10", "top 5", "partnership", "strategic alliance", "acquires", "acquisition", "merger",
+    "names new ciso", "appointed as", "hires new", "webinar", "podcast",
+    "annual conference", "security conference", "cyber conference", "join us at",
+    "security summit", "cyber summit", "annual summit",
+    "wins award", "award winner", "innovation award", "industry award", "receives award",
+    "세미나", "컨퍼런스", "웨비나", "ウェビナー", "セミナー",
+    "수상", "선정",
+    "年度报告", "趋势预测", "白皮书", "市场报告", "战略合作", "业务合作", "签署合作",
+)
+
+SPECIFIC_INCIDENT_TITLE_GUARDS = (
+    "confirms breach", "reports breach", "discloses breach", "reveals breach", "admits breach",
+    "suffers breach", "data breach", "data-breach", "data leak", "security breach",
+    "data theft", "credential theft", "credential dump", "identity theft", "account takeover",
+    "crypto drain", "crypto heist", "supply-chain breach",
+    "breached", "hit by ransomware", "ransomware", "cyberattack", "cyber attack", "cyber-attack",
+    "supply chain attack", "supply-chain attack", "supply chain compromise",
+    "cyber incident", "security incident", "attack surge", "ddos", "intrusion", "outage",
+    "malware", "phishing", "hacked", "compromised", "stolen data", "extortion", "exposes", "exposed",
+    "leaked", "unauthorized access", "settlement", "lawsuit", "zero-day", "zero day", "0-day",
+    "exploit", "exploited", "exploitation", "vulnerability",
+    "遭勒索", "勒索软件", "数据泄露", "网络攻击", "被黑", "漏洞利用",
+    "資料外洩", "個資外洩", "不正アクセス", "情報漏洩", "ランサムウェア",
+    "개인정보 유출", "정보유출", "침해사고", "랜섬웨어", "해킹", "사이버공격", "악성코드", "수상한", "과징금",
+)
+_SPECIFIC_INCIDENT_GUARD_RE = re.compile(
+    r"\b(?:hack|hacks|hacked|hackers?|breached|cyber-?attack|data-?breach|unauthorized|stolen|steals?|stole|lawsuit|class[- ]action|flaw|heist|ransom|spyware|trojan|botnet|backdoor|wiper|infostealer)\b"
+    r"|\bbreach\b(?!\s+(?:response|prevention|readiness|protection|defense|management|insurance|census|report|trends|statistics|cost))"
+    r"|\b(?:data|credential|identity|crypto|funds?)\s+(?:theft|dump|drain|leak)\b"
+    r"|\baccount\s+takeover\b"
+    r"|\b(?:confirms?|reports?|discloses?|reveals?|admits?|suffers?|investigates?|probes?|hit by)"
+    r"\s+(?:a\s+)?(?:major\s+|massive\s+|recent\s+)?(?:data\s+|security\s+|cyber\s+|network\s+|system\s+)?"
+    r"(?:breach|hack|attack|leak|incident|intrusion)\b",
+    re.I,
+)
 
 
 def strip_html(text: str) -> str:
@@ -242,16 +294,44 @@ def is_pure_vuln_advisory(title: str, summary: str, feed_id: str = "") -> bool:
     )
 
 
+def is_non_incident_news(title: str, summary: str = "") -> bool:
+    """Filter out non-incident industry news (MOUs, annual censuses, roundups, webinars, awards)."""
+    t_lower = (title or "").lower()
+    if not t_lower:
+        return False
+    if any(h in t_lower for h in HARD_NON_INCIDENT_TITLE_HINTS):
+        return True
+    if any(h in t_lower for h in SOFT_NON_INCIDENT_TITLE_HINTS):
+        if any(g in t_lower for g in SPECIFIC_INCIDENT_TITLE_GUARDS) or _SPECIFIC_INCIDENT_GUARD_RE.search(t_lower):
+            return False
+        return True
+    return False
+
+
+def classify_filter_reason(text: str, title: str = "", summary: str = "", feed_id: str = "") -> str | None:
+    """Return filter reason if item matched incident keywords but should be excluded, else None."""
+    if is_pure_vuln_advisory(title or text, summary, feed_id=feed_id):
+        return "pure_vuln_advisory"
+    if is_non_incident_news(title or text, summary):
+        return "non_incident_news"
+    return None
+
+
 def is_incident_candidate(text: str, title: str = "", summary: str = "", feed_id: str = "") -> bool:
     lower = text.lower()
     if not any(k in lower for k in INCIDENT_SIGNAL_KEYWORDS):
         return False
-    if is_pure_vuln_advisory(title or text, summary, feed_id=feed_id):
+    if classify_filter_reason(text, title=title, summary=summary, feed_id=feed_id):
         return False
     return True
 
 
-def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> list[dict]:
+def parse_rss_or_atom(
+    xml_bytes: bytes,
+    feed_cfg: dict,
+    cutoff_date: str,
+    filtered_log: list[dict] | None = None,
+) -> list[dict]:
     items: list[dict] = []
     try:
         root = ET.fromstring(xml_bytes)
@@ -308,7 +388,20 @@ def parse_rss_or_atom(xml_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> lis
             continue
 
         blob = f"{title} {summary}"
-        if not is_incident_candidate(blob, title=title, summary=summary, feed_id=str(feed_cfg.get("id") or "")):
+        if not any(k in blob.lower() for k in INCIDENT_SIGNAL_KEYWORDS):
+            continue
+        filter_reason = classify_filter_reason(
+            blob, title=title, summary=summary, feed_id=str(feed_cfg.get("id") or "")
+        )
+        if filter_reason:
+            if filtered_log is not None:
+                filtered_log.append({
+                    "feed_id": str(feed_cfg.get("id") or ""),
+                    "disclosed_date": pub_date,
+                    "title": title,
+                    "link": link,
+                    "reason": filter_reason,
+                })
             continue
 
         itype = infer_incident_type(blob, fallback=default_type)
@@ -573,6 +666,87 @@ def parse_sec_edgar_feed(raw_bytes: bytes, feed_cfg: dict, cutoff_date: str) -> 
     return items
 
 
+_GNEWS_CJK_STOP_RE = re.compile(
+    r"(?:サイバー攻撃|不正アクセス|情報漏えい|情報漏洩|セキュリティ|データ流出|個人情報|データ漏えい|"
+    r"サイバー|ネットワーク|ランサムウェア|ネットワーク|黑客入侵|駭客入侵|網路攻擊|網絡攻擊|网络攻击|"
+    r"黑客|駭客|入侵|洩露|泄露|資料外洩|個資外洩|個人資料|資安事件|安全事件|第三方|銀行|証券|銀行|"
+    r"海客|海克|海科|사이버공격|개인정보|해킹|랜섬웨어|침해사고)"
+)
+_GNEWS_EN_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "from", "that", "this", "after", "over", "into", "amid", "why",
+    "are", "says", "said", "report", "reports", "warns", "confirms", "suspects", "suspends",
+    "exposes", "exposed", "details", "information", "personal", "records", "accounts", "account",
+    "card", "cards", "payment", "payments", "financial", "system", "systems", "server", "servers",
+    "firm", "company", "group", "client", "clients", "people", "patients", "employees", "students",
+    "staff", "alert", "warning", "major", "massive", "global", "critical", "possible", "potential",
+    "confirmed", "alleged", "reported", "investigation", "outage", "offline", "down", "disrupted",
+    "disruption", "incident", "vulnerability", "flaw", "zero", "day", "latest", "update", "updates",
+    "hit", "hits", "new", "takes", "face", "rash", "explained", "online", "banking",
+    "bank", "banks", "cyberattack", "cyberattacks", "cyber", "attack", "attacks", "data", "breach",
+    "breaches", "security", "hack", "hacked", "hacker", "hackers", "ransomware", "leak", "leaked",
+    "customer", "customers", "users", "service", "services", "news", "blog", "website", "form",
+    "claims", "social", "numbers", "million", "thousand", "police", "arrest", "couple", "pllc",
+})
+
+
+def _gnews_cluster_sig(title: str) -> tuple[str, set[str]]:
+    """Return ('cjk', char-bigrams) for CJK titles or ('en', entity-tokens) for Latin titles."""
+    s = re.sub(r"\s*[-|｜–—]\s*[^-|｜–—]{1,24}$", "", str(title or "")).lower()
+    cjk_chars = re.findall(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]", s)
+    if len(cjk_chars) >= 6:
+        cleaned = _GNEWS_CJK_STOP_RE.sub("", s)
+        cleaned = re.sub(r"[\s\W_]+", "", cleaned)
+        grams = {cleaned[i : i + 2] for i in range(len(cleaned) - 1)} if len(cleaned) >= 4 else set()
+        return "cjk", grams
+    tokens = {
+        tok for tok in re.findall(r"[a-z0-9]{3,}", s)
+        if tok not in _GNEWS_EN_STOPWORDS and not tok.isdigit()
+    }
+    return "en", tokens
+
+
+def _title_bigrams_for_cluster(title: str) -> set[str]:
+    """Compatibility helper returning CJK bigrams or Latin entity tokens for a headline."""
+    return _gnews_cluster_sig(title)[1]
+
+
+def dedup_gnews_cluster(records: list[dict], filtered_log: list[dict] | None = None, threshold: float = 0.40) -> list[dict]:
+    """Collapse near-duplicate syndicated Google News articles within the same fetch batch."""
+    kept: list[dict] = []
+    seen_sigs: list[tuple[dict, str, set[str]]] = []
+    for rec in records:
+        kind, sig = _gnews_cluster_sig(rec.get("title", ""))
+        dup_of: dict | None = None
+        min_size = 4 if kind == "cjk" else 3
+        if len(sig) >= min_size:
+            for prev, prev_kind, prev_sig in seen_sigs:
+                if prev_kind != kind or not prev_sig:
+                    continue
+                inter = len(sig & prev_sig)
+                min_inter = 4 if kind == "cjk" else 3
+                if inter < min_inter:
+                    continue
+                sim = inter / min(len(sig), len(prev_sig))
+                req = threshold if kind == "cjk" else 0.60
+                if sim >= req:
+                    dup_of = prev
+                    break
+        seen_sigs.append((dup_of or rec, kind, sig))
+        if dup_of is not None:
+            if filtered_log is not None:
+                filtered_log.append({
+                    "feed_id": "gnews-cluster",
+                    "disclosed_date": rec.get("disclosed_date", ""),
+                    "title": rec.get("title", ""),
+                    "link": rec.get("official_url", ""),
+                    "reason": "gnews_cluster_dup",
+                    "matched_title": dup_of.get("title", ""),
+                })
+            continue
+        kept.append(rec)
+    return kept
+
+
 def merge_records(records: list[dict]) -> list[dict]:
     merged: list[dict] = []
     by_id: dict[str, dict] = {}
@@ -581,7 +755,7 @@ def merge_records(records: list[dict]) -> list[dict]:
         target = by_id.get(iid)
         if target is None:
             for existing in merged:
-                if records_match(existing, rec, day_window=3):
+                if records_match(existing, rec, day_window=7):
                     target = existing
                     break
         if target is None:
@@ -594,6 +768,55 @@ def merge_records(records: list[dict]) -> list[dict]:
     return merged
 
 
+def route_pending_clues(
+    records: list[dict],
+    clue_index: list[dict],
+    day_window: int = 14,
+) -> tuple[list[dict], list[dict]]:
+    """Split follow-up RSS records matching recent DB incidents into a compact clue queue."""
+    to_ingest: list[dict] = []
+    clues: list[dict] = []
+    for rec in records:
+        hit = find_clue_candidate(clue_index, rec, day_window=day_window)
+        if hit is None:
+            to_ingest.append(rec)
+            continue
+        cand = hit["candidate"]
+        clues.append({
+            "disclosed_date": rec.get("disclosed_date", ""),
+            "title": rec.get("title", ""),
+            "official_url": rec.get("official_url", ""),
+            "candidate_id": cand["incident_id"],
+            "candidate_status": cand["status"],
+            "candidate_title": cand["title"],
+            "match_reason": hit["reason"],
+            "priority": hit["priority"],
+        })
+    return to_ingest, clues
+
+
+def _write_pending_clues(today_str: str, new_clues: list[dict]) -> int:
+    """Merge new clues into data/raw/pending_clues_YYYY-MM-DD.json deduplicated by official_url."""
+    if not new_clues:
+        return 0
+    clue_path = RAW_DIR / f"pending_clues_{today_str}.json"
+    existing: list[dict] = []
+    if clue_path.is_file():
+        try:
+            existing = json.loads(clue_path.read_text(encoding="utf-8")).get("clues") or []
+        except Exception:
+            existing = []
+    by_url: dict[str, dict] = {}
+    for c in existing + new_clues:
+        key = str(c.get("official_url") or c.get("title") or "").strip()
+        if not key:
+            continue
+        by_url[key] = c
+    merged = list(by_url.values())
+    clue_path.write_text(json.dumps({"clues": merged}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return len(merged)
+
+
 def main(days_back: int = 2, dry_run: bool = False) -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     watchlist = load_watchlist()
@@ -601,6 +824,7 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
     cutoff_date = (datetime.now() - timedelta(days=days_back)).strftime("%Y-%m-%d")
 
     all_records: list[dict] = []
+    filtered_log: list[dict] = []
     enabled_feeds = [f for f in feeds if isinstance(f, dict) and f.get("enabled", True) and f.get("url")]
     if not enabled_feeds:
         print("[INFO] No enabled feeds configured in config/watchlist.json; writing empty raw batch.")
@@ -657,7 +881,9 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
                 parsed = parse_json_feed(raw_bytes, cfg, cutoff_date, watchlist=watchlist)
             else:
                 raw_bytes = fetch_bytes(url, headers=headers)
-                parsed = parse_rss_or_atom(raw_bytes, cfg, cutoff_date)
+                parsed = parse_rss_or_atom(raw_bytes, cfg, cutoff_date, filtered_log=filtered_log)
+            if "news.google.com" in url.lower() or fid.startswith("gnews-"):
+                parsed = dedup_gnews_cluster(parsed, filtered_log=filtered_log)
             print(f"[INFO] Feed {fid} ({ftype}) fetched {len(parsed)} candidate incidents")
             all_records.extend(parsed)
         except Exception as exc:
@@ -681,12 +907,53 @@ def main(days_back: int = 2, dry_run: bool = False) -> None:
         ]
 
     if dry_run:
-        print(f"[DRY-RUN] Total merged candidate incidents: {len(filtered)} (not written to DB)")
+        print(f"[DRY-RUN] Total merged candidate incidents: {len(filtered)}, pre-filtered: {len(filtered_log)} (not written to DB)")
         return
 
-    out_path = RAW_DIR / f"feeds_{datetime.now().strftime('%Y-%m-%d')}.json"
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    if filtered_log:
+        flt_path = RAW_DIR / f"filtered_{today_str}.json"
+        flt_path.write_text(json.dumps({"filtered": filtered_log}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[INFO] Logged {len(filtered_log)} pre-filtered items to {flt_path.name}")
+
+    out_path = RAW_DIR / f"feeds_{today_str}.json"
     out_path.write_text(json.dumps({"incidents": filtered}, ensure_ascii=False, indent=2), encoding="utf-8")
-    ingest_file(out_path, source_label="rss-json-feeds")
+
+    conn = get_conn()
+    try:
+        recent_rows = conn.execute(
+            "SELECT incident_id, status, victim, title, disclosed_date, incident_date, "
+            "country_codes, related_cves, official_url, references_json "
+            "FROM incidents ORDER BY disclosed_date DESC, last_updated_at DESC LIMIT 250"
+        ).fetchall()
+        clue_index = prepare_clue_index(recent_rows)
+        to_ingest, new_clues = route_pending_clues(filtered, clue_index, day_window=14)
+        total_clues = _write_pending_clues(today_str, new_clues)
+        if new_clues:
+            print(f"[INFO] Routed {len(new_clues)} follow-up clues to pending_clues_{today_str}.json (total={total_clues})")
+
+        counts = {"new": 0, "updated": 0, "skipped": 0}
+        for rec in to_ingest:
+            action, _ = upsert_incident(conn, rec, watchlist)
+            if action == "new":
+                counts["new"] += 1
+            elif action == "updated":
+                counts["updated"] += 1
+            else:
+                counts["skipped"] += 1
+        conn.commit()
+    finally:
+        conn.close()
+
+    print(json.dumps({
+        "run_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "files": [out_path.name],
+        "total": len(filtered),
+        "routed_clues": len(new_clues),
+        "new": counts["new"],
+        "updated": counts["updated"],
+        "skipped": counts["skipped"],
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

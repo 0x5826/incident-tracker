@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import html as html_lib
 import json
 import re
 import ssl
@@ -33,7 +32,34 @@ _BLOCK_TAGS = frozenset({
     "p", "div", "section", "article", "header", "footer", "li", "tr", "td", "th",
     "h1", "h2", "h3", "h4", "h5", "h6", "br", "pre", "blockquote", "dt", "dd",
 })
-_SKIP_TAGS = frozenset({"script", "style", "noscript", "svg", "iframe", "template"})
+_BASE_SKIP_TAGS = frozenset({"script", "style", "noscript", "svg", "iframe", "template"})
+_SKIP_TAGS = _BASE_SKIP_TAGS | frozenset({
+    "nav", "footer", "aside", "button", "select", "datalist",
+})
+_VOID_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img",
+    "input", "link", "meta", "param", "source", "track", "wbr",
+})
+_SKIP_ROLES = frozenset({
+    "navigation", "banner", "contentinfo", "search", "complementary", "menu", "menubar", "dialog",
+})
+_SKIP_CLASS_TOKENS = frozenset({
+    "nav", "navbar", "nav-menu", "site-nav", "topbar", "menubar", "breadcrumb", "breadcrumbs",
+    "sidebar", "side-bar", "sidebar-widget", "footer", "site-footer", "cookie-banner",
+    "cookie-notice", "consent-banner", "consent-modal", "newsletter", "subscribe",
+    "social-share", "share-bar", "related-posts", "related-news", "comment-list", "comments",
+    "login-box", "search-box", "gnb", "lnb", "snb", "quick-menu",
+})
+_KEEP_CONTENT_TOKENS = (
+    "article-body", "article-content", "article-wrapper", "post-content", "post-body",
+    "entry-content", "main-content", "main-wrapper", "primary-content", "page-content",
+    "content-wrapper", "content-body", "site-content", "story-body", "news-body", "view-content",
+)
+_BLOCKED_REDIRECT_HOSTS = frozenset({
+    "vertexaisearch.cloud.google.com",
+    "r.search.yahoo.com",
+})
+_GOOGLE_HOST_RE = re.compile(r"^(?:[a-z0-9-]+\.)*google\.[a-z]{2,3}(?:\.[a-z]{2})?$", re.I)
 
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
 _TTP_RE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b")
@@ -56,18 +82,82 @@ _DEFANG_DOM_RE = re.compile(r"\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\[\.\][a-
 _DEFANG_URL_RE = re.compile(r"\bhxxps?://[^\s<>'\")\]]+", re.I)
 
 
+def is_blocked_redirect_url(url: str) -> str | None:
+    """Return a reason string if URL is a known search-redirect proxy, else None."""
+    parsed = urllib.parse.urlparse((url or "").strip())
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    path = (parsed.path or "").lower()
+    if host in _BLOCKED_REDIRECT_HOSTS:
+        return f"Blocked search-redirect proxy host: {host}"
+    if _GOOGLE_HOST_RE.match(host) and (path == "/url" or path.startswith("/url/")):
+        return "Blocked Google redirector (/url)"
+    if host == "news.google.com" and (path.startswith("/rss/articles/") or path.startswith("/read/")):
+        return "Blocked Google News wrapper URL (use publisher direct URL)"
+    if (host == "bing.com" or host.endswith(".bing.com")) and path.startswith("/ck/"):
+        return "Blocked Bing redirector (/ck/)"
+    return None
+
+
+def _should_skip_element(tag: str, attrs, *, strip_chrome: bool = True) -> bool:
+    if not strip_chrome:
+        return tag in _BASE_SKIP_TAGS
+    if tag in _SKIP_TAGS:
+        return True
+    if tag in ("html", "body", "main", "article"):
+        return False
+    attr_tokens: list[str] = []
+    skip_hit = False
+    for k, v in attrs:
+        if not k:
+            continue
+        kl = k.lower()
+        vl = (v or "").strip().lower()
+        if kl == "aria-hidden" and vl == "true":
+            skip_hit = True
+        elif kl == "role" and vl in _SKIP_ROLES:
+            skip_hit = True
+        elif kl in ("id", "class") and vl:
+            tokens = [tok for tok in vl.split() if tok]
+            attr_tokens.extend(tokens)
+            if any(tok in _SKIP_CLASS_TOKENS for tok in tokens):
+                skip_hit = True
+    if not skip_hit:
+        return False
+    if any(keep in tok for tok in attr_tokens for keep in _KEEP_CONTENT_TOKENS):
+        return False
+    return True
+
+
 class _TextExtractor(HTMLParser):
-    def __init__(self) -> None:
+    def __init__(self, *, strip_chrome: bool = True) -> None:
         super().__init__(convert_charrefs=True)
-        self._skip_depth = 0
+        self._strip_chrome = strip_chrome
+        self._skip_root_tag: str | None = None
+        self._skip_same_tag_depth = 0
         self._in_title = False
         self.title_parts: list[str] = []
         self.parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         t = tag.lower()
-        if t in _SKIP_TAGS:
-            self._skip_depth += 1
+        if self._skip_root_tag is not None:
+            # Break out of non-base chrome skip on <main>, or on <article> only when skipping generic containers (not aside/footer/nav)
+            if self._skip_root_tag not in _BASE_SKIP_TAGS and (
+                t == "main"
+                or (t == "article" and self._skip_root_tag not in ("aside", "footer", "nav"))
+            ):
+                self._skip_root_tag = None
+                self._skip_same_tag_depth = 0
+            else:
+                if t == self._skip_root_tag and t not in _VOID_TAGS:
+                    self._skip_same_tag_depth += 1
+                return
+        if _should_skip_element(t, attrs, strip_chrome=self._strip_chrome):
+            if t not in _VOID_TAGS:
+                self._skip_root_tag = t
+                self._skip_same_tag_depth = 1
             return
         if t == "title":
             self._in_title = True
@@ -76,8 +166,12 @@ class _TextExtractor(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
-        if t in _SKIP_TAGS and self._skip_depth > 0:
-            self._skip_depth -= 1
+        if self._skip_root_tag is not None:
+            if t == self._skip_root_tag:
+                self._skip_same_tag_depth -= 1
+                if self._skip_same_tag_depth <= 0:
+                    self._skip_root_tag = None
+                    self._skip_same_tag_depth = 0
             return
         if t == "title":
             self._in_title = False
@@ -85,24 +179,43 @@ class _TextExtractor(HTMLParser):
             self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
-        if self._skip_depth > 0:
+        if self._skip_root_tag is not None:
             return
         if self._in_title:
             self.title_parts.append(data)
         self.parts.append(data)
 
 
-def html_to_clean_lines(raw_text: str) -> tuple[str, list[str]]:
-    parser = _TextExtractor()
+def _extract_html_lines(raw_text: str, *, strip_chrome: bool) -> tuple[str, list[str]]:
+    parser = _TextExtractor(strip_chrome=strip_chrome)
     parser.feed(raw_text)
     parser.close()
     title = " ".join(" ".join(parser.title_parts).split())
-    joined = html_lib.unescape("".join(parser.parts))
     lines: list[str] = []
-    for ln in joined.splitlines():
+    for ln in "".join(parser.parts).splitlines():
         cleaned = " ".join(ln.split())
         if cleaned:
             lines.append(cleaned)
+    return title, lines
+
+
+def _body_char_len(title: str, lines: list[str]) -> int:
+    t_norm = title.strip()
+    return sum(len(ln) for ln in lines if not t_norm or ln.strip() != t_norm)
+
+
+def html_to_clean_lines(raw_text: str) -> tuple[str, list[str]]:
+    title, lines = _extract_html_lines(raw_text, strip_chrome=True)
+    stripped_body_len = _body_char_len(title, lines)
+    if stripped_body_len < 600:
+        fb_title, fb_lines = _extract_html_lines(raw_text, strip_chrome=False)
+        fb_body_len = _body_char_len(fb_title or title, fb_lines)
+        ratio_cap = 0.35 if stripped_body_len < 400 else 0.25
+        if (
+            (stripped_body_len < 120 and fb_body_len >= max(stripped_body_len + 80, 160))
+            or (fb_body_len >= max(stripped_body_len + 160, 320) and stripped_body_len < fb_body_len * ratio_cap)
+        ):
+            return fb_title or title, fb_lines
     return title, lines
 
 
@@ -176,26 +289,59 @@ def _safe_cache_paths(url: str, date_str: str) -> tuple[Path, Path]:
     return day_dir / f"{stem}.txt", day_dir / f"{stem}.meta.json"
 
 
-def cmd_fetch(args: argparse.Namespace) -> int:
-    url = args.url.strip()
-    date_str = args.date or datetime.now().strftime("%Y-%m-%d")
+def _build_preview(lines: list[str], preview_lines: int) -> list[str]:
+    if preview_lines <= 0:
+        return []
+    out: list[str] = []
+    for ln in lines[:preview_lines]:
+        out.append(ln if len(ln) <= 200 else ln[:199] + "…")
+    return out
+
+
+def _compact_stdout_meta(meta: dict, lines: list[str] | None, preview_lines: int) -> dict:
+    out = dict(meta)
+    if out.get("final_url") == out.get("url"):
+        out.pop("final_url", None)
+    if preview_lines > 0 and lines is not None:
+        out["preview"] = _build_preview(lines, preview_lines)
+    return out
+
+
+def fetch_one_url(
+    url: str,
+    *,
+    date_str: str,
+    timeout: int = 20,
+    force: bool = False,
+    preview_lines: int = 15,
+) -> tuple[int, dict]:
+    clean_url = url.strip()
+    block_reason = is_blocked_redirect_url(clean_url)
+    if block_reason:
+        return 2, {"error": "blocked_redirect_url", "reason": block_reason, "url": clean_url}
+
     try:
-        txt_path, meta_path = _safe_cache_paths(url, date_str)
+        txt_path, meta_path = _safe_cache_paths(clean_url, date_str)
     except ValueError as exc:
-        print(json.dumps({"error": str(exc), "url": url}, ensure_ascii=False), file=sys.stderr)
-        return 2
+        return 2, {"error": str(exc), "url": clean_url}
 
-    if txt_path.is_file() and meta_path.is_file() and not args.force:
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        meta["cached"] = True
-        print(json.dumps(meta, ensure_ascii=False))
-        return 0
+    if txt_path.is_file() and meta_path.is_file() and not force:
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            cached_lines = txt_path.read_text(encoding="utf-8").splitlines() if preview_lines > 0 else None
+            meta["cached"] = True
+            return 0, _compact_stdout_meta(meta, cached_lines, preview_lines)
+        except (json.JSONDecodeError, OSError):
+            pass
 
     try:
-        raw, content_type, final_url = fetch_url_bytes(url, timeout=args.timeout)
+        raw, content_type, final_url = fetch_url_bytes(clean_url, timeout=timeout)
     except Exception as exc:
-        print(json.dumps({"error": str(exc), "url": url}, ensure_ascii=False), file=sys.stderr)
-        return 1
+        return 1, {"error": str(exc), "url": clean_url}
+
+    final_block = is_blocked_redirect_url(final_url)
+    if final_block:
+        return 2, {"error": "blocked_redirect_url", "reason": final_block, "url": clean_url, "final_url": final_url}
 
     decoded = _decode_bytes(raw, content_type)
     if "html" in (content_type or "").lower() or "<html" in decoded[:500].lower():
@@ -209,7 +355,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     rel_cache = str(txt_path.relative_to(BASE_DIR)) if txt_path.is_relative_to(BASE_DIR) else str(txt_path)
     meta = {
         "cached": False,
-        "url": url,
+        "url": clean_url,
         "final_url": final_url,
         "title": title[:180],
         "cache_path": rel_cache,
@@ -219,8 +365,50 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         "candidate_anchors_verify_only": anchors,
     }
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(meta, ensure_ascii=False))
-    return 0
+    return 0, _compact_stdout_meta(meta, lines, preview_lines)
+
+
+def cmd_fetch(args: argparse.Namespace) -> int:
+    date_str = args.date or datetime.now().strftime("%Y-%m-%d")
+    urls = [u.strip() for u in (args.urls or []) if u and u.strip()]
+    if not urls:
+        print(json.dumps({"error": "No URLs provided"}, ensure_ascii=False), file=sys.stderr)
+        return 2
+
+    if len(urls) == 1:
+        rc, payload = fetch_one_url(
+            urls[0],
+            date_str=date_str,
+            timeout=args.timeout,
+            force=args.force,
+            preview_lines=args.preview_lines,
+        )
+        stream = sys.stdout if rc == 0 else sys.stderr
+        print(json.dumps(payload, ensure_ascii=False), file=stream)
+        return rc
+
+    results: list[dict] = []
+    ok_cnt = 0
+    for u in urls:
+        rc, payload = fetch_one_url(
+            u,
+            date_str=date_str,
+            timeout=args.timeout,
+            force=args.force,
+            preview_lines=args.preview_lines,
+        )
+        if rc == 0:
+            ok_cnt += 1
+        results.append(payload)
+
+    summary = {
+        "count": len(urls),
+        "ok": ok_cnt,
+        "failed": len(urls) - ok_cnt,
+        "results": results,
+    }
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0 if ok_cnt > 0 else 1
 
 
 def cmd_read(args: argparse.Namespace) -> int:
@@ -272,10 +460,11 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_f = sub.add_parser("fetch", help="Download, purify, cache UTF-8 text, and return candidate anchors")
-    p_f.add_argument("url")
+    p_f.add_argument("urls", nargs="+", help="One or more URLs to fetch (batch up to 4-6 URLs)")
     p_f.add_argument("--date", help="Cache partition date YYYY-MM-DD (defaults to today)")
     p_f.add_argument("--timeout", type=int, default=20)
     p_f.add_argument("--force", action="store_true", help="Bypass existing cache")
+    p_f.add_argument("--preview-lines", type=int, default=15, help="Include first N clean lines in output (0 to disable)")
     p_f.set_defaults(func=cmd_fetch)
 
     p_r = sub.add_parser("read", help="Read cached text by line range or regex grep")

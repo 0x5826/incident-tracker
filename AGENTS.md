@@ -14,10 +14,10 @@
 
 ## 核心脚本与产物
 
-- `scripts/fetch_feeds.py`：多源采集；对未命中重点订阅且非高危行业/域名的单方 `DISPUTED` 宣称自动生成简体标准模板（保留入库，避免重复推理）。
-- `scripts/fetch_evidence.py`：UTF-8 无损网页净化与缓存（`data/evidence/<YYYY-MM-DD>/`），返回紧凑头与带行号候选锚点（严禁直接作终值入库），支持 `read --lines` / `--grep`。
-- `scripts/incident_cli.py`：L0 `summary`、分页 `index`（`WL` 订阅命中、`M:` 缺项简码 `V/A/I/L/R` 对应 victim/actor/iocs/loss/response，`--watchlist-only` / `--exclude-disputed` / `--offset` / `--type`）、紧凑 `show`、`patch` / `patch-batch`（每行含 `incident_id` 及可选 `add_cves` / `add_refs` / `append_iocs` / `append_timeline` 数组）、`delete` 与 `qa`。
-- `scripts/db.py`：Schema、Diff 引擎、繁简/日韩防覆盖、泛首页 URL 隔离与单一国家码归一化。
+- `scripts/fetch_feeds.py`：多源采集；预过滤纯漏洞通报与非事件行业新闻（MOU/年度普查/周报等，落盘 `data/raw/filtered_YYYY-MM-DD.json`），对 `gnews-*` 同批次按脚本聚类去重，并将命中近 14 天存量实体的续报 RSS 分流至线索池 `data/raw/pending_clues_YYYY-MM-DD.json`（不新建废单、不静默丢弃）；对未命中重点订阅且非高危行业/域名的单方 `DISPUTED` 宣称自动生成简体标准模板。
+- `scripts/fetch_evidence.py`：UTF-8 无损网页净化与缓存（`data/evidence/<YYYY-MM-DD>/`），自动剥离导航/页脚/侧边栏壳与拦截搜索重定向/Google News 包装链，支持单次 `fetch <URL1> <URL2>...` 批量抓取（建议每批 4–6 条）并返回紧凑 `preview` 与带行号候选锚点（严禁直接作终值入库），支持 `read --lines` / `--grep`。
+- `scripts/incident_cli.py`：L0 `summary`（含 `pending_clues`）、`clues` 线索池视图（标记 `UPD` 高优进展）、分页 `index`（`WL` 订阅命中、`M:` 缺项简码 `V/A/I/L/R` 对应 victim/actor/iocs/loss/response，`--watchlist-only` / `--exclude-disputed` / `--offset` / `--type`）、紧凑 `show`、`patch` / `patch-batch`（支持多文件原子提交与跨文件 `duplicate_ids` 预警；`summary` 译为简体时自动联动同步同源外文 `DISCLOSED` 时间线，避免二次回修）、`delete` / `delete-timeline` 与 `qa`。
+- `scripts/db.py`：Schema、Diff 引擎、受害方中英别名跨源去重（7 天窗口）、繁简/日韩防覆盖、泛首页 URL 隔离与单一国家码归一化。
 - `scripts/ingest_intel.py`：支持单 `.json` / `.jsonl` 或 `data/staging/<YYYY-MM-DD>/` 目录流式入库、`--no-build`、按 `incident_id` 合并写出 `data/daily_YYYY-MM-DD.json`；默认仅清理早于今日的 `has_recent_update`（`--reset-recent` 可显式全清）。
 - `scripts/build_dashboard.py` + `scripts/deploy_cloudflare.py` + `scripts/publish_daily_data.py`：看板导出、Cloudflare 部署与白名单 QA 门禁 GitHub 自动推送。
 
@@ -27,23 +27,24 @@
 ```bash
 python3 scripts/fetch_feeds.py
 python3 scripts/incident_cli.py summary
+python3 scripts/incident_cli.py clues --limit 40
 python3 scripts/incident_cli.py index --new-since YYYY-MM-DD --exclude-disputed --limit 30 --offset 0
 python3 scripts/incident_cli.py index --non-zh --limit 30
 ```
 > 严禁整份读取 `data/raw/feeds_*.json` 或 `data/daily_*.json`；先看 `summary`，再按需分页 `index` 和单条 `show --fields`。
 
 ### Step 2：3 路并发子代理检索与核验（磁盘微批次交接）
-按 [docs/search_matrix.md](docs/search_matrix.md) 派发 3 个独立子代理（各自只读自己那一路）：
-1. **路 1（监管/英文重大事件与供应链）**：新事件写 `data/staging/YYYY-MM-DD/track_1.jsonl`，存量更新写 `patches_1.jsonl`。
-2. **路 2（8+ 语种非英语补盲）**：新事件写 `track_2.jsonl`，存量更新写 `patches_2.jsonl`。
-3. **路 3（存量进展、`non-zh` 与近 7 天高危 `DISPUTED` 反查）**：更新写 `patches_3.jsonl`（新证实事件写 `track_3.jsonl`）。
+按 [docs/search_matrix.md](docs/search_matrix.md) 派发 3 个独立子代理（各自只读自己那一路），严格执行**写属权隔离**避免跨路重复修同一事件：
+1. **路 1（监管/英文重大事件与供应链）**：新事件写 `data/staging/YYYY-MM-DD/track_1.jsonl`；对已入库事件仅增量追加 `add_refs` / `append_timeline` / `append_iocs` 写 `patches_1.jsonl`，不重写其 `summary`/`status`。
+2. **路 2（8+ 语种非英语补盲）**：新事件写 `track_2.jsonl`；对已入库事件仅增量追加 `add_refs` / `append_timeline` / `append_iocs` 写 `patches_2.jsonl`，不重写其 `summary`/`status`。
+3. **路 3（存量进展、`clues` 线索池、`non-zh` 与近 7 天高危 `DISPUTED` 反查）**：独占存量事件的 `title`/`summary`/`status` 翻译与状态更新，并统一消费 `incident_cli.py clues`（旧闻复述跳过、真新进展补 `patches_3.jsonl`、误命中新事写 `track_3.jsonl`）。
 
-**子代理必须返回极简回执**：`path | count | top_3_titles | failed_or_blocked_sources`（防止限流/搜空造成静默漏报）。抓页统一走 `python3 scripts/fetch_evidence.py fetch <URL>` 核实正文。
+**子代理必须返回极简回执**：`path | count | top_3_titles | failed_or_blocked_sources`（防止限流/搜空造成静默漏报）。抓页统一走 `python3 scripts/fetch_evidence.py fetch <URL1> <URL2> ...` 批量核实正文（每批 4–6 条直链）。
 
 ### Step 3：批量合入存量补丁与噪音清理
 ```bash
-python3 scripts/incident_cli.py patch-batch data/staging/YYYY-MM-DD/patches_1.jsonl
-# 若存在 patches_2 / patches_3 依次执行；噪音用 delete <ID...> 清理
+python3 scripts/incident_cli.py patch-batch data/staging/YYYY-MM-DD/patches_*.jsonl
+# 单次原子提交所有补丁并检出跨文件 duplicate_ids；噪音用 delete <ID...> 清理
 ```
 
 ### Step 4：新事件流式入库与归档合并

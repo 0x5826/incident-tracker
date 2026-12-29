@@ -546,7 +546,7 @@ _MEDIA_HOSTS = (
 )
 _DISPUTED_HOSTS = ("ransomware.live", "ransomlook.org")
 _VICTIM_LEGAL_SUFFIX_RE = re.compile(
-    r"\b(?:inc|corp|corporation|ltd|limited|llc|llp|group|holdings|holding|co|company|plc|ag|sa|nv|gmbh|pty)\b",
+    r"(?:[\s,]+(?:s\.?p\.?a|s\.?r\.?l|s\.?a\.?s|s\.?a|b\.?v|n\.?v|k\.?k|a/s|l\.?p|inc|incorporated|corp|corporation|ltd|limited|llc|llp|group|holdings|holding|co|company|plc|ag|nv|gmbh|pty|oyj|ab|as|se)\.?)+\s*$",
     re.I,
 )
 _TITLE_STOPWORDS = {
@@ -601,6 +601,10 @@ _GENERIC_VICTIM_KEYS = frozenset({
     "公司", "集团", "银行", "政府", "平台", "企业", "机构", "协会", "中心",
     "日本", "韩国", "美国", "中国", "台湾", "香港", "英国", "德国", "法国", "印度", "全球",
     "株式会社", "有限会社", "合同会社", "unknown", "none", "n/a", "未具名",
+    "energy", "insurance", "power", "health", "healthcare", "bank", "banking", "finance",
+    "hospital", "clinic", "telecom", "cloud", "software", "tech", "retail", "media",
+    "group", "corp", "company", "security", "network", "systems", "services", "solutions",
+    "global", "national",
 })
 
 
@@ -621,26 +625,210 @@ def _is_specific_article_url(url: str) -> bool:
     return True
 
 
+_CROWD_TAIL_SPLIT_RE = re.compile(r"\s*(?:以及|及其|及|并波及|波及|并影响)(?=.*(?:全球|多家|多个|部分|高校|客户|机构|企业|用户|部门|医院|学校|银行|系统))")
+
+
 def normalize_victim_key(victim: str) -> str:
     """Extract canonical named-entity key for victim matching; returns '' for generic descriptions."""
     raw = str(victim or "").strip()
     if not raw:
         return ""
-    if any(m in raw for m in _CROWD_VICTIM_MARKERS) and (len(raw) > 16 or re.match(r"^(?:多家|多个|部分|全球|未具名).*(?:企业|机构|组织|公司|部门|用户|系统|平台|设施)$", raw)):
+    head = _CROWD_TAIL_SPLIT_RE.split(raw, maxsplit=1)[0].strip()
+    candidate = head if (head and head != raw and not any(m in head for m in _CROWD_VICTIM_MARKERS)) else raw
+    if any(m in candidate for m in _CROWD_VICTIM_MARKERS) and (len(candidate) > 16 or re.match(r"^(?:多家|多个|部分|全球|未具名).*(?:企业|机构|组织|公司|部门|用户|系统|平台|设施)$", candidate)):
         return ""
-    paren_matches = re.findall(r"\(([^)]*)\)|（([^）]*)）", raw)
+    paren_matches = re.findall(r"\(([^)]*)\)|（([^）]*)）", candidate)
     paren_latin = re.findall(r"[a-zA-Z0-9][a-zA-Z0-9 ._-]{2,}", " ".join(m for pair in paren_matches for m in pair if m))
-    cleaned = re.sub(r"\([^)]*\)|（[^）]*）", " ", raw)
+    cleaned = re.sub(r"\([^)]*\)|（[^）]*）", " ", candidate)
     cleaned = _VICTIM_CORP_ZH_RE.sub(" ", cleaned)
     cleaned = re.sub(r"^the\s+", "", cleaned.strip(), flags=re.I)
     cleaned = _VICTIM_LEGAL_SUFFIX_RE.sub(" ", cleaned)
-    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]+", " ", cleaned.lower()).strip()
+    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3-]+", " ", cleaned.lower())
+    cleaned = " ".join(tok.strip("-") for tok in cleaned.split() if tok.strip("-"))
     if not cleaned and paren_latin:
-        cleaned = re.sub(r"[^a-z0-9]+", " ", paren_latin[0].lower()).strip()
+        for cand_latin in paren_latin:
+            if _RELATIONAL_PAREN_RE.search(cand_latin.strip()):
+                continue
+            cand_norm = re.sub(r"[^a-z0-9-]+", " ", cand_latin.lower()).strip()
+            cand_norm = " ".join(tok.strip("-") for tok in cand_norm.split() if tok.strip("-"))
+            if cand_norm and not _is_qualifier_alias(cand_norm):
+                cleaned = cand_norm
+                break
     min_len = 4 if cleaned.isascii() else 2
     if len(cleaned) < min_len or cleaned in _GENERIC_VICTIM_KEYS:
         return ""
     return cleaned
+
+
+_ALIAS_QUALIFIER_STOPWORDS = frozenset({
+    "us", "uk", "usa", "eu", "uae", "korea", "south korea", "north korea", "japan", "china",
+    "taiwan", "hong kong", "united states", "america", "europe", "asia", "apac", "emea", "latam",
+    "global", "germany", "france", "britain", "canada", "australia", "india", "singapore",
+    "russia", "ukraine", "brazil", "mexico", "spain", "italy", "netherlands", "sweden",
+    "switzerland", "poland", "turkey", "israel", "saudi arabia", "indonesia", "vietnam",
+    "thailand", "malaysia", "philippines",
+    "south", "north", "east", "west", "central", "regional", "local", "national", "international",
+    "subsidiary", "division", "branch", "affiliate", "unit", "office", "hq", "headquarters",
+    "formerly", "formerly known as",
+    "healthcare", "hospital", "clinic", "finance", "banking", "bank", "insurance", "semiconductor",
+    "telecom", "government", "education", "university", "college", "school", "energy", "retail",
+    "manufacturing", "cloud", "software", "tech", "city", "county", "state", "ministry", "agency",
+    "department", "authority", "police", "court", "airline", "hotel", "pharmacy", "utility",
+    "manufacturer", "vendor", "provider", "supplier", "contractor", "partner", "customer", "client",
+    "corp", "corporation", "inc", "incorporated", "ltd", "limited", "llc", "llp", "plc",
+    "co", "company", "group", "holdings", "holding", "gmbh", "ag", "sa", "bv", "nv", "kk", "pty",
+    "株式会社", "有限会社", "合同会社", "股份有限公司", "有限责任公司", "有限公司", "控股",
+    "半导体", "医疗", "医疗机构", "医院", "诊所", "金融", "银行", "保险", "政府", "电信", "教育",
+    "大学", "学校", "能源", "零售", "制造", "航空", "酒店", "药房", "法院", "警方",
+    "子公司", "母公司", "分公司", "关联公司", "第三方", "供应商", "外包商", "服务商", "分支机构",
+    "办事处", "总部", "研究院", "实验室", "集团", "公司", "企业", "机构", "部门", "单位",
+    "客户", "合作伙伴", "供应链",
+    "韩国", "日本", "美国", "中国", "台湾", "香港", "欧洲", "亚太", "全球",
+    "俄罗斯", "英国", "德国", "法国", "加拿大", "澳大利亚", "印度", "新加坡",
+    "巴西", "意大利", "西班牙", "荷兰", "乌克兰", "以色列",
+})
+_CJK_QUALIFIER_STOPWORDS = tuple(
+    sorted((w for w in _ALIAS_QUALIFIER_STOPWORDS if not w.isascii()), key=len, reverse=True)
+)
+_RELATIONAL_PAREN_RE = re.compile(
+    r"^(?:(?:now|formerly|previously)\s+)?(?:(?:a|an|the)\s+)?(?:(?:us|uk|eu|global|regional|local|former|wholly[- ]owned)\s+)*"
+    r"(?:subsidiary|division|branch|unit|affiliate|brand|product|service|part|member|owned|operated|acquired|parent)\s+(?:of|by|from)\b"
+    r"|^(?:隶属|属于|旗下|母公司[为是:：]?|子公司[为是:：]?|含\s*|包括|波及|涉及|受影响|连带)",
+    re.I,
+)
+
+
+def _is_qualifier_alias(alias: str) -> bool:
+    """Return True if a parenthesized alias is too short or purely a geo/sector/role qualifier."""
+    if not alias or alias in _ALIAS_QUALIFIER_STOPWORDS:
+        return True
+    if alias.isascii() and len(alias) < 4:
+        return True
+    if not alias.isascii() and len(alias) < 2:
+        return True
+    tokens = alias.split()
+    if tokens and all(
+        tok in _ALIAS_QUALIFIER_STOPWORDS or (tok.isascii() and len(tok) <= 2) or tok.isdigit()
+        for tok in tokens
+    ):
+        return True
+    if not alias.isascii():
+        rem = alias
+        for w in _CJK_QUALIFIER_STOPWORDS:
+            rem = rem.replace(w, " ")
+        rem = "".join(rem.split())
+        if len(rem) < 2:
+            return True
+    return False
+
+
+def extract_victim_aliases(victim: str) -> list[str]:
+    """Return canonical victim key plus any distinct parenthesized aliases (excluding geo/sector/role/relational qualifiers)."""
+    raw = str(victim or "").strip()
+    if not raw:
+        return []
+    aliases: list[str] = []
+    primary = normalize_victim_key(raw)
+    if primary:
+        aliases.append(primary)
+    for pair in re.findall(r"\(([^)]*)\)|（([^）]*)）", raw):
+        inner = (pair[0] or pair[1] or "").strip()
+        if not inner or _RELATIONAL_PAREN_RE.search(inner):
+            continue
+        for part in re.split(r"[/、,，;；|]", inner):
+            seg = part.strip()
+            if not seg or _RELATIONAL_PAREN_RE.search(seg):
+                continue
+            k = normalize_victim_key(seg)
+            if k and not _is_qualifier_alias(k) and k not in aliases:
+                aliases.append(k)
+    return aliases
+
+
+def _alias_in_text(alias: str, text_lower: str) -> bool:
+    min_len = 4 if alias.isascii() else 3
+    if len(alias) < min_len or not text_lower:
+        return False
+    return bool(
+        re.search(
+            rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3-]){re.escape(alias)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3-])",
+            text_lower,
+        )
+    )
+
+
+def _trim_timeline_detail(text: str, limit: int = 240) -> str:
+    """Truncate timeline detail cleanly without chopping mid-token (e.g., CVE IDs) when possible."""
+    if len(text) <= limit:
+        return text
+    # Allow slight extension (up to +32 chars) to finish an in-progress ASCII token or sentence
+    end = limit
+    while end < len(text) and end < limit + 32 and re.match(r"[A-Za-z0-9._-]", text[end]):
+        end += 1
+    chunk = text[:end]
+    for sep in ("。", "；", "; ", ". "):
+        pos = chunk.rfind(sep, int(limit * 0.65))
+        if pos != -1:
+            return chunk[: pos + len(sep)].strip()
+    return chunk.strip()
+
+
+def sync_disclosed_timeline_zh(
+    conn: sqlite3.Connection,
+    incident_id: str,
+    old_summary: str | None,
+    new_summary: str | None,
+) -> int:
+    """Sync DISCLOSED timeline detail/title when summary is translated or refined in Simplified Chinese.
+
+    Only updates DISCLOSED rows whose detail is empty or mirrors old_summary (prefix/substring),
+    preserving independent progress timeline rows and specific non-generic titles untouched.
+    """
+    new_s = " ".join(str(new_summary or "").split())
+    if not new_s or _detect_text_lang(new_s) != "zh-hans":
+        return 0
+    old_s = " ".join(str(old_summary or "").split())
+    old_prefix = old_s[:60].lower() if old_s else ""
+
+    rows = conn.execute(
+        "SELECT id, title, detail FROM timeline WHERE incident_id = ? AND event_type = 'DISCLOSED'",
+        (incident_id,),
+    ).fetchall()
+    synced = 0
+    trimmed_new = _trim_timeline_detail(new_s, limit=240)
+    for r in rows:
+        cur_detail = " ".join(str(r["detail"] or "").split())
+        cur_title = str(r["title"] or "").strip()
+        detail_non_zh = bool(cur_detail) and _detect_text_lang(cur_detail) != "zh-hans"
+        title_non_zh = bool(cur_title) and _detect_text_lang(cur_title) != "zh-hans"
+
+        should_sync_detail = False
+        if not cur_detail:
+            should_sync_detail = True
+        elif old_s:
+            d_low = cur_detail.lower()
+            if (
+                (old_prefix and (d_low.startswith(old_prefix) or old_s.lower().startswith(d_low[:60])))
+                or cur_detail == old_s[:220]
+                or cur_detail == old_s[:240]
+                or cur_detail == _trim_timeline_detail(old_s, limit=240)
+            ):
+                should_sync_detail = True
+        elif detail_non_zh:
+            should_sync_detail = True
+
+        if not should_sync_detail:
+            continue
+
+        next_detail = trimmed_new
+        next_title = "公开披露安全事件" if title_non_zh else r["title"]
+        if next_detail != r["detail"] or next_title != r["title"]:
+            conn.execute(
+                "UPDATE timeline SET title = ?, detail = ? WHERE id = ?",
+                (next_title, next_detail, r["id"]),
+            )
+            synced += 1
+    return synced
 
 
 def extract_title_tokens(title: str) -> set[str]:
@@ -679,6 +867,14 @@ def _record_urls(rec: dict) -> set[str]:
     return urls
 
 
+def _strip_relational_parens(text: str) -> str:
+    """Remove parenthetical parent/subsidiary qualifiers from titles before cross-record alias matching."""
+    def _repl(m: re.Match) -> str:
+        inner = (m.group(1) or m.group(2) or "").strip()
+        return " " if _RELATIONAL_PAREN_RE.search(inner) else m.group(0)
+    return re.sub(r"\(([^)]*)\)|（([^）]*)）", _repl, text)
+
+
 def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
     """Return True if two records describe the same real-world security incident across sources."""
     if _record_urls(a) & _record_urls(b):
@@ -689,24 +885,30 @@ def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
     if not _dates_within_days(da, db, max_days=day_window):
         return False
 
-    va = normalize_victim_key(a.get("victim", ""))
-    vb = normalize_victim_key(b.get("victim", ""))
-    if va and vb:
-        if va == vb:
-            return True
-        shorter, longer = (va, vb) if len(va) <= len(vb) else (vb, va)
-        if len(shorter) >= 4 and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(shorter)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", longer):
-            return True
+    victim_a_raw = str(a.get("victim") or "").strip()
+    victim_b_raw = str(b.get("victim") or "").strip()
+    aliases_a = extract_victim_aliases(victim_a_raw)
+    aliases_b = extract_victim_aliases(victim_b_raw)
+    if aliases_a and aliases_b:
+        for va in aliases_a:
+            for vb in aliases_b:
+                if va == vb and len(va) >= (4 if va.isascii() else 2):
+                    return True
+                shorter, longer = (va, vb) if len(va) <= len(vb) else (vb, va)
+                if len(shorter) >= 4 and _alias_in_text(shorter, longer):
+                    return True
         return False
 
-    if va and not vb:
-        if len(va) >= (4 if va.isascii() else 3) and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(va)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", str(b.get("title", "")).lower()):
+    if aliases_a and not aliases_b and not victim_b_raw:
+        title_b = _strip_relational_parens(str(b.get("title", ""))).lower()
+        if any(_alias_in_text(va, title_b) for va in aliases_a):
             return True
-    if vb and not va:
-        if len(vb) >= (4 if vb.isascii() else 3) and re.search(rf"(?<![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]){re.escape(vb)}(?![a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3])", str(a.get("title", "")).lower()):
+    if aliases_b and not aliases_a and not victim_a_raw:
+        title_a = _strip_relational_parens(str(a.get("title", ""))).lower()
+        if any(_alias_in_text(vb, title_a) for vb in aliases_b):
             return True
 
-    if bool(va) != bool(vb):
+    if bool(aliases_a) != bool(aliases_b):
         return False
 
     cc_a = {str(c).strip().upper() for c in (a.get("country_codes") or []) if str(c).strip()}
@@ -720,7 +922,7 @@ def records_match(a: dict, b: dict, day_window: int = 3) -> bool:
     ta = extract_title_tokens(a.get("title", ""))
     tb = extract_title_tokens(b.get("title", ""))
     common_tokens = ta & tb
-    if shared_cves and not va and not vb:
+    if shared_cves and not aliases_a and not aliases_b:
         return True
 
     if len(common_tokens) >= 3 and min(len(ta), len(tb)) > 0:
@@ -782,7 +984,7 @@ def merge_incident_pair(cur: dict, rec: dict) -> dict:
 def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str], related_cves: list[str]):
     """Locate an already-ingested record for the same real-world incident when IDs differ across sources."""
     url_set = {u for u in [item.get("official_url", "")] + refs if _is_specific_article_url(u)}
-    rows = conn.execute("SELECT * FROM incidents ORDER BY disclosed_date DESC, last_updated_at DESC LIMIT 120").fetchall()
+    rows = conn.execute("SELECT * FROM incidents ORDER BY disclosed_date DESC, last_updated_at DESC LIMIT 200").fetchall()
     if url_set:
         for r in rows:
             existing_urls = {
@@ -813,7 +1015,7 @@ def _find_matching_existing(conn: sqlite3.Connection, item: dict, refs: list[str
             "official_url": r["official_url"] or "",
             "references": json.loads(r["references_json"] or "[]"),
         }
-        if records_match(ex_dict, cand, day_window=3):
+        if records_match(ex_dict, cand, day_window=7):
             return r
     return None
 
@@ -1246,6 +1448,9 @@ def upsert_incident(
                 incident_id,
             ),
         )
+        new_summary_val = _keep_zh_or_new(item.get("summary", ""), existing["summary"])
+        if new_summary_val != (existing["summary"] or "") and _detect_text_lang(new_summary_val) == "zh-hans":
+            sync_disclosed_timeline_zh(conn, incident_id, existing["summary"], new_summary_val)
         return "updated", changes
 
     return "unchanged", []
@@ -1421,6 +1626,145 @@ def has_substantive_iocs(raw_iocs: str | None) -> bool:
         return True
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return any(not _IOC_PLACEHOLDER_RE.search(ln) for ln in lines)
+
+
+_SHORT_BRAND_STOPWORDS = frozenset({
+    "united", "national", "first", "global", "american", "pacific", "atlantic", "south", "north",
+    "credit", "health", "cloud", "cyber", "smart", "digital", "delta", "alpha", "prime", "royal",
+    "capital", "central", "common", "metro", "state", "federal", "general", "inter", "super",
+    "group", "china", "japan", "korea", "india", "europe", "asian", "british", "french", "german",
+    "city", "county", "mount", "saint", "great", "world", "union", "trust", "mutual", "liberty",
+    "standard", "western", "eastern", "northern", "southern", "international", "regional",
+})
+
+_CLUE_UPD_PRIORITY_RE = re.compile(
+    r"\b(?:confirms?|confirmed|admits?|admitted|indictment|indicted|lawsuit|class[- ]action|"
+    r"settlement|arrest|arrested|charges|million|billion|thousand|iocs?|poc|ransom|paid|remediates?|patched)\b"
+    r"|(?:确认|证实|承认|起诉|诉讼|赔款|赔偿|停服|正式|公告|公布|更新|官方|逮捕|披露|"
+    r"提訴|発表|確認|漏えい|万円|億円|再開|停止|공식|확정|발표|고소|구속|유출)",
+    re.I,
+)
+
+
+def _extract_short_brands(victim_aliases: list[str]) -> set[str]:
+    """Derive distinctive leading ASCII brand token from multi-word aliases (e.g. 'rogers communications' -> 'rogers')."""
+    out: set[str] = set()
+    for al in victim_aliases:
+        if not al.isascii():
+            continue
+        toks = al.split()
+        if 2 <= len(toks) <= 3:
+            first = toks[0]
+            if len(first) >= 5 and first.isalpha() and first not in _SHORT_BRAND_STOPWORDS:
+                out.add(first)
+    return out
+
+
+def prepare_clue_index(rows) -> list[dict]:
+    """Precompute match keys for recent DB rows to route follow-up RSS clues without O(N*M) regex rebuilds."""
+    index: list[dict] = []
+    for r in rows:
+        refs = json.loads(r["references_json"] or "[]") if r["references_json"] else []
+        official_url = r["official_url"] or ""
+        urls = {u for u in [official_url] + list(refs) if _is_specific_article_url(u)}
+        cves = {str(c).strip().upper() for c in json.loads(r["related_cves"] or "[]") if str(c).strip()}
+        ccs = {str(c).strip().upper() for c in json.loads(r["country_codes"] or "[]") if str(c).strip()}
+        aliases = extract_victim_aliases(r["victim"] or "")
+        title = r["title"] or ""
+        index.append({
+            "incident_id": r["incident_id"],
+            "status": r["status"] or "",
+            "victim": r["victim"] or "",
+            "title": title,
+            "disclosed_date": r["disclosed_date"] or "",
+            "incident_date": r["incident_date"] or "",
+            "country_codes": ccs,
+            "related_cves": cves,
+            "urls": urls,
+            "aliases": aliases,
+            "short_brands": _extract_short_brands(aliases),
+            "title_tokens": extract_title_tokens(title),
+        })
+    return index
+
+
+def is_high_priority_update_clue(title: str, candidate_status: str = "") -> bool:
+    """Flag clues that carry concrete progress or confirmation signals."""
+    _ = candidate_status
+    return bool(_CLUE_UPD_PRIORITY_RE.search(title or ""))
+
+
+def find_clue_candidate(clue_index: list[dict], rec: dict, day_window: int = 14) -> dict | None:
+    """Return {'candidate': entry, 'reason': str, 'priority': 'UPD'|'NORMAL'} for follow-up RSS items, else None."""
+    iid = str(rec.get("incident_id") or "").strip().upper()
+    official_url = str(rec.get("official_url") or "").strip()
+    if "sec.gov/archives/edgar/" in official_url.lower():
+        return None
+    if str(rec.get("status") or "").upper() == "DISPUTED":
+        return None
+    rec_urls = {u for u in [official_url] + list(rec.get("references") or []) if _is_specific_article_url(u)}
+    rec_date = rec.get("disclosed_date") or rec.get("incident_date") or ""
+    rec_title = str(rec.get("title") or "")
+    rec_title_low = _strip_relational_parens(rec_title).lower()
+    rec_victim = str(rec.get("victim") or "").strip()
+    rec_cves = {str(c).strip().upper() for c in (rec.get("related_cves") or []) if str(c).strip()}
+    rec_ccs = {str(c).strip().upper() for c in (rec.get("country_codes") or []) if str(c).strip()}
+    rec_tokens = extract_title_tokens(rec_title)
+
+    # Exact ID or URL already in DB: leave to upsert_incident() idempotent path
+    for ex in clue_index:
+        if iid and ex["incident_id"] == iid:
+            return None
+        if rec_urls and (rec_urls & ex["urls"]):
+            return None
+
+    best: tuple[int, dict, str] | None = None
+    for ex in clue_index:
+        ex_date = ex["disclosed_date"] or ex["incident_date"] or ""
+        if not _dates_within_days(ex_date, rec_date, max_days=day_window):
+            continue
+        cc_conflict = (
+            rec_ccs and ex["country_codes"]
+            and "GLOBAL" not in rec_ccs and "GLOBAL" not in ex["country_codes"]
+            and rec_ccs != ex["country_codes"]
+        )
+        # 1. Exact alias / records_match within 14d (rank 3)
+        ex_rec_like = {
+            "victim": ex["victim"],
+            "title": ex["title"],
+            "disclosed_date": ex["disclosed_date"],
+            "incident_date": ex["incident_date"],
+            "related_cves": list(ex["related_cves"]),
+            "country_codes": list(ex["country_codes"]),
+            "official_url": "",
+            "references": [],
+        }
+        if records_match(ex_rec_like, rec, day_window=day_window):
+            best = (3, ex, "alias_14d")
+            break
+        # 2. Leading distinctive ASCII brand word when RSS victim is blank (rank 2)
+        if not rec_victim and not cc_conflict and ex["short_brands"]:
+            if any(_alias_in_text(sb, rec_title_low) for sb in ex["short_brands"]):
+                if best is None or best[0] < 2:
+                    best = (2, ex, "short_brand")
+                continue
+        # 3. Shared CVE within 14d (rank 2)
+        if rec_cves and ex["related_cves"] and (rec_cves & ex["related_cves"]) and not cc_conflict:
+            if best is None or best[0] < 2:
+                best = (2, ex, "shared_cve")
+            continue
+        # 4. Strong title token overlap (rank 1)
+        if not cc_conflict and rec_tokens and ex["title_tokens"]:
+            common = rec_tokens & ex["title_tokens"]
+            if len(common) >= 3 and len(common) / min(len(rec_tokens), len(ex["title_tokens"])) >= 0.45:
+                if best is None or best[0] < 1:
+                    best = (1, ex, "title_overlap")
+
+    if best is None:
+        return None
+    _, ex, reason = best
+    prio = "UPD" if is_high_priority_update_clue(rec_title, ex["status"]) else "NORMAL"
+    return {"candidate": ex, "reason": reason, "priority": prio}
 
 
 if __name__ == "__main__":

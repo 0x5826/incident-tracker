@@ -5,6 +5,8 @@ outbox/sent/
 tmp_*.json
 data/evidence/
 data/staging/
+data/raw/filtered_*.json
+data/raw/pending_clues_*.json
 .env
 .env.*
 venv/

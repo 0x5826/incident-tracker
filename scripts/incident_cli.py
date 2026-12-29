@@ -134,6 +134,13 @@ def cmd_summary(args: argparse.Namespace) -> int:
         or ((t["detail"] or "").strip() and not _has_zh(t["detail"]))
     )
     multi_cc = sum(1 for r in rows if len(_parse_json_col(r["country_codes"])) != 1)
+    clue_path = db.BASE_DIR / "data" / "raw" / f"pending_clues_{today}.json"
+    pending_clues = 0
+    if clue_path.is_file():
+        try:
+            pending_clues = len(json.loads(clue_path.read_text(encoding="utf-8")).get("clues") or [])
+        except Exception:
+            pending_clues = 0
     summary = {
         "date": today,
         "total_incidents": len(rows),
@@ -145,9 +152,48 @@ def cmd_summary(args: argparse.Namespace) -> int:
         "disputed_total": sum(1 for r in rows if r["status"] == "DISPUTED"),
         "missing_iocs_critical": sum(1 for r in rows if r["severity"] == "CRITICAL" and not (r["iocs"] or "").strip()),
         "non_zh_count": non_zh,
+        "pending_clues": pending_clues,
         "qa_issues": bad_meta + en_inc + en_tl + multi_cc,
     }
     print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
+def cmd_clues(args: argparse.Namespace) -> int:
+    raw_dir = db.BASE_DIR / "data" / "raw"
+    if args.date:
+        target = raw_dir / f"pending_clues_{args.date}.json"
+        if not target.is_file():
+            print(f"# CLUES=0 UPD=0 DATE={args.date}")
+            return 0
+    else:
+        candidates = sorted(raw_dir.glob("pending_clues_*.json"), reverse=True)
+        if not candidates:
+            print("# CLUES=0 UPD=0 DATE=NONE")
+            return 0
+        target = candidates[0]
+    date_label = target.stem.replace("pending_clues_", "")
+    try:
+        items = list(json.loads(target.read_text(encoding="utf-8")).get("clues") or [])
+    except Exception as exc:
+        print(f"[ERROR] Failed to read {target}: {exc}", file=sys.stderr)
+        return 2
+    upd_total = sum(1 for c in items if str(c.get("priority") or "").upper() == "UPD")
+    if args.upd_only:
+        items = [c for c in items if str(c.get("priority") or "").upper() == "UPD"]
+    items.sort(key=lambda c: (0 if str(c.get("priority") or "").upper() == "UPD" else 1, c.get("disclosed_date") or ""), reverse=False)
+    total = len(items)
+    sliced = items[max(0, args.offset) : max(0, args.offset) + max(1, args.limit)]
+    if args.json:
+        print(json.dumps({"date": date_label, "total": total, "upd_total": upd_total, "clues": sliced}, ensure_ascii=False))
+        return 0
+    print(f"# CLUES={total} UPD={upd_total} DATE={date_label} OFFSET={args.offset} SHOWN={len(sliced)}")
+    for c in sliced:
+        print(
+            f"{c.get('priority', 'NORMAL')} | {c.get('match_reason', '-')} | "
+            f"{c.get('candidate_id', '-')} [{c.get('candidate_status', '-')}] | "
+            f"{_short(str(c.get('title', '')), 48)} | {c.get('official_url', '')}"
+        )
     return 0
 
 
@@ -440,7 +486,11 @@ def _apply_patch_item(
         )
         added_tl += cur.rowcount
 
-    if (updates or added_tl) and not keep_updated_at:
+    synced_tl = 0
+    if "summary" in updates and db._detect_text_lang(updates["summary"]) == "zh-hans":
+        synced_tl = db.sync_disclosed_timeline_zh(conn, iid, existing["summary"], updates["summary"])
+
+    if (updates or added_tl or synced_tl) and not keep_updated_at:
         updates["last_updated_at"] = ts
         updates.setdefault("has_recent_update", 1)
 
@@ -449,6 +499,8 @@ def _apply_patch_item(
         conn.execute(f"UPDATE incidents SET {set_sql} WHERE incident_id = ?", list(updates.values()) + [iid])
 
     result = {"incident_id": iid, "updated_fields": sorted(updates.keys()), "added_timeline": added_tl}
+    if synced_tl:
+        result["synced_timeline"] = synced_tl
     if guarded_fields:
         result["guarded_fields"] = sorted(guarded_fields)
     if unchanged_fields:
@@ -511,8 +563,11 @@ def _load_batch_items(file_arg: str) -> list[dict]:
 
 
 def cmd_patch_batch(args: argparse.Namespace) -> int:
+    file_list = args.files if isinstance(getattr(args, "files", None), list) else [args.file]
+    items: list[dict] = []
     try:
-        items = _load_batch_items(args.file)
+        for farg in file_list:
+            items.extend(_load_batch_items(farg))
     except (json.JSONDecodeError, OSError, ValueError) as exc:
         print(f"[ERROR] Failed to load batch file: {exc}", file=sys.stderr)
         return 2
@@ -523,6 +578,8 @@ def cmd_patch_batch(args: argparse.Namespace) -> int:
     conn = _open_conn(args.db)
     results = []
     errors = []
+    seen_ids: set[str] = set()
+    dup_ids: set[str] = set()
     try:
         conn.execute("BEGIN")
         for idx, item in enumerate(items, 1):
@@ -530,6 +587,10 @@ def cmd_patch_batch(args: argparse.Namespace) -> int:
             if not iid:
                 errors.append({"line": idx, "error": "Missing incident_id"})
                 continue
+            if iid in seen_ids:
+                dup_ids.add(iid)
+            else:
+                seen_ids.add(iid)
             rc, res = _apply_patch_item(
                 conn, iid, item, force_text=args.force_text, keep_updated_at=args.keep_updated_at
             )
@@ -553,9 +614,12 @@ def cmd_patch_batch(args: argparse.Namespace) -> int:
         "total": len(items),
         "patched": len(results),
         "timeline_added": sum(r["added_timeline"] for r in results),
+        "timeline_synced": sum(r.get("synced_timeline", 0) for r in results),
         "guarded_count": sum(1 for r in results if r.get("guarded_fields")),
         "errors": errors,
     }
+    if dup_ids:
+        summary["duplicate_ids"] = sorted(dup_ids)
     print(json.dumps(summary, ensure_ascii=False))
     return 1 if errors else 0
 
@@ -667,6 +731,14 @@ def main() -> int:
     p_sum.add_argument("--date", help="Reference date YYYY-MM-DD (defaults to today)")
     p_sum.set_defaults(func=cmd_summary)
 
+    p_cl = sub.add_parser("clues", help="List routed follow-up RSS clues without creating duplicate INC rows")
+    p_cl.add_argument("--date", help="Clue file date YYYY-MM-DD (defaults to latest pending_clues_*.json)")
+    p_cl.add_argument("--upd-only", action="store_true", help="Show only high-priority UPD clues")
+    p_cl.add_argument("--offset", type=int, default=0)
+    p_cl.add_argument("--limit", type=int, default=40)
+    p_cl.add_argument("--json", action="store_true")
+    p_cl.set_defaults(func=cmd_clues)
+
     p_idx = sub.add_parser("index", help="Compact single-line incident index")
     p_idx.add_argument("--q", help="Search keyword across id/title/victim/actor/cves/summary")
     p_idx.add_argument("--status", help="Filter by status")
@@ -706,9 +778,9 @@ def main() -> int:
 
     p_pb = sub.add_parser(
         "patch-batch",
-        help="Atomic batch patches from JSONL/JSON array (keys: incident_id, add_cves[], add_refs[], append_iocs str, append_timeline[{}])",
+        help="Atomic batch patches from one or more JSONL/JSON array files (keys: incident_id, add_cves[], add_refs[], append_iocs str, append_timeline[{}])",
     )
-    p_pb.add_argument("file", help="Path to .jsonl / .json array file ('-' for stdin)")
+    p_pb.add_argument("files", nargs="+", help="Path(s) to .jsonl / .json array file(s) ('-' for stdin)")
     p_pb.add_argument("--dry-run", action="store_true", help="Validate in transaction and roll back")
     p_pb.add_argument("--force-text", action="store_true", help="Bypass Simplified Chinese overwrite guard")
     p_pb.add_argument("--keep-updated-at", action="store_true", help="Do not touch last_updated_at/has_recent_update")

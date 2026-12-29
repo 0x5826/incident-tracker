@@ -175,7 +175,7 @@
       "enabled": true,
       "default_incident_type": "DATA_BREACH",
       "default_severity": "HIGH",
-      "max_items": 10
+      "max_items": 5
     },
     {
       "id": "gnews-cn-sec",
@@ -185,7 +185,7 @@
       "enabled": true,
       "default_incident_type": "DATA_BREACH",
       "default_severity": "HIGH",
-      "max_items": 10
+      "max_items": 5
     },
     {
       "id": "gnews-jp-sec",
@@ -195,7 +195,7 @@
       "enabled": true,
       "default_incident_type": "DATA_BREACH",
       "default_severity": "HIGH",
-      "max_items": 10
+      "max_items": 5
     },
     {
       "id": "gnews-en-fin",
@@ -205,7 +205,7 @@
       "enabled": true,
       "default_incident_type": "DATA_BREACH",
       "default_severity": "HIGH",
-      "max_items": 10
+      "max_items": 5
     },
     {
       "id": "cert-agid",
