@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T07:46:34+08:00",
-  "cve_count": 62,
-  "incident_count": 37,
+  "generated_at": "2026-12-30T07:44:24+08:00",
+  "cve_count": 64,
+  "incident_count": 40,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
@@ -160,15 +160,27 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-43499",
-      "incident_count": 2,
+      "cve_id": "CVE-2026-43284",
+      "incident_count": 3,
       "max_severity": "CRITICAL",
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-22",
-      "latest_updated_at": "2026-12-26T09:18:47+08:00",
+      "latest_disclosed_date": "2026-12-29",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
+        {
+          "incident_id": "INC-20261229-162761",
+          "title": "假冒星巴克礼品券钓鱼网站投毒安卓木马 TT Rewards，利用 Linux 内核漏洞 CVE-2026-43284 窃取加密货币钱包",
+          "victim": "韩国智能手机用户及 Trust Wallet 等加密货币钱包持有者（仿冒星巴克韩国 5,000 韩元礼品券活动）",
+          "severity": "HIGH",
+          "status": "ONGOING",
+          "incident_type": "OTHER",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-29",
+          "official_url": "https://www.dailysecu.com/news/articleView.html?idxno=210587"
+        },
         {
           "incident_id": "INC-20261221-63585D",
           "title": "欺诈投资平台 AuroraEx 转向原生移动恶意软件 GhostBroker 与 DarkSwordBroker，在野利用 Android 提权 0-Day 窃取逾 150 款加密钱包",
@@ -196,7 +208,7 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-43284",
+      "cve_id": "CVE-2026-43499",
       "incident_count": 2,
       "max_severity": "CRITICAL",
       "has_active_threat": true,
@@ -304,14 +316,38 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-90436",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-29",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261229-72A9F1",
+          "title": "Citrix 证实 Endpoint Management 云服务遭已知 Apache Axis 漏洞入侵并窃取客户凭据与数据",
+          "victim": "Citrix Endpoint Management（CEM / 原 XenMobile 云服务及其企业客户）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-29",
+          "official_url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-42271",
       "incident_count": 1,
       "max_severity": "CRITICAL",
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-28",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_disclosed_date": "2026-12-29",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261229-E38438",
@@ -322,7 +358,7 @@
           "incident_type": "CLOUD_IDENTITY",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-28",
+          "disclosed_date": "2026-12-29",
           "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
         }
       ]
@@ -334,8 +370,8 @@
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-28",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_disclosed_date": "2026-12-29",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261229-E38438",
@@ -346,7 +382,7 @@
           "incident_type": "CLOUD_IDENTITY",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-28",
+          "disclosed_date": "2026-12-29",
           "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
         }
       ]
@@ -358,8 +394,8 @@
       "has_active_threat": true,
       "has_ransomware": false,
       "has_ai_usage": false,
-      "latest_disclosed_date": "2026-12-28",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_disclosed_date": "2026-12-29",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261229-E38438",
@@ -370,8 +406,32 @@
           "incident_type": "CLOUD_IDENTITY",
           "ai_used": "NONE",
           "ransom_demanded": false,
-          "disclosed_date": "2026-12-28",
+          "disclosed_date": "2026-12-29",
           "official_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160777",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-28",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261229-171368",
+          "title": "未修补自托管 HaloPSA 服务器正遭 Halo2Shell 漏洞在野利用，官方已发布补丁并敦促断网升级",
+          "victim": "未及时修补的自托管 HaloPSA（IT 服务管理与 MSP 自动化平台）实例",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-28",
+          "official_url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
         }
       ]
     },
@@ -383,7 +443,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -407,7 +467,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -431,7 +491,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -455,7 +515,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -479,7 +539,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -503,7 +563,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -527,7 +587,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-25",
-      "latest_updated_at": "2026-12-29T07:46:01+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261225-EE66F4",
@@ -1199,7 +1259,7 @@
       "has_ransomware": false,
       "has_ai_usage": true,
       "latest_disclosed_date": "2026-12-17",
-      "latest_updated_at": "2026-12-17T14:37:09+08:00",
+      "latest_updated_at": "2026-12-30T07:44:02+08:00",
       "incidents": [
         {
           "incident_id": "INC-20261217-VMWARE-VCENTER",
