@@ -31,7 +31,7 @@ python3 scripts/incident_cli.py clues --limit 40
 python3 scripts/incident_cli.py index --new-since YYYY-MM-DD --exclude-disputed --limit 30 --offset 0
 python3 scripts/incident_cli.py index --non-zh --limit 30
 ```
-> 严禁整份读取 `data/raw/feeds_*.json` 或 `data/daily_*.json`；先看 `summary`，再按需分页 `index` 和单条 `show --fields`。
+> 严禁整份读取 `data/raw/feeds_*.json` 或 `data/daily_*.json`；先看 `summary`，再按需分页 `index` 和单条 `show --fields`（查时间线须加 `--with-timeline`，勿把 `timeline` 写入 `--fields`）。
 
 ### Step 2：3 路并发子代理检索与核验（磁盘微批次交接）
 按 [docs/search_matrix.md](docs/search_matrix.md) 派发 3 个独立子代理（各自只读自己那一路），严格执行**写属权隔离**避免跨路重复修同一事件：
@@ -39,7 +39,7 @@ python3 scripts/incident_cli.py index --non-zh --limit 30
 2. **路 2（8+ 语种非英语补盲）**：新事件写 `track_2.jsonl`；对已入库事件仅增量追加 `add_refs` / `append_timeline` / `append_iocs` 写 `patches_2.jsonl`，不重写其 `summary`/`status`。
 3. **路 3（存量进展、`clues` 线索池、`non-zh` 与近 7 天高危 `DISPUTED` 反查）**：独占存量事件的 `title`/`summary`/`status` 翻译与状态更新，并统一消费 `incident_cli.py clues`（旧闻复述跳过、真新进展补 `patches_3.jsonl`、误命中新事写 `track_3.jsonl`）。
 
-**子代理必须返回极简回执**：`path | count | top_3_titles | failed_or_blocked_sources`（防止限流/搜空造成静默漏报）。抓页统一走 `python3 scripts/fetch_evidence.py fetch <URL1> <URL2> ...` 批量核实正文（每批 4–6 条直链）。
+**子代理必须返回极简回执**：`path | count | top_3_titles | failed_or_blocked_sources`（防止限流/搜空造成静默漏报）。抓页统一走 `python3 scripts/fetch_evidence.py fetch '<URL1>' '<URL2>' ...` 批量核实正文（每批 4–6 条直链，URL 须单引号包裹防 `zsh` 展开 `?`）；内联 Python 校验/查询统一用 `<< 'EOF'` heredoc（避免 `python3 -c` f-string 引号转义报错）。
 
 ### Step 3：批量合入存量补丁与噪音清理
 ```bash
