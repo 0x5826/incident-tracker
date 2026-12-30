@@ -1,0 +1,1694 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-20261230-BSWH-US",
+      "title": "美国医疗集团 Baylor Scott & White Health 披露系统遭入侵，877.5 万人姓名与社保号外泄",
+      "victim": "Baylor Scott & White Health",
+      "industry": "医疗卫生与医院网络",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及德州总检察长披露未提及攻击中使用 AI 技术。",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "波及 8,775,696 人（含 7,972,996 名德州居民）敏感身份数据，通知、免费信用监控及潜在合规/集体诉讼成本预计逾 $1,000 万美元",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "未授权方于 2026 年 11 月 7 日至 11 月 11 日访问并窃取其部分 IT 系统内的人口统计与个人身份信息，具体初始入侵路径暂未披露。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1005",
+      "impact_scope": "1. 总计 8,775,696 人受影响，其中 7,972,996 名为德州居民；\n2. 外泄字段因人而异，含姓名、出生日期、地址与联系方式、性别、种族/族裔及社会安全号（SSN）；\n3. 电子健康记录（EHR）系统未受波及，医疗救治与日常运营未中断。",
+      "iocs": "暂未公开攻击源 IP、恶意域名或载荷哈希等技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计存储非 EHR 人口统计与患者主数据的数据库及文件服务器异常批量查询与导出日志；\n2. 排查 2026 年 11 月 7 日至 11 月 11 日期间的非正常账号访问与外部连接。",
+      "summary": "2026 年 12 月 30 日，美国得克萨斯州总检察长办公室公布 Baylor Scott & White Health 重大数据泄露报告：共计 8,775,696 人（含 7,972,996 名德州居民）受波及。该医疗集团于 11 月 11 日发现未授权方在 11 月 7 日至 11 日期间访问其部分系统并获取人口统计与社会安全号等敏感信息；其核心 EHR 系统与临床诊疗未受影响，集团已自 12 月 29 日起邮寄书面通知并向受影响人员提供免费信用监控服务。",
+      "response_actions": "1. 聘请外部取证机构开展调查并向德州总检察长等监管部门申报；\n2. 自 2026 年 12 月 29 日起向受影响人员寄发通知信并设立专线（844-918-7020）；\n3. 为社会安全号可能外泄人员提供免费信用监控与身份保护服务。",
+      "mitigation": "1. 建议受影响个人在三大征信机构冻结信用并向 IRS 申请身份保护 PIN；\n2. 对相关账户启用强认证并警惕医疗账单与身份冒充钓鱼。",
+      "official_url": "https://claimmoney.com/data-breach/baylor-scott-white-health-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/baylor-scott-white-health-2026/",
+        "https://straussborrelli.com/2026/12/30/baylor-scott-white-health-data-breach-investigation/"
+      ],
+      "incident_date": "2026-11-07",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-11-11",
+          "event_type": "DISCOVERED",
+          "title": "Baylor Scott & White Health 发现系统遭未授权访问",
+          "detail": "确认未授权方于 11 月 7 日至 11 月 11 日期间接入部分系统并获取数据，随即启动外部取证调查。",
+          "source_url": "https://claimmoney.com/data-breach/baylor-scott-white-health-2026/"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "开始向受影响人员寄发书面通知",
+          "detail": "通过美国邮政寄发通知信，并为社会安全号涉事人员提供免费信用监控与身份保护服务。",
+          "source_url": "https://claimmoney.com/data-breach/baylor-scott-white-health-2026/"
+        },
+        {
+          "event_date": "2026-12-30",
+          "event_type": "UPDATE",
+          "title": "德州总检察长公开备案报告披露受影响人数达 877.5 万",
+          "detail": "德州总检察长门户发布报告，确认总计 8,775,696 人（含 7,972,996 名德州居民）受波及。",
+          "source_url": "https://straussborrelli.com/2026/12/30/baylor-scott-white-health-data-breach-investigation/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-OHIOHEALTH-US",
+      "title": "美国医疗机构 OhioHealth 披露系统与业务关联方遭入侵，约 300 万人个人及诊疗资料外泄",
+      "victim": "OhioHealth Corporation",
+      "industry": "医疗卫生与医院网络",
+      "industry_category": "HEALTHCARE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及公开法律披露文件未提及攻击中使用 AI 技术。",
+      "loss_level": "CATASTROPHIC",
+      "loss_estimate": "波及约 3,000,000 名患者、医生及执业人员，大规模通知、免费信用监控及潜在合规成本预计达数千万美元",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "未授权个人于 2026 年 7 月 20 日至 7 月 24 日期间入侵 OhioHealth 及一家业务关联方的计算机系统并复制文件，具体初始入侵路径未披露。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1005",
+      "impact_scope": "1. 约 3,000,000 名患者、医生及高级执业医疗人员受波及；\n2. 涉案信息可能包含姓名、出生日期、社会安全号（SSN）、病历号（MRN）及部分诊疗记录；\n3. 患者救治与医院日常业务运营未受中断。",
+      "iocs": "暂未公开攻击源 IP、恶意软件哈希或回连域名等技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 核查医疗核心系统与第三方业务关联方接口的异常数据复制与特权访问审计日志；\n2. 监测员工及患者门户针对该事件的定向钓鱼与虚假医保核验请求。",
+      "summary": "总部位于美国俄亥俄州哥伦布市的医疗系统 OhioHealth 披露，2026 年 7 月 22 日检测到系统可疑活动，取证确认未授权个人于 7 月 20 日至 24 日期间访问了 OhioHealth 及一家业务关联方的系统并复制数据。11 月 2 日数据清点确认涉及个人与诊疗信息，约 300 万人受波及。OhioHealth 于 12 月 18 日启动书面通知并提供免费信用监控与身份保护服务，截至 12 月底持续引发主流医疗媒体与监管关注。",
+      "response_actions": "1. 聘请独立网络安全取证机构调查并通报执法部门；\n2. 增强安全监测与检测能力、收紧关键系统访问控制并加强员工安全意识培训；\n3. 12 月 18 日起向约 300 万名受影响人员寄发通知信并提供免费信用监控服务及专线支持（1-855-720-0090）。",
+      "mitigation": "1. 建议受影响患者与医护人员核查医疗账单、医保理赔单及征信报告异常；\n2. 对银行及医疗门户账户启用独立强密码与多因素认证。",
+      "official_url": "https://www.ohiohealth.com/security-incident-notice",
+      "references": [
+        "https://www.ohiohealth.com/security-incident-notice",
+        "https://straussborrelli.com/2026/12/18/ohiohealth-data-breach-investigation/"
+      ],
+      "incident_date": "2026-07-20",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-07-22",
+          "event_type": "DISCOVERED",
+          "title": "OhioHealth 发现信息系统可疑活动并启动取证",
+          "detail": "确认未授权方于 7 月 20 日至 24 日访问 OhioHealth 及其业务关联方系统并复制数据。",
+          "source_url": "https://www.ohiohealth.com/security-incident-notice"
+        },
+        {
+          "event_date": "2026-11-02",
+          "event_type": "UPDATE",
+          "title": "完成数据盘点并确认涉个人及诊疗信息",
+          "detail": "确认外泄文件涵盖姓名、出生日期、社会安全号、病历号及部分治疗信息。",
+          "source_url": "https://www.ohiohealth.com/security-incident-notice"
+        },
+        {
+          "event_date": "2026-12-18",
+          "event_type": "DISCLOSED",
+          "title": "发布安全事件公告并启动约 300 万人通知",
+          "detail": "公布事件详情并向约 300 万名受影响人员邮寄通知信与免费信用监控服务说明。",
+          "source_url": "https://straussborrelli.com/2026/12/18/ohiohealth-data-breach-investigation/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-EMPOWERFCU-US",
+      "title": "美国 Empower Federal Credit Union 监管披露数据泄露，34.5 万人社保号与金融账户受损",
+      "victim": "Empower Federal Credit Union",
+      "industry": "信用合作社与零售金融",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "州总检察长备案公开材料未提及使用 AI 技术。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "波及 345,349 名个人，涉及社保号、护照/证件号及金融账户卡号，通知与潜在诉讼成本预计在 $100 万–$1,000 万美元区间",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "机构向德州与佛蒙特州总检察长申报的数据泄露事件发生于 2025 年 11 月 7 日、2025 年 12 月 17 日发现，备案材料未披露具体技术入侵方式。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1005",
+      "impact_scope": "1. 德州监管报告显示全国共计 345,349 人受影响（含 1,416 名德州居民），佛蒙特州申报 171 名居民受影响；\n2. 涉案字段包含姓名、社会安全号（SSN）、护照或其他政府身份证件号、金融账号及支付卡号。",
+      "iocs": "监管备案未公开技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计核心会员与账务数据库历史访问及非授权导出记录；\n2. 监测受影响会员账户自 2025 年 11 月以来的异常转账、卡交易与假冒信用社客服社工活动。",
+      "summary": "2026 年 12 月 28 日至 29 日，美国佛蒙特州与得克萨斯州总检察长门户先后披露总部位于纽约州锡拉丘兹的 Empower Federal Credit Union 数据泄露事件（涉事日期 2025 年 11 月 7 日，2025 年 12 月 17 日发现）。监管文件显示全美共 345,349 人受波及，暴露数据涵盖姓名、社会安全号、政府证件号及银行账号与支付卡号，该机构正通过美国邮政寄发书面通知（注意此事件与 Empower 退休金公司泄露无关）。",
+      "response_actions": "1. 向佛蒙特州与得克萨斯州总检察长提交数据泄露监管备案；\n2. 通过美国邮政向受影响人员寄发通知信并设立核验电话专线（800-462-5000 / 315-477-2200）。",
+      "mitigation": "1. 建议受影响会员在三大征信机构冻结信用并向 IRS 申请身份保护 PIN；\n2. 核查自 2025 年 11 月以来的账户与银行卡账单，必要时申请更换卡号与账号。",
+      "official_url": "https://claimmoney.com/data-breach/empower-federal-credit-union-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/empower-federal-credit-union-2026/",
+        "https://straussborrelli.com/2026/12/29/empower-federal-credit-union-data-breach-investigation/"
+      ],
+      "incident_date": "2025-11-07",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2025-12-17",
+          "event_type": "DISCOVERED",
+          "title": "Empower Federal Credit Union 发现数据泄露事件",
+          "detail": "监管报告记载事件发生于 2025 年 11 月 7 日，机构于 2025 年 12 月 17 日发现。",
+          "source_url": "https://claimmoney.com/data-breach/empower-federal-credit-union-2026/"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "佛蒙特州与得克萨斯州总检察长先后发布数据泄露备案",
+          "detail": "佛蒙特州 12 月 28 日通报 171 名居民受波及，德州总检察长 12 月 29 日公布全美 345,349 人受影响。",
+          "source_url": "https://straussborrelli.com/2026/12/29/empower-federal-credit-union-data-breach-investigation/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-JIOPAY-IN",
+      "title": "印度 Jio Payments Bank 第三方软件供应商遭黑客入侵，17 分钟内被盗转 3,630 万卢比",
+      "victim": "Jio Payments Bank（波及第三方软件商 EpikInDiFi Software & Solutions）",
+      "industry": "数字支付银行与代理金融网络",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "南亚（印度）",
+      "country_codes": [
+        "IN"
+      ],
+      "region_group": "ASIA_PACIFIC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "警方报案与媒体披露未提及使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "通过 110–111 笔未授权 IMPS 交易被盗转约 ₹3.63 crore（3,630 万印度卢比，约合 40 余万美元），警方已冻结约 ₹68 lakh（680 万卢比）涉案资金",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "攻击者入侵 Jio Payments Bank 授权用于管理商业代理（BC）虚拟账户交易的第三方软件供应商 EpikInDiFi Software & Solutions Pvt Ltd 计算机系统，借其联网通道发起未授权 IMPS 转账。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1078",
+      "impact_scope": "1. 2026 年 12 月 19 日 14:48 至 15:05 的 17 分钟内，代理虚拟账户遭执行 110 至 111 笔未授权 IMPS 转账；\n2. 共计约 ₹3.63 crore 资金被转移至分布于查谟-克什米尔巴拉穆拉、拉贾斯坦邦等多地的钱骡账户；\n3. 报道指出事件暂未证明个人客户账户或个人银行凭据外泄。",
+      "iocs": "暂未公开攻击源 IP 或恶意程序哈希等技术 IOC（警方侦查中）。",
+      "detection_and_hunting": "1. 审计商业代理（BC）外包软件系统接入核心支付网络的 API 与 IMPS 交易风控阈值；\n2. 回溯第三方运维主机异常登录与批量虚拟账户资金划转指令。",
+      "summary": "印度 Jio Financial Services 全资子公司 Jio Payments Bank 遭遇第三方供应链网络欺诈攻击：2026 年 12 月 19 日下午，黑客攻陷受托管理商业代理虚拟账户交易的软件服务商 EpikInDiFi Software & Solutions 计算机系统，在 17 分钟内通过 IMPS 系统完成 110–111 笔未授权转账，盗转 ₹3.63 crore（约合 40 余万美元）至全国多地钱骡账户。银行欺诈风控团队发现后紧急关停受感染外包系统，并于 12 月 24 日向新孟买网络警察局报案；警方已成功冻结约 ₹68 lakh 涉案资金并继续追查。",
+      "response_actions": "1. 检测异常后紧急关停 EpikInDiFi 涉事计算机系统以阻断后续未授权转账；\n2. 12 月 24 日银行节点负责人向新孟买网络警察局报案，依据印度法律与信息技术法立案侦查；\n3. 警方追踪全国钱骡账户并已冻结约 ₹68 lakh 资金。",
+      "mitigation": "1. 对第三方支付代理与 BC 供应商接入实施严格的交易频次熔断与虚拟账户余额上限；\n2. 强制要求外包软件服务商系统隔离并开展安全审计。",
+      "official_url": "https://bfsi.economictimes.indiatimes.com/articles/jio-payments-bank-cyberattack-fraudsters-siphon-rs-3-63-crore-in-110-unauthorised-transactions/137056505",
+      "references": [
+        "https://bfsi.economictimes.indiatimes.com/articles/jio-payments-bank-cyberattack-fraudsters-siphon-rs-3-63-crore-in-110-unauthorised-transactions/137056505",
+        "https://www.livemint.com/money/personal-finance/jio-payments-bank-cyber-fraud-3-63-crore-siphoned-off-in-17-minutes-are-indias-banks-prepared-for-rising-threats-11798477000853.html"
+      ],
+      "incident_date": "2026-12-19",
+      "disclosed_date": "2026-12-26",
+      "timeline": [
+        {
+          "event_date": "2026-12-19",
+          "event_type": "CONTAINED",
+          "title": "第三方供应商系统遭入侵触发 111 笔未授权 IMPS 转账后被关停",
+          "detail": "14:48 至 15:05 间被盗转 ₹3.63 crore，银行欺诈风控团队发现后随即关停供应商涉事系统。",
+          "source_url": "https://www.livemint.com/money/personal-finance/jio-payments-bank-cyber-fraud-3-63-crore-siphoned-off-in-17-minutes-are-indias-banks-prepared-for-rising-threats-11798477000853.html"
+        },
+        {
+          "event_date": "2026-12-24",
+          "event_type": "UPDATE",
+          "title": "Jio Payments Bank 向新孟买网络警察局正式报案",
+          "detail": "警方立案并冻结分布于查谟-克什米尔及拉贾斯坦邦等钱骡账户内约 ₹68 lakh 资金。",
+          "source_url": "https://bfsi.economictimes.indiatimes.com/articles/jio-payments-bank-cyberattack-fraudsters-siphon-rs-3-63-crore-in-110-unauthorised-transactions/137056505"
+        },
+        {
+          "event_date": "2026-12-26",
+          "event_type": "DISCLOSED",
+          "title": "印度财经媒体公开披露事件及警方冻资进展",
+          "detail": "ETBFSI 与 Mint 先后报道案件详情及第三方供应商风险。",
+          "source_url": "https://bfsi.economictimes.indiatimes.com/articles/jio-payments-bank-cyberattack-fraudsters-siphon-rs-3-63-crore-in-110-unauthorised-transactions/137056505"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-CREDITACCESS-IN",
+      "title": "印度最大微贷机构 CreditAccess Grameen 向交易所披露检测到网络安全事件",
+      "victim": "CreditAccess Grameen Limited",
+      "industry": "小额信贷与非银行金融机构",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "南亚（印度）",
+      "country_codes": [
+        "IN"
+      ],
+      "region_group": "ASIA_PACIFIC",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "交易所监管披露未提及攻击使用 AI 技术。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "初步评估对公司与客户暂无财务影响，业务运营维持正常",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "公司在 2026 年 12 月 28 日提交的证券交易所监管公告中未披露事件具体性质、入侵路径或波及范围。",
+      "related_cves": [],
+      "mitre_ttps": "",
+      "impact_scope": "1. 公司称基于初步评估，常规业务运营未受影响，对公司及客户暂无财务冲击；\n2. 暂未披露是否存在客户资料泄露。",
+      "iocs": "监管公告未公开技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 重点核查印度 NBFC 与数字借贷接口近期针对支付/代理网关的异常探测与凭据复用；\n2. 审计核心贷款系统与外部集成端点的身份认证日志。",
+      "summary": "2026 年 12 月 28 日，总部位于班加罗尔的印度最大微贷机构 CreditAccess Grameen 向证券交易所提交监管公告，披露已检测到一起网络安全事件。公司称检测后已第一时间采取预防与纠正措施并向有关监管部门报告，初步评估未对公司或客户造成财务影响，各项业务保持正常运转；公告未进一步透露攻击性质或数据泄露情况。",
+      "response_actions": "1. 发现事件后立即启动预防与纠正安全措施；\n2. 向证券交易所发布公告并按合规要求向相关监管机构报告。",
+      "mitigation": "1. 参照 CERT-In 对 NBFC 行业的预警加强接口访问控制与交易监测；\n2. 持续复核系统完整性并监测关联供应商风险。",
+      "official_url": "https://www.tribuneindia.com/news/business/creditaccess-grameen-reports-cyber-incident-as-cybersecurity-concerns-mount-across-indias-financial-sector/",
+      "references": [
+        "https://www.tribuneindia.com/news/business/creditaccess-grameen-reports-cyber-incident-as-cybersecurity-concerns-mount-across-indias-financial-sector/"
+      ],
+      "incident_date": "2026-12-28",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "CreditAccess Grameen 向交易所通报检测到网络安全事件",
+          "detail": "披露已启动预防与纠正处置并上报监管部门，初步评估无财务影响、业务正常运转。",
+          "source_url": "https://www.tribuneindia.com/news/business/creditaccess-grameen-reports-cyber-incident-as-cybersecurity-concerns-mount-across-indias-financial-sector/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261218-FUJIFILMBI-JP",
+      "title": "富士胶片商业创新（FUJIFILM Business Innovation）云认证基础设施遭入侵，1.57 万认证令牌恐外泄",
+      "victim": "FUJIFILM Business Innovation Corp.",
+      "industry": "企业云服务与文档管理",
+      "industry_category": "TECH_CLOUD",
+      "region": "东亚（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "ASIA_PACIFIC",
+      "incident_type": "CLOUD_IDENTITY",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方公告未提及攻击使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "多项企业云与文档服务自 12 月 18 日停服至 24 日起分批恢复，涉及逾 1.6 万条集成应用凭据与配置信息轮换",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "第三方未授权访问其云服务认证基础设施，官方公告未公开具体入侵漏洞或初始凭据来源。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1552",
+      "impact_scope": "1. 自日本标准时间 12 月 18 日约 01:00 起临时暂停或限制部分云产品与服务，12 月 24 日 08:00 起分批恢复；\n2. 可能外泄信息含：15 个客户邮箱地址、684 个客户端密钥（Client Secrets）、15,761 个认证令牌（Authentication Tokens）及 354 项身份联盟配置（ID Federation Settings）；\n3. 官方暂未确认上述信息存在公开泄露或恶意滥用。",
+      "iocs": "官方公告暂未公开攻击源 IP 或恶意载荷等技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 集成富士胶片云服务（如 Working Folder 等）的客户管理员须立即排查 OAuth 令牌与客户端密钥异常调用；\n2. 审计 2026 年 12 月 18 日前后身份联盟配置（IdP）变更与异常登录事件。",
+      "summary": "FUJIFILM Business Innovation（富士胶片商业创新）发布连续安全公告确认，其云服务认证基础设施遭遇第三方未授权访问，可能导致 15,761 个应用集成认证令牌、684 个客户端密钥、354 项身份联盟配置及 15 个客户邮箱地址外泄。公司自 12 月 18 日凌晨起紧急关停或限制受影响云服务，经安全确认后自 12 月 24 日起分批恢复，暂未发现数据被公开或滥用，并宣布将自 2027 年 2 月起强制实施登录多因素认证（MFA）。",
+      "response_actions": "1. 自 12 月 18 日 01:00 JST 起临时关停或限制受波及云服务，12 月 24 日起分批安全恢复；\n2. 由官方统一重置/更新涉事身份联盟配置信息，并逐一通知受影响客户管理员废止或轮换客户端密钥与认证令牌；\n3. 宣布自 2027 年 2 月起对适用服务强制启用登录 MFA。",
+      "mitigation": "1. 客户管理员应立即吊销并重新签发所有与第三方应用集成的 Client Secrets 与认证令牌；\n2. 对相关企业管理员账号提前启用高强度 MFA 并监控接口调用。",
+      "official_url": "https://www.fujifilm.com/fb/en/news/14943",
+      "references": [
+        "https://www.fujifilm.com/fb/en/news/14943"
+      ],
+      "incident_date": "2026-12-18",
+      "disclosed_date": "2026-12-18",
+      "timeline": [
+        {
+          "event_date": "2026-12-18",
+          "event_type": "CONTAINED",
+          "title": "发现云服务认证基础设施遭未授权访问并紧急停服",
+          "detail": "自 12 月 18 日约 01:00 JST 起暂停或限制受影响云服务并发布初始致歉公告。",
+          "source_url": "https://www.fujifilm.com/fb/en/news/14943"
+        },
+        {
+          "event_date": "2026-12-24",
+          "event_type": "UPDATE",
+          "title": "确认安全后分批恢复受影响云服务",
+          "detail": "自 12 月 24 日 08:00 JST 起逐步恢复部分服务，披露可能外泄 15,761 个认证令牌与 684 个客户端密钥等规模数据。",
+          "source_url": "https://www.fujifilm.com/fb/en/news/14943"
+        },
+        {
+          "event_date": "2026-12-25",
+          "event_type": "UPDATE",
+          "title": "更新恢复进展并宣布 2027 年 2 月强制启用 MFA",
+          "detail": "发布 12 月 25 日 19:20 JST 更新公告，要求相关客户轮换令牌与密钥，并计划全面强制登录 MFA。",
+          "source_url": "https://www.fujifilm.com/fb/en/news/14943"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-CASELLE-US",
+      "title": "美国市政软件商 Caselle 遭网络攻击停服，多州城市公用事业在线缴费瘫痪且用户账单数据受波及",
+      "victim": "Caselle（波及 Woodstock、Clive、Norwalk、Carlisle、Van Meter、Wellington 等多地市政机构）",
+      "industry": "市政软件与公用事业账单云服务",
+      "industry_category": "TECH_CLOUD",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "相关城市通报与地方新闻报道未提及攻击使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及伊利诺伊州、艾奥瓦州、科罗拉多州等多地市政在线水电账单与缴费系统自圣诞节持续停摆至 12 月底，具体财务损失暂未披露",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "第三方市政财务与公用事业账单软件供应商 Caselle 在线服务于圣诞节期间遭未授权访问，进而波及下游多个市政客户的托管账单门户与客户记录。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1078",
+      "impact_scope": "1. 伊利诺伊州 Woodstock 以及艾奥瓦州 Clive、Norwalk、Carlisle、Van Meter 和科罗拉多州 Wellington 等多座城市在线水电账单查询与缴费门户中断；\n2. Woodstock、Clive 与 Norwalk 确认未授权方访问了部分公用事业账户持有人姓名、账号、服务地址、联系方式及历史账单记录；\n3. Caselle 初查称尚无证据显示完整信用卡号或银行账号被访问。",
+      "iocs": "暂未公开攻击源 IP 或恶意载荷等技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 使用 Caselle 托管服务的地方政府与水电区应核查后台用户同步、账单导出记录及异常会话；\n2. 监测针对辖区居民的虚假公用事业欠费催缴钓鱼短信与邮件。",
+      "summary": "服务全美逾 1,450 家地方政府与公用事业机构的软件供应商 Caselle 于 2026 年 12 月 25 日圣诞节发现其在线服务存在未授权活动并预防性下线系统，截至 12 月 29 日仍未完全恢复在线缴费。伊利诺伊州 Woodstock 以及艾奥瓦州 Clive、Norwalk、Carlisle、Van Meter、科罗拉多州 Wellington 等多地市政被迫暂停线上水电账单查询与支付，其中 Woodstock、Clive 与 Norwalk 证实客户姓名、账号、服务地址及账单历史记录遭未授权访问。",
+      "response_actions": "1. Caselle 检测到未授权活动后阻断访问并预防性下线托管在线服务，实施额外安全加固；\n2. Woodstock、Clive、Norwalk 等受影响市政改用现金、支票、邮寄或市政厅线下窗口收费，并承诺系统恢复后提供滞纳金宽限期。",
+      "mitigation": "1. 提醒辖区公用事业用户警惕假冒水电费催缴或索要个人/支付信息的钓鱼邮件、短信及电话；\n2. 建议用户为各类线上账号设置独立密码并直接通过市政官方电话核实账单通知。",
+      "official_url": "https://www.lakemchenryscanner.com/2026/12/29/woodstock-utility-customers-information-accessed-in-cyberattack-on-citys-software-provider-online-payments-down/",
+      "references": [
+        "https://www.lakemchenryscanner.com/2026/12/29/woodstock-utility-customers-information-accessed-in-cyberattack-on-citys-software-provider-online-payments-down/",
+        "https://www.businessrecord.com/multiple-central-iowa-cities-utility-billing-vendor-experiencing-cybersecurity-incident/"
+      ],
+      "incident_date": "2026-12-25",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-25",
+          "event_type": "CONTAINED",
+          "title": "Caselle 发现未授权访问活动并预防性下线在线服务",
+          "detail": "科罗拉多州 Wellington 等客户确认 Caselle 于圣诞节当日关停受影响在线服务。",
+          "source_url": "https://www.lakemchenryscanner.com/2026/12/29/woodstock-utility-customers-information-accessed-in-cyberattack-on-citys-software-provider-online-payments-down/"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "Woodstock 与艾奥瓦州多城公开披露用户水电账单信息遭访问",
+          "detail": "Woodstock、Clive、Norwalk、Carlisle 与 Van Meter 通报线上缴费停摆及部分账户历史信息遭未授权访问。",
+          "source_url": "https://www.businessrecord.com/multiple-central-iowa-cities-utility-billing-vendor-experiencing-cybersecurity-incident/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-PROSPERITY-US",
+      "title": "美国抵押贷款机构 Prosperity Home Mortgage 德州备案披露数据泄露，3.7 万人姓名与社保号外泄",
+      "victim": "Prosperity Home Mortgage, LLC",
+      "industry": "住房抵押贷款与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "德州总检察长监管公开记录未提及攻击使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及 37,173 名个人（含 858 名德州居民）姓名、出生日期与社保号，通知与合规处置费用预计在 $10 万–$100 万美元区间",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "德州总检察长门户仅记载事件窗口为 2026 年 9 月 5 日至 9 月 8 日、9 月 7 日发现，未公开具体技术入侵路径。",
+      "related_cves": [],
+      "mitre_ttps": "T1005",
+      "impact_scope": "1. 共计 37,173 名个人受影响，其中包括 858 名得克萨斯州居民；\n2. 涉案信息包括姓名、居住地址、出生日期及社会安全号（SSN），监管报告未列出银行账号或银行卡信息。",
+      "iocs": "监管备案未公开技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计贷款申请与客户档案系统 2026 年 9 月上旬的异常访问与批量导出记录；\n2. 监测针对按揭贷款申请人的汇款路径变更与再融资钓鱼欺诈。",
+      "summary": "2026 年 12 月 30 日，美国得克萨斯州总检察长门户公布位于弗吉尼亚州费尔法克斯的抵押贷款机构 Prosperity Home Mortgage, LLC 数据泄露报告。备案显示该事件发生于 2026 年 9 月 5 日至 9 月 8 日，机构于 9 月 7 日发现，共造成 37,173 人（含 858 名德州居民）姓名、地址、出生日期及社会安全号外泄，报告未披露具体攻击手法。",
+      "response_actions": "1. 向得克萨斯州总检察长办公室提交数据泄露监管报告；\n2. 通过官方网站（phmloans.com）向消费者提供联系核验通道。",
+      "mitigation": "1. 建议受影响个人在三大征信机构设置信用冻结并向 IRS 申请身份保护 PIN；\n2. 办理房贷或再融资时务必通过原有对账单电话核实任何汇款变更指示。",
+      "official_url": "https://claimmoney.com/data-breach/prosperity-home-mortgage-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/prosperity-home-mortgage-2026/",
+        "https://straussborrelli.com/2026/12/30/prosperity-home-mortgage-data-breach-investigation/"
+      ],
+      "incident_date": "2026-09-05",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-09-07",
+          "event_type": "DISCOVERED",
+          "title": "Prosperity Home Mortgage 发现 9 月 5 日至 8 日数据泄露事件",
+          "detail": "监管记录载明事件发生窗口为 2026 年 9 月 5 日至 8 日，公司于 9 月 7 日发现。",
+          "source_url": "https://claimmoney.com/data-breach/prosperity-home-mortgage-2026/"
+        },
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "得克萨斯州总检察长公开发布 3.7 万人数据泄露报告",
+          "detail": "确认 37,173 人（含 858 名德州居民）姓名、地址、出生日期与社会安全号涉险。",
+          "source_url": "https://straussborrelli.com/2026/12/30/prosperity-home-mortgage-data-breach-investigation/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-MEDFORTH-US",
+      "title": "美国高校共享服务商 Medforth Global Education（University Support Services）披露泄露近 9 千人身份与证件数据",
+      "victim": "Medforth Global Education（dba University Support Services, LLC）",
+      "industry": "高等教育共享服务",
+      "industry_category": "EDUCATION",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "州总检察长公开备案信息未提及攻击使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及 8,975 名个人敏感身份与护照/州证件号，通知与合规处置成本预计在 $10 万–$100 万美元区间",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "德州与佛蒙特州总检察长备案仅记载公司于 2026 年 7 月 8 日发现数据泄露，未披露具体入侵路径或起止日期。",
+      "related_cves": [],
+      "mitre_ttps": "T1005",
+      "impact_scope": "1. 共计 8,975 人受影响，其中 423 名为德州居民、4 名为佛蒙特州居民；\n2. 外泄字段包括姓名、地址、社会安全号（SSN）、政府签发身份证件号（如护照或州身份证）及出生日期；\n3. 该公司为 St. George's University 与 Rocky Vista University 提供行政共享服务。",
+      "iocs": "监管备案未公开技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计高校行政共享服务平台学生、教职员工及供应商身份档案的异常访问记录；\n2. 排查假冒学费缴纳、助学贷款或实习安置的定向钓鱼活动。",
+      "summary": "2026 年 12 月 29 日至 30 日，美国佛蒙特州与得克萨斯州总检察长先后公布高校共享服务提供商 Medforth Global Education（亦称 University Support Services, LLC）的数据泄露备案。该公司于 2026 年 7 月 8 日发现安全事件，共计 8,975 人的姓名、地址、出生日期、社会安全号及护照等政府证件号外泄；由于该公司为 St. George's University 及 Rocky Vista University 提供行政支持，受影响群体可能涵盖相关高校师生、申请人及供应商。",
+      "response_actions": "1. 向佛蒙特州及得克萨斯州总检察长办公室提交监管备案（分别于 12 月 29 日、30 日公开）；\n2. 通过机构官网（medforthglobaleducation.com）提供通知核实渠道。",
+      "mitigation": "1. 建议受影响人员冻结三大征信机构信用记录并向 IRS 申请身份保护 PIN；\n2. 留存涉护照或身份证件号的通知函件，并警惕假冒大学缴费或助学金邮件。",
+      "official_url": "https://claimmoney.com/data-breach/medforth-global-education-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/medforth-global-education-2026/",
+        "https://straussborrelli.com/2026/12/29/university-support-services-data-breach-investigation/"
+      ],
+      "incident_date": "2026-07-08",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-07-08",
+          "event_type": "DISCOVERED",
+          "title": "Medforth Global Education 发现数据泄露事件",
+          "detail": "得州总检察长备案记录 2026 年 7 月 8 日为发现日期。",
+          "source_url": "https://claimmoney.com/data-breach/medforth-global-education-2026/"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "佛蒙特州与得克萨斯州监管门户陆续公布 8,975 人受影响备案",
+          "detail": "佛蒙特州 12 月 29 日申报 4 人，得州 12 月 30 日公布全美 8,975 人受波及，涉及 SSN 与护照等政府证件号。",
+          "source_url": "https://claimmoney.com/data-breach/medforth-global-education-2026/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-BARONBUDD-US",
+      "title": "美国达拉斯律所 Baron & Budd, P.C. 披露数据泄露，1.39 万人社保号与医疗记录外泄",
+      "victim": "Baron & Budd, P.C.",
+      "industry": "法律服务与诉讼代理",
+      "industry_category": "OTHER",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "州总检察长备案报告未提及攻击使用 AI 技术。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "波及 13,910 名委托人或相关人员，涉及社保号与敏感医疗档案，通知与潜在合规索赔成本预计在 $10 万–$100 万美元区间",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "得州总检察长备案记载数据泄露发生于 2026 年 10 月 23 日、11 月 25 日发现，未公布具体入侵手法或幕后攻击者。",
+      "related_cves": [],
+      "mitre_ttps": "T1005",
+      "impact_scope": "1. 共计 13,910 人受影响，其中 3,901 名为德州居民、22 名为佛蒙特州居民；\n2. 涉案信息包含姓名、出生日期、社会安全号（SSN）及医疗信息/健康档案。",
+      "iocs": "监管备案未公开技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计律师事务所案件管理与客户健康档案文档库的异常下载记录；\n2. 排查针对诉讼委托人的虚假案件赔付或索要银行账号与 SSN 的钓鱼欺诈。",
+      "summary": "2026 年 12 月 29 日至 30 日，佛蒙特州与得克萨斯州总检察长门户披露达拉斯律师事务所 Baron & Budd, P.C. 数据泄露事件。监管报告显示事件发生于 2026 年 10 月 23 日，律所于 11 月 25 日发现，共造成 13,910 人（含 3,901 名德州居民）的姓名、出生日期、社会安全号及医疗健康档案外泄，律所已通过美国邮政寄发通知信。",
+      "response_actions": "1. 向佛蒙特州（12 月 29 日）及得克萨斯州（12 月 30 日）总检察长提交监管通报；\n2. 通过美国邮政向受影响人员寄发书面通知。",
+      "mitigation": "1. 建议受影响个人冻结信用、申请 IRS 身份保护 PIN 并核查医保及 Medicare 账单异常；\n2. 通过既有案件文档中的官方电话核实任何涉及案件款项或身份验证的来电。",
+      "official_url": "https://claimmoney.com/data-breach/baron-budd-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/baron-budd-2026/"
+      ],
+      "incident_date": "2026-10-23",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-11-25",
+          "event_type": "DISCOVERED",
+          "title": "Baron & Budd 发现 10 月 23 日发生的数据泄露事件",
+          "detail": "得州总检察长记录载明泄露发生于 10 月 23 日、11 月 25 日发现。",
+          "source_url": "https://claimmoney.com/data-breach/baron-budd-2026/"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "佛蒙特州与得克萨斯州先后公布 1.39 万人受波及备案",
+          "detail": "佛蒙特州 12 月 29 日通报 22 人，得州 12 月 30 日公布 13,910 人受影响，涉社保号与医疗信息。",
+          "source_url": "https://claimmoney.com/data-breach/baron-budd-2026/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-NOBLEKNIGHT-US",
+      "title": "美国电商零售商 Noble Knight Games 披露支付数据泄露，7,349 名客户银行卡信息涉险",
+      "victim": "Noble Knight Games",
+      "industry": "桌游零售与电子商务",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "北美（美国）",
+      "country_codes": [
+        "US"
+      ],
+      "region_group": "NORTH_AMERICA",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "州总检察长备案报告未提及攻击使用 AI 技术。",
+      "loss_level": "MINOR",
+      "loss_estimate": "波及 7,349 名消费者姓名、地址及银行卡/金融账户信息，处置成本预计低于 $10 万美元",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "监管报告记载事件截止与发现日期均为 2026 年 10 月 20 日，未披露具体入侵途径或支付侧录细节。",
+      "related_cves": [],
+      "mitre_ttps": "T1005",
+      "impact_scope": "1. 共计 7,349 人受影响，其中 465 名为德州居民、27 名为佛蒙特州居民；\n2. 涉案信息含姓名、地址、金融账号及信用卡/借记卡信息，未涉及社会安全号、出生日期或密码。",
+      "iocs": "监管备案未公开恶意域名或脚本哈希等技术 IOC（待披露）。",
+      "detection_and_hunting": "1. 审计电商结账页面脚本完整性与第三方支付处理器集成日志；\n2. 排查 2026 年 10 月 20 日前后的异常 Web 管理操作与文件变更。",
+      "summary": "2026 年 12 月 29 日至 30 日，美国佛蒙特州与得克萨斯州总检察长披露位于威斯康星州的线上及线下桌游零售商 Noble Knight Games 数据泄露事件。商家于 2026 年 10 月 20 日发现该起事件，共计 7,349 名客户的姓名、地址及信用卡/借记卡和金融账户信息涉险，未涉及社会安全号，商家已通过美国邮政向客户寄发通知。",
+      "response_actions": "1. 向佛蒙特州（12 月 29 日）及得克萨斯州（12 月 30 日）总检察长提交监管备案；\n2. 通过美国邮政向受影响客户寄发书面通知。",
+      "mitigation": "1. 建议收到通知的客户核查相关银行卡对账单并联系发卡行更换卡号；\n2. 建议为借记卡开启交易实时告警并修改各站点复用密码。",
+      "official_url": "https://claimmoney.com/data-breach/noble-knight-games-2026/",
+      "references": [
+        "https://claimmoney.com/data-breach/noble-knight-games-2026/"
+      ],
+      "incident_date": "2026-10-20",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-10-20",
+          "event_type": "DISCOVERED",
+          "title": "Noble Knight Games 发现支付与客户数据泄露",
+          "detail": "得州总检察长报告将 2026 年 10 月 20 日列为事件结束及发现日期。",
+          "source_url": "https://claimmoney.com/data-breach/noble-knight-games-2026/"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "佛蒙特州与得克萨斯州公布 7,349 人受影响备案",
+          "detail": "佛蒙特州 12 月 29 日报告 27 人，得州 12 月 30 日公布 7,349 人受波及，涉姓名地址及银行卡信息。",
+          "source_url": "https://claimmoney.com/data-breach/noble-knight-games-2026/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-RECURSIVEAI-PYPI",
+      "title": "PyPI 出现「2026-12-tenpureto」依赖混淆投毒包 recursiveai-cli，窃取全量环境变量与 GCP 令牌",
+      "victim": "安装 PyPI 恶意包 recursiveai-cli（99.0.0）的 Python 与云环境开发者",
+      "industry": "开源软件供应链与云原生研发",
+      "industry_category": "TECH_CLOUD",
+      "region": "全球（PyPI 生态）",
+      "country_codes": [
+        "GLOBAL"
+      ],
+      "region_group": "GLOBAL",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "2026-12-tenpureto 活动关联攻击者",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "OSSF 恶意包分析报告未提及载荷由 AI 生成或驱动。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "主要针对内部研发与 CI/CD 流水线窃取全量环境变量及 GCP 服务账号 OAuth 凭据，实际受损范围暂未公开",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "攻击者发布高版本号（99.0.0）PyPI 依赖混淆投毒包 recursiveai-cli，在 setup.py 安装期及 recursiveai_cli/__init__.py 导入期触发 _exfil 窃密例程，默认无须交互即外传全部环境变量与 GCP 元数据服务令牌（仅设 SKIP_DEPCONF=1 时跳过）。",
+      "related_cves": [],
+      "mitre_ttps": "T1195.002, T1059.006, T1552.005, T1041",
+      "impact_scope": "1. 受影响软件包为 PyPI recursiveai-cli（版本 99.0.0），无任何合法 CLI 功能代码；\n2. 采集主机名、工作目录、UID、完整 os.environ 环境变量字典及 GCP 元数据接口默认服务账号 OAuth 令牌、邮箱与项目 ID 并外传至 RequestCatcher 收集端。",
+      "iocs": "1. 恶意回传域名与端点：tp406312[.]requestcatcher[.]com、hxxps://tp406312[.]requestcatcher[.]com/x/recursiveai-cli-setup、hxxps://tp406312[.]requestcatcher[.]com/x/recursiveai-cli-import\n2. 投毒归档包 SHA256（recursiveai_cli-99.0.0.tar.gz）：c192f37ca22fba6c852741e58102e355e79535ed2367c6520d6e4876fc850df0\n3. 投毒归档包 MD5：67d69db0840438420ffed88f6b44a9d2\n4. 恶意 setup.py SHA256：dce67fcfdb0f2cd445e09a0a00c2c3b99a0e7f75b290f13b75d4786b758a162e\n5. 恶意 recursiveai_cli/__init__.py SHA256：0f7a9118275ead386b67f6e362f4d2c925e2ffd7a766c76715f89d2aab163246",
+      "detection_and_hunting": "1. 检索本地 Python 环境、CI/CD 构建缓存及 pip 日志中是否出现 recursiveai-cli==99.0.0 及上述文件哈希；\n2. 排查出站访问 tp406312[.]requestcatcher[.]com 及主机内部请求 hxxp://metadata[.]google[.]internal/computeMetadata/v1/instance/service-accounts/default/token 的异常记录。",
+      "summary": "2026 年 12 月 30 日，OpenSSF Malicious Packages 与 OSV 披露 PyPI 恶意投毒包 recursiveai-cli（版本 99.0.0，编号 MAL-2026-22495，归属 2026-12-tenpureto 依赖混淆活动）。Amazon Inspector 与安全研究员分析指出，该包在 pip install 安装阶段与模块导入阶段均会执行 _exfil 例程，收集主机信息、完整 os.environ 环境变量及 GCP 实例元数据接口的默认服务账号 OAuth 令牌，并将其 POST 外传至 tp406312[.]requestcatcher[.]com。",
+      "response_actions": "1. OpenSSF 与 OSV 于 2026 年 12 月 30 日收录并公开 MAL-2026-22495 恶意包通报与完整哈希、C2 指标；\n2. 安全工具生态（Amazon Inspector、Bad Packages 等）已将其标记为依赖混淆信息窃取器予以拦截。",
+      "mitigation": "1. 在 pip 与私有制品库配置包名锁定及私有作用域隔离，防止高版本号依赖混淆拉取；\n2. 曾拉取过该包的环境须立即轮换全部环境变量密钥与 GCP 服务账号凭据。",
+      "official_url": "https://osv.dev/vulnerability/MAL-2026-22495",
+      "references": [
+        "https://osv.dev/vulnerability/MAL-2026-22495",
+        "https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/pypi/recursiveai-cli/MAL-2026-22495.json",
+        "https://bad-packages.kam193.eu/pypi/package/recursiveai-cli/"
+      ],
+      "incident_date": "2026-12-30",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "OSSF 与 OSV 发布 MAL-2026-22495 恶意包通报",
+          "detail": "Amazon Inspector 与安全研究员披露 recursiveai-cli 99.0.0 在安装与导入时外泄环境变量及 GCP 令牌并公开完整 IOC。",
+          "source_url": "https://osv.dev/vulnerability/MAL-2026-22495"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-TOKIUM-JP",
+      "title": "日本企业财税 SaaS 商 TOKIUM 发票上传门户因访问控制缺陷两度遭窃取约 49 万条往来企业信息",
+      "victim": "株式会社 TOKIUM（TOKIUMインボイス / TOKIUM電子帳簿保存）",
+      "industry": "财税与电子发票 SaaS",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方披露系上传站点访问控制缺陷遭恶意注册账号绕过越权读取，未提及使用 AI 工具。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露直接财务损失金额；累计波及约 420 家收票客户及约 49 万条开票/收票往来企业列表记录。",
+      "attack_method": "MISCONFIG",
+      "attack_vector": "攻击者在发票上传站点非法注册账号并登录，利用系统访问控制缺陷越权获取原本不可见的收票企业与开票方一览信息（12 月 20 日与 9 月 16 日两度发生）。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1213, T1530",
+      "impact_scope": "1. 2026 年 9 月 16 日事件：覆盖当时 5,311 家签约收票企业中的约 420 家，估算约 470,000 条开票企业名称、专用投递邮箱及分类标识被获取（其中约 31 万条不含开票企业名称）；\n2. 2026 年 12 月 20 日事件：覆盖当时 5,703 家签约收票企业中的 11 家，共计 19,930 条开票企业记录被获取；\n3. 发票正文文件（PDF/图像）、开票方日常个人联系邮箱/电话/住址及登录口令未包含在内。",
+      "iocs": "未公开攻击者账号或来源 IP 等技术 IOC，待进一步披露。",
+      "detection_and_hunting": "1. 核查自建或受托 SaaS 上传门户的对象级权限与列表导出接口（IDOR/BOLA）校验；\n2. 审计过去 6 个月内自助注册账号对跨租户企业名录的批量查询日志。",
+      "summary": "2026 年 12 月 30 日，日本企业支出与发票管理 SaaS 提供商 TOKIUM 公告披露，旗下「TOKIUMインボイス」及「TOKIUM電子帳簿保存」的发票上传站点因访问控制存在缺陷，导致外部人员在 2026 年 12 月 20 日及回溯查明的 9 月 16 日两度通过非法注册账号越权获取受票与开票企业一览信息，累计波及约 420 家收票企业及估算约 49 万条开票企业投递记录（含部分个人工商户姓名）。TOKIUM 已于 12 月 20 日修补漏洞、通过渗透测试后恢复服务，并向日本个人信息保护委员会报备。",
+      "response_actions": "1. 12 月 20 日检测异常后立即停用涉事账号及新账号注册并阻断越权路径；\n2. 当日完成访问控制缺陷修复及全站安全排查与渗透测试后恢复运行；\n3. 12 月 24 日及 29 日向日本个人信息保护委员会提交速报与续报，并逐一通知受影响收票企业。",
+      "mitigation": "1. 对曾收到通知的往来企业，重点防范伪造发票收款账户变更或虚假催款邮件欺诈；\n2. 强化自助上传门户的租户隔离与异常批量拉取速率告警。",
+      "official_url": "https://corp.tokium.jp/news/91-ei6pzav/",
+      "references": [
+        "https://corp.tokium.jp/news/91-ei6pzav/",
+        "https://pirorin.com/tokium-invoice-upload-data-breach-202612/"
+      ],
+      "incident_date": "2026-09-16",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "TOKIUM 公开披露 12 月及 9 月两起上传门户越权泄密详情",
+          "detail": "确认 9 月 16 日约 47 万条及 12 月 20 日 19,930 条开票企业列表信息遭未授权获取，已修补缺陷并恢复上传站点。",
+          "source_url": "https://corp.tokium.jp/news/91-ei6pzav/"
+        },
+        {
+          "event_date": "2026-12-20",
+          "event_type": "CONTAINED",
+          "title": "监测到非法注册账号越权提取企业列表，当日阻断并修复权限缺陷",
+          "detail": "临时暂停全站服务排查并通过渗透测试后于当日恢复。",
+          "source_url": "https://corp.tokium.jp/news/91-ei6pzav/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-SUITEX-JP",
+      "title": "日本 NTTPC「WebARENA SuiteX / SuiteS」主机服务器遭未授权访问致全系列服务器紧急停服",
+      "victim": "NTTPC Communications（WebARENA SuiteX / SuiteS）",
+      "industry": "云托管与企业虚拟主机",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失，已造成 WebARENA SuiteX 与 SuiteS 全部客户网站、邮件及管理工具全面停摆。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "第三者于 2026 年 12 月 30 日凌晨对 WebARENA SuiteX 服务器（dc37.etius.jp）实施未授权访问并触及部分客户托管内容，具体入侵路径尚在取证调查。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078",
+      "impact_scope": "1. dc37.etius.jp 服务器部分客户托管内容遭未授权访问；\n2. 12 月 30 日 12:00 起「WebARENA SuiteX / SuiteS」全部服务器紧急关停，所有用户 Web 服务、邮件收发及管理工具全面中断；\n3. 尚在调查是否存在信息外泄。",
+      "iocs": "1. 受侵入涉事服务器主机名：dc37[.]etius[.]jp",
+      "detection_and_hunting": "1. 排查托管于 WebARENA SuiteX / SuiteS 的站点文件篡改、异常 Webshell 与邮件转发规则；\n2. 检查关联管理密码是否在其他外部系统复用。",
+      "summary": "2026 年 12 月 30 日，NTTPC Communications 发布重要公告称，于当日 00:28 确认旗下企业虚拟主机「WebARENA SuiteX」服务器（dc37.etius.jp）遭遇第三方未授权访问且部分客户内容受波及。公司于 01:40 紧急关停该节点，并于 12:00 将隔离范围扩大至「WebARENA SuiteX / SuiteS」全部服务器，导致全体用户 Web、电子邮件及管理功能中断，目前尚在保全日志并排查入侵路径及潜在信息外泄情况。",
+      "response_actions": "1. 12 月 30 日 01:40 紧急停止涉事节点 dc37.etius.jp；\n2. 同日 12:00 预防性关停全部 WebARENA SuiteX / SuiteS 服务器并保全日志展开调查；\n3. 设立专项客服受理窗口并建议客户更换复用密码。",
+      "mitigation": "1. 切勿在安全确认前尝试恢复服务，提前切换临时备用邮件与静态站点方案；\n2. 对与 WebARENA 共享口令的外部系统立即轮换密码。",
+      "official_url": "https://www.nttpc.co.jp/press/important/2026/12/202612302101.html",
+      "references": [
+        "https://www.nttpc.co.jp/press/important/2026/12/202612302101.html"
+      ],
+      "incident_date": "2026-12-30",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "NTTPC 证实 SuiteX 节点遭入侵并宣布停服全部 SuiteX / SuiteS 服务器",
+          "detail": "00:28 发现 dc37.etius.jp 遭未授权访问，01:40 关停该节点，12:00 停止全系列服务器排查。",
+          "source_url": "https://www.nttpc.co.jp/press/important/2026/12/202612302101.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-VPSCLOUD-JP",
+      "title": "日本 NTTPC「WebARENA VPSクラウド」管理平台遭入侵并停服，731 份合约认证凭据恐外泄",
+      "victim": "NTTPC Communications（WebARENA VPSクラウド）",
+      "industry": "云计算与 VPS 托管",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务金额；受影响客户 731 份合约无法访问虚拟服务器及提取付费备份数据（该服务原定于 2027 年 1 月 31 日下线迁移）。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "第三方于 2026 年 12 月 28 日 02:05 对 WebARENA VPSクラウド 管理系统实施未授权访问并接触客户管理信息，具体侵入路径待查。",
+      "related_cves": [],
+      "mitre_ttps": "T1078, T1552",
+      "impact_scope": "1. 波及「WebARENA VPSクラウド」731 份客户合约；\n2. 监控告警接收邮箱、服务使用认证凭据、服务器 IP 及主机名等信息恐已外泄（不含信用卡信息）；\n3. 主服务与付费备份服务双双关停，客户无法访问虚机或取回备份数据，正值 2027 年 1 月 31 日停服迁移期。",
+      "iocs": "未公开技术 IOC，待调查进展披露。",
+      "detection_and_hunting": "1. 排查与 WebARENA VPS 复用相同密码的其他业务系统及 SSH/控制面板凭据；\n2. 监控针对告警邮箱发起的定向钓鱼邮件。",
+      "summary": "2026 年 12 月 29 日，NTTPC Communications 公告披露旗下「WebARENA VPSクラウド」管理系统于 12 月 28 日 02:05 遭第三方未授权访问，可能已导致 731 份合约的服务认证凭据、监控告警邮箱及服务器信息（IP/主机名）外泄。公司已于 28 日 11:21 紧急关停整项服务及付费备份系统，导致正筹备 2027 年 1 月 31 日退场迁移的客户暂时无法接入虚机或导出备份数据。",
+      "response_actions": "1. 12 月 28 日 11:21 紧急关停 WebARENA VPSクラウド 及付费备份功能；\n2. 保全系统日志排查侵入路径与备份提取可行性；\n3. 逐一邮件通知受波及合约客户并提醒勿点击仿冒邮件链接。",
+      "mitigation": "1. 立即修改在其他平台复用的同类密码与 API/管理密钥；\n2. 警惕冒充 NTTPC 的备份取回或账号解封钓鱼通知。",
+      "official_url": "https://www.nttpc.co.jp/press/info/2026/12/202612291000.html",
+      "references": [
+        "https://www.nttpc.co.jp/press/info/2026/12/202612291000.html"
+      ],
+      "incident_date": "2026-12-28",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "NTTPC 正式披露 WebARENA VPSクラウド 遭未授权访问及 731 份合约受波及",
+          "detail": "确认认证信息、告警邮箱与服务器信息恐外泄，主服务与备份功能仍处于关停状态。",
+          "source_url": "https://www.nttpc.co.jp/press/info/2026/12/202612291000.html"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "CONTAINED",
+          "title": "凌晨检测管理系统入侵并于当日 11:21 紧急关停服务",
+          "detail": "02:05 发生未授权访问，11:21 为阻断风险扩大全面关停 VPS 与备份。",
+          "source_url": "https://www.nttpc.co.jp/press/info/2026/12/202612291000.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-MAZDA-JP",
+      "title": "日本汽车制造商马自达内部认证服务器遭漏洞入侵，最多逾万条员工及经销商账号恐外泄",
+      "victim": "马自达株式会社（Mazda Motor Corporation / マツダ株式会社）",
+      "industry": "汽车制造与供应链",
+      "industry_category": "MANUFACTURING",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方公告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；暂未发现二次受害报告，且不涉及一般车主及消费者信用卡或个人信息。",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "外部攻击者于 2026 年 12 月 24–25 日利用内部认证系统服务器漏洞实施未授权访问并尝试窃取账号凭据；27 日再测得可疑通信。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1555",
+      "impact_scope": "1. 马自达及海内外关联公司、经销店与合作供应商员工业务系统账号信息最多 10,831 条（含重复）恐外泄；\n2. 涉及字段为姓名、邮箱、用户 ID 与密码；\n3. 不含一般消费者个人信息及信用卡数据。",
+      "iocs": "未公开技术 IOC，待进一步披露。",
+      "detection_and_hunting": "1. 审计内部统一认证/目录服务器补丁基线及对外暴露面；\n2. 核查经销店与供应商联邦登录账号的异常认证与横向移动日志。",
+      "summary": "2026 年 12 月 30 日，马自达（Mazda）发布公告披露，其内部运营的认证系统服务器于 12 月 24 日至 25 日期间遭外部人员利用系统漏洞实施未授权访问，并留有尝试获取账号信息的痕迹，可能导致公司、海内外集团企业、经销店及合作厂商员工的最多 10,831 条业务系统账号信息（姓名、邮箱、用户 ID 及密码）外泄。马自达已切断涉事服务器外部通信、初始化全部受波及账号密码并向日本个人信息保护委员会报备，目前暂未发现一般消费者信息受损或二次利用。",
+      "response_actions": "1. 12 月 25 日察觉后及 27 日发现新可疑通信后切断涉事服务器外部访问；\n2. 对全部可能受损账号执行密码强制初始化；\n3. 向日本个人信息保护委员会报告并持续深入取证。",
+      "mitigation": "1. 提醒集团及经销商员工警惕利用泄露邮箱发送的钓鱼邮件与附件；\n2. 检查内部认证系统漏洞修补并收紧外部管理接口访问控制。",
+      "official_url": "https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf",
+      "references": [
+        "https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf",
+        "https://www.fnn.jp/articles/-/1181143"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "马自达公告披露内部认证服务器遭漏洞入侵，最多 10,831 条账号恐外泄",
+          "detail": "确认 12 月 24–25 日遭未授权访问、27 日截断新增可疑通信，已完成密码重置并上报监管。",
+          "source_url": "https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf"
+        },
+        {
+          "event_date": "2026-12-25",
+          "event_type": "DETECTED",
+          "title": "察觉认证服务器异常访问并启动封堵与调查",
+          "detail": "确认漏洞遭利用后阻断外部访问，27 日再度封堵可疑连接。",
+          "source_url": "https://www.fnn.jp/articles/-/1181143"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-TALENTX-JP",
+      "title": "日本招聘 SaaS 平台 TalentX「MyTalent CRM」遭入侵引发大规模供应链泄露，波及索尼、三井住友海上、日医工等日企",
+      "victim": "株式会社 TalentX（MyTalent CRM；下游波及索尼集团、三井住友海上、ニチイ学館、中部电力、德勤日本、日立 Astemo、JAF 等）",
+      "industry": "企业级人力资源 SaaS",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及多家受波及企业通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失，已累计确认逾 16.5 万名应聘者与人才库人员资料外泄。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者于 2026 年 12 月 20 日对 TalentX 运营的「MyTalent CRM」云端招聘系统实施未授权访问并窃取租户数据，且暴露部分客户此前已请求删除的数据因系统设计仍留存于数据库。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1530",
+      "impact_scope": "1. 索尼集团（12/29 公告）：最多 88,202 名应聘者受影响（含 61,180 名此前已申请删除者）；\n2. ニチイ学館：47,733 条；三井住友海上火灾保险（12/29 公告）：最多 21,159 条（含 8,725 条已删残留数据）；あいおいニッセイ同和损保：最多 1,729 条；\n3. 中部电力（3,914 条）、日立 Astemo（2,477 名）、德勤日本（1,604 条）、JAF（255 条）及九州 FG（178 人）等机构陆续披露受波及。",
+      "iocs": "未公开技术 IOC，待进一步披露。",
+      "detection_and_hunting": "1. 盘点外包招聘 SaaS 平台留存的个人简历字段与历史删除申请实际擦除状态；\n2. 监控针对高价值应聘者与在职候选人实施的冒充 HR 钓鱼攻击。",
+      "summary": "2026 年 12 月 20 日，日本人力资源科技商 TalentX 旗下 AI 原生招聘管理系统「MyTalent CRM」遭第三方未授权访问并致客户人才库与应聘者个人资料外泄。12 月下旬至 29 日期间，包括索尼集团（最多 88,202 人）、三井住友海上（最多 21,159 条）、ニチイ学館（47,733 条）、中部电力（3,914 条）、日立 Astemo（2,477 名）、德勤日本（1,604 条）、あいおいニッセイ同和损保（1,729 条）、JAF（255 条）及九州 FG（178 人）等众多知名日企机构相继发声确认受损，且多起案例揭示企业方早先申请删除的候选人资料仍因平台架构残留而被一并窃取。",
+      "response_actions": "1. TalentX 于 12 月 20 日正午紧急暂停系统、阻断入侵路径并重新签发认证凭据；\n2. 联合外部取证机构排查范围并协助各委托企业向日本个人信息保护委员会报备；\n3. 索尼、三井住友海上、德勤日本与 JAF 等下游机构陆续向受影响个人发布致歉与防诈提醒。",
+      "mitigation": "1. 核查第三方 SaaS 供应商数据生命周期管理与物理删除（Hard Delete）合规性；\n2. 提醒曾投递或注册人才库的候选人警惕冒充企业招聘部门的电话、短信及邮件钓鱼。",
+      "official_url": "https://talentx.co.jp/news",
+      "references": [
+        "https://talentx.co.jp/news",
+        "https://www.nowledge.co.jp/security-news/2026-12-30-jp-talentx-mytalent-crm-breach/",
+        "https://www.deloitte.com/jp/ja/about/press-room/nr20261228.html",
+        "https://jaf.or.jp/common/news/2026/20261225-001",
+        "https://www.nikkinonline.com/article/451266"
+      ],
+      "incident_date": "2026-12-20",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "UPDATE",
+          "title": "索尼集团与三井住友海上等同日披露海量应聘者及已删残留数据外泄",
+          "detail": "索尼披露最多 88,202 名受影响（含 61,180 名已申请删除数据），三井住友海上披露最多 21,159 条，あいおいニッセイ同和损保披露 1,729 条。",
+          "source_url": "https://www.nowledge.co.jp/security-news/2026-12-30-jp-talentx-mytalent-crm-breach/"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "UPDATE",
+          "title": "德勤日本（Deloitte Tohmatsu）公告 Talent Cross 平台 1,604 条注册者信息外泄",
+          "detail": "确认 12 月 21 日获 TalentX 通报、25 日联合上报个人信息保护委员会。",
+          "source_url": "https://www.deloitte.com/jp/ja/about/press-room/nr20261228.html"
+        },
+        {
+          "event_date": "2026-12-25",
+          "event_type": "UPDATE",
+          "title": "JAF 与九州 FG 先后确认受 MyTalent CRM 入侵波及",
+          "detail": "JAF 确认 255 条人才库信息外泄，九州 FG 确认 178 名校友与职业注册者资料泄露。",
+          "source_url": "https://jaf.or.jp/common/news/2026/20261225-001"
+        },
+        {
+          "event_date": "2026-12-22",
+          "event_type": "DISCLOSED",
+          "title": "TalentX 发布第 2 报确认 MyTalent CRM 个人资料外泄",
+          "detail": "确认 12 月 20 日遭第三方未授权访问导致应聘者姓名、邮箱、电话及履历等信息外流。",
+          "source_url": "https://talentx.co.jp/news"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261228-ESTORE-JP",
+      "title": "日本电商建站平台 E-Store「ShopServe」等 6 项服务因遭未授权访问停摆波及约 6,000 家网店，信息恐已外泄",
+      "victim": "株式会社 Eストアー（E-Store / ShopServe 等 6 项服务）",
+      "industry": "电子商务 SaaS 与主机服务",
+      "industry_category": "RETAIL_COMMERCE",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "ONGOING",
+      "is_active_threat": true,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及媒体披露未提及攻击者使用 AI。",
+      "loss_level": "MAJOR",
+      "loss_estimate": "年末商战期间约 6,000 家电商门店全线无法浏览与下单交易，E-Store 已宣布按停服天数日均减免全体门店月费，母公司 BASE 正在评估对 2026 财年合并业绩的冲击。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者于 2026 年 12 月下旬对 E-Store 平台实施未授权访问，具体入侵入口尚在调查中。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1489",
+      "impact_scope": "1. 「ShopServe」「StoreTool」「SiteServe」「SiteServe2」「ITPARKレンタルサーバ」「DomainForward」全部 6 项服务自 12 月 23–24 日起全面停摆；\n2. 约 6,000 家导入电商企业无法正常销售、登录后台、使用 API/FTP 或迁移原有商品数据；\n3. 12 月 28 日官方承认保有客户信息存在外部流出可能，具体字段与人数待查。",
+      "iocs": "未公开技术 IOC，待调查进一步披露。",
+      "detection_and_hunting": "1. 使用 ShopServe 及其域名转发服务的商户核查订单数据备份与域名解析权限；\n2. 监控利用平台停摆发送的假冒重新付款/信用卡重输钓鱼短信与邮件。",
+      "summary": "2026 年 12 月 23 日至 24 日，日本上市公司 BASE 旗下电商建站服务商 E-Store 因确认外部未授权访问，紧急关停旗舰平台「ShopServe」在内的全部 6 项服务，导致约 6,000 家日本网店在年末购物季完全停摆。12 月 28 日，E-Store 公开承认平台保有信息存在外部泄露可能并向个人信息保护委员会等监管机构报告；12 月 30 日披露正重建新系统环境，拟按「管理后台→购物车→门店前台」三阶段逐步恢复，并由母公司 BASE 成立对策本部协助提供替代开店渠道与未发货订单导出。",
+      "response_actions": "1. 12 月 23–24 日全面紧急关停 6 项服务并向个人信息保护委员会、关东综合通信局及警方报案；\n2. 母公司 BASE 社长牵头成立对策本部并派驻工程师协助重建系统环境；\n3. 向商户提供 6 月 1 日以来未发货订单数据下载、月费日均减免及 BASE 临时开店替代方案。",
+      "mitigation": "1. 提醒消费者警惕冒充 E-Store、商户或金融机构要求重新输入信用卡号与重付货款的钓鱼信息；\n2. 商户尽快在 2027 年 1 月 15 日截止前下载未发货订单记录履约。",
+      "official_url": "https://netshop.impress.co.jp/n/2026/12/29/17271",
+      "references": [
+        "https://netshop.impress.co.jp/n/2026/12/29/17271",
+        "https://netshop.impress.co.jp/e/2026/12/30/17277"
+      ],
+      "incident_date": "2026-12-23",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "UPDATE",
+          "title": "E-Store 公布三阶段恢复路线图，正重建系统环境并力争后台率先恢复",
+          "detail": "明确按管理后台→购物车→店铺页面顺序分阶段重启，全面恢复时间仍未确定。",
+          "source_url": "https://netshop.impress.co.jp/e/2026/12/30/17277"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "E-Store 公开承认平台保有客户信息存在外部流出可能，BASE 披露合并业绩影响排查",
+          "detail": "正式公告信息泄露风险并公布全体门店月费日均减免与 BASE 临时替代方案。",
+          "source_url": "https://netshop.impress.co.jp/n/2026/12/29/17271"
+        },
+        {
+          "event_date": "2026-12-24",
+          "event_type": "CONTAINED",
+          "title": "16:00 紧急关停主力电商平台 ShopServe，全 6 项服务进入全面停服",
+          "detail": "继 23 日 18:55 关停其余 5 项服务后全面切断外部访问。",
+          "source_url": "https://netshop.impress.co.jp/n/2026/12/29/17271"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-TOPPAN-JP",
+      "title": "日本 TOPPAN 托管平台「TOPICA」遭入侵并确认数据外传痕迹，波及九州 FG 及地方银行官网停摆",
+      "victim": "TOPPAN Holdings / TOPPAN 株式会社（TOPICA / TMCX Basic；下游波及九州 FG、九州 FG 证券、きらやか銀行、仙台銀行）",
+      "industry": "企业托管与金融网站基础设施",
+      "industry_category": "TECH_CLOUD",
+      "region": "亚太（日本）",
+      "country_codes": [
+        "JP"
+      ],
+      "region_group": "APAC",
+      "incident_type": "SUPPLY_CHAIN",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及金融客户通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；导致九州 FG、九州 FG 证券、きらやか銀行及仙台銀行官网与线上开户入口临时停服。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "第三方于 2026 年 12 月 16 日对 TOPPAN 提供的企业级网站托管平台「TOPICA（TMCX Basic）」实施未授权访问并接触关联数据库，具体入侵漏洞待查。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1005",
+      "impact_scope": "1. TOPPAN 内部调查在 12 月 29 日第 5 报中确认存在部分数据被外部带出（外传）的痕迹；\n2. 下游受影响金融机构包括：きらやか銀行与仙台銀行（12/22 起暂停官网）、九州金融集团（12/25 起暂停官网）及九州 FG 证券（12/28 起暂停官网及网上开户服务）；\n3. 受托金融机构暂称尚未确认终端客户个人资料外泄。",
+      "iocs": "未公开技术 IOC，待外部专业机构取证结论披露。",
+      "detection_and_hunting": "1. 核查使用 TOPICA / TMCX Basic 托管站点的静态资产与表单历史提交日志；\n2. 审计官网域名跳转与特设临时页面的 SSL 证书及防篡改状态。",
+      "summary": "2026 年 12 月 16 日，日本印刷与 IT 服务巨头 TOPPAN 旗下企业网站托管服务「TOPICA（TMCX Basic）」遭第三方未授权访问并全面紧急停服。12 月 29 日 TOPPAN 在第 5 报中确认内部调查发现部分数据被外部带出的痕迹；该事件已形成金融供应链外溢，相继迫使きらやか銀行、仙台銀行（12 月 22 日）、九州金融集团（12 月 25 日）及九州 FG 证券（12 月 28 日）紧急关停官方网站并切换至特设临时页面（九州 FG 证券同步暂停线上开户）。",
+      "response_actions": "1. TOPPAN 于 12 月 16 日检测异常后立即全面停止 TOPICA 相关系统并委托外部机构开展取证；\n2. 12 月 29 日发布第 5 报通报查明外部数据带出痕迹并向受波及客户个别报告；\n3. 九州 FG 证券、九州 FG、きらやか銀行与仙台銀行分别紧急下线受托管官网并启用静态特设公告页。",
+      "mitigation": "1. 托管于受影响平台的新增页面与表单提交功能保持停用直至完成安全验证；\n2. 引导银行业务及开户用户使用独立网银域名或线下营业网点通道。",
+      "official_url": "https://www.holdings.toppan.com/ja/info/toppan_info20261229.pdf",
+      "references": [
+        "https://www.holdings.toppan.com/ja/info/toppan_info20261229.pdf",
+        "https://leakmap.net/i/jp-org-w4yeje-2026-12-28",
+        "https://www.nikkinonline.com/article/451266"
+      ],
+      "incident_date": "2026-12-16",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DATA_LEAK",
+          "title": "TOPPAN 第 5 报确认存在部分数据被外部带出痕迹",
+          "detail": "内部调查确认第三方外部带出数据痕迹，具体字段与范围仍在深入取证中。",
+          "source_url": "https://www.holdings.toppan.com/ja/info/toppan_info20261229.pdf"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "UPDATE",
+          "title": "九州 FG 证券紧急关停官网并暂停网页开户服务",
+          "detail": "因托管方 TOPPAN 12 月 16 日遭入侵紧急切至特设页面，称暂未确认客户信息外泄。",
+          "source_url": "https://leakmap.net/i/jp-org-w4yeje-2026-12-28"
+        },
+        {
+          "event_date": "2026-12-25",
+          "event_type": "UPDATE",
+          "title": "九州金融集团（FG）宣布受 TOPPAN 入侵影响紧急停用官网",
+          "detail": "同步披露另一招聘服务受 TalentX 入侵波及 178 人信息。",
+          "source_url": "https://www.nikkinonline.com/article/451266"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-ASSEMBLEE-FR",
+      "title": "法国国民议会官网与立法选举门户遭黑客 0xRuby 篡改首页并兜售数千万条记录",
+      "victim": "法国国民议会（Assemblée nationale / assemblee-nationale.fr 及 elections-legislatives.fr）",
+      "industry": "国家立法机关与政务门户",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（法国）",
+      "country_codes": [
+        "FR"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "0xRuby",
+      "severity": "CRITICAL",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "法国媒体与当局暂未披露本案具体使用 AI 的技术细节。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；两大国家政务官网自 12 月 30 日起紧急下线维护。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "黑客「0xRuby」于 12 月 29 日深夜前攻陷法国国民议会及立法选举官网前端并将其首页替换为黑色篡改页面，具体初始入侵漏洞待巴黎检方及 ANSSI 查明。",
+      "related_cves": [],
+      "mitre_ttps": "T1491.002, T1190",
+      "impact_scope": "1. assemblee-nationale.fr 与 elections-legislatives.fr 首页被篡改为「Defaced by 0xRuby」字样；\n2. 攻击者次日兜售宣称窃取的 3,500 万条议会记录与 58,594 个用户账号；\n3. 安全媒体 Cyberattaque.org 核验样本中确含参访预约民众的姓名、邮箱、电话、出生日期与出生地及疑似口令哈希（官方尚未证实全量窃密规模）。",
+      "iocs": "1. 涉事篡改站点：assemblee-nationale[.]fr、elections-legislatives[.]fr",
+      "detection_and_hunting": "1. 排查政务门户内容管理系统（CMS）及关联地籍/部委资产是否存在同源 Web 漏洞；\n2. 核查曾预约参观国民议会或注册相关门户账号的凭证复用风险。",
+      "summary": "2026 年 12 月 29 日至 30 日夜间，法国国家网络安全局（ANSSI）在午夜前检测到法国国民议会官网（assemblee-nationale.fr）及立法选举官网（elections-legislatives.fr）遭黑客「0xRuby」实施页面篡改（Defacement），攻击者并附带地下数据论坛链接，次日清晨进一步宣称挂牌兜售 3,500 万条议会记录及 58,594 个用户账号。尽管官方尚未证实大规模数据失窃，独立安全媒体核验样本确认含议会参观者实名、电话、出生日期及疑似密码哈希；巴黎检察院网罪部门已正式指定 OFAC 立案侦查。",
+      "response_actions": "1. ANSSI 于 12 月 29 日午夜前监测告警并联动议会技术团队于 30 日 07:30 撤下篡改页切换至维护状态；\n2. 巴黎检察院针对非法侵入国家自动化数据处理系统立案，交由反网络犯罪办公室（OFAC）现行侦查；\n3. 当局核查其与先前宣称入侵法国税务地籍（cadastre.gouv.fr）的同一署名「0xRuby」关联性。",
+      "mitigation": "1. 敦促曾注册议会或参观预约账号的公众立即更换所有复用密码并开启双因素认证；\n2. 警惕利用议会参观日期等精准细节发起的定向钓鱼诈骗。",
+      "official_url": "https://selectra.info/telecom/actualites/marche/assemblee-nationale-2026-cyberattaque-site",
+      "references": [
+        "https://selectra.info/telecom/actualites/marche/assemblee-nationale-2026-cyberattaque-site"
+      ],
+      "incident_date": "2026-12-29",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "巴黎检方立案调查国民议会官网遭 0xRuby 篡改事件，参访者隐私样本现身暗网",
+          "detail": "07:30 切换至维护页，Cyberattaque.org 证实攻击者兜售样本含参观者姓名、电话及疑似口令哈希，官方仍待确认总失窃量。",
+          "source_url": "https://selectra.info/telecom/actualites/marche/assemblee-nationale-2026-cyberattaque-site"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-MOBILIAR-CH",
+      "title": "瑞士最大保险机构之一 Die Mobiliar 上调网络攻击影响规模至近 70 万名客户，门户与 App 停服跨年",
+      "victim": "Die Mobiliar（瑞士国民保险公司 / Schweizerische Mobiliar）",
+      "industry": "保险与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（瑞士）",
+      "country_codes": [
+        "CH"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "SUSPECTED",
+      "ai_usage_detail": "瑞士联邦网络安全局（BACS）向 SRF 表示，近期针对瑞士保险与零售企业的密集攻击波主要源于持续自动化搜寻漏洞的「AI 代理（KI-Agenten）」。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露直接财务损失；客户门户及「Meine Mobiliar」App 停服逾三周并延续至 2027 年 1 月，理赔与保单数据外泄波及约 70 万人。",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "未知攻击者于 2026 年 12 月初对客户身份验证技术接口实施未授权访问并批量窃取客户资料，BACS 研判疑似由自动化 AI 代理扫描突破。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1213",
+      "impact_scope": "1. 受影响客户规模由 12 月 11 日初报的逾 1 万人大幅上调至近 70 万人；\n2. 泄露字段包括客户姓名、客户编号、电子邮箱及部分保单与理赔文档（登录密码未受损）；\n3. 客户门户及 App 持续受限至 2027 年 1 月。",
+      "iocs": "未公开攻击者技术 IOC，待警方与 BACS 调查披露。",
+      "detection_and_hunting": "1. 审计对外暴露的客户身份识别 API 接口访问频率与异常批量调阅行为；\n2. 监控针对保单与理赔客户的仿冒保费账单及钓鱼短信。",
+      "summary": "2026 年 12 月 30 日，瑞士大型保险集团 Die Mobiliar 向 SRF 与 watson 等媒体更新披露，经深入取证分析，12 月初发生的 IT 系统遭入侵事件影响范围远超最初估计的 1 万人，实际已有近 70 万名客户的姓名、客户编号、电子邮箱及部分敏感保单与理赔文件遭到未授权访问（密码与登录凭据安全）。自 12 月 11 日起预防性关闭的客户门户与「Meine Mobiliar」App 至今已瘫痪逾三周，预计最快 2027 年 1 月方可分批恢复；公司已向警方报案，瑞士联邦网络安全局（BACS）认为此轮攻势与自动化 AI 代理密切相关。",
+      "response_actions": "1. 12 月初发现异常后预防性关停客户门户与「Meine Mobiliar」App；\n2. 向警方提起刑事报案并向瑞士联邦网络安全局（BACS）通报；\n3. 识别全部约 70 万名受影响客户并发起逐一书面通知，计划 2027 年 1 月安全测试通过后分批恢复线上服务。",
+      "mitigation": "1. 呼吁全体客户对冒充保险公司发送的邮件、短信及保费催缴单保持高度警惕；\n2. 严禁泄露任何密码、信用卡号或验证码。",
+      "official_url": "https://www.srf.ch/news/wirtschaft/nach-cyberangriff-mobiliar-ruft-ihre-kunden-zur-vorsicht-auf",
+      "references": [
+        "https://www.srf.ch/news/wirtschaft/nach-cyberangriff-mobiliar-ruft-ihre-kunden-zur-vorsicht-auf",
+        "https://www.watson.ch/schweiz/digital/786504144-cyberangriff-auf-mobiliar-schlimmer-als-befuerchtet-700-000-kunden-betroffen"
+      ],
+      "incident_date": "2026-12-08",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "LOSS_UPDATED",
+          "title": "Die Mobiliar 大幅上调受波及客户数至近 70 万人，确认部分保单及理赔文档被阅览",
+          "detail": "向 SRF 与 watson 证实受影响人数由约 1 万增至近 70 万，线上服务预计 2027 年 1 月起逐步恢复。",
+          "source_url": "https://www.watson.ch/schweiz/digital/786504144-cyberangriff-auf-mobiliar-schlimmer-als-befuerchtet-700-000-kunden-betroffen"
+        },
+        {
+          "event_date": "2026-12-11",
+          "event_type": "DISCLOSED",
+          "title": "首次通报系统遭入侵并紧急封锁线上门户与 App",
+          "detail": "当时初步估计逾 1 万名投保人数据遭非法访问。",
+          "source_url": "https://www.watson.ch/schweiz/digital/786504144-cyberangriff-auf-mobiliar-schlimmer-als-befuerchtet-700-000-kunden-betroffen"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-RFEF-ES",
+      "title": "西班牙皇家足球协会（RFEF）遭网络攻击波及全国注册证照平台「Fénix」，已上报 AEPD",
+      "victim": "西班牙皇家足球协会（Real Federación Española de Fútbol / RFEF）",
+      "industry": "体育管理机构与全国注册平台",
+      "industry_category": "OTHER",
+      "region": "欧洲（西班牙）",
+      "country_codes": [
+        "ES"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及西班牙媒体报道暂未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；Fénix 平台存有全国数十万名注册球员（含未成年人监护人）、教练、裁判及俱乐部个人敏感资料，近期运行将受限。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者入侵 RFEF 信息系统并波及核心行政与注册执照管理平台「Fénix」，具体初始入侵方式尚在取证调查中。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1078",
+      "impact_scope": "1. 西班牙足协核心注册管理平台「Fénix」受损并面临数日临时功能受限；\n2. 该平台集中存储数十万名注册人员（含未成年人法定监护人）身份证件、出生日期、照片、联系方式及体育履历数据；\n3. 暂未公布确认外泄的数据明细。",
+      "iocs": "未公开技术 IOC，待取证报告披露。",
+      "detection_and_hunting": "1. 审计全国体育协会及地方足协接入 Fénix 平台的账号权限与日志；\n2. 排查针对俱乐部及球员家庭发送的冒充足协缴费或证件核验诈骗邮件。",
+      "summary": "2026 年 12 月 30 日，西班牙皇家足球协会（RFEF）官方发布通报称遭遇网络攻击，直接波及管理全西班牙足球俱乐部、球员、教练及裁判注册、参赛与医疗保险的核心数字平台「Fénix」。鉴于「Fénix」数据库高度集中存储着数十万名注册人员（含未成年球员监护人）的身份证件、出生日期及联系方式等敏感信息，RFEF 已依法向西班牙数据保护局（AEPD）及相关主管当局通报，并委派专业机构开展电子取证，提示平台未来数日将出现临时功能限制并逐步恢复。",
+      "response_actions": "1. 向西班牙数据保护局（AEPD）及执法主管机关正式上报事件；\n2. 采取临时技术与组织隔离措施并委托第三方开展计算机取证分析；\n3. 公告未来数日分阶段逐步恢复 Fénix 平台服务。",
+      "mitigation": "1. 复核地方足协与俱乐部后台管理员登录日志并强制重置可疑凭据；\n2. 提醒注册球员与俱乐部警惕利用 Fénix 数据发起的钓鱼诈骗。",
+      "official_url": "https://rfef.es/es/noticias/la-rfef-pone-en-conocimiento-de-la-agencia-de-proteccion-de-datos-un-incidente-de",
+      "references": [
+        "https://rfef.es/es/noticias/la-rfef-pone-en-conocimiento-de-la-agencia-de-proteccion-de-datos-un-incidente-de",
+        "https://www.elespanol.com/deportes/20261230/rfef-sufre-ciberataque-afectado-fenix-sistema-gestion-licencias/1003744512086_0.html"
+      ],
+      "incident_date": "2026-12-30",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "RFEF 通报「Fénix」执照管理系统遭网络攻击，已上报 AEPD 并启动取证",
+          "detail": "确认平台运行临时受限并将逐步恢复，第三方数字取证正核查数据受损情况。",
+          "source_url": "https://rfef.es/es/noticias/la-rfef-pone-en-conocimiento-de-la-agencia-de-proteccion-de-datos-un-incidente-de"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-ICAV-ES",
+      "title": "西班牙瓦伦西亚律师协会（ICAV）服务器遭入侵，会员银行账号、证件及无犯罪证明恐涉险",
+      "victim": "瓦伦西亚律师协会（Ilustre Colegio de Abogados de Valencia / ICAV）",
+      "industry": "法律专业协会",
+      "industry_category": "OTHER",
+      "region": "欧洲（西班牙）",
+      "country_codes": [
+        "ES"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及媒体通报未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；需更换受损服务器并全面排查高敏感会员法律与银行档案风险。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者于 2026 年 12 月 26 日（周六）对 ICAV 计算机服务器实施未授权访问，经 12 月 27 日安全告警曝光（疑似存在数据压缩外传痕迹）。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1560",
+      "impact_scope": "1. 已确认攻击者触及会员及关联方非公开个人数据，潜在范围包括姓名、DNI 身份证号、电话、住址、银行账号、证件复印件及无犯罪记录证明内容；\n2. 法律援助轮值管理系统（Turno de Oficio）未受波及；\n3. 截至 12 月 30 日暂未监测到数据在第三方渠道流出，但协会警示存在外泄嫌疑。",
+      "iocs": "协会称已定位攻击源 IP 地址但未对外公布技术细节。",
+      "detection_and_hunting": "1. 排查内部服务器异常文件打包压缩与外连 IP 流量；\n2. 提醒涉事会员密切核查关联银行账户异常扣款及身份冒用风险。",
+      "summary": "2026 年 12 月 29 日至 30 日，西班牙瓦伦西亚律师协会（ICAV）通报于 12 月 26 日遭遇服务器入侵（27 日触发安全告警，28 日早向国家警察报案）。初步调查证实攻击者接触到会员及关联人员的非公开敏感资料，潜在涵盖 DNI 身份证件复印件、银行账号及无犯罪记录证明数据（法律援助轮值系统 Turno de Oficio 未受影响）。尽管截至 12 月 30 日尚未在第三方发现实锤流出的文件，ICAV 警告电子证据提示存在数据外传嫌疑，目前已停用并更换受损服务器、向 INCIBE 与 AEPD 通报并展开专业取证。",
+      "response_actions": "1. 断开并关停受损服务器、吊销泄露的机构凭据并部署新服务器替换；\n2. 12 月 28 日向西班牙国家警察报案，并向国家网络安全研究所（INCIBE）与数据保护局（AEPD）通报；\n3. 委托专业网络安全公司开展取证，并设立专项咨询通道提醒会员检查银行流水。",
+      "mitigation": "1. 敦促全体注册律师与成员防范冒充协会的欺诈通信并核对银行账户变动；\n2. 强制轮换受波及门户的所有登录口令。",
+      "official_url": "https://www.europapress.es/comunitat-valenciana/noticia-icav-no-detectado-filtracion-datos-terceros-ciberataque-sufrido-no-afectado-turno-oficio-20261230133417.html",
+      "references": [
+        "https://www.europapress.es/comunitat-valenciana/noticia-icav-no-detectado-filtracion-datos-terceros-ciberataque-sufrido-no-afectado-turno-oficio-20261230133417.html",
+        "https://www.20minutos.es/comunidad-valenciana/colegio-abogados-valencia-denuncia-un-ciberataque-que-puede-haber-comprometido-informacion-colegiados_7078900_0.html"
+      ],
+      "incident_date": "2026-12-26",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "UPDATE",
+          "title": "ICAV 确认法律援助系统未受影响，暂未发现数据流出至第三方",
+          "detail": "确认攻击者接触含银行账号在内的非公开个人数据，正由外部安全公司开展取证及服务器替换。",
+          "source_url": "https://www.europapress.es/comunitat-valenciana/noticia-icav-no-detectado-filtracion-datos-terceros-ciberataque-sufrido-no-afectado-turno-oficio-20261230133417.html"
+        },
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "媒体披露 ICAV 向警方报案，警示会员银行账号与无犯罪证明数据恐遭外泄",
+          "detail": "通报 12 月 26 日服务器遭入侵、27 日告警发现、28 日早报案并上报 INCIBE 与 AEPD。",
+          "source_url": "https://www.20minutos.es/comunidad-valenciana/colegio-abogados-valencia-denuncia-un-ciberataque-que-puede-haber-comprometido-informacion-colegiados_7078900_0.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-ICAM-ES",
+      "title": "西班牙马德里律师协会（ICAM）第三方托管打印服务服务器遭网络攻击",
+      "victim": "马德里律师协会（Ilustre Colegio de la Abogacía de Madrid / ICAM）",
+      "industry": "法律专业协会",
+      "industry_category": "OTHER",
+      "region": "欧洲（西班牙）",
+      "country_codes": [
+        "ES"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": true,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；涉第三方外包打印与复印服务器，银行及财务信息未受波及。",
+      "attack_method": "SUPPLY_CHAIN",
+      "attack_vector": "未知攻击者于 2026 年 12 月 26 日入侵由外部技术供应商协同运维的 ICAM 打印与复印服务服务器。",
+      "related_cves": [],
+      "mitre_ttps": "T1199, T1078",
+      "impact_scope": "1. 服务用户的姓名、用户 ID（多为执业编号或 NIF 税号）及电子邮箱存在遭第三方访问风险；\n2. 截至 12 月 29 日暂未证实发生数据或文档外传，送印文档因已加密暂未发现内容泄露，且不含银行财务数据。",
+      "iocs": "未公开技术 IOC，待进一步披露。",
+      "detection_and_hunting": "1. 审查协同供应商运维的办公外设及打印队列服务器网段隔离情况；\n2. 核查冒充协会发送的修改银行账户或索要验证码的钓鱼邮件。",
+      "summary": "2026 年 12 月 29 日，西班牙马德里律师协会（ICAM）发布官方公告披露，其与外部供应商协同管理的打印及复印服务服务器于 12 月 26 日检测到网络攻击，12 月 28 日确认存储于该系统的会员识别与联系资料（姓名、执业编号/NIF 及邮箱）存在遭访问风险。ICAM 强调银行财务数据未受影响且待印文档因采用加密暂未见内容外泄痕迹，目前已隔离涉事服务器、协同安全专家调查并启动向西班牙数据保护局（AEPD）的法定通报。",
+      "response_actions": "1. 检测攻击后立即隔离涉事打印服务器并联合供应商与安全专家排查；\n2. 启动向西班牙数据保护局（AEPD）等主管机关的报告程序；\n3. 12 月 29 日向全体会员通报风险并开通安全联络邮箱。",
+      "mitigation": "1. 切勿点击未知来源链接或向任何渠道提供密码及验证码；\n2. 对异常财务变更或资料核对请求务必通过官方替代渠道二次确认。",
+      "official_url": "https://web.icam.es/el-icam-informa-de-un-incidente-de-ciberseguridad-en-su-servicio-de-impresion-y-reprografia/",
+      "references": [
+        "https://web.icam.es/el-icam-informa-de-un-incidente-de-ciberseguridad-en-su-servicio-de-impresion-y-reprografia/"
+      ],
+      "incident_date": "2026-12-26",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "ICAM 官方披露打印与复印服务器遭网攻及潜在会员联系信息风险",
+          "detail": "确认 26 日检测入侵、28 日知悉个人资料潜在受波及，加密打印文档与银行信息暂安全，已上报 AEPD。",
+          "source_url": "https://web.icam.es/el-icam-informa-de-un-incidente-de-ciberseguridad-en-su-servicio-de-impresion-y-reprografia/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-CREDITO-CAUCION-ES",
+      "title": "西葡大型信用保险商 Crédito y Caución 遭安全事件致西葡两国部分业务系统运行受限",
+      "victim": "Crédito y Caución（西班牙与葡萄牙信用保险公司）",
+      "industry": "商业信用保险与金融服务",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（西班牙）",
+      "country_codes": [
+        "ES"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "INVESTIGATING",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及媒体通告暂未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；因应急遏制措施导致西班牙及葡萄牙部分业务应用受阻，官方已顺延相关客户沟通与申报期限。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "公司于 2026 年 12 月 28 日检测到针对西班牙与葡萄牙部分 IT 系统的网络安全事件，具体攻击路径尚在排查中。",
+      "related_cves": [],
+      "mitre_ttps": "T1489",
+      "impact_scope": "1. 影响 Crédito y Caución 在西班牙和葡萄牙的特定业务系统与应用程序正常运行；\n2. 截至 12 月 29 日公告时暂未发现客户数据遭访问或提取证据；\n3. 客户与保险经纪人的年底沟通与业务办理期限获临时调整。",
+      "iocs": "未公开技术 IOC，待进一步调查披露。",
+      "detection_and_hunting": "1. 持续监控跨国信用险核心与承保应用接口异常访问；\n2. 核查经由保险经纪人门户传递的文件与指令完整性。",
+      "summary": "2026 年 12 月 29 日，隶属 Atradius 集团的伊比利亚大型信用保险机构 Crédito y Caución 发布声明证实，其于 12 月 28 日检测到一起波及西班牙和葡萄牙部分系统与应用的网络安全事件。公司随即启动安全遏制与应急响应规程，导致部分应用程序常规功能受限，目前已通知受影响客户及保险经纪人并将相应调整年底沟通与办理时限；专业团队正逐步恢复系统运转，截至通报时尚未发现客户数据遭窃取证据。",
+      "response_actions": "1. 12 月 28 日检测异常后立即激活安全协议与隔离遏制规程；\n2. 专业技术团队推进系统安全排查与逐步恢复，并就事件全貌开展调查；\n3. 主动通知客户与中介机构并调整受影响期间的业务沟通期限。",
+      "mitigation": "1. 对通过受损应用同步的保单及理赔通信保留线下核验渠道；\n2. 警惕借系统维护期名义向客户发起的虚假保费支付通知。",
+      "official_url": "https://www.europapress.es/economia/noticia-credito-caucion-sufre-incidente-ciberseguridad-afecta-sistemas-espana-portugal-20261229205852.html",
+      "references": [
+        "https://www.europapress.es/economia/noticia-credito-caucion-sufre-incidente-ciberseguridad-afecta-sistemas-espana-portugal-20261229205852.html"
+      ],
+      "incident_date": "2026-12-28",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "Crédito y Caución 披露西葡业务系统遭安全事件并调整客户业务期限",
+          "detail": "确认 12 月 28 日检测到异常后启动遏制致部分应用受限，暂未见客户数据遭提取证据。",
+          "source_url": "https://www.europapress.es/economia/noticia-credito-caucion-sufre-incidente-ciberseguridad-afecta-sistemas-espana-portugal-20261229205852.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-NAGELMACKERS-BE",
+      "title": "比利时私人银行 Nagelmackers 检出服务器异常与严重漏洞，紧急切断网银致约 10 万名客户受阻",
+      "victim": "Nagelmackers（比利时私人银行 / 属法国 BPCE 集团）",
+      "industry": "私人银行与财富管理",
+      "industry_category": "FINANCE_CRYPTO",
+      "region": "欧洲（比利时）",
+      "country_codes": [
+        "BE"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "银行及荷比媒体未确认本次服务器事件使用 AI。",
+      "loss_level": "MODERATE",
+      "loss_estimate": "约 10 万名客户自 12 月 26 日晚起连续多日无法使用官网、手机 App 及网银（转账与证券委托延迟），银行卡刷卡及网点营业正常。",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "银行 IT 团队于 2026 年 12 月 26 日在两台非核心服务器（分别承载电话数据与监管报送应用）上发现异常可疑活动及两项严重安全漏洞，为防攻击者借此横向迂回遂全线切断线上银行服务。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1489",
+      "impact_scope": "1. 约 100,000 名 Nagelmackers 客户自 12 月 26 日晚起失去官网、手机 App 及网上银行接入，在线支付、转账与股票委托受阻；\n2. 银行卡消费、ATM 取现及线下网点维持正常；\n3. 截至 12 月 29 日未发现任何客户数据外泄、网银账户入侵或欺诈交易。",
+      "iocs": "未公开技术 IOC，待进一步披露。",
+      "detection_and_hunting": "1. 全面复核边缘非核心支撑服务器（电话系统、监管报送服务器）与核心银行网段的隔离及漏洞修补；\n2. 客户恢复登录权限后核查近期转账流水。",
+      "summary": "2026 年 12 月 26 日晚，比利时私人银行 Nagelmackers 紧急切断官网、手机 App 及网上银行服务，造成约 10 万名客户线上银行功能中断。该行起初称系针对网络威胁飙升的预防措施，随后于 12 月 28 日至 29 日证实系 IT 团队周末在两台非核心服务器（处理电话数据及监管报送）上发现了异常活动与两处严重安全漏洞，为阻断潜在横向渗透风险遂决定全面断网修补；法国母公司 BPCE 集团已从巴黎派员协助安全核查与分步恢复，目前暂未发现客户资金受损或数据外泄。",
+      "response_actions": "1. 12 月 26 日晚立即下线官网、App 及网上银行并开展漏洞修复；\n2. 法国母行 BPCE 调派巴黎安全与技术团队协助审计并筹备分阶段恢复；\n3. 维持银行卡、ATM 及电话/网点人工处理紧急转账业务。",
+      "mitigation": "1. 提醒客户仅通过既有官方电话联系客户经理处理加急汇款；\n2. 警惕借恢复网银访问权限名义索要验证码的钓鱼消息。",
+      "official_url": "https://www.matt.security/incidents/nagelmackers-2026",
+      "references": [
+        "https://www.matt.security/incidents/nagelmackers-2026",
+        "https://tweakers.net/nieuws/255990/belgische-banken-nagelmackers-en-degroof-petercam-halen-website-en-app-offline.html"
+      ],
+      "incident_date": "2026-12-26",
+      "disclosed_date": "2026-12-27",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "UPDATE",
+          "title": "Nagelmackers 证实两台服务器现异常活动与严重漏洞，BPCE 巴黎团队介入驰援",
+          "detail": "向 RTBF 与 Le Soir 证实未发现客户数据泄露或欺诈交易，正筹备分步恢复线上服务。",
+          "source_url": "https://www.matt.security/incidents/nagelmackers-2026"
+        },
+        {
+          "event_date": "2026-12-26",
+          "event_type": "CONTAINED",
+          "title": "检测两台服务器异常后连夜关停官网、App 与网银，波及约 10 万名客户",
+          "detail": "银行卡交易与物理网点继续正常运作。",
+          "source_url": "https://tweakers.net/nieuws/255990/belgische-banken-nagelmackers-en-degroof-petercam-halen-website-en-app-offline.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-KMA-KR",
+      "title": "韩国大韩医师协会官网遭黑客私建管理员账号盗载会员库，约 14 万名医师执业与惩戒隐私外泄",
+      "victim": "大韩医师协会（대한의사협회 / Korean Medical Association）",
+      "industry": "医疗卫生专业协会",
+      "industry_category": "HEALTHCARE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "CRITICAL",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及韩国媒体未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；协会约 14 万名会员的执业证照、出身院校、工作单位及惩戒记录等高度敏感信息面临外泄及精准冒充诈骗风险。",
+      "attack_method": "CREDENTIAL_ABUSE",
+      "attack_vector": "黑客于 2026 年 12 月 24 日下午入侵大韩医师协会官网并私自创建管理员账号，进而批量下载协会会员数据库。",
+      "related_cves": [],
+      "mitre_ttps": "T1136, T1078, T1005",
+      "impact_scope": "1. 协会全体约 140,000 名会员库中部分医师个人资料被下载外泄（具体受影响人数待确认，登录密码未泄露）；\n2. 外泄字段高度敏感，涵盖姓名、性别、出生日期、手机号、家庭住址、医师执照编号、获证日期、专科领域、毕业医学院、所属分会、工作机构地址、会费缴纳明细及惩戒记录。",
+      "iocs": "未公开技术 IOC，已封禁非法创建管理员账号路径。",
+      "detection_and_hunting": "1. 审计协会官网后台管理员账号新增记录及批量导出接口权限；\n2. 监控利用医师执照号与医院信息冒充政府或卫生监管机构实施的语音钓鱼（Vishing）/短信钓鱼（Smishing）。",
+      "summary": "2026 年 12 月 28 日至 29 日，韩国大韩医师协会（KMA）通报称，黑客于 12 月 24 日下午攻入协会官网并暗中创建管理员账号下载会员资料（12 月 27 日经网站建设外包商察觉通知）。泄露数据涉及协会约 14 万名注册医师群体（实际外泄条数待核实，不含密码），涵盖医师执照编号、获证日、专科、毕业医学院、工作地点及惩戒记录等高度敏感职业与个人隐私。协会已阻断未授权管理员创建与下载功能，并向 KISA 及韩国个人信息保护委员会上报同时委托警方侦办。",
+      "response_actions": "1. 立即阻断非法管理员账号创建与会员信息批量下载功能；\n2. 向韩国互联网振兴院（KISA）及个人信息保护委员会（PIPC）法定申报并委托侦查机关调查；\n3. 12 月 28–29 日向会员发送短信及公告警示冒充政府部门行骗风险。",
+      "mitigation": "1. 警惕任何援引医师执照号与医院名、以行政处罚或罚款为由诱导点击链接/转账的电话与短信；\n2. 复核官网后台高权角色及外包维护通道的多因素认证与审计告警。",
+      "official_url": "https://biz.chosun.com/topics/topics_social/2026/12/29/6CLYLEJESJFPDACQBMCS6GX27A/",
+      "references": [
+        "https://biz.chosun.com/topics/topics_social/2026/12/29/6CLYLEJESJFPDACQBMCS6GX27A/",
+        "https://www.hankyung.com/article/2026122869957",
+        "https://www.koreadaily.com/article/20261228015601209"
+      ],
+      "incident_date": "2026-12-24",
+      "disclosed_date": "2026-12-28",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "UPDATE",
+          "title": "大韩医师协会官网发布正式公告，详列执照号及惩戒记录等泄露字段并上报 KISA/PIPC",
+          "detail": "确认 12 月 24 日遭私建管理员账号下载数据、27 日获外包商通报发现，已阻断后台权限。",
+          "source_url": "https://biz.chosun.com/topics/topics_social/2026/12/29/6CLYLEJESJFPDACQBMCS6GX27A/"
+        },
+        {
+          "event_date": "2026-12-28",
+          "event_type": "DISCLOSED",
+          "title": "韩媒曝光大韩医师协会官网遭入侵及会员敏感执业信息外泄",
+          "detail": "协会初步向会员通报泄露情况并提示防范冒充公职机构诈骗。",
+          "source_url": "https://www.hankyung.com/article/2026122869957"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261230-SAMJIN-KR",
+      "title": "韩国三进制药遭 SQL 注入入侵数据库，成近一月韩国第 4 家遭网络攻击药企",
+      "victim": "三进制药（삼진제약 / Samjin Pharm）",
+      "industry": "医药研发与制药",
+      "industry_category": "HEALTHCARE",
+      "region": "亚太（韩国）",
+      "country_codes": [
+        "KR"
+      ],
+      "region_group": "APAC",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "MEDIUM",
+      "status": "INVESTIGATING",
+      "is_active_threat": false,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方及媒体通报未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；实际数据是否成功外传仍在确认中。",
+      "attack_method": "VULN_EXPLOIT",
+      "attack_vector": "外部攻击者于 2026 年 12 月 27 日 14 时左右利用三进制药 Web 服务 SQL 注入（SQL Injection）漏洞对数据库实施未授权访问。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1005",
+      "impact_scope": "1. 截至 12 月 30 日初步排查，潜在外泄字段为「邮件姓名」与「电子邮箱地址」；\n2. 实际数据是否被带出及进一步影响仍在调查中。",
+      "iocs": "未公开攻击源 IP 地址等技术 IOC，公司称已实施封禁。",
+      "detection_and_hunting": "1. 排查公开 Web 服务接口 SQL 注入参数校验及数据库查询日志；\n2. 监控针对邮箱联系人的钓鱼邮件。",
+      "summary": "2026 年 12 月 30 日，韩国三进制药（Samjin Pharm）发布个人信息可能泄露通知书披露，12 月 27 日 14 时许外部攻击者利用公司 Web 服务的 SQL 注入漏洞对数据库实施了未授权访问，初步研判可能波及邮箱姓名与电子邮箱地址（是否实际外传仍在核查）。三进制药已第一时间封禁攻击源 IP 并向韩国相关监管机构申报，成为继大熊集团、韩美药品集团与 GC 绿十字之后近一个月内第 4 家遭遇网络侵害的韩国主要制药企业。",
+      "response_actions": "1. 立即封禁攻击所使用的源 IP 地址并阻断 Web SQL 注入漏洞利用路径；\n2. 向韩国主管监管机构报备并向潜在受影响对象发送提示通知；\n3. 持续深入调查确切入侵经过与数据受损范围。",
+      "mitigation": "1. 提醒相关人员切勿打开来源不明或可疑电子邮件并直接删除；\n2. 对全站 Web 输入接口全面部署参数化查询与 WAF 规则。",
+      "official_url": "https://biz.newdaily.co.kr/site/data/html/2026/12/30/2026123050423.html",
+      "references": [
+        "https://biz.newdaily.co.kr/site/data/html/2026/12/30/2026123050423.html"
+      ],
+      "incident_date": "2026-12-27",
+      "disclosed_date": "2026-12-30",
+      "timeline": [
+        {
+          "event_date": "2026-12-30",
+          "event_type": "DISCLOSED",
+          "title": "三进制药通报 12 月 27 日遭 Web SQL 注入入侵数据库，已报监管排查",
+          "detail": "确认攻击者未授权接触数据库，潜在风险项为邮件姓名及邮箱地址，已封堵攻击 IP。",
+          "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/12/30/2026123050423.html"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261229-PISEE-CL",
+      "title": "智利数字政府测试环境遭入侵，ClaveÚnica 等四大国家级政务平台源码与执行组件被窃",
+      "victim": "智利数字政府秘书处（Secretaría de Gobierno Digital / PISEE、ClaveÚnica、DocDigital 与 FirmaGob）",
+      "industry": "国家级数字政务基础设施",
+      "industry_category": "GOVERNMENT",
+      "region": "拉丁美洲（智利）",
+      "country_codes": [
+        "CL"
+      ],
+      "region_group": "LATAM",
+      "incident_type": "DATA_BREACH",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": false,
+      "data_leaked": true,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "官方通告未提及攻击者使用 AI。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露财务损失；受波及为测试环境，官方强调公民个人数据及生产服务正常未受影响。",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "外部攻击者对智利国家电子服务互操作平台（PISEE）专用应用测试环境实施未授权访问并窃取代码文件与运行组件。",
+      "related_cves": [],
+      "mitre_ttps": "T1190, T1213",
+      "impact_scope": "1. PISEE、国家统一数字身份认证 ClaveÚnica、政务公文平台 DocDigital 及电子签章平台 FirmaGob 的代码文件与执行组件被窃取；\n2. 由于测试环境未存储公民个人数据，未造成民众隐私泄露或生产服务中断。",
+      "iocs": "未公开技术 IOC，待技术复核完成后披露。",
+      "detection_and_hunting": "1. 审计暴露于公网或跳板网络的应用测试环境访问权限与密钥硬编码情况；\n2. 基于被窃源码开展针对 ClaveÚnica 生产认证接口的静态安全复查与攻击面加固。",
+      "summary": "2026 年 12 月 29 日，隶属智利财政部的数字政府秘书处通报已遏制一起波及国家电子服务互操作平台（PISEE）测试环境的网络安全事件。攻击者未授权进入专门用于应用测试的环境，窃取了 PISEE 及国家统一身份认证系统 ClaveÚnica、政务公文流转平台 DocDigital 与电子签章服务 FirmaGob 的代码文件及执行组件。官方强调该测试环境不存储任何公民个人资料，生产系统运行亦未受影响，目前已吊销相关访问权限并全面轮换涉事平台的内部凭据与数字证书。",
+      "response_actions": "1. 审查并吊销受影响测试环境的外部访问权限；\n2. 对 PISEE、ClaveÚnica、DocDigital 与 FirmaGob 全面更新内部凭据及数字证书；\n3. 持续开展技术审查并确认公众无需更改个人登录密码。",
+      "mitigation": "1. 将测试与预发环境与生产凭据及内网链路彻底隔离，严禁在测试仓库留存有效密钥；\n2. 排查被窃源码中可能暴露的内部接口结构并加强生产 WAF/鉴权防护。",
+      "official_url": "https://www.latercera.com/nacional/noticia/ciberataque-a-plataformas-del-estado-gobierno-confirma-sustraccion-de-archivos-de-codigo-de-claveunica/",
+      "references": [
+        "https://www.latercera.com/nacional/noticia/ciberataque-a-plataformas-del-estado-gobierno-confirma-sustraccion-de-archivos-de-codigo-de-claveunica/"
+      ],
+      "incident_date": "2026-12-29",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "DISCLOSED",
+          "title": "智利数字政府秘书处证实 PISEE 测试环境遭入侵，ClaveÚnica 等四大系统代码被窃",
+          "detail": "确认代码及执行组件失窃但公民个人数据与生产运行无恙，已完成内部凭据与证书轮换。",
+          "source_url": "https://www.latercera.com/nacional/noticia/ciberataque-a-plataformas-del-estado-gobierno-confirma-sustraccion-de-archivos-de-codigo-de-claveunica/"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261231-SK-GOV",
+      "title": "斯洛伐克政府办公室遭网络攻击并预防性下线部分系统服务",
+      "victim": "斯洛伐克政府办公室（Government Office of Slovakia）",
+      "industry": "中央政府行政机关",
+      "industry_category": "GOVERNMENT",
+      "region": "欧洲（斯洛伐克）",
+      "country_codes": [
+        "SK"
+      ],
+      "region_group": "EUROPE",
+      "incident_type": "OTHER",
+      "threat_actor": "待归因",
+      "severity": "HIGH",
+      "status": "CONTAINED",
+      "is_active_threat": true,
+      "data_leaked": false,
+      "ransom_demanded": false,
+      "supply_chain_impact": false,
+      "ai_used": "NONE",
+      "ai_usage_detail": "暂无公开证据表明本次攻击使用了 AI 技术。",
+      "loss_level": "NONE_OR_UNKNOWN",
+      "loss_estimate": "暂未披露经济损失，官方称基本公共服务未受影响",
+      "attack_method": "UNKNOWN",
+      "attack_vector": "官方未公布初始入侵路径，但称攻击技术与工具特征类似已知针对政府机构及关键基础设施的黑客行动。",
+      "related_cves": [],
+      "mitre_ttps": "",
+      "impact_scope": "1. 斯洛伐克政府办公室官网持续不可访问并显示维护提示；\n2. 部分政务服务已作为预防措施下线，基本公共服务维持正常。",
+      "iocs": "官方暂未公开技术 IOC，待后续披露。",
+      "detection_and_hunting": "1. 排查政府政务网关、边界服务与身份认证日志中类似针对欧洲公共部门战役的异常活动；\n2. 审计内网横向移动与特权账号登录记录。",
+      "summary": "2026 年 12 月 29 日晚，斯洛伐克政府办公室（负责支持总理及内阁运作）证实遭遇网络攻击并预防性将部分服务下线，其官网截至报道发布时仍显示维护页面。官方未披露具体受波及系统与幕后黑客组织，但表示攻击手法与工具类似已知针对政府及关键基础设施的黑客活动，目前基本公共服务仍正常运转，当局正加强网络安全监控并阻断入侵扩散。",
+      "response_actions": "1. 预防性下线部分受波及服务并加强网络监控；\n2. 采取隔离加固措施防止攻击在政府内网扩散。",
+      "mitigation": "1. 收紧面向公网的政务系统访问控制并核查高危端口与已知漏洞；\n2. 启用多因素认证并强化安全运营中心实时监测。",
+      "official_url": "https://therecord.media/slovakia-cyberattack-government-office",
+      "references": [
+        "https://therecord.media/slovakia-cyberattack-government-office"
+      ],
+      "incident_date": "2026-12-29",
+      "disclosed_date": "2026-12-29",
+      "timeline": [
+        {
+          "event_date": "2026-12-29",
+          "event_type": "CONTAINED",
+          "title": "斯洛伐克政府办公室确认遭网络攻击并预防性下线部分服务",
+          "detail": "官方证实采用类似已知针对政府与关键基础设施的攻击手法，官网显示维护提示，基本公共服务未中断。",
+          "source_url": "https://therecord.media/slovakia-cyberattack-government-office"
+        }
+      ]
+    }
+  ]
+}

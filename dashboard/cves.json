@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T07:44:24+08:00",
-  "cve_count": 64,
-  "incident_count": 40,
+  "generated_at": "2026-12-31T07:46:55+08:00",
+  "cve_count": 71,
+  "incident_count": 43,
   "items": [
     {
       "cve_id": "CVE-2026-142748",
@@ -312,6 +312,126 @@
           "ransom_demanded": true,
           "disclosed_date": "2026-12-16",
           "official_url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57169.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-88773",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-1A4108",
+          "title": "疑似 AI 辅助的俄语攻击者在 8 秒内利用 Citrix NetScaler 已知漏洞 CVE-2026-19490 劫持 94 台网关会话",
+          "victim": "全球 94 台未打补丁 Citrix NetScaler 网关设备（主要分布于德国、台湾地区、香港地区、奥地利、法国、西班牙、瑞士、韩国及阿联酋）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-88772",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-1A4108",
+          "title": "疑似 AI 辅助的俄语攻击者在 8 秒内利用 Citrix NetScaler 已知漏洞 CVE-2026-19490 劫持 94 台网关会话",
+          "victim": "全球 94 台未打补丁 Citrix NetScaler 网关设备（主要分布于德国、台湾地区、香港地区、奥地利、法国、西班牙、瑞士、韩国及阿联酋）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-88771",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-1A4108",
+          "title": "疑似 AI 辅助的俄语攻击者在 8 秒内利用 Citrix NetScaler 已知漏洞 CVE-2026-19490 劫持 94 台网关会话",
+          "victim": "全球 94 台未打补丁 Citrix NetScaler 网关设备（主要分布于德国、台湾地区、香港地区、奥地利、法国、西班牙、瑞士、韩国及阿联酋）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-19490",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-1A4108",
+          "title": "疑似 AI 辅助的俄语攻击者在 8 秒内利用 Citrix NetScaler 已知漏洞 CVE-2026-19490 劫持 94 台网关会话",
+          "victim": "全球 94 台未打补丁 Citrix NetScaler 网关设备（主要分布于德国、台湾地区、香港地区、奥地利、法国、西班牙、瑞士、韩国及阿联酋）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-5777",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": true,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-1A4108",
+          "title": "疑似 AI 辅助的俄语攻击者在 8 秒内利用 Citrix NetScaler 已知漏洞 CVE-2026-19490 劫持 94 台网关会话",
+          "victim": "全球 94 台未打补丁 Citrix NetScaler 网关设备（主要分布于德国、台湾地区、香港地区、奥地利、法国、西班牙、瑞士、韩国及阿联酋）",
+          "severity": "CRITICAL",
+          "status": "ONGOING",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "SUSPECTED",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
         }
       ]
     },
@@ -672,6 +792,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-12-23",
           "official_url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-161211",
+      "incident_count": 1,
+      "max_severity": "CRITICAL",
+      "has_active_threat": true,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-23",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261223-78754E",
+          "title": "万维网联盟（W3C）遭 Nu HTML Checker 严重 RCE 漏洞入侵，全员密码重置并疑外泄邮件源码",
+          "victim": "World Wide Web Consortium（W3C / 万维网联盟）",
+          "severity": "CRITICAL",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-23",
+          "official_url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
         }
       ]
     },
@@ -1416,6 +1560,30 @@
           "ransom_demanded": false,
           "disclosed_date": "2026-11-26",
           "official_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-149407",
+      "incident_count": 1,
+      "max_severity": "HIGH",
+      "has_active_threat": false,
+      "has_ransomware": false,
+      "has_ai_usage": false,
+      "latest_disclosed_date": "2026-12-30",
+      "latest_updated_at": "2026-12-31T07:46:38+08:00",
+      "incidents": [
+        {
+          "incident_id": "INC-20261230-4F0FFF",
+          "title": "Apache 软件基金会因公网 Syncope 演示环境缺陷（CVE-2026-149407）遭入侵，内部备份与凭据暴露",
+          "victim": "Apache Software Foundation（ASF / 阿帕奇软件基金会）",
+          "severity": "HIGH",
+          "status": "CONTAINED",
+          "incident_type": "NDAY_EXPLOIT_CAMPAIGN",
+          "ai_used": "NONE",
+          "ransom_demanded": false,
+          "disclosed_date": "2026-12-30",
+          "official_url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
         }
       ]
     },
