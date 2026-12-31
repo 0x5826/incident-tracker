@@ -1348,6 +1348,18 @@
     padding: 2px 8px;
     white-space: nowrap;
   }
+  .brief-kind {
+    flex-shrink: 0;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .brief-kind-upd {
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(79, 140, 255, 0.28);
+  }
   .daily-brief-main {
     flex: 1 1 auto;
     min-width: 0;
@@ -3930,16 +3942,49 @@
     MEDIUM: "中危",
     LOW: "低危"
   };
+  const BRIEF_KIND_LABELS = {
+    new: "新增",
+    update: "进展"
+  };
+
+  function parseUtcDateMs(dateStr) {
+    const parts = String(dateStr || "").slice(0, 10).split("-");
+    if (parts.length !== 3) return NaN;
+    const y = Number(parts[0]);
+    const m = Number(parts[1]);
+    const d = Number(parts[2]);
+    if (!y || !m || !d) return NaN;
+    return Date.UTC(y, m - 1, d);
+  }
 
   function shiftDateStr(dateStr, deltaDays) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
-    if (!m) return "";
-    const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + deltaDays * 86400000;
-    const d = new Date(ms);
+    const base = parseUtcDateMs(dateStr);
+    if (Number.isNaN(base)) return "";
+    const d = new Date(base + deltaDays * 86400000);
     return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
   }
 
-  function scoreDailyBrief(inc, isLatestDay) {
+  function dateDiffDays(olderDate, newerDate) {
+    const a = parseUtcDateMs(olderDate);
+    const b = parseUtcDateMs(newerDate);
+    if (Number.isNaN(a) || Number.isNaN(b)) return 999;
+    return Math.round((b - a) / 86400000);
+  }
+
+  function briefFreshnessBonus(inc, latestDate, kind) {
+    const diff = dateDiffDays(inc.disclosed_date, latestDate);
+    let bonus = 0;
+    if (diff <= 0) bonus = 10;
+    else if (diff === 1) bonus = 7;
+    else if (diff === 2) bonus = 4;
+    else if (diff === 3) bonus = 1;
+    if (inc.severity !== "CRITICAL" && inc.severity !== "HIGH") {
+      bonus = Math.floor(bonus / 2);
+    }
+    return kind === "update" ? Math.min(3, bonus) : bonus;
+  }
+
+  function scoreDailyBrief(inc, latestDate, kind) {
     let score = 0;
     if (inc.severity === "CRITICAL") score += 4;
     else if (inc.severity === "HIGH") score += 2;
@@ -3950,8 +3995,7 @@
     if (inc.ai_used === "CONFIRMED") score += 2;
     else if (inc.ai_used === "SUSPECTED") score += 1;
     if (inc.is_active_threat || inc.status === "ONGOING") score += 1;
-    if (isLatestDay) score += 1;
-    return score;
+    return score + briefFreshnessBonus(inc, latestDate, kind);
   }
 
   function buildBriefTags(inc) {
@@ -3968,33 +4012,86 @@
     const all = DATA.incidents || [];
     let latestDate = "";
     all.forEach((inc) => {
-      const d = isoLocalDate(inc.first_seen_at);
-      if (d && d > latestDate) latestDate = d;
+      const fd = isoLocalDate(inc.first_seen_at);
+      const ud = isoLocalDate(inc.last_updated_at);
+      if (fd && fd > latestDate) latestDate = fd;
+      if (ud && ud > latestDate) latestDate = ud;
     });
     if (!latestDate) {
       return { items: [], latestDate: "", fallbackUsed: false };
     }
     const isEligible = (inc) => inc.status !== "DISPUTED" && inc.severity !== "LOW";
-    const latestPool = all.filter((inc) => isoLocalDate(inc.first_seen_at) === latestDate && isEligible(inc));
-    let pool = latestPool.map((inc) => ({ inc, isLatestDay: true }));
-    let fallbackUsed = false;
-    if (pool.length < 3) {
-      const prevDate = shiftDateStr(latestDate, -1);
-      const prevPool = all.filter((inc) => isoLocalDate(inc.first_seen_at) === prevDate && isEligible(inc));
-      if (prevPool.length > 0) {
-        pool = pool.concat(prevPool.map((inc) => ({ inc, isLatestDay: false })));
-        fallbackUsed = true;
-      }
-    }
-    pool.sort((a, b) => {
-      const sd = scoreDailyBrief(b.inc, b.isLatestDay) - scoreDailyBrief(a.inc, a.isLatestDay);
+    const isHighOrCrit = (inc) => inc.severity === "CRITICAL" || inc.severity === "HIGH";
+    const prevDate = shiftDateStr(latestDate, -1);
+
+    const newAll = all.filter((inc) => isoLocalDate(inc.first_seen_at) === latestDate && isEligible(inc));
+    const newFresh = newAll.filter((inc) => dateDiffDays(inc.disclosed_date, latestDate) <= 3);
+    const newStale = newAll.filter((inc) => dateDiffDays(inc.disclosed_date, latestDate) > 3);
+    const updPool = all.filter((inc) => {
+      const fs = isoLocalDate(inc.first_seen_at);
+      const lu = isoLocalDate(inc.last_updated_at);
+      return fs && fs < latestDate && lu === latestDate && isEligible(inc) && isHighOrCrit(inc);
+    });
+
+    const compareEntries = (a, b) => {
+      const sd = scoreDailyBrief(b.inc, latestDate, b.kind) - scoreDailyBrief(a.inc, latestDate, a.kind);
       if (sd !== 0) return sd;
+      if (a.kind !== b.kind) return a.kind === "new" ? -1 : 1;
       const dd = String(b.inc.disclosed_date || "").localeCompare(String(a.inc.disclosed_date || ""));
       if (dd !== 0) return dd;
       return String(b.inc.last_updated_at || "").localeCompare(String(a.inc.last_updated_at || ""));
-    });
+    };
+
+    const candidates = newFresh.map((inc) => ({ inc, kind: "new" }))
+      .concat(updPool.map((inc) => ({ inc, kind: "update" })));
+    let fallbackUsed = false;
+    const freshHighCritCount = newFresh.filter(isHighOrCrit).length;
+    if (freshHighCritCount < 3) {
+      fallbackUsed = true;
+      const prevFresh = all.filter((inc) => (
+        isoLocalDate(inc.first_seen_at) === prevDate &&
+        isEligible(inc) &&
+        isHighOrCrit(inc) &&
+        dateDiffDays(inc.disclosed_date, latestDate) <= 4
+      ));
+      const existingIds = new Set(candidates.map((x) => x.inc.incident_id));
+      prevFresh.forEach((inc) => {
+        if (!existingIds.has(inc.incident_id)) {
+          candidates.push({ inc, kind: "new" });
+          existingIds.add(inc.incident_id);
+        }
+      });
+    }
+    candidates.sort(compareEntries);
+
+    const picked = [];
+    const pickedIds = new Set();
+    let updateCount = 0;
+    for (const entry of candidates) {
+      if (picked.length >= 5) break;
+      if (entry.kind === "update" && updateCount >= 2) continue;
+      picked.push(entry);
+      pickedIds.add(entry.inc.incident_id);
+      if (entry.kind === "update") updateCount++;
+    }
+    if (picked.length < 5) {
+      const fillers = candidates
+        .concat(newStale.map((inc) => ({ inc, kind: "new" })))
+        .filter((x) => !pickedIds.has(x.inc.incident_id))
+        .sort(compareEntries);
+      for (const entry of fillers) {
+        if (picked.length >= 5) break;
+        picked.push(entry);
+        pickedIds.add(entry.inc.incident_id);
+      }
+      if (picked.some((x) => x.kind === "new" && dateDiffDays(x.inc.disclosed_date, latestDate) > 3)) {
+        fallbackUsed = true;
+      }
+    }
+    picked.sort(compareEntries);
+
     return {
-      items: pool.slice(0, 5).map((x) => x.inc),
+      items: picked.map((x) => ({ inc: x.inc, kind: x.kind })),
       latestDate,
       fallbackUsed
     };
@@ -4033,11 +4130,11 @@
     const skipRecompute = opts && opts.skipRecompute;
     if (!briefState.initialized || !skipRecompute) {
       const res = computeDailyBrief();
-      const prevId = briefState.items[briefState.idx] ? briefState.items[briefState.idx].incident_id : "";
+      const prevId = briefState.items[briefState.idx] ? briefState.items[briefState.idx].inc.incident_id : "";
       briefState.items = res.items;
       briefState.latestDate = res.latestDate;
       briefState.fallbackUsed = res.fallbackUsed;
-      const keepIdx = prevId ? res.items.findIndex((x) => x.incident_id === prevId) : -1;
+      const keepIdx = prevId ? res.items.findIndex((x) => x.inc.incident_id === prevId) : -1;
       briefState.idx = keepIdx >= 0 ? keepIdx : 0;
       briefState.initialized = true;
     }
@@ -4052,7 +4149,11 @@
     if (briefState.idx >= total) briefState.idx = 0;
 
     if (!briefState.expanded) {
-      const inc = briefState.items[briefState.idx];
+      const entry = briefState.items[briefState.idx];
+      const inc = entry.inc;
+      const kind = entry.kind;
+      const kindLabel = BRIEF_KIND_LABELS[kind] || "新增";
+      const kindCls = kind === "update" ? "brief-kind-upd" : "brief-kind";
       const sev = BRIEF_SEV_LABELS[inc.severity] || inc.severity || "高危";
       const disc = String(inc.disclosed_date || "").slice(5, 10) || String(inc.disclosed_date || "").slice(0, 10);
       const tags = buildBriefTags(inc).slice(0, 2);
@@ -4061,6 +4162,7 @@
         <div class="daily-brief-bar is-collapsed">
           <span class="daily-brief-label">今日关注</span>
           <button type="button" class="daily-brief-main" data-brief-open="${esc(inc.incident_id)}" title="${esc(inc.title)}">
+            <span class="badge ${kindCls}">${esc(kindLabel)}</span>
             <span class="badge sev-${esc(inc.severity)}">${esc(sev)}</span>
             <span class="daily-brief-title">${esc(inc.title)}</span>
           </button>
@@ -4075,10 +4177,13 @@
         </div>
       `;
     } else {
-      const headText = briefState.fallbackUsed
-        ? `${briefState.latestDate} 近期重大事件`
-        : `${briefState.latestDate} 新增重大事件`;
-      const rowsHtml = briefState.items.map((inc, i) => {
+      const genStamp = DATA.generated_at ? ` · 更新于 ${DATA.generated_at.slice(5, 16).replace("T", " ")}` : "";
+      const headText = `${briefState.latestDate} ${briefState.fallbackUsed ? "近期重点事件" : "重点事件"}${genStamp}`;
+      const rowsHtml = briefState.items.map((entry, i) => {
+        const inc = entry.inc;
+        const kind = entry.kind;
+        const kindLabel = BRIEF_KIND_LABELS[kind] || "新增";
+        const kindCls = kind === "update" ? "brief-kind-upd" : "brief-kind";
         const sev = BRIEF_SEV_LABELS[inc.severity] || inc.severity || "高危";
         const disc = String(inc.disclosed_date || "").slice(5, 10) || String(inc.disclosed_date || "").slice(0, 10);
         const ind = INDUSTRY_LABELS[inc.industry_category] || "其他行业";
@@ -4090,6 +4195,7 @@
             <span class="daily-brief-idx">${String(i + 1).padStart(2, "0")}</span>
             <div class="daily-brief-row-body">
               <div class="daily-brief-row-top">
+                <span class="badge ${kindCls}">${esc(kindLabel)}</span>
                 <span class="badge sev-${esc(inc.severity)}">${esc(sev)}</span>
                 <span class="daily-brief-row-title">${esc(inc.title)}</span>
               </div>
